@@ -1,0 +1,91 @@
+<!-- ============================ CAPÍTULO 2 ============================ -->
+<section class="chapter" id="cap-conceptos">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 2 · Conceptos</p>
+    <h1 class="chapter-title">Qué es Supabase y cómo se guarda la memoria</h1>
+    <p class="lead">Un vocabulario mínimo: <strong>base de datos, tabla, SQL, Auth, RLS y API</strong>. Con ellos entenderás cada pantalla y cada error que verás después.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 30 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Nada previo</span></div>
+  </header>
+
+  <h2>Supabase en una frase</h2>
+  <p><span class="tag en-clase"></span>El profesor lo presentó así: Supabase “empaqueta” la autenticación, la base de datos, las funciones y los datos en tiempo real. Es una plataforma que te entrega, ya conectadas, varias piezas que normalmente tendrías que montar por separado.</p>
+  <h2>Glosario de piezas de Supabase</h2>
+  <p><span class="tag complemento"></span>Tabla de referencia. Solo usaremos las tres primeras filas de forma intensiva en esta guía.</p>
+  <table class="table">
+    <caption>Piezas que verás en el panel</caption>
+    <thead><tr><th style="width:34mm">Pieza</th><th>En palabras simples</th><th>En Puerto A&amp;M</th></tr></thead>
+    <tbody>
+      <tr><td><strong>PostgreSQL</strong></td><td>El motor de base de datos que hay debajo. Cada proyecto es un Postgres completo.</td><td>Guarda conversaciones y solicitudes.</td></tr>
+      <tr><td><strong>Auth</strong></td><td>Dice <em>quién</em> es la persona usuaria y entrega un token (JWT) que lo prueba.</td><td>Cada visitante tiene una identidad, incluso sin correo.</td></tr>
+      <tr><td><strong>RLS</strong></td><td>Reglas dentro de la base que deciden qué filas puede ver o escribir cada usuario.</td><td>Un cliente jamás ve la conversación de otro.</td></tr>
+      <tr><td><strong>Data API</strong></td><td>Una API web que Supabase genera sola a partir de tus tablas.</td><td>El backend lee y guarda mensajes por ella.</td></tr>
+      <tr><td><strong>Storage</strong></td><td>Almacén de archivos (PDF, imágenes).</td><td>Fotos de platillos; no se usa en esta guía.</td></tr>
+      <tr><td><strong>Realtime</strong></td><td>Avisa a la página cuando cambian los datos.</td><td>Un tablero que se actualiza al llegar una solicitud.</td></tr>
+      <tr><td><strong>Edge Functions</strong></td><td>Código de servidor que corre cerca del usuario.</td><td>“No las vamos a ocupar mucho”, dijo el profesor.</td></tr>
+      <tr><td><strong>Cron</strong></td><td>Tareas programadas (por ejemplo, un reporte a las 7 a. m.).</td><td>Limpiar conversaciones viejas. <span class="tag pendiente"></span></td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/auth">supabase.com/docs/guides/auth</a> · <a class="src" href="https://supabase.com/docs/guides/api">supabase.com/docs/guides/api</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p class="small muted">En clase se dijo “chrome jobs” al hablar de tareas programadas; casi seguro se refería a <em>Cron</em>. No se verificó su configuración en detalle.</p>
+
+  <h2>Tabla, fila, columna y SQL</h2>
+  <p>Una <strong>tabla</strong> es como una hoja de Excel con reglas: cada <strong>columna</strong> tiene un nombre y un tipo (texto, número, fecha) y cada <strong>fila</strong> es un registro. <strong>SQL</strong> es el lenguaje con el que le pides a la base que cree tablas, guarde filas o las consulte.</p>
+  <table class="table">
+    <caption>Ejemplo: tabla <code>reservations</code> <span class="sim-badge">Simulación académica</span></caption>
+    <thead><tr><th>id</th><th>personas</th><th>fecha</th><th>hora</th><th>estado</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">a1f…</td><td class="num">4</td><td>2026-12-05</td><td>14:00</td><td>solicitud_demo</td></tr>
+      <tr><td class="mono">b72…</td><td class="num">2</td><td>2026-12-06</td><td>15:30</td><td>solicitud_demo</td></tr>
+      <tr><td class="mono">c09…</td><td class="num">6</td><td>2026-12-06</td><td>20:00</td><td>solicitud_demo</td></tr>
+    </tbody>
+  </table>
+  <p>Aquí hay <strong>tres filas</strong> y <strong>cinco columnas</strong>. La columna <code>personas</code> solo acepta números enteros; si intentas guardar “muchas”, la base lo rechaza. Esa disciplina es la ventaja sobre una hoja de cálculo.</p>
+  <h2>Memoria almacenada frente a “memoria mágica”</h2>
+  <div class="comparison">
+    <div class="compare-col bad">
+      <h4>“Memoria mágica”</h4>
+      <div class="compare-body"><ul>
+        <li>Se imagina que el modelo recuerda solo.</li>
+        <li>No hay tabla ni código de guardado.</li>
+        <li>Al recargar la página, la conversación desaparece.</li>
+      </ul></div>
+    </div>
+    <div class="compare-col good">
+      <h4>Memoria almacenada</h4>
+      <div class="compare-body"><ul>
+        <li>Una tabla <code>messages</code> guarda cada turno.</li>
+        <li>El backend lee los últimos N y los reenvía al modelo.</li>
+        <li>Puedes verla, auditarla y borrarla.</li>
+      </ul></div>
+    </div>
+  </div>
+  <p><span class="tag reconstruccion"></span>Así se reproduce en el código: el modelo recibe una lista con las instrucciones (<code>soul.md</code>), los mensajes anteriores guardados y el mensaje nuevo. Cuando responde, el backend guarda ambos mensajes y el ciclo continúa.</p>
+
+  <h2>Dónde encaja Supabase en la arquitectura</h2>
+  <figure class="figure narrow">
+    <img src="../../recursos_visuales/diagramas/arquitectura_general.svg" alt="Diagrama de izquierda a derecha: navegador y frontend en la zona pública; el frontend envía POST /api/chat al backend seguro con candado, que lee la API key de variables de entorno, llama a OpenRouter para el modelo y a Supabase para leer y guardar la memoria. La clave nunca llega al navegador ni a GitHub.">
+    <figcaption>Arquitectura de toda la práctica. Supabase es la pieza de la derecha que guarda datos; la clave de OpenRouter solo existe en el backend.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <h2>Plan gratuito: lo que dijo el profesor y lo que dice hoy</h2>
+  <p><span class="tag en-clase"></span><span class="tag actualizacion"></span>En clase se mencionaron 50 000 usuarios activos, 500 MB de base de datos, 5 GB de transferencia, 1 GB de archivos y un plan Pro de 25 dólares. Esas cifras <strong>coinciden</strong> con la página de precios consultada el 23/11/2026 (“Unlimited API requests” se refiere al número de peticiones, no a los datos: sí hay topes de transferencia y almacenamiento), pero faltó un dato que cambia tu práctica: <strong>los proyectos gratuitos se pausan tras una semana sin actividad y solo puedes tener 2 activos</strong>.</p>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://supabase.com/pricing</span></div>
+      <img src="../../recursos_visuales/capturas/supabase_pricing.png" alt="Página de precios de Supabase con los planes Free de 0 dólares, Pro desde 25 dólares, Team desde 599 dólares y Enterprise a medida. En Free se lee: los proyectos gratuitos se pausan tras una semana de inactividad; límite de 2 proyectos activos.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>En el plan Free se lee: “Free projects are paused after 1 week of inactivity. Limit of 2 active projects.”<span class="credit">Fuente: supabase.com/pricing · capturada el 23/11/2026</span></figcaption>
+  </figure>
+  <table class="table">
+    <caption>Cifras del plan Free según la página oficial (pueden cambiar)</caption>
+    <thead><tr><th>Concepto</th><th class="num">Free</th><th>Para tu práctica</th></tr></thead>
+    <tbody>
+      <tr><td>Usuarios activos al mes</td><td class="num">50 000</td><td>Sobra para un grupo</td></tr>
+      <tr><td>Base de datos</td><td class="num">500 MB</td><td>Miles de mensajes de texto</td></tr>
+      <tr><td>Transferencia (egress)</td><td class="num">5 GB</td><td>Suficiente para demos</td></tr>
+      <tr><td>Proyectos activos</td><td class="num">2</td><td>Los pausados no cuentan</td></tr>
+      <tr><td>Pausa por inactividad</td><td class="num">1 semana</td><td class="warn">Restaurar antes de la siguiente clase</td></tr>
+      <tr><td>Respaldos automáticos y logs</td><td class="num">No · 1 día</td><td>Depura el mismo día</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/pricing">supabase.com/pricing</a> · <a class="src" href="https://supabase.com/docs/guides/platform/billing-on-supabase">supabase.com/docs/guides/platform/billing-on-supabase</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>

@@ -1,0 +1,1940 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía 04 · Supabase: memoria y bases de datos · Top Learning E1601.2</title>
+<meta name="description" content="Guía 04: cómo crear una cuenta y un proyecto de Supabase, diseñar tablas con SQL probado, protegerlas con RLS y dar memoria real y separada por cliente al asistente de Puerto A&M.">
+<meta name="keywords" content="Supabase, PostgreSQL, RLS, memoria de chatbot, publishable key, secret key, SQL, Auth anónimo, Puerto A&M, E1601.2, Top Learning">
+</head>
+<body data-guide-title="Supabase: memoria y bases de datos">
+
+<!-- ============================ PORTADA ============================ -->
+<section class="cover" data-guide-number="04">
+  <div class="cover-top">
+    <span class="brand">Top Learning</span>
+    <span>Biblioteca de clase · E1601.2</span>
+  </div>
+  <div class="cover-main">
+    <p class="kicker">Guía 04 de 05 · Supabase</p>
+    <h1 class="cover-title">Guía 04 · Supabase: memoria y bases de datos</h1>
+    <p class="cover-subtitle">Del agente que “anotó” un pedido y lo olvidó a una memoria que se guarda, se recupera y no se mezcla entre clientes.</p>
+  </div>
+  <dl class="cover-meta">
+    <div><dt>Grupo</dt><dd>E1601.2 — Inteligencia Artificial</dd></div>
+    <div><dt>Módulo</dt><dd>Vibe Coding y Análisis de Datos · Semana 13/28, Nivel 1</dd></div>
+    <div><dt>Profesor</dt><dd>Kevin Daniel Martínez Orozco —<br>Profesor de IA Aplicada y Automatización</dd></div>
+    <div><dt>Número de guía</dt><dd>Guía 04 de 05</dd></div>
+    <div><dt>Fecha de la clase</dt><dd>Fecha de la clase: 22/11/2026</dd></div>
+    <div><dt>Verificación técnica</dt><dd>Verificación técnica: 23/11/2026</dd></div>
+  </dl>
+</section>
+
+<!-- ============================ CONTENIDO ============================ -->
+<section class="toc-page">
+  <h1 class="toc-title">Contenido</h1>
+  <nav class="toc" data-auto aria-label="Tabla de contenido"></nav>
+</section>
+
+<!-- ============================ CÓMO USAR ============================ -->
+<section class="chapter unnumbered" id="como-usar">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Antes de empezar</p>
+    <h1 class="chapter-title">Cómo usar esta guía</h1>
+    <p class="lead">Esta guía te lleva de cero a una <strong>memoria de chat que se guarda en una base de datos, se recupera después de recargar la página y no se mezcla entre clientes</strong>. Cada paso termina con una prueba que puedes ver con tus ojos.</p>
+    <div class="chapter-meta"><span><b>Tiempo total</b> 3 a 4 h en varias sesiones</span><span><b>Dificultad</b> Básica a intermedia</span><span><b>Necesitas</b> Navegador, cuenta gratuita y paciencia</span></div>
+  </header>
+
+  <h2 class="no-toc">Qué enseña y qué no enseña</h2>
+  <p>El objetivo observable es éste: <strong>registrar tu cuenta y tu proyecto, crear tablas, insertar y consultar registros ficticios, protegerlas con reglas por fila (RLS) y comprobar que dos clientes distintos no ven la conversación del otro</strong>. La guía <em>no</em> te pide pagar nada y <em>no</em> usa datos reales: todo lo del restaurante <strong>Puerto A&amp;M</strong> es una <span class="sim-badge">Simulación académica</span>.</p>
+
+  <h2 class="no-toc">Etiquetas de contenido</h2>
+  <p>Cada fragmento lleva una etiqueta que dice <em>de dónde viene</em>. Nunca dependen solo del color: siempre incluyen texto.</p>
+  <table class="table">
+    <thead><tr><th style="width:52mm">Etiqueta</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag en-clase"></span></td><td>Ocurrió realmente durante la sesión del 22/11/2026.</td></tr>
+      <tr><td><span class="tag prompt-mejorado"></span></td><td>Prompt recuperado del chat y mejorado después de la clase.</td></tr>
+      <tr><td><span class="tag complemento"></span></td><td>Material adicional del profesor; no es documentación oficial de la plataforma.</td></tr>
+      <tr><td><span class="tag actualizacion"></span></td><td>Dato tomado de documentación oficial reciente, con URL y fecha de verificación.</td></tr>
+      <tr><td><span class="tag demo"></span></td><td>Dato o resultado de práctica ficticia (<span class="sim-badge">Simulación académica</span>).</td></tr>
+      <tr><td><span class="tag pendiente"></span></td><td>No se pudo comprobar; verifícalo antes de depender de ello.</td></tr>
+      <tr><td><span class="tag aclaracion"></span></td><td>Precisión técnica añadida después de la clase, con fuente primaria.</td></tr>
+      <tr><td><span class="tag reconstruccion"></span></td><td>Reconstruido para enseñar mejor; no sucedió literalmente así en vivo.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="no-toc">Qué se verificó el 23/11/2026 y qué no</h2>
+  <p>Para no prometer lo que no se comprobó, éste es el estado real de las pruebas de esta guía:</p>
+  <table class="table">
+    <thead><tr><th>Verificado</th><th>Cómo</th></tr></thead>
+    <tbody>
+      <tr><td>Documentación, claves y precios de Supabase</td><td>Lectura de las páginas oficiales citadas, el 23/11/2026.</td></tr>
+      <tr><td>Pantallas públicas (acceso, precios, documentación)</td><td>Capturas reales, sin sesión iniciada.</td></tr>
+      <tr><td>SQL de las prácticas (00, 01, 02)</td><td>Ejecutado en PostgreSQL 16.15 local: <strong>57 de 57</strong> pruebas de aislamiento aprobadas.</td></tr>
+      <tr><td>Código <code>memoria.py</code></td><td>18 pruebas unitarias aprobadas (cliente simulado y servidor HTTP local).</td></tr>
+    </tbody>
+  </table>
+  <table class="table">
+    <thead><tr><th>No verificado <span class="tag pendiente"></span></th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Pantallas con sesión iniciada (New project, SQL Editor, API Keys, Logs)</td><td>No hubo cuenta de pruebas: se muestran <strong>esquemas rotulados</strong>, no capturas inventadas.</td></tr>
+      <tr><td>Ejecución en un proyecto Supabase real (Data API, Auth, JWT firmados)</td><td>Hazla tú con los ejercicios de esta guía y compara con el resultado esperado.</td></tr>
+      <tr><td>Latencia real, pausa real de un proyecto, importación de CSV real</td><td>Marcados en cada sección donde aparecen.</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key en un chat, en el frontend ni en GitHub.</p>
+    <p>En Supabase esto incluye la clave <strong>secret</strong> (<code>sb_secret_…</code>), la antigua <code>service_role</code> y la <strong>contraseña de la base de datos</strong>. Solo viven en el servidor. Si las expones, <strong>revócalas de inmediato</strong> y crea otras.</p>
+  </aside>
+</section>
+
+<!-- ============================ CAPÍTULO 1 ============================ -->
+<section class="chapter" id="cap-problema">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 1 · El problema</p>
+    <h1 class="chapter-title">El agente que “anotó” tu pedido y lo olvidó</h1>
+    <p class="lead">Un chat que dice “perfecto, ya está anotado” <strong>no ha guardado nada</strong>. Entender esta diferencia es lo que justifica toda una base de datos.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 20 min de lectura</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Nada previo</span></div>
+  </header>
+
+  <h2>Lo que pasó en clase</h2>
+  <p><span class="tag en-clase"></span>Alrededor de las 02:05, el profesor probó en su computadora la landing de <strong>Puerto A&amp;M</strong> <span class="sim-badge">Simulación académica</span>. Pidió el menú, pidió “10 tostadas de atún”, aceptó añadir un ceviche y dijo que confirmaba el pedido. El asistente contestó que ya estaba anotado… y en el mensaje siguiente admitió que no tenía a la vista los platillos.</p>
+  <blockquote>“Okay, anotado en tu pedido… Perfecto, ya está anotado. Con gusto lo registro, solo que no tengo a la vista los platillos que llevabas.”<cite>Transcripción automática de la clase (≈02:05–02:09), con ortografía corregida</cite></blockquote>
+  <p>Después le preguntó al agente por qué no se acordaba. La respuesta confirmó el diagnóstico:</p>
+  <blockquote>“No conservo los mensajes anteriores, como mi propia memoria; cada interacción empieza desde cero.”<cite>Respuesta del agente en clase (≈02:13), según la transcripción</cite></blockquote>
+
+  <h2>Por qué ocurrió</h2>
+  <p>Un modelo de lenguaje (LLM) <strong>no tiene estado</strong>: cada vez que le envías una petición, empieza de cero y solo conoce el texto que recibe en <em>esa</em> petición. Si quieres que “recuerde”, tu programa tiene que <strong>guardar la conversación en un lugar durable</strong> y <strong>volver a enviarla</strong> en cada turno. Ese lugar durable es una base de datos.</p>
+  <p>Hay una segunda confusión, más peligrosa: el modelo <em>genera texto que suena a acción</em>. “Anotado” es una frase, no una escritura en una tabla. Si ninguna línea de código inserta una fila, <strong>no existe pedido</strong>, diga lo que diga el chat.</p>
+
+  <div class="comparison">
+    <div class="compare-col bad">
+      <h4>Lo que parece</h4>
+      <div class="compare-body"><ul>
+        <li>El chat dice “ya está anotado”.</li>
+        <li>El cliente se va tranquilo.</li>
+        <li>El equipo del restaurante cree que el pedido existe.</li>
+      </ul></div>
+    </div>
+    <div class="compare-col good">
+      <h4>Lo que debe ocurrir</h4>
+      <div class="compare-body"><ul>
+        <li>El backend inserta una fila en la tabla de pedidos.</li>
+        <li>La base devuelve esa fila (con su identificador).</li>
+        <li>Solo entonces el chat dice “solicitud registrada”.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <aside class="callout warning">
+    <p class="callout-title">Regla de oro de esta guía</p>
+    <p><strong>Respuesta generativa ≠ dato guardado.</strong> Un pedido o una reserva existe cuando hay una fila escrita y verificada, no cuando el modelo lo afirma.</p>
+  </aside>
+
+  <h2>Cinco confusiones que conviene separar</h2>
+  <p><span class="tag aclaracion"></span>Durante la práctica varios compañeros avanzaron hasta abrir Supabase o crear una organización y sintieron que “ya tenían memoria”. Cada paso es necesario, pero ninguno basta:</p>
+  <table class="table">
+    <caption>Lo que de verdad demuestra cada avance</caption>
+    <thead><tr><th>Lo que hiciste</th><th>Lo que todavía NO significa</th><th>Qué falta</th></tr></thead>
+    <tbody>
+      <tr><td>Abrí Supabase e inicié sesión</td><td>Que exista un proyecto</td><td>Crear organización y proyecto</td></tr>
+      <tr><td>Creé una organización</td><td>Que haya tablas</td><td>Crear el proyecto y ejecutar el SQL</td></tr>
+      <tr><td>Existen las tablas</td><td>Que el chat las use</td><td>Backend que lea y guarde cada turno</td></tr>
+      <tr><td>El chat guarda mensajes</td><td>Que no se mezclen clientes</td><td>RLS activo y prueba con dos usuarios</td></tr>
+      <tr><td>El bot dice “confirmado”</td><td>Que exista un pedido</td><td>Una fila verificada, con estado <code>solicitud_demo</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>La ruta completa, en siete etapas</h2>
+  <p><span class="tag reconstruccion"></span>En clase varias etapas se pidieron en un solo prompt (“despliega toda la memoria en Supabase”). Aquí se <strong>separan y se comprueban una por una</strong>: (1) cuenta, organización y proyecto —capítulo 3—; (2) claves y Project URL —4—; (3) tablas con SQL probado —5 y 6—; (4) RLS y permisos mínimos —7—; (5) backend con memoria —8—; (6) prueba con dos usuarios —10—; (7) despliegue y verificación de punta a punta, que pertenece a la guía de Vercel y a la siguiente clase.</p>
+
+  <h2>Qué se mostró en clase y qué quedó pendiente (≈02:05–02:50)</h2>
+  <ol class="timeline approx">
+    <li><span class="t-time">02:00</span><span class="t-title">Presentación de Supabase</span><p><span class="tag en-clase"></span>Auth, base de datos, Realtime, Storage, funciones y el plan gratuito.</p></li>
+    <li><span class="t-time">02:05</span><span class="t-title">El agente olvida el pedido</span><p><span class="tag en-clase"></span>Demostración de por qué hace falta memoria.</p></li>
+    <li><span class="t-time">02:09</span><span class="t-title">Prompt de memoria con Supabase</span><p><span class="tag en-clase"></span>Cuatro mensajes en el chat que se acumulan (ver P18 en el capítulo 13).</p></li>
+    <li><span class="t-time">02:15</span><span class="t-title">Organización y errores de acceso</span><p><span class="tag en-clase"></span>Alumno F llegó a “crear nueva organización”; después dijo que Supabase le pedía “dos APIs”. Alumna E recibió “credencial no válida”.</p></li>
+    <li><span class="t-time">02:42</span><span class="t-title">Claude Code crea un proyecto</span><p><span class="tag en-clase"></span>Según narró el profesor, el agente rellenó región, contraseña y nombre del proyecto en el navegador.</p></li>
+    <li><span class="t-time">02:50</span><span class="t-title">Prueba final sin memoria demostrada</span><p><span class="tag en-clase"></span>El backend en Vercel seguía en construcción.</p></li>
+  </ol>
+  <p class="small muted">Los minutos son aproximados.</p>
+  <table class="table">
+    <caption>Estado real al terminar la clase</caption>
+    <thead><tr><th>Pieza</th><th>Estado</th><th>Qué faltaba</th></tr></thead>
+    <tbody>
+      <tr><td>Concepto de memoria y Supabase</td><td class="ok">Explicado</td><td>—</td></tr>
+      <tr><td>Proyecto de Supabase</td><td class="warn">Creado por el agente, según narró el profesor</td><td>No se mostró en pantalla ninguna tabla</td></tr>
+      <tr><td>Tablas y RLS</td><td class="no">No mostradas</td><td>SQL, políticas y prueba</td></tr>
+      <tr><td>Memoria funcionando</td><td class="no">No demostrada</td><td>Backend, recarga y prueba de aislamiento</td></tr>
+      <tr><td>Pedidos y reservas guardados</td><td class="no">No demostrados</td><td>Tablas y escritura verificada</td></tr>
+    </tbody>
+  </table>
+  <p>Tú no necesitas repetir el camino de la clase: <strong>esta guía lo reconstruye con pasos controlados</strong>. La siguiente clase retomará los despliegues desde cero.</p>
+  <div class="sources"><span class="label">Fuente</span> Transcripción y chat de la clase del 22/11/2026 · <a class="src" href="https://supabase.com/docs/guides/auth/auth-anonymous">supabase.com/docs/guides/auth/auth-anonymous</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<!-- ============================ CAPÍTULO 2 ============================ -->
+<section class="chapter" id="cap-conceptos">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 2 · Conceptos</p>
+    <h1 class="chapter-title">Qué es Supabase y cómo se guarda la memoria</h1>
+    <p class="lead">Un vocabulario mínimo: <strong>base de datos, tabla, SQL, Auth, RLS y API</strong>. Con ellos entenderás cada pantalla y cada error que verás después.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 30 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Nada previo</span></div>
+  </header>
+
+  <h2>Supabase en una frase</h2>
+  <p><span class="tag en-clase"></span>El profesor lo presentó así: Supabase “empaqueta” la autenticación, la base de datos, las funciones y los datos en tiempo real. Es una plataforma que te entrega, ya conectadas, varias piezas que normalmente tendrías que montar por separado.</p>
+  <h2>Glosario de piezas de Supabase</h2>
+  <p><span class="tag complemento"></span>Tabla de referencia. Solo usaremos las tres primeras filas de forma intensiva en esta guía.</p>
+  <table class="table">
+    <caption>Piezas que verás en el panel</caption>
+    <thead><tr><th style="width:34mm">Pieza</th><th>En palabras simples</th><th>En Puerto A&amp;M</th></tr></thead>
+    <tbody>
+      <tr><td><strong>PostgreSQL</strong></td><td>El motor de base de datos que hay debajo. Cada proyecto es un Postgres completo.</td><td>Guarda conversaciones y solicitudes.</td></tr>
+      <tr><td><strong>Auth</strong></td><td>Dice <em>quién</em> es la persona usuaria y entrega un token (JWT) que lo prueba.</td><td>Cada visitante tiene una identidad, incluso sin correo.</td></tr>
+      <tr><td><strong>RLS</strong></td><td>Reglas dentro de la base que deciden qué filas puede ver o escribir cada usuario.</td><td>Un cliente jamás ve la conversación de otro.</td></tr>
+      <tr><td><strong>Data API</strong></td><td>Una API web que Supabase genera sola a partir de tus tablas.</td><td>El backend lee y guarda mensajes por ella.</td></tr>
+      <tr><td><strong>Storage</strong></td><td>Almacén de archivos (PDF, imágenes).</td><td>Fotos de platillos; no se usa en esta guía.</td></tr>
+      <tr><td><strong>Realtime</strong></td><td>Avisa a la página cuando cambian los datos.</td><td>Un tablero que se actualiza al llegar una solicitud.</td></tr>
+      <tr><td><strong>Edge Functions</strong></td><td>Código de servidor que corre cerca del usuario.</td><td>“No las vamos a ocupar mucho”, dijo el profesor.</td></tr>
+      <tr><td><strong>Cron</strong></td><td>Tareas programadas (por ejemplo, un reporte a las 7 a. m.).</td><td>Limpiar conversaciones viejas. <span class="tag pendiente"></span></td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/auth">supabase.com/docs/guides/auth</a> · <a class="src" href="https://supabase.com/docs/guides/api">supabase.com/docs/guides/api</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p class="small muted">En clase se dijo “chrome jobs” al hablar de tareas programadas; casi seguro se refería a <em>Cron</em>. No se verificó su configuración en detalle.</p>
+
+  <h2>Tabla, fila, columna y SQL</h2>
+  <p>Una <strong>tabla</strong> es como una hoja de Excel con reglas: cada <strong>columna</strong> tiene un nombre y un tipo (texto, número, fecha) y cada <strong>fila</strong> es un registro. <strong>SQL</strong> es el lenguaje con el que le pides a la base que cree tablas, guarde filas o las consulte.</p>
+  <table class="table">
+    <caption>Ejemplo: tabla <code>reservations</code> <span class="sim-badge">Simulación académica</span></caption>
+    <thead><tr><th>id</th><th>personas</th><th>fecha</th><th>hora</th><th>estado</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">a1f…</td><td class="num">4</td><td>2026-12-05</td><td>14:00</td><td>solicitud_demo</td></tr>
+      <tr><td class="mono">b72…</td><td class="num">2</td><td>2026-12-06</td><td>15:30</td><td>solicitud_demo</td></tr>
+      <tr><td class="mono">c09…</td><td class="num">6</td><td>2026-12-06</td><td>20:00</td><td>solicitud_demo</td></tr>
+    </tbody>
+  </table>
+  <p>Aquí hay <strong>tres filas</strong> y <strong>cinco columnas</strong>. La columna <code>personas</code> solo acepta números enteros; si intentas guardar “muchas”, la base lo rechaza. Esa disciplina es la ventaja sobre una hoja de cálculo.</p>
+  <h2>Memoria almacenada frente a “memoria mágica”</h2>
+  <div class="comparison">
+    <div class="compare-col bad">
+      <h4>“Memoria mágica”</h4>
+      <div class="compare-body"><ul>
+        <li>Se imagina que el modelo recuerda solo.</li>
+        <li>No hay tabla ni código de guardado.</li>
+        <li>Al recargar la página, la conversación desaparece.</li>
+      </ul></div>
+    </div>
+    <div class="compare-col good">
+      <h4>Memoria almacenada</h4>
+      <div class="compare-body"><ul>
+        <li>Una tabla <code>messages</code> guarda cada turno.</li>
+        <li>El backend lee los últimos N y los reenvía al modelo.</li>
+        <li>Puedes verla, auditarla y borrarla.</li>
+      </ul></div>
+    </div>
+  </div>
+  <p><span class="tag reconstruccion"></span>Así se reproduce en el código: el modelo recibe una lista con las instrucciones (<code>soul.md</code>), los mensajes anteriores guardados y el mensaje nuevo. Cuando responde, el backend guarda ambos mensajes y el ciclo continúa.</p>
+
+  <h2>Dónde encaja Supabase en la arquitectura</h2>
+  <figure class="figure narrow">
+    <img src="../../recursos_visuales/diagramas/arquitectura_general.svg" alt="Diagrama de izquierda a derecha: navegador y frontend en la zona pública; el frontend envía POST /api/chat al backend seguro con candado, que lee la API key de variables de entorno, llama a OpenRouter para el modelo y a Supabase para leer y guardar la memoria. La clave nunca llega al navegador ni a GitHub.">
+    <figcaption>Arquitectura de toda la práctica. Supabase es la pieza de la derecha que guarda datos; la clave de OpenRouter solo existe en el backend.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <h2>Plan gratuito: lo que dijo el profesor y lo que dice hoy</h2>
+  <p><span class="tag en-clase"></span><span class="tag actualizacion"></span>En clase se mencionaron 50 000 usuarios activos, 500 MB de base de datos, 5 GB de transferencia, 1 GB de archivos y un plan Pro de 25 dólares. Esas cifras <strong>coinciden</strong> con la página de precios consultada el 23/11/2026 (“Unlimited API requests” se refiere al número de peticiones, no a los datos: sí hay topes de transferencia y almacenamiento), pero faltó un dato que cambia tu práctica: <strong>los proyectos gratuitos se pausan tras una semana sin actividad y solo puedes tener 2 activos</strong>.</p>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://supabase.com/pricing</span></div>
+      <img src="../../recursos_visuales/capturas/supabase_pricing.png" alt="Página de precios de Supabase con los planes Free de 0 dólares, Pro desde 25 dólares, Team desde 599 dólares y Enterprise a medida. En Free se lee: los proyectos gratuitos se pausan tras una semana de inactividad; límite de 2 proyectos activos.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>En el plan Free se lee: “Free projects are paused after 1 week of inactivity. Limit of 2 active projects.”<span class="credit">Fuente: supabase.com/pricing · capturada el 23/11/2026</span></figcaption>
+  </figure>
+  <table class="table">
+    <caption>Cifras del plan Free según la página oficial (pueden cambiar)</caption>
+    <thead><tr><th>Concepto</th><th class="num">Free</th><th>Para tu práctica</th></tr></thead>
+    <tbody>
+      <tr><td>Usuarios activos al mes</td><td class="num">50 000</td><td>Sobra para un grupo</td></tr>
+      <tr><td>Base de datos</td><td class="num">500 MB</td><td>Miles de mensajes de texto</td></tr>
+      <tr><td>Transferencia (egress)</td><td class="num">5 GB</td><td>Suficiente para demos</td></tr>
+      <tr><td>Proyectos activos</td><td class="num">2</td><td>Los pausados no cuentan</td></tr>
+      <tr><td>Pausa por inactividad</td><td class="num">1 semana</td><td class="warn">Restaurar antes de la siguiente clase</td></tr>
+      <tr><td>Respaldos automáticos y logs</td><td class="num">No · 1 día</td><td>Depura el mismo día</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/pricing">supabase.com/pricing</a> · <a class="src" href="https://supabase.com/docs/guides/platform/billing-on-supabase">supabase.com/docs/guides/platform/billing-on-supabase</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<!-- ============================ CAPÍTULO 3 ============================ -->
+<section class="chapter cont" id="cap-cuenta">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 3 · Cuenta y proyecto</p>
+    <h1 class="chapter-title">Crea tu cuenta, tu organización y tu proyecto</h1>
+    <p class="lead">Tú inicias sesión, tú creas el proyecto y tú guardas la contraseña de la base de datos. <strong>Nadie más —ni un agente de IA— la necesita.</strong></p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Correo o cuenta de GitHub y un gestor de contraseñas</span></div>
+  </header>
+
+  <h2>Antes de empezar: entra por el sitio correcto</h2>
+  <p><span class="tag en-clase"></span>El profesor advirtió en clase que al buscar “Supabase” los primeros resultados suelen ser anuncios patrocinados y que algunos llevan a páginas falsas. Escribe tú mismo la dirección oficial: <code>supabase.com</code> y, para el panel, <code>supabase.com/dashboard</code>.</p>
+
+  <h2>Paso 1 · Elige cómo iniciar sesión</h2>
+  <p><span class="tag actualizacion"></span>La pantalla pública de acceso consultada el 23/11/2026 ofrece cuatro caminos. La de registro (“Get started”) ofrece los mismos.</p>
+  <div class="two-col">
+    <figure class="screenshot">
+      <div class="shot-frame">
+        <div class="browser-bar"><span class="dots"></span><span class="url">supabase.com/dashboard/sign-in</span></div>
+        <img src="../../recursos_visuales/capturas/supabase_dashboard_signin_recorte.png" alt="Recorte de la pantalla Welcome back de Supabase: botones Continue with GitHub, Continue with ChatGPT y Continue with SSO, separador or, y campos de correo y contraseña con el botón Sign in. Los campos están vacíos.">
+      </div>
+      <figcaption><span class="shot-badge">Captura real</span>Acceso al panel (recorte, sin cuenta).<span class="credit">Fuente: supabase.com · capturada el 23/11/2026</span></figcaption>
+    </figure>
+    <div>
+      <ul>
+        <li><strong>GitHub.</strong> La opción que el profesor recomendó en clase “para que ya tengan todo sincronizado”.</li>
+        <li><strong>ChatGPT.</strong> Con ella entró el profesor durante la demostración.</li>
+        <li><strong>SSO.</strong> Para cuentas de empresa; no la necesitas.</li>
+        <li><strong>Correo y contraseña.</strong> Con enlace “Forgot password?” si la olvidas.</li>
+      </ul>
+      <aside class="callout warning"><p class="callout-title">Google ya no se vio</p><p>En clase se dijo “Google, GitHub o correo”, pero la captura de hoy <strong>no muestra</strong> un botón de Google. <span class="tag pendiente"></span> Podría aparecer en otros contextos.</p></aside>
+    </div>
+  </div>
+  <aside class="callout tip">
+    <p class="callout-title">Regla práctica</p>
+    <p>Entra siempre <strong>con el mismo método con el que te registraste</strong>. Una cuenta creada con un botón de proveedor no se abre con correo y contraseña escritos a mano. Es la causa más probable del error “credencial no válida” (ver <a href="#E-SB-01">E-SB-01</a>).</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/dashboard/sign-in">supabase.com/dashboard/sign-in</a> · <a class="src" href="https://supabase.com/dashboard/sign-up">supabase.com/dashboard/sign-up</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Paso 2 · Organización y proyecto</h2>
+  <p>Supabase agrupa tus proyectos dentro de una <strong>organización</strong>. La facturación y el plan se eligen por organización; cada proyecto corre en su propia base de datos. Con el plan Free puedes tener <strong>2 proyectos activos</strong> y los pausados no cuentan.</p>
+  <aside class="callout warning">
+    <p class="callout-title">Crear la organización no es crear la memoria</p>
+    <p>En clase, al pedirle al agente que “despliegue la memoria”, algunos compañeros terminaron solo con una organización nueva. Una organización es un contenedor <strong>vacío</strong>: todavía faltan el proyecto, las tablas, las reglas y el backend.</p>
+  </aside>
+  <p>Con tu sesión iniciada, pulsa el botón para crear un proyecto nuevo y completa el formulario. Las etiquetas exactas pueden variar; el esquema te muestra qué decidir en cada punto.</p>
+  <figure class="figure schematic inline-label">
+    <img src="../../recursos_visuales/diagramas/esquema_supabase_new_project.svg" alt="Formulario genérico para crear un proyecto: organización, nombre del proyecto puerto-am-demo, contraseña de la base de datos con opción de generarla, región y botón Create new project, con los puntos numerados del 1 al 5 explicados a la derecha.">
+    <figcaption>Formulario de proyecto nuevo (esquema genérico; el nombre de ejemplo es <code>puerto-am-demo</code>).<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+  </figure>
+  <p class="small muted"><span class="tag pendiente"></span> Las etiquetas exactas del formulario no se pudieron capturar porque no hubo una cuenta de pruebas. Si algo difiere, guíate por el significado de cada campo.</p>
+
+  <ol class="steps">
+    <li><p class="step-title">Escribe un nombre de proyecto sin datos personales</p><p>Por ejemplo <code>puerto-am-demo</code>. El nombre es visible para quien administre la organización.</p></li>
+    <li><p class="step-title">Genera la contraseña de la base de datos y guárdala</p><p>Usa la opción de generar contraseña y copia el resultado a tu <strong>gestor de contraseñas</strong>. No la pegues en ningún chat, prompt ni archivo del repositorio.</p></li>
+    <li><p class="step-title">Elige la región</p><p>Mira la sección siguiente: no se puede cambiar después.</p></li>
+    <li><p class="step-title">Crea el proyecto y espera</p><p>Pulsa el botón de crear y espera a que termine la preparación.</p><p class="expect">el panel del proyecto, con el menú lateral (Table Editor, SQL Editor, Authentication…).</p></li>
+  </ol>
+
+  <h2>La región: una decisión que no se deshace</h2>
+  <p>Cada proyecto vive en <strong>una región primaria</strong>. No puedes cambiarla después: tendrías que crear otro proyecto y migrar los datos. La documentación recomienda elegir la más cercana a tus usuarios. <span class="tag actualizacion"></span> En la lista consultada <strong>no figura México</strong>; las opciones más cercanas son las de Estados Unidos (este y oeste). <span class="tag reconstruccion"></span> Elegir por cercanía es un criterio razonable, pero no se midió la latencia real desde México. <span class="tag pendiente"></span></p>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/platform/regions">supabase.com/docs/guides/platform/regions</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p class="small muted">Elegir una región controla <em>dónde</em> se almacenan los datos; no es una garantía de cumplimiento normativo.</p>
+
+  <h2>La contraseña de la base de datos</h2>
+  <p>Es la contraseña del rol <code>postgres</code>, el administrador de tu base. La documentación es tajante: no se la des a un tercero en el que no confíes plenamente. Úsala solo si algún día te conectas con una herramienta externa; <strong>la memoria de esta guía no la necesita</strong>, porque trabaja por la Data API con reglas RLS.</p>
+  <ul>
+    <li>Genera una de al menos 12 caracteres y guárdala en un gestor de contraseñas.</li>
+    <li>Si tiene símbolos especiales, en una cadena de conexión deben escribirse codificados (por ejemplo, <code>=</code> pasa a <code>%3D</code>).</li>
+    <li>Puedes cambiarla después en la configuración de la base de datos del proyecto.</li>
+  </ul>
+  <p><span class="tag en-clase"></span><span class="tag aclaracion"></span>En clase, Claude Code rellenó la región, la contraseña y el nombre del proyecto <em>sin que el profesor tocara el teclado</em>. Sirve para ver el flujo, pero en un proyecto real <strong>la contraseña debe generarla y guardarla una persona</strong>, no pasar por un chat ni por un prompt.</p>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/database/postgres/roles">supabase.com/docs/guides/database/postgres/roles</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Comprueba que lo lograste</h2>
+  <div class="two-col">
+    <div class="callout tip"><p class="callout-title">Prueba observable</p><p>Abre <code>supabase.com/dashboard</code> en una ventana nueva e inicia sesión con el mismo método. Debe aparecer tu proyecto en la lista.</p></div>
+    <div class="callout note"><p class="callout-title">Resultado esperado</p><p>El proyecto aparece con estado activo y puedes abrir su menú lateral. Si solo ves la organización, el proyecto no se creó.</p></div>
+  </div>
+
+  <div class="exercise" id="X-SB-01">
+    <div class="exercise-head"><span class="exercise-id">X-SB-01</span><span class="exercise-title">Cuenta, organización y proyecto vacío</span><span class="exercise-level">Nivel 1 · 25 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Sin cuenta de Supabase (o con cuenta y sin proyecto).</dd>
+      <dt>Acciones</dt><dd>1) Entra por <code>supabase.com/dashboard</code>. 2) Inicia sesión con GitHub o correo. 3) Crea el proyecto <code>puerto-am-demo</code> y guarda la contraseña en tu gestor. 4) Cierra sesión y vuelve a entrar con el mismo método.</dd>
+      <dt>Salida esperada</dt><dd>Ves tu proyecto en el panel después de volver a entrar. Aún no hay tablas.</dd>
+      <dt>Diagnóstico</dt><dd>“Credencial no válida”: <a href="#E-SB-01">E-SB-01</a>. No aparece el proyecto: <a href="#E-SB-02">E-SB-02</a>.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ============================ CAPÍTULO 4 ============================ -->
+<section class="chapter" id="cap-claves">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 4 · Claves</p>
+    <h1 class="chapter-title">Project URL y claves: publishable frente a secret</h1>
+    <p class="lead">Tu backend necesita <strong>dos datos públicos</strong> para hablar con Supabase: la dirección del proyecto y una clave publishable. La clave secret, no.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 20 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Un proyecto creado (capítulo 3)</span></div>
+  </header>
+
+  <h2>Qué es una clave y qué le pide Supabase</h2>
+  <p>Supabase distingue dos preguntas. Las <strong>claves</strong> identifican <em>qué aplicación</em> llama a tu proyecto. <strong>Auth</strong> identifica <em>qué persona</em> está llamando. Para que cada cliente vea solo su conversación necesitas las dos cosas, más las reglas RLS del capítulo 7.</p>
+
+  <h2>Las dos familias de claves</h2>
+  <p><span class="tag actualizacion"></span>Supabase está sustituyendo las claves antiguas por claves nuevas. Si un tutorial —o un asistente de IA— te pide copiar una clave larga que empieza con <code>eyJ</code>, fue escrito para el sistema antiguo.</p>
+  <table class="table">
+    <caption>Tipos de clave (documentación oficial, 23/11/2026)</caption>
+    <thead><tr><th>Clave</th><th>Formato</th><th>Poder</th><th>Dónde usarla</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Publishable</strong></td><td class="mono"><code>sb_publishable_…</code></td><td>Bajo: rol <code>anon</code> o <code>authenticated</code></td><td class="ok">Navegador y backend, <strong>solo con RLS activo</strong></td></tr>
+      <tr><td><strong>Secret</strong></td><td class="mono"><code>sb_secret_…</code></td><td>Alto: rol <code>service_role</code>, <strong>salta RLS</strong></td><td class="no">Únicamente en un servidor privado</td></tr>
+      <tr><td>Legacy <code>anon</code></td><td class="mono">JWT largo <code>eyJ…</code></td><td>Bajo (equivale a publishable)</td><td class="warn">En retiro</td></tr>
+      <tr><td>Legacy <code>service_role</code></td><td class="mono">JWT largo <code>eyJ…</code></td><td>Alto (equivale a secret)</td><td class="warn">En retiro</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/docs/guides/getting-started/api-keys</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://supabase.com/docs/guides/getting-started/api-keys</span></div>
+      <img src="../../recursos_visuales/capturas/supabase_docs_api_keys.png" alt="Página de documentación de Supabase titulada API keys, actualizada el 18 de noviembre de 2026, que explica las claves publishable y secret y su relación con las claves legacy anon y service_role.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>La página oficial de claves, con la nota “Updated Nov 18, 2026”.<span class="credit">Fuente: supabase.com/docs · capturada el 23/11/2026</span></figcaption>
+  </figure>
+
+  <h2>Lo que la publishable key NO hace</h2>
+  <p>Que sea “segura para exponer” no significa que te proteja. La propia documentación aclara que <strong>no</strong> protege contra la ingeniería inversa, el inspector de red, los ataques CSRF o XSS ni el phishing: ese trabajo lo hacen <strong>las políticas RLS</strong>. Sin RLS, una publishable key es una puerta abierta.</p>
+  <h2>Dónde encontrar la URL y la clave</h2>
+  <p><span class="tag actualizacion"></span><span class="tag pendiente"></span>Según la documentación oficial, hay dos lugares; las pantallas con sesión no se pudieron capturar, así que sus etiquetas pueden variar.</p>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Abre el diálogo de conexión del proyecto</p>
+      <p>En el panel de tu proyecto busca el botón <span class="ui">Connect</span>. Muestra el <strong>Project URL</strong> y la clave <strong>publishable</strong> del marco de trabajo que elijas.</p>
+      <p class="expect">una dirección como <code>https://‹ref-del-proyecto›.supabase.co</code>.</p>
+    </li>
+    <li>
+      <p class="step-title">Consulta la lista completa en la configuración</p>
+      <p>En <span class="ui">Settings</span> abre <span class="ui">API Keys</span>: ahí aparecen todas las claves, incluidas las legacy. La documentación aclara que <strong>ya no existe una página “Settings &gt; API” separada</strong>; los tutoriales antiguos pueden mandarte a un lugar que no existe.</p>
+    </li>
+    <li>
+      <p class="step-title">Copia solo URL y publishable, y escríbelas tú en <code>.env</code></p>
+      <p>Pégalas directamente en el archivo <code>.env</code> de tu backend, <em>no en un chat</em>. La API REST de tu proyecto cuelga de <code>/rest/v1/</code>.</p>
+    </li>
+  </ol>
+
+  <h2>El archivo de variables de entorno</h2>
+  <p>Estos son los nombres de variables de toda la biblioteca. Los valores quedan <strong>vacíos</strong> a propósito en la plantilla <code>.env.example</code> que sí puede subirse a GitHub. El archivo real <code>.env</code> nunca se sube: añádelo a <code>.gitignore</code>.</p>
+<pre class="code" data-file=".env.example"><span class="c"># Copia este archivo como .env (NUNCA subas .env a GitHub: agrega ".env" a .gitignore).</span>
+<span class="c"># Puerto A&amp;M - SIMULACION ACADEMICA. Todos los valores se dejan VACIOS aqui a proposito.</span>
+<span class="c"># Doc oficial de claves: https://supabase.com/docs/guides/getting-started/api-keys</span>
+<span class="c"># (verificado 23/11/2026)</span>
+
+<span class="c"># Project URL (Dashboard &gt; boton Connect del proyecto). Ejemplo de forma: https://&lt;ref-</span>
+<span class="c"># del-proyecto&gt;.supabase.co</span>
+SUPABASE_URL=
+
+<span class="c"># Clave publishable (formato sb_publishable_...). Segura para frontend SOLO si RLS esta</span>
+<span class="c"># activo.</span>
+SUPABASE_PUBLISHABLE_KEY=
+
+<span class="c"># Clave secret (formato sb_secret_...). SOLO servidor. Salta RLS. NUNCA en frontend,</span>
+<span class="c"># chat, prompt ni GitHub.</span>
+<span class="c"># Esta practica NO la necesita: la memoria usa el JWT del usuario + RLS. Dejala vacia</span>
+<span class="c"># salvo tareas de administracion.</span>
+SUPABASE_SECRET_KEY=
+
+<span class="c"># Clave del router de modelos (solo backend). Ver la guia de OpenRouter.</span>
+OPENROUTER_API_KEY=</pre>
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key en un chat, en el frontend ni en GitHub.</p>
+    <p>La memoria de esta guía <strong>no necesita la secret key</strong>: usa la publishable más el token del usuario. Deja <code>SUPABASE_SECRET_KEY</code> vacía salvo para tareas de administración desde un servidor. La contraseña de la base de datos tampoco es una clave de API.</p>
+  </aside>
+
+  <h2>Qué hacer si una clave se expone</h2>
+  <ol class="steps">
+    <li><p class="step-title">Crea una clave secret nueva</p><p>Desde la configuración de claves del proyecto.</p></li>
+    <li><p class="step-title">Reemplázala en todos los lugares donde se use</p><p>Variables de entorno del backend, del hosting y de cualquier tarea programada.</p></li>
+    <li><p class="step-title">Retira la clave comprometida</p><p>Si alguien la está usando activamente, retírala de inmediato. Si fue una <code>service_role</code> legacy, retira también la <code>anon</code> legacy y migra a las claves nuevas.</p></li>
+  </ol>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/security/rotate-leaked-api-keys">supabase.com/docs/guides/security/rotate-leaked-api-keys</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p class="small muted"><span class="tag en-clase"></span>En clase el profesor pegó la API key de <em>OpenRouter</em> en el agente; esa clave debe tratarse como expuesta y rotarse (ver la guía 01, cap. 2). En Supabase no se mostró ninguna clave secret.</p>
+
+  <h2>Calendario de retiro de las claves legacy</h2>
+  <p><span class="tag actualizacion"></span>La documentación dice que Supabase “está deprecando las claves <code>anon</code> y <code>service_role</code> para finales de 2026”. Es la única fecha publicada: <strong>no hay día de retiro ni hitos intermedios</strong>. Crear claves nuevas <em>no</em> revoca las antiguas; ambas funcionan en paralelo hasta que desactivas las legacy, un paso separado y reversible. Hoy es 23/11/2026, así que esta guía enseña publishable y secret.</p>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys">supabase.com/docs/guides/getting-started/migrating-to-new-api-keys</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <div class="exercise" id="X-SB-02">
+    <div class="exercise-head"><span class="exercise-id">X-SB-02</span><span class="exercise-title">Prepara tu .env sin exponer nada</span><span class="exercise-level">Nivel 1 · 15 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Proyecto creado. Carpeta del backend con <code>.env.example</code> y <code>.gitignore</code>.</dd>
+      <dt>Acciones</dt><dd>Copia <code>.env.example</code> como <code>.env</code>; escribe tú mismo <code>SUPABASE_URL</code> y <code>SUPABASE_PUBLISHABLE_KEY</code>; deja las otras vacías; comprueba que <code>.gitignore</code> contiene <code>.env</code>.</dd>
+      <dt>Salida esperada</dt><dd><code>git status</code> no lista <code>.env</code>. La URL termina en <code>.supabase.co</code> y la clave empieza con <code>sb_publishable_</code>.</dd>
+      <dt>Diagnóstico</dt><dd>Si el valor empieza con <code>eyJ</code>, copiaste una clave legacy. Vuelve a <span class="ui">Connect</span> o a <span class="ui">API Keys</span>.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ============================ CAPÍTULO 5 ============================ -->
+<section class="chapter" id="cap-modelo">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 5 · Tablas</p>
+    <h1 class="chapter-title">Modelo de datos y primera práctica con SQL</h1>
+    <p class="lead">Empezamos con <strong>dos tablas</strong> —conversaciones y mensajes— y una regla: cada fila tiene un dueño. Con eso ya hay memoria real.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 40 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Proyecto creado y paciencia con el SQL</span></div>
+  </header>
+
+  <h2>Piensa en tablas antes de pensar en código</h2>
+  <p><span class="tag reconstruccion"></span>Para que el asistente recuerde, hace falta saber <em>quién</em> habla, <em>en qué conversación</em> y <em>qué dijo</em>. De ahí salen cinco tablas, de las cuales <strong>solo dos</strong> son necesarias para la primera práctica.</p>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/modelo_datos_memoria.svg" alt="Modelo de datos con cinco tablas de PostgreSQL: conversations con id y owner_id que apunta a auth.users; messages con conversation_id que apunta a conversations; reservations y orders con owner_id y conversation_id; order_items con order_id que apunta a orders. Todas llevan RLS activado. Datos de Puerto A&M, simulación académica.">
+    <figcaption>Modelo de datos completo. Las flechas apuntan a la tabla referenciada; <code>auth.users</code> la administra Supabase Auth.<span class="credit">Diagrama original · Top Learning E1601.2 <span class="sim-badge">Simulación académica</span></span></figcaption>
+  </figure>
+  <p>En la primera práctica usarás solo <code>conversations</code> y <code>messages</code> (SQL 00); <code>orders</code>, <code>order_items</code> y <code>reservations</code> llegan con el esquema completo (SQL 01).</p>
+
+  <h2>Las ideas de diseño que vas a leer en el SQL</h2>
+  <table class="table">
+    <caption>Vocabulario del esquema</caption>
+    <thead><tr><th style="width:36mm">Idea</th><th>Qué hace</th><th>Dónde se ve</th></tr></thead>
+    <tbody>
+      <tr><td>Clave primaria (PK)</td><td>Identifica cada fila de forma única; aquí es un <code>uuid</code> generado solo.</td><td><code>id uuid primary key</code></td></tr>
+      <tr><td>Clave foránea (FK)</td><td>Obliga a que el valor exista en otra tabla.</td><td><code>references …</code></td></tr>
+      <tr><td><code>owner_id</code></td><td>Dueño de la fila. Por defecto es el usuario que la crea: <code>auth.uid()</code>.</td><td><code>default auth.uid()</code></td></tr>
+      <tr><td>Restricción <code>check</code></td><td>Rechaza valores absurdos (mensaje vacío, 0 personas).</td><td><code>check (…)</code></td></tr>
+      <tr><td>Borrado en cascada</td><td>Al borrar una conversación se borran sus mensajes.</td><td><code>on delete cascade</code></td></tr>
+      <tr><td>Índice</td><td>Acelera la búsqueda de “los últimos mensajes de esta conversación”.</td><td><code>create index …</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Dónde se ejecuta el SQL: el SQL Editor</h2>
+  <p>El <strong>SQL Editor</strong> es una pantalla del panel donde pegas código SQL y lo ejecutas con un botón. Úsalo así:</p>
+  <figure class="figure schematic inline-label">
+    <img src="../../recursos_visuales/diagramas/esquema_supabase_sql_editor.svg" alt="Pantalla genérica del SQL Editor: barra lateral con SQL Editor resaltado, pestaña de consulta nueva, área de edición con un comentario, botón Run y panel de resultados inferior que muestra el mensaje de éxito o de error. Puntos numerados del 1 al 5 explicados a la derecha.">
+    <figcaption>SQL Editor (esquema genérico). Pega, lee, ejecuta y revisa el resultado.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+  </figure>
+  <p class="small muted"><span class="tag pendiente"></span> No se pudo capturar el SQL Editor real (requiere sesión). La ruta se toma de los quickstarts oficiales.</p>
+  <aside class="callout warning">
+    <p class="callout-title">El SQL Editor no es la app</p>
+    <p>El SQL Editor se ejecuta con el rol dueño de la base y <strong>no está sujeto a RLS</strong>. Por eso “en el editor veo mis datos, pero en la app no”: la app entra como un usuario con reglas; el editor, como administrador (ver <a href="#E-SB-07">E-SB-07</a>).</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/getting-started/quickstarts/nextjs">supabase.com/docs/guides/getting-started/quickstarts/nextjs</a> · <a class="src" href="https://supabase.com/docs/guides/database/tables">supabase.com/docs/guides/database/tables</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Paso a paso con el SQL de la primera práctica</h2>
+  <p><span class="tag complemento"></span>El archivo completo es <code>fuentes_editables/sql/00_primera_practica_simple.sql</code>. Aquí aparece <strong>íntegro</strong>, en cuatro partes que debes pegar <strong>en orden</strong> (o pegar el archivo entero de una vez). Es <em>idempotente</em>: si lo ejecutas dos veces no falla.</p>
+  <p class="small muted">Los comentarios del SQL van sin acentos a propósito: evita problemas de codificación al copiar y pegar.</p>
+
+  <h3>Parte 1 · Crear las tablas y los índices</h3>
+<pre class="code" data-file="00_primera_practica_simple.sql (parte 1 de 4)"><span class="c">-- 1) Tablas -------------------------------------------------------------------</span>
+<span class="k">create</span> <span class="k">table</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> <span class="k">public</span>.conversations (
+  id         <span class="k">uuid</span> <span class="k">primary</span> <span class="k">key</span> <span class="k">default</span> gen_random_uuid(),
+  owner_id   <span class="k">uuid</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> auth.uid()
+             <span class="k">references</span> auth.users (id) <span class="k">on</span> <span class="k">delete</span> <span class="k">cascade</span>,
+  channel    <span class="k">text</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> <span class="s">'web'</span> <span class="k">check</span> (char_length(channel) <span class="k">between</span> <span class="n">1</span> <span class="k">and</span> <span class="n">40</span>),
+  created_at <span class="k">timestamptz</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> now(),
+  updated_at <span class="k">timestamptz</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> now()
+);
+
+<span class="k">create</span> <span class="k">table</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> <span class="k">public</span>.messages (
+  id              <span class="k">uuid</span> <span class="k">primary</span> <span class="k">key</span> <span class="k">default</span> gen_random_uuid(),
+  conversation_id <span class="k">uuid</span> <span class="k">not</span> <span class="k">null</span> <span class="k">references</span> <span class="k">public</span>.conversations (id) <span class="k">on</span> <span class="k">delete</span> <span class="k">cascade</span>,
+  role            <span class="k">text</span> <span class="k">not</span> <span class="k">null</span> <span class="k">check</span> (role <span class="k">in</span> (<span class="s">'user'</span>, <span class="s">'assistant'</span>, <span class="s">'system'</span>)),
+  body            <span class="k">text</span> <span class="k">not</span> <span class="k">null</span> <span class="k">check</span> (char_length(body) <span class="k">between</span> <span class="n">1</span> <span class="k">and</span> <span class="n">4000</span>),
+  created_at      <span class="k">timestamptz</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> now()
+);
+
+<span class="k">create</span> <span class="k">index</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> conversations_owner_idx <span class="k">on</span> <span class="k">public</span>.conversations (owner_id);
+<span class="k">create</span> <span class="k">index</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> messages_conv_created_idx
+  <span class="k">on</span> <span class="k">public</span>.messages (conversation_id, created_at <span class="k">desc</span>);
+</pre>
+  <p>Fíjate en la línea <code>owner_id … default auth.uid()</code>: <strong>la base de datos pone el dueño</strong>, no el navegador. Así nadie puede escribir una fila a nombre de otra persona.</p>
+
+  <h3>Parte 2 · Activar RLS y dar solo los permisos necesarios</h3>
+<pre class="code" data-file="00_primera_practica_simple.sql (parte 2 de 4)"><span class="c">-- 2) Seguridad: activar RLS (obligatorio) --------------------------------------</span>
+<span class="k">alter</span> <span class="k">table</span> <span class="k">public</span>.conversations <span class="k">enable</span> <span class="k">row</span> <span class="k">level</span> <span class="k">security</span>;
+<span class="k">alter</span> <span class="k">table</span> <span class="k">public</span>.messages      <span class="k">enable</span> <span class="k">row</span> <span class="k">level</span> <span class="k">security</span>;
+
+<span class="c">-- 3) Privilegios minimos (grants) ----------------------------------------------</span>
+<span class="c">-- Un grant faltante da error 42501 "permission denied"; una politica que no</span>
+<span class="c">-- coincide devuelve 0 filas. Doc: https://supabase.com/docs/guides/api/securing-your-</span>
+<span class="c">-- api#grants-and-rls</span>
+<span class="k">revoke</span> <span class="k">all</span> <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.conversations, <span class="k">public</span>.messages <span class="k">from</span> anon, authenticated;
+<span class="k">grant</span> <span class="k">select</span>, <span class="k">insert</span>, <span class="k">delete</span> <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.conversations <span class="k">to</span> authenticated;
+<span class="k">grant</span> <span class="k">select</span>, <span class="k">insert</span>, <span class="k">delete</span> <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.messages      <span class="k">to</span> authenticated;
+<span class="k">grant</span> <span class="k">select</span>, <span class="k">insert</span>, <span class="k">update</span>, <span class="k">delete</span>
+  <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.conversations, <span class="k">public</span>.messages <span class="k">to</span> service_role;
+</pre>
+  <p>Dos capas protegen cada tabla: los <strong>permisos</strong> (<code>grant</code>) dicen qué operaciones puede intentar un rol y <strong>RLS</strong> decide qué filas puede tocar. El rol <code>anon</code> (visitante sin sesión) se queda sin ningún permiso.</p>
+
+  <h3>Parte 3 · Las políticas: una por operación</h3>
+<pre class="code" data-file="00_primera_practica_simple.sql (parte 3 de 4)"><span class="c">-- 4) Politicas (una por operacion, solo para usuarios con sesion) ---------------</span>
+<span class="c">-- (select auth.uid()) en lugar de auth.uid(): se evalua una vez por consulta</span>
+<span class="c">-- (doc RLS, verificado 23/11/2026).</span>
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> conversations_select_own <span class="k">on</span> <span class="k">public</span>.conversations;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> conversations_insert_own <span class="k">on</span> <span class="k">public</span>.conversations;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> conversations_delete_own <span class="k">on</span> <span class="k">public</span>.conversations;
+<span class="k">create</span> <span class="k">policy</span> conversations_select_own <span class="k">on</span> <span class="k">public</span>.conversations
+  <span class="k">for</span> <span class="k">select</span> <span class="k">to</span> authenticated <span class="k">using</span> (owner_id = (<span class="k">select</span> auth.uid()));
+<span class="k">create</span> <span class="k">policy</span> conversations_insert_own <span class="k">on</span> <span class="k">public</span>.conversations
+  <span class="k">for</span> <span class="k">insert</span> <span class="k">to</span> authenticated <span class="k">with</span> <span class="k">check</span> (owner_id = (<span class="k">select</span> auth.uid()));
+<span class="k">create</span> <span class="k">policy</span> conversations_delete_own <span class="k">on</span> <span class="k">public</span>.conversations
+  <span class="k">for</span> <span class="k">delete</span> <span class="k">to</span> authenticated <span class="k">using</span> (owner_id = (<span class="k">select</span> auth.uid()));
+
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> messages_select_own <span class="k">on</span> <span class="k">public</span>.messages;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> messages_insert_own <span class="k">on</span> <span class="k">public</span>.messages;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> messages_delete_own <span class="k">on</span> <span class="k">public</span>.messages;
+<span class="k">create</span> <span class="k">policy</span> messages_select_own <span class="k">on</span> <span class="k">public</span>.messages
+  <span class="k">for</span> <span class="k">select</span> <span class="k">to</span> authenticated <span class="k">using</span> (
+    <span class="k">exists</span> (<span class="k">select</span> <span class="n">1</span> <span class="k">from</span> <span class="k">public</span>.conversations c
+            <span class="k">where</span> c.id = messages.conversation_id <span class="k">and</span> c.owner_id = (<span class="k">select</span> auth.uid())));
+<span class="k">create</span> <span class="k">policy</span> messages_insert_own <span class="k">on</span> <span class="k">public</span>.messages
+  <span class="k">for</span> <span class="k">insert</span> <span class="k">to</span> authenticated <span class="k">with</span> <span class="k">check</span> (
+    <span class="k">exists</span> (<span class="k">select</span> <span class="n">1</span> <span class="k">from</span> <span class="k">public</span>.conversations c
+            <span class="k">where</span> c.id = messages.conversation_id <span class="k">and</span> c.owner_id = (<span class="k">select</span> auth.uid())));
+<span class="k">create</span> <span class="k">policy</span> messages_delete_own <span class="k">on</span> <span class="k">public</span>.messages
+  <span class="k">for</span> <span class="k">delete</span> <span class="k">to</span> authenticated <span class="k">using</span> (
+    <span class="k">exists</span> (<span class="k">select</span> <span class="n">1</span> <span class="k">from</span> <span class="k">public</span>.conversations c
+            <span class="k">where</span> c.id = messages.conversation_id <span class="k">and</span> c.owner_id = (<span class="k">select</span> auth.uid())));
+</pre>
+  <p>Léelas en voz alta: “el usuario autenticado puede <em>ver</em> las conversaciones cuyo dueño es él”. Para <code>messages</code>, la política comprueba que <em>la conversación</em> pertenezca al usuario. Se escribe <code>(select auth.uid())</code> y no <code>auth.uid()</code> a secas para que Postgres lo evalúe <strong>una vez por consulta</strong>.</p>
+
+  <h3>Parte 4 · Comprobar que RLS quedó activo</h3>
+<pre class="code" data-file="00_primera_practica_simple.sql (parte 4 de 4)"><span class="c">-- 5) Comprobacion visual (Table Editor muestra RLS activado; o esta consulta) ----</span>
+<span class="k">select</span> tablename, rowsecurity <span class="k">as</span> rls_activado
+<span class="k">from</span> pg_tables <span class="k">where</span> schemaname = <span class="s">'public'</span> <span class="k">and</span> tablename <span class="k">in</span> (<span class="s">'conversations'</span>, <span class="s">'messages'</span>)
+<span class="k">order</span> <span class="k">by</span> tablename;</pre>
+
+  <h2>Prueba observable y resultado esperado</h2>
+  <div class="terminal">
+    <div class="term-bar">Resultado esperado (panel de resultados del SQL Editor)</div>
+<pre><span class="o">   tablename   | rls_activado</span>
+<span class="o">---------------+--------------</span>
+<span class="ok"> conversations | t</span>
+<span class="ok"> messages      | t</span></pre>
+  </div>
+  <p><span class="tag complemento"></span>Esta salida viene de la ejecución local del 23/11/2026; en el panel de Supabase la presentación visual será una tabla, pero las dos filas con <code>true</code> deben ser las mismas.</p>
+  <div class="two-col">
+    <div class="callout tip"><p class="callout-title">Segunda comprobación</p><p>Abre el <span class="ui">Table Editor</span>: debes ver las tablas <code>conversations</code> y <code>messages</code>, con la marca de RLS activado.</p></div>
+    <div class="callout danger"><p class="callout-title">Si ves un aviso de RLS</p><p>Una tabla sin RLS queda abierta a cualquiera con la clave publishable. Vuelve a ejecutar la parte 2. <strong>No la dejes sin RLS.</strong></p></div>
+  </div>
+  <div class="sources"><span class="label">Resultado de prueba</span> Local: <code>evidencias_qa/supabase_sql_pruebas.md</code> (PostgreSQL 16.15, 23/11/2026) · proyecto Supabase real <span class="tag pendiente"></span></div>
+
+  <div class="exercise" id="X-SB-03">
+    <div class="exercise-head"><span class="exercise-id">X-SB-03</span><span class="exercise-title">Crea las dos tablas y verifica RLS</span><span class="exercise-level">Nivel 1 · 20 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Proyecto <code>puerto-am-demo</code> activo y sin tablas.</dd>
+      <dt>Acciones</dt><dd>En el SQL Editor abre una consulta nueva, pega las cuatro partes del SQL 00 y pulsa <span class="ui">Run</span>. Abre el Table Editor.</dd>
+      <dt>Salida esperada</dt><dd>La consulta termina sin error; <code>conversations</code> y <code>messages</code> aparecen con RLS activado (<code>t</code>).</dd>
+      <dt>Diagnóstico</dt><dd>Error de sintaxis: revisa que pegaste todo sin cortar líneas. Tablas sin RLS: <a href="#E-SB-06">E-SB-06</a>. “Permission denied”: <a href="#E-SB-05">E-SB-05</a>.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ============================ CAPÍTULO 6 ============================ -->
+<section class="chapter cont" id="cap-esquema">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 6 · Esquema completo</p>
+    <h1 class="chapter-title">Pedidos, reservas y retención: el esquema completo</h1>
+    <p class="lead">Cuando la primera práctica funcione, agrega <strong>pedidos y reservas DEMO</strong>, un disparador que actualiza la fecha de actividad y una función de retención solo para el servidor.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 30 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> SQL 00 ejecutado (recomendado)</span></div>
+  </header>
+
+  <h2>Qué añade este SQL</h2>
+  <p><span class="tag complemento"></span>El archivo <code>fuentes_editables/sql/01_schema_memoria.sql</code> crea las cinco tablas con <code>if not exists</code>; si ya ejecutaste el 00, reutiliza <code>conversations</code> y <code>messages</code> sin tocarlas. Reglas de diseño que verás en el código:</p>
+  <ul>
+    <li><strong>Todo es DEMO.</strong> El estado inicial es <code>solicitud_demo</code> y <strong>no se procesa dinero</strong>.</li>
+    <li><strong>“Confirmado” solo existe cuando lo escribe el backend</strong> con una validación real; el cliente no puede crearlo (se aplica en el SQL 02).</li>
+    <li><strong>Sin datos sensibles.</strong> No hay columnas para identificaciones, tarjetas ni teléfonos; solo <code>notas</code> opcionales de hasta 500 caracteres.</li>
+    <li><strong>Dueño de cada fila</strong> en <code>owner_id</code>, igual que antes.</li>
+  </ul>
+
+  <h2>Conversaciones y mensajes: ya los tienes</h2>
+  <p>Las primeras 34 líneas del archivo crean <code>conversations</code> y <code>messages</code> exactamente igual que el SQL 00. Por eso <strong>ejecuta primero el SQL 00</strong> (capítulo 5) y pega aquí solo lo que falta: pedidos, reservas, índices, disparador y purga. El archivo completo (<code>01_schema_memoria.sql</code>) también funciona solo.</p>
+
+  <h2>Parte 1 · Pedidos, renglones y reservas</h2>
+<pre class="code" data-file="01_schema_memoria.sql (parte 1 de 2)"><span class="c">-- ---------- Pedidos DEMO ----------</span>
+<span class="k">create</span> <span class="k">table</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> <span class="k">public</span>.orders (
+  id              <span class="k">uuid</span> <span class="k">primary</span> <span class="k">key</span> <span class="k">default</span> gen_random_uuid(),
+  owner_id        <span class="k">uuid</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> auth.uid()
+                  <span class="k">references</span> auth.users (id) <span class="k">on</span> <span class="k">delete</span> <span class="k">cascade</span>,
+  conversation_id <span class="k">uuid</span> <span class="k">references</span> <span class="k">public</span>.conversations (id) <span class="k">on</span> <span class="k">delete</span> <span class="k">set</span> <span class="k">null</span>,
+  estado          <span class="k">text</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> <span class="s">'solicitud_demo'</span>
+                  <span class="k">check</span> (estado <span class="k">in</span> (<span class="s">'solicitud_demo'</span>, <span class="s">'confirmado'</span>, <span class="s">'cancelado'</span>)),
+  total           <span class="k">numeric</span>(<span class="n">10</span>,<span class="n">2</span>) <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> <span class="n">0</span> <span class="k">check</span> (total &gt;= <span class="n">0</span>),
+  created_at      <span class="k">timestamptz</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> now()
+);
+
+<span class="k">create</span> <span class="k">table</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> <span class="k">public</span>.order_items (
+  id              <span class="k">uuid</span> <span class="k">primary</span> <span class="k">key</span> <span class="k">default</span> gen_random_uuid(),
+  order_id        <span class="k">uuid</span> <span class="k">not</span> <span class="k">null</span> <span class="k">references</span> <span class="k">public</span>.orders (id) <span class="k">on</span> <span class="k">delete</span> <span class="k">cascade</span>,
+  producto        <span class="k">text</span> <span class="k">not</span> <span class="k">null</span> <span class="k">check</span> (char_length(producto) <span class="k">between</span> <span class="n">1</span> <span class="k">and</span> <span class="n">120</span>),
+  cantidad        <span class="k">integer</span> <span class="k">not</span> <span class="k">null</span> <span class="k">check</span> (cantidad <span class="k">between</span> <span class="n">1</span> <span class="k">and</span> <span class="n">100</span>),
+  precio_unitario <span class="k">numeric</span>(<span class="n">10</span>,<span class="n">2</span>) <span class="k">not</span> <span class="k">null</span> <span class="k">check</span> (precio_unitario &gt;= <span class="n">0</span>),
+  created_at      <span class="k">timestamptz</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> now()
+);
+
+<span class="c">-- ---------- Reservas DEMO ----------</span>
+<span class="k">create</span> <span class="k">table</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> <span class="k">public</span>.reservations (
+  id              <span class="k">uuid</span> <span class="k">primary</span> <span class="k">key</span> <span class="k">default</span> gen_random_uuid(),
+  owner_id        <span class="k">uuid</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> auth.uid()
+                  <span class="k">references</span> auth.users (id) <span class="k">on</span> <span class="k">delete</span> <span class="k">cascade</span>,
+  conversation_id <span class="k">uuid</span> <span class="k">references</span> <span class="k">public</span>.conversations (id) <span class="k">on</span> <span class="k">delete</span> <span class="k">set</span> <span class="k">null</span>,
+  personas        <span class="k">integer</span> <span class="k">not</span> <span class="k">null</span> <span class="k">check</span> (personas <span class="k">between</span> <span class="n">1</span> <span class="k">and</span> <span class="n">20</span>),
+  fecha           <span class="k">date</span> <span class="k">not</span> <span class="k">null</span>,
+  hora            <span class="k">time</span> <span class="k">not</span> <span class="k">null</span>,
+  notas           <span class="k">text</span> <span class="k">check</span> (notas <span class="k">is</span> <span class="k">null</span> <span class="k">or</span> char_length(notas) &lt;= <span class="n">500</span>),
+  estado          <span class="k">text</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> <span class="s">'solicitud_demo'</span>
+                  <span class="k">check</span> (estado <span class="k">in</span> (<span class="s">'solicitud_demo'</span>, <span class="s">'confirmado'</span>, <span class="s">'cancelado'</span>)),
+  created_at      <span class="k">timestamptz</span> <span class="k">not</span> <span class="k">null</span> <span class="k">default</span> now()
+);
+</pre>
+  <table class="table">
+    <caption>Decisiones de diseño que conviene entender</caption>
+    <thead><tr><th style="width:44mm">Decisión</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td><code>estado</code> con tres valores permitidos</td><td>La base rechaza cualquier otro texto. Un <code>check</code> evita estados inventados.</td></tr>
+      <tr><td><code>conversation_id … on delete set null</code></td><td>Si el cliente borra su chat, <strong>el pedido sobrevive</strong> con el enlace en vacío. Si exiges borrado total, cámbialo a <code>cascade</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Parte 2 · Índices, disparador y función de retención</h2>
+<pre class="code" data-file="01_schema_memoria.sql (parte 2 de 2)"><span class="c">-- ---------- Indices (las politicas RLS filtran por estas columnas) ----------</span>
+<span class="k">create</span> <span class="k">index</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> orders_owner_idx
+  <span class="k">on</span> <span class="k">public</span>.orders (owner_id, created_at <span class="k">desc</span>);
+<span class="k">create</span> <span class="k">index</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> order_items_order_idx     <span class="k">on</span> <span class="k">public</span>.order_items (order_id);
+<span class="k">create</span> <span class="k">index</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> reservations_owner_idx
+  <span class="k">on</span> <span class="k">public</span>.reservations (owner_id, fecha);
+<span class="k">create</span> <span class="k">index</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> orders_conversation_idx   <span class="k">on</span> <span class="k">public</span>.orders (conversation_id);
+<span class="k">create</span> <span class="k">index</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> reservations_conv_idx
+  <span class="k">on</span> <span class="k">public</span>.reservations (conversation_id);
+
+<span class="c">-- ---------- updated_at de la conversacion al llegar un mensaje ----------</span>
+<span class="c">-- SECURITY DEFINER + search_path vacio: el usuario no tiene permiso UPDATE sobre</span>
+<span class="c">-- conversations, pero el trigger si puede tocar updated_at. Sin EXECUTE para clientes.</span>
+<span class="k">create</span> <span class="k">or</span> <span class="k">replace</span> <span class="k">function</span> <span class="k">public</span>.tg_touch_conversation() <span class="k">returns</span> <span class="k">trigger</span>
+<span class="k">language</span> plpgsql <span class="k">security</span> <span class="k">definer</span> <span class="k">set</span> search_path = <span class="s">''</span> <span class="k">as</span> $$
+<span class="k">begin</span>
+  <span class="k">update</span> <span class="k">public</span>.conversations <span class="k">set</span> updated_at = now() <span class="k">where</span> id = new.conversation_id;
+  <span class="k">return</span> new;
+<span class="k">end</span> $$;
+<span class="k">revoke</span> <span class="k">all</span> <span class="k">on</span> <span class="k">function</span> <span class="k">public</span>.tg_touch_conversation() <span class="k">from</span> <span class="k">public</span>, anon, authenticated;
+
+<span class="k">drop</span> <span class="k">trigger</span> <span class="k">if</span> <span class="k">exists</span> messages_touch_conversation <span class="k">on</span> <span class="k">public</span>.messages;
+<span class="k">create</span> <span class="k">trigger</span> messages_touch_conversation
+  <span class="k">after</span> <span class="k">insert</span> <span class="k">on</span> <span class="k">public</span>.messages
+  <span class="k">for</span> <span class="k">each</span> <span class="k">row</span> <span class="k">execute</span> <span class="k">function</span> <span class="k">public</span>.tg_touch_conversation();
+
+<span class="c">-- ---------- Retencion: funcion SOLO para servidor/administrador ----------</span>
+<span class="c">-- Borra conversaciones (y sus mensajes por ON DELETE CASCADE) sin actividad en N dias.</span>
+<span class="c">-- No es invocable por anon/authenticated (REVOKE). Programarla con pg_cron es OPCIONAL</span>
+<span class="c">-- y PENDIENTE DE COMPROBAR en la interfaz (docs:</span>
+<span class="c">-- https://supabase.com/docs/guides/cron).</span>
+<span class="k">create</span> <span class="k">or</span> <span class="k">replace</span> <span class="k">function</span> <span class="k">public</span>.purgar_conversaciones_antiguas(dias <span class="k">integer</span>)
+<span class="k">returns</span> <span class="k">integer</span> <span class="k">language</span> plpgsql <span class="k">security</span> <span class="k">invoker</span> <span class="k">set</span> search_path = <span class="s">''</span> <span class="k">as</span> $$
+<span class="k">declare</span> n <span class="k">integer</span>;
+<span class="k">begin</span>
+  <span class="k">if</span> dias <span class="k">is</span> <span class="k">null</span> <span class="k">or</span> dias &lt; <span class="n">1</span> <span class="k">then</span>
+    <span class="k">raise</span> <span class="k">exception</span> <span class="s">'dias debe ser &gt;= 1'</span>;
+  <span class="k">end</span> <span class="k">if</span>;
+  <span class="k">delete</span> <span class="k">from</span> <span class="k">public</span>.conversations
+   <span class="k">where</span> updated_at &lt; now() - <span class="k">make_interval</span>(days =&gt; dias);
+  get diagnostics n = row_count;
+  <span class="k">return</span> n;
+<span class="k">end</span> $$;
+<span class="k">revoke</span> <span class="k">all</span> <span class="k">on</span> <span class="k">function</span> <span class="k">public</span>.purgar_conversaciones_antiguas(<span class="k">integer</span>)
+  <span class="k">from</span> <span class="k">public</span>, anon, authenticated;
+<span class="k">grant</span> <span class="k">execute</span> <span class="k">on</span> <span class="k">function</span> <span class="k">public</span>.purgar_conversaciones_antiguas(<span class="k">integer</span>) <span class="k">to</span> service_role;</pre>
+  <p>El <strong>disparador</strong> (<em>trigger</em>) actualiza <code>updated_at</code> cuando llega un mensaje; sirve para saber qué conversaciones llevan tiempo inactivas. Es <code>security definer</code> porque el cliente no tiene permiso de <code>update</code>, pero el trigger sí puede. La <strong>función de purga</strong> borra conversaciones inactivas de hace N días y sus mensajes; <code>revoke</code> impide que la invoque cualquier cliente.</p>
+  <h2>Prueba observable y resultado esperado</h2>
+  <p>Ejecuta las dos partes en el SQL Editor: debe terminar sin errores en rojo y el Table Editor debe mostrar cinco tablas (<code>conversations</code>, <code>messages</code>, <code>orders</code>, <code>order_items</code>, <code>reservations</code>). Pasa de inmediato al capítulo 7.</p>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/api/securing-your-api">supabase.com/docs/guides/api/securing-your-api</a> <span class="verified">verificado 23/11/2026</span></div>
+  <div class="callout danger">
+    <p class="callout-title">No uses las tablas nuevas sin ejecutar el SQL 02</p>
+    <p>En proyectos existentes, las tablas nuevas pueden quedar con permisos amplios para <code>anon</code> y <code>authenticated</code>. El SQL 02 los revoca y concede solo lo mínimo. <span class="tag actualizacion"></span> Supabase anunció que cambiará ese valor por defecto; el SQL 02 no depende de él.</p>
+  </div>
+</section>
+
+<!-- ============================ CAPÍTULO 7 ============================ -->
+<section class="chapter" id="cap-rls">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 7 · Seguridad por filas</p>
+    <h1 class="chapter-title">RLS: que cada cliente vea solo lo suyo</h1>
+    <p class="lead">RLS (<em>Row Level Security</em>) es la regla que impide que una persona lea o escriba filas de otra. Aquí la aplicamos y <strong>la ponemos a prueba con resultados reales</strong>.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 45 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Las tablas del capítulo 5 o 6</span></div>
+  </header>
+
+  <h2>Qué es RLS, con una analogía</h2>
+  <p>Imagina que cada consulta a la base de datos lleva escondida una cláusula <code>where owner_id = «tú»</code> que <strong>nadie puede quitar</strong>. Eso es una política RLS: la documentación oficial la describe como “añadir una cláusula <code>WHERE</code> a cada consulta”. Aunque tu código tenga un error, Postgres sigue entregando solo tus filas.</p>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/database/postgres/row-level-security">supabase.com/docs/guides/database/postgres/row-level-security</a> <span class="verified">verificado 23/11/2026</span></div>
+  <h2>Dos capas, dos tipos de fallo</h2>
+  <p>Hay dos candados distintos. Saber cuál falló te ahorra horas:</p>
+  <table class="table">
+    <caption>Cómo se manifiesta cada capa (observado en las pruebas del 23/11/2026)</caption>
+    <thead><tr><th>Qué pasa</th><th>Resultado</th><th>Cómo leerlo</th></tr></thead>
+    <tbody>
+      <tr><td>Falta un permiso (<code>grant</code>)</td><td><code>42501 permission denied for table …</code></td><td>Error visible, antes de mirar las políticas.</td></tr>
+      <tr><td><code>INSERT</code> que viola la política (<code>with check</code>)</td><td><code>42501 new row violates row-level security policy</code></td><td>Error visible. <strong>No es silencioso.</strong></td></tr>
+      <tr><td><code>SELECT</code>, <code>UPDATE</code> o <code>DELETE</code> filtrado (<code>using</code>)</td><td><strong>0 filas, sin error</strong></td><td>El “silencio”: la base finge que esas filas no existen.</td></tr>
+      <tr><td>Sesión caducada o ausente (<code>auth.uid()</code> vacío)</td><td>0 filas; los inserts se rechazan</td><td>Parece “no guarda”; en realidad no hay usuario.</td></tr>
+      <tr><td>Valor prohibido por <code>check</code></td><td><code>23514</code></td><td>Restricción de la tabla, no de RLS.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout info">
+    <p class="callout-title">Corrección a una creencia común</p>
+    <p>Se dice que “RLS bloquea los inserts en silencio”. <span class="tag aclaracion"></span> No es exacto: un insert rechazado <strong>lanza error</strong>. Lo silencioso son las lecturas, actualizaciones y borrados filtrados. Aun así, un código que ignora los errores sí <em>parece</em> fallar en silencio; por eso <code>memoria.py</code> verifica las filas devueltas.</p>
+  </aside>
+
+  <h2>Tres detalles que confunden a todo el mundo</h2>
+  <ol class="steps">
+    <li><p class="step-title"><code>anon</code> no es “usuario anónimo”</p><p><code>anon</code> es el rol de un visitante <em>sin sesión</em>. Un usuario creado con “inicio de sesión anónimo” <strong>sí tiene sesión</strong> y usa el rol <code>authenticated</code>.</p></li>
+    <li><p class="step-title"><code>using</code> filtra lo que ves; <code>with check</code> valida lo que escribes</p><p>Para <code>insert</code> solo existe <code>with check</code>; para <code>select</code> y <code>delete</code>, solo <code>using</code>.</p></li>
+    <li><p class="step-title">Una vista salta RLS por defecto</p><p>Si algún día creas una vista, hazlo con <code>security_invoker = true</code> (Postgres 15 o superior). Este esquema no tiene vistas.</p></li>
+  </ol>
+
+  <h2>El SQL 02, íntegro</h2>
+  <p><span class="tag complemento"></span>Archivo: <code>fuentes_editables/sql/02_rls_politicas.sql</code>. Se ejecuta <strong>después del 01</strong> y es idempotente. Pega las tres partes en orden.</p>
+  <h3>Parte 1 · Activar RLS, permisos mínimos y políticas de conversaciones y mensajes</h3>
+<pre class="code" data-file="02_rls_politicas.sql (parte 1 de 3)"><span class="k">alter</span> <span class="k">table</span> <span class="k">public</span>.conversations <span class="k">enable</span> <span class="k">row</span> <span class="k">level</span> <span class="k">security</span>;
+<span class="k">alter</span> <span class="k">table</span> <span class="k">public</span>.messages      <span class="k">enable</span> <span class="k">row</span> <span class="k">level</span> <span class="k">security</span>;
+<span class="k">alter</span> <span class="k">table</span> <span class="k">public</span>.orders        <span class="k">enable</span> <span class="k">row</span> <span class="k">level</span> <span class="k">security</span>;
+<span class="k">alter</span> <span class="k">table</span> <span class="k">public</span>.order_items   <span class="k">enable</span> <span class="k">row</span> <span class="k">level</span> <span class="k">security</span>;
+<span class="k">alter</span> <span class="k">table</span> <span class="k">public</span>.reservations  <span class="k">enable</span> <span class="k">row</span> <span class="k">level</span> <span class="k">security</span>;
+
+<span class="c">-- ---------- Grants explicitos (no depender de los privilegios por defecto) ----------</span>
+<span class="k">revoke</span> <span class="k">all</span> <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.conversations, <span class="k">public</span>.messages, <span class="k">public</span>.orders,
+                    <span class="k">public</span>.order_items, <span class="k">public</span>.reservations
+  <span class="k">from</span> anon, authenticated;
+
+<span class="c">-- derecho a borrar su memoria</span>
+<span class="k">grant</span> <span class="k">select</span>, <span class="k">insert</span>, <span class="k">delete</span> <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.conversations <span class="k">to</span> authenticated;
+<span class="k">grant</span> <span class="k">select</span>, <span class="k">insert</span>, <span class="k">delete</span> <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.messages      <span class="k">to</span> authenticated;
+<span class="c">-- sin update/delete: lo gestiona el servidor</span>
+<span class="k">grant</span> <span class="k">select</span>, <span class="k">insert</span>         <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.orders        <span class="k">to</span> authenticated;
+<span class="k">grant</span> <span class="k">select</span>, <span class="k">insert</span>         <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.order_items   <span class="k">to</span> authenticated;
+<span class="k">grant</span> <span class="k">select</span>, <span class="k">insert</span>         <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.reservations  <span class="k">to</span> authenticated;
+
+<span class="k">grant</span> <span class="k">select</span>, <span class="k">insert</span>, <span class="k">update</span>, <span class="k">delete</span> <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.conversations, <span class="k">public</span>.messages,
+      <span class="k">public</span>.orders, <span class="k">public</span>.order_items, <span class="k">public</span>.reservations <span class="k">to</span> service_role;
+
+<span class="c">-- ---------- conversations ----------</span>
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> conversations_select_own <span class="k">on</span> <span class="k">public</span>.conversations;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> conversations_insert_own <span class="k">on</span> <span class="k">public</span>.conversations;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> conversations_delete_own <span class="k">on</span> <span class="k">public</span>.conversations;
+<span class="k">create</span> <span class="k">policy</span> conversations_select_own <span class="k">on</span> <span class="k">public</span>.conversations
+  <span class="k">for</span> <span class="k">select</span> <span class="k">to</span> authenticated <span class="k">using</span> (owner_id = (<span class="k">select</span> auth.uid()));
+<span class="k">create</span> <span class="k">policy</span> conversations_insert_own <span class="k">on</span> <span class="k">public</span>.conversations
+  <span class="k">for</span> <span class="k">insert</span> <span class="k">to</span> authenticated <span class="k">with</span> <span class="k">check</span> (owner_id = (<span class="k">select</span> auth.uid()));
+<span class="k">create</span> <span class="k">policy</span> conversations_delete_own <span class="k">on</span> <span class="k">public</span>.conversations
+  <span class="k">for</span> <span class="k">delete</span> <span class="k">to</span> authenticated <span class="k">using</span> (owner_id = (<span class="k">select</span> auth.uid()));
+
+<span class="c">-- ---------- messages (acceso por JOIN a la conversacion del usuario) ----------</span>
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> messages_select_own <span class="k">on</span> <span class="k">public</span>.messages;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> messages_insert_own <span class="k">on</span> <span class="k">public</span>.messages;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> messages_delete_own <span class="k">on</span> <span class="k">public</span>.messages;
+<span class="k">create</span> <span class="k">policy</span> messages_select_own <span class="k">on</span> <span class="k">public</span>.messages
+  <span class="k">for</span> <span class="k">select</span> <span class="k">to</span> authenticated <span class="k">using</span> (
+    <span class="k">exists</span> (<span class="k">select</span> <span class="n">1</span> <span class="k">from</span> <span class="k">public</span>.conversations c
+            <span class="k">where</span> c.id = messages.conversation_id <span class="k">and</span> c.owner_id = (<span class="k">select</span> auth.uid())));
+<span class="k">create</span> <span class="k">policy</span> messages_insert_own <span class="k">on</span> <span class="k">public</span>.messages
+  <span class="k">for</span> <span class="k">insert</span> <span class="k">to</span> authenticated <span class="k">with</span> <span class="k">check</span> (
+    <span class="k">exists</span> (<span class="k">select</span> <span class="n">1</span> <span class="k">from</span> <span class="k">public</span>.conversations c
+            <span class="k">where</span> c.id = messages.conversation_id <span class="k">and</span> c.owner_id = (<span class="k">select</span> auth.uid())));
+<span class="k">create</span> <span class="k">policy</span> messages_delete_own <span class="k">on</span> <span class="k">public</span>.messages
+  <span class="k">for</span> <span class="k">delete</span> <span class="k">to</span> authenticated <span class="k">using</span> (
+    <span class="k">exists</span> (<span class="k">select</span> <span class="n">1</span> <span class="k">from</span> <span class="k">public</span>.conversations c
+            <span class="k">where</span> c.id = messages.conversation_id <span class="k">and</span> c.owner_id = (<span class="k">select</span> auth.uid())));
+</pre>
+  <p>El cliente puede <em>ver</em>, <em>crear</em> y <em>borrar</em> sus conversaciones (derecho a borrar su memoria), pero <strong>no actualizar</strong>. Con la secret key, el servidor sí tiene todos los permisos, y por eso esa clave nunca debe llegar al navegador.</p>
+  <h3>Parte 2 · Pedidos, renglones y reservas: solo solicitudes DEMO propias</h3>
+<pre class="code" data-file="02_rls_politicas.sql (parte 2 de 3)"><span class="c">-- ---------- orders: el cliente solo crea SOLICITUDES DEMO propias ----------</span>
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> orders_select_own <span class="k">on</span> <span class="k">public</span>.orders;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> orders_insert_own <span class="k">on</span> <span class="k">public</span>.orders;
+<span class="k">create</span> <span class="k">policy</span> orders_select_own <span class="k">on</span> <span class="k">public</span>.orders
+  <span class="k">for</span> <span class="k">select</span> <span class="k">to</span> authenticated <span class="k">using</span> (owner_id = (<span class="k">select</span> auth.uid()));
+<span class="k">create</span> <span class="k">policy</span> orders_insert_own <span class="k">on</span> <span class="k">public</span>.orders
+  <span class="k">for</span> <span class="k">insert</span> <span class="k">to</span> authenticated <span class="k">with</span> <span class="k">check</span> (
+    owner_id = (<span class="k">select</span> auth.uid()) <span class="k">and</span> estado = <span class="s">'solicitud_demo'</span>);
+
+<span class="c">-- ---------- order_items (por JOIN al pedido propio) ----------</span>
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> order_items_select_own <span class="k">on</span> <span class="k">public</span>.order_items;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> order_items_insert_own <span class="k">on</span> <span class="k">public</span>.order_items;
+<span class="k">create</span> <span class="k">policy</span> order_items_select_own <span class="k">on</span> <span class="k">public</span>.order_items
+  <span class="k">for</span> <span class="k">select</span> <span class="k">to</span> authenticated <span class="k">using</span> (
+    <span class="k">exists</span> (<span class="k">select</span> <span class="n">1</span> <span class="k">from</span> <span class="k">public</span>.orders o
+            <span class="k">where</span> o.id = order_items.order_id <span class="k">and</span> o.owner_id = (<span class="k">select</span> auth.uid())));
+<span class="k">create</span> <span class="k">policy</span> order_items_insert_own <span class="k">on</span> <span class="k">public</span>.order_items
+  <span class="k">for</span> <span class="k">insert</span> <span class="k">to</span> authenticated <span class="k">with</span> <span class="k">check</span> (
+    <span class="k">exists</span> (<span class="k">select</span> <span class="n">1</span> <span class="k">from</span> <span class="k">public</span>.orders o
+            <span class="k">where</span> o.id = order_items.order_id <span class="k">and</span> o.owner_id = (<span class="k">select</span> auth.uid())
+              <span class="k">and</span> o.estado = <span class="s">'solicitud_demo'</span>));
+
+<span class="c">-- ---------- reservations ----------</span>
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> reservations_select_own <span class="k">on</span> <span class="k">public</span>.reservations;
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> reservations_insert_own <span class="k">on</span> <span class="k">public</span>.reservations;
+<span class="k">create</span> <span class="k">policy</span> reservations_select_own <span class="k">on</span> <span class="k">public</span>.reservations
+  <span class="k">for</span> <span class="k">select</span> <span class="k">to</span> authenticated <span class="k">using</span> (owner_id = (<span class="k">select</span> auth.uid()));
+<span class="k">create</span> <span class="k">policy</span> reservations_insert_own <span class="k">on</span> <span class="k">public</span>.reservations
+  <span class="k">for</span> <span class="k">insert</span> <span class="k">to</span> authenticated <span class="k">with</span> <span class="k">check</span> (
+    owner_id = (<span class="k">select</span> auth.uid()) <span class="k">and</span> estado = <span class="s">'solicitud_demo'</span>);
+</pre>
+  <p>La condición <code>estado = 'solicitud_demo'</code> en el <code>with check</code> es lo que <strong>impide al cliente auto-confirmarse</strong> un pedido. No existe política de <code>update</code> para <code>authenticated</code>: solo el servidor puede cambiar el estado.</p>
+  <h3>Parte 3 · Verificación rápida y nota sobre usuarios anónimos</h3>
+<pre class="code" data-file="02_rls_politicas.sql (parte 3 de 3)"><span class="c">-- ---------- Verificacion rapida: RLS activo en todas las tablas ----------</span>
+<span class="k">select</span> c.relname <span class="k">as</span> tabla, c.relrowsecurity <span class="k">as</span> rls_activado,
+       (<span class="k">select</span> <span class="k">count</span>(*) <span class="k">from</span> pg_policies p
+         <span class="k">where</span> p.schemaname = <span class="s">'public'</span> <span class="k">and</span> p.tablename = c.relname) <span class="k">as</span> politicas
+<span class="k">from</span> pg_class c <span class="k">join</span> pg_namespace n <span class="k">on</span> n.oid = c.relnamespace
+<span class="k">where</span> n.nspname = <span class="s">'public'</span> <span class="k">and</span> c.relkind = <span class="s">'r'</span>
+  <span class="k">and</span> c.relname <span class="k">in</span> (<span class="s">'conversations'</span>,<span class="s">'messages'</span>,<span class="s">'orders'</span>,<span class="s">'order_items'</span>,<span class="s">'reservations'</span>)
+<span class="k">order</span> <span class="k">by</span> c.relname;
+
+<span class="c">-- ---------- Nota sobre usuarios anonimos (Auth &gt; "Anonymous sign-ins") ----------</span>
+<span class="c">-- Si activas el inicio de sesion anonimo, esos usuarios usan el rol 'authenticated' y</span>
+<span class="c">-- estas politicas les aplican igual: cada usuario anonimo ve SOLO sus filas. El usuario</span>
+<span class="c">-- anonimo pierde su cuenta si borra datos del navegador o cambia de dispositivo.</span>
+<span class="c">-- Para distinguirlos: (select (auth.jwt() -&gt;&gt; 'is_anonymous')::boolean). Ejemplo</span>
+<span class="c">-- OPCIONAL,</span>
+<span class="c">-- no ejecutado por defecto (probado a mano el 23/11/2026 en PostgreSQL local:</span>
+<span class="c">-- permanente OK, anonimo rechazado con 42501;</span>
+<span class="c">-- ver evidencias_qa/supabase_sql_pruebas.md). Politica RESTRICTIVE que exija usuario</span>
+<span class="c">-- permanente en orders:</span>
+<span class="c">--   create policy orders_solo_permanentes on public.orders as restrictive</span>
+<span class="c">--     for insert to authenticated</span>
+<span class="c">-- with check (coalesce((select (auth.jwt() -&gt;&gt; 'is_anonymous')::boolean), false) =</span>
+<span class="c">-- false);</span></pre>
+  <div class="terminal">
+    <div class="term-bar">Resultado esperado de la verificación (esquema completo, ejecución local)</div>
+<pre><span class="o">    tabla      | rls_activado | politicas</span>
+<span class="o">---------------+--------------+-----------</span>
+<span class="ok"> conversations | t            |         3</span>
+<span class="ok"> messages      | t            |         3</span>
+<span class="ok"> order_items   | t            |         2</span>
+<span class="ok"> orders        | t            |         2</span>
+<span class="ok"> reservations  | t            |         2</span></pre>
+  </div>
+  <p class="small muted"><span class="tag complemento"></span> Salida obtenida el 23/11/2026 al ejecutar en PostgreSQL local <strong>el mismo SQL impreso en esta guía</strong> (extraído del propio documento). En tu proyecto, la presentación visual será distinta, pero los valores deben coincidir.</p>
+
+  <h2>Pruebas positivas y negativas: lo que se midió</h2>
+  <p><span class="tag complemento"></span>Una regla de seguridad que no se prueba <strong>es solo una esperanza</strong>. Para esta guía se escribieron 57 pruebas automáticas que suplantan a dos usuarios (A y B) y al visitante sin sesión, en PostgreSQL 16.15 con una emulación mínima de los roles de Supabase. Una prueba <strong>positiva</strong> comprueba que lo permitido funciona; una <strong>negativa</strong>, que lo prohibido falla.</p>
+  <table class="table">
+    <caption>Extracto de resultados reales (23/11/2026)</caption>
+    <thead><tr><th style="width:14mm">ID</th><th>Se intenta</th><th>Resultado real</th><th style="width:20mm">Tipo</th></tr></thead>
+    <tbody>
+      <tr><td>T01</td><td>A crea su conversación</td><td class="ok">1 fila creada</td><td>Positiva</td></tr>
+      <tr><td>T03</td><td>A lee sus mensajes</td><td class="ok">2 mensajes</td><td>Positiva</td></tr>
+      <tr><td>T21</td><td>B lee los mensajes de A</td><td class="ok">0 filas, sin error</td><td>Negativa</td></tr>
+      <tr><td>T23</td><td>B pide la conversación de A por su ID exacto</td><td class="ok">0 filas (ni siquiera revela que existe)</td><td>Negativa</td></tr>
+      <tr><td>T24</td><td>B inserta un mensaje en la conversación de A</td><td class="ok">Error <code>42501</code></td><td>Negativa</td></tr>
+      <tr><td>T28</td><td>B intenta borrar mensajes de A</td><td class="ok">0 filas, sin error</td><td>Negativa</td></tr>
+      <tr><td>T08</td><td>A crea un pedido con estado <code>confirmado</code></td><td class="ok">Error <code>42501</code></td><td>Negativa</td></tr>
+      <tr><td>T40c</td><td>Visitante sin sesión lee <code>messages</code></td><td class="ok">Error <code>42501</code> (permiso)</td><td>Negativa</td></tr>
+      <tr><td>T43</td><td>Sesión sin usuario lee conversaciones</td><td class="ok">0 filas</td><td>Negativa</td></tr>
+      <tr><td>T60</td><td>A borra su conversación</td><td class="ok">1 fila; sus mensajes caen en cascada</td><td>Positiva</td></tr>
+    </tbody>
+  </table>
+  <table class="table">
+    <caption>Los cinco escenarios probados</caption>
+    <thead><tr><th>Escenario</th><th class="num">Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Primera práctica (SQL 00)</td><td class="num ok">7 / 7</td></tr>
+      <tr><td>Esquema completo con privilegios por defecto muy amplios (peor caso)</td><td class="num ok">57 / 57</td></tr>
+      <tr><td>Idempotencia: 00, luego 01 y 02 sobre las mismas tablas</td><td class="num ok">57 / 57</td></tr>
+      <tr><td>Sin privilegios automáticos (el comportamiento nuevo que anuncia Supabase)</td><td class="num ok">57 / 57</td></tr>
+      <tr><td><strong>Control negativo:</strong> RLS apagado en <code>messages</code> y permiso a <code>anon</code></td><td class="num warn">49 / 57</td></tr>
+    </tbody>
+  </table>
+
+  <h2>El control negativo: por qué apagar RLS es peligroso</h2>
+  <p>Una prueba que nunca falla no demuestra nada. Por eso se hizo un <strong>sabotaje deliberado</strong>: se apagó RLS en <code>messages</code> y se dio permiso a <code>anon</code>. La batería pasó de 57 aprobadas a <strong>49 aprobadas y 8 fallidas</strong>: la prueba <em>sí detecta</em> la fuga. Esto es lo que se filtró:</p>
+  <table class="table">
+    <caption>Fallos esperados al apagar RLS (control negativo)</caption>
+    <thead><tr><th style="width:14mm">ID</th><th>Consecuencia observada</th></tr></thead>
+    <tbody>
+      <tr><td>T00a</td><td>Solo 4 de las 5 tablas tenían RLS activado.</td></tr>
+      <tr><td>T00c</td><td><code>anon</code> tenía privilegios sobre una tabla.</td></tr>
+      <tr><td>T21</td><td><strong>B veía 2 mensajes de A.</strong></td></tr>
+      <tr><td>T24</td><td>B <strong>pudo insertar</strong> un mensaje en la conversación de A.</td></tr>
+      <tr><td>T28, T32</td><td>B <strong>borró 3 mensajes ajenos</strong>; la conversación de A quedó sin mensajes.</td></tr>
+      <tr><td>T40c, T41b</td><td>El visitante sin sesión <strong>leyó y escribió</strong> en <code>messages</code>.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout danger">
+    <p class="callout-title">No “arregles” un error apagando RLS</p>
+    <p>Es exactamente lo que ocurre cuando alguien desactiva RLS “para que funcione”. Si algo falla, revisa <strong>permisos y políticas</strong>; jamás apagues RLS ni uses la secret key en el chat de clientes.</p>
+  </aside>
+
+  <p><span class="tag pendiente"></span><strong>Limitación honesta:</strong> las pruebas corrieron en PostgreSQL local con una <em>emulación</em> de los roles de Supabase, no en un proyecto real (sin Data API, Auth real ni tokens firmados). La prueba definitiva en tu proyecto es el ejercicio con dos usuarios del capítulo 10. Scripts: <code>sql/03_pruebas_aislamiento.sql</code> y <code>00b_prueba_simple_aislamiento.sql</code>.</p>
+  <div class="sources"><span class="label">Evidencia</span> <code>evidencias_qa/supabase_sql_pruebas.md</code> · <a class="src" href="https://supabase.com/docs/guides/database/secure-data">supabase.com/docs/guides/database/secure-data</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <div class="exercise" id="X-SB-04">
+    <div class="exercise-head"><span class="exercise-id">X-SB-04</span><span class="exercise-title">Activa y revisa las políticas del esquema completo</span><span class="exercise-level">Nivel 2 · 25 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>SQL 01 ejecutado; todavía no el 02.</dd>
+      <dt>Acciones</dt><dd>Ejecuta las tres partes del SQL 02. Lee en voz alta las políticas de <code>reservations</code> y explica con tus palabras qué impide <code>estado = 'solicitud_demo'</code>.</dd>
+      <dt>Salida esperada</dt><dd>La consulta de verificación muestra <code>t</code> en las cinco tablas y sus políticas.</dd>
+      <dt>Diagnóstico</dt><dd>Falla con “relation does not exist”: ejecuta primero el 01. Dudas sobre un error 42501: <a href="#E-SB-05">E-SB-05</a>.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ============================ CAPÍTULO 8 ============================ -->
+<section class="chapter" id="cap-flujo">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 8 · Memoria en el backend</p>
+    <h1 class="chapter-title">El flujo de un turno: leer, responder, guardar</h1>
+    <p class="lead">Cada vez que alguien escribe, el backend repite el mismo ciclo: <strong>identificar, leer los últimos N mensajes, llamar al modelo y guardar el turno</strong> verificando que de verdad se escribió.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 45 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Tablas con RLS (capítulos 5 a 7)</span></div>
+  </header>
+
+  <h2>Los seis pasos de un turno</h2>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/flujo_turno_memoria.svg" alt="Flujo de seis pasos de un turno de chat con memoria: 1 el navegador envía el ID de sesión y el mensaje; 2 el backend lee los últimos N mensajes de esa sesión en Supabase filtrando por el usuario antes de llamar al modelo; 3 construye el prompt con soul.md, el historial y el mensaje nuevo; 4 llama a OpenRouter; 5 guarda el turno en Supabase; 6 devuelve la respuesta al navegador.">
+    <figcaption>Un turno completo: una pregunta y su respuesta, ambas guardadas. Los pasos 2 y 5 son los que tocan Supabase.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <p><span class="tag reconstruccion"></span>Con la implementación de referencia, esto se traduce en llamadas concretas:</p>
+  <ol class="steps">
+    <li><p class="step-title">Identificar a la persona</p><p>El navegador obtiene una sesión de Supabase Auth y envía su token (<em>access token</em>, un JWT) al backend en el encabezado <code>Authorization: Bearer …</code>.</p></li>
+    <li><p class="step-title">Crear un cliente que actúa como ese usuario</p><p>El backend usa la clave <strong>publishable</strong> más el token. RLS sigue activo.</p></li>
+    <li><p class="step-title">Obtener o crear la conversación y leer los últimos N mensajes</p><p>Solo llegan filas que RLS deja ver al usuario.</p></li>
+    <li><p class="step-title">Armar el contexto y llamar al modelo</p><p>Instrucciones (<code>soul.md</code>) + historial + mensaje nuevo, y la clave de OpenRouter, que solo existe en el backend.</p></li>
+    <li><p class="step-title">Guardar el turno y verificarlo</p><p>Se insertan los dos mensajes en una sola sentencia y se comprueba que la base devolvió <strong>dos filas</strong>. Si el modelo falló, no se guarda nada.</p></li>
+  </ol>
+
+  <h2>Quién es “la sesión”: Auth con inicio anónimo</h2>
+  <p>El profesor lo planteó como “un ID de sesión” por cliente. La opción más sencilla y segura es el <strong>inicio de sesión anónimo</strong> de Supabase Auth: el visitante recibe una identidad (<code>auth.uid()</code>) y un token <strong>sin dar correo ni datos personales</strong>. Tú no inventas el ID y el cliente tampoco puede adivinar el de otro: la barrera real es RLS.</p>
+  <pre class="code" data-file="Frontend (navegador) · supabase-js"><span class="c">// Solo la clave PUBLISHABLE. Nunca la secret.</span>
+<span class="k">import</span> { createClient } <span class="k">from</span> <span class="s">'@supabase/supabase-js'</span>
+
+<span class="k">const</span> supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+<span class="k">const</span> { data: { session } } = <span class="k">await</span> supabase.auth.signInAnonymously()
+<span class="k">const</span> token = session.access_token   <span class="c">// se envía al backend en Authorization</span></pre>
+  <p class="small muted"><span class="tag actualizacion"></span> Forma tomada de la documentación oficial de inicios anónimos y de supabase-js (verificada 23/11/2026). <span class="tag pendiente"></span> No se ejecutó contra un proyecto real.</p>
+  <table class="table">
+    <caption>Lo que debes saber de los usuarios anónimos</caption>
+    <thead><tr><th style="width:42mm">Hecho</th><th>Consecuencia</th></tr></thead>
+    <tbody>
+      <tr><td>Usan el rol <code>authenticated</code></td><td>Tus políticas del SQL 02 les aplican igual que a cualquier usuario.</td></tr>
+      <tr><td>Se pierden si cierran sesión, borran los datos del navegador o cambian de dispositivo</td><td>“La memoria desapareció” es un comportamiento esperado, no un fallo de la base.</td></tr>
+      <tr><td>Se guardan en la base de datos</td><td>Un abusador podría crear miles. Supabase recomienda <strong>CAPTCHA</strong> (invisible o Turnstile).</td></tr>
+      <tr><td>Límite por IP: 30 solicitudes por hora (ajustable)</td><td><span class="tag reconstruccion"></span> En un salón con la misma red, el grupo podría toparse con el límite si todos inician a la vez: escalona la práctica.</td></tr>
+      <tr><td>No hay limpieza automática</td><td>Borra los antiguos con cuidado (borra también sus conversaciones por cascada).</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/auth/auth-anonymous">supabase.com/docs/guides/auth/auth-anonymous</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p class="small muted">Para que la memoria sobreviva entre dispositivos, el usuario debería vincular un correo o un proveedor (cuenta permanente). Para la demo no hace falta.</p>
+
+  <h2>Qué cliente usar: la decisión de seguridad más importante</h2>
+  <table class="table">
+    <caption>Dos formas de hablar con la base desde el backend</caption>
+    <thead><tr><th>Opción</th><th>RLS</th><th>Si tu código tiene un error</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Publishable + token del usuario</strong></td><td class="ok">Aplica</td><td class="ok">La base no entrega filas ajenas</td><td class="ok">Chat de clientes</td></tr>
+      <tr><td><strong>Secret key</strong> (<code>service_role</code>)</td><td class="no">Se salta</td><td class="no">Tú debes vigilar el dueño de cada fila</td><td class="warn">Solo administración</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Matiz oficial: la secret key salta RLS “cuando la petición no lleva token de usuario”; si lleva uno, aplican las políticas del usuario. No lo uses como excusa: separa los clientes por diseño.</p>
+
+  <h2>El código de referencia, por partes</h2>
+  <p><span class="tag complemento"></span>Archivo completo: <code>fuentes_editables/kit_referencia/supabase_memoria/memoria.py</code>, con sus pruebas en <code>test_memoria.py</code>. Abajo aparecen las funciones clave, con comentarios acortados para que quepan al imprimir; la lógica es idéntica a la del archivo.</p>
+  <h3>1 · Cliente del usuario</h3>
+<pre class="code" data-file="memoria.py · crear_cliente_usuario"><span class="k">def</span> crear_cliente_usuario(
+    jwt_usuario: str, env: Mapping[str, str] | <span class="k">None</span> = <span class="k">None</span>
+):
+    <span class="c">"""Cliente que actua COMO EL USUARIO (rol authenticated). RLS ACTIVO."""</span>
+    <span class="k">if</span> <span class="k">not</span> jwt_usuario:
+        <span class="k">raise</span> CredencialesError(<span class="s">"Falta el token de sesion del usuario"</span>)
+    cfg = cargar_config(env)   <span class="c"># lee SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY</span>
+    <span class="k">from</span> supabase <span class="k">import</span> ClientOptions, create_client
+
+    opciones = ClientOptions(
+        headers={<span class="s">"Authorization"</span>: f<span class="s">"Bearer {jwt_usuario}"</span>},
+        auto_refresh_token=<span class="k">False</span>,  <span class="c"># el backend no gestiona sesiones</span>
+        persist_session=<span class="k">False</span>,
+    )
+    <span class="k">return</span> create_client(cfg.url, cfg.publishable_key, opciones)</pre>
+  <p>Se crea <strong>un cliente por petición</strong>: nunca compartas un cliente con el token de una persona entre varias. La clave publishable viaja en el encabezado <code>apikey</code> y el token del usuario en <code>Authorization</code> (verificado en el cable con supabase-py 2.34.1).</p>
+  <p><span class="tag reconstruccion"></span>Las funciones <code>obtener_o_crear_conversacion</code> y <code>construir_mensajes_openrouter</code> completan el cuadro (están en el archivo): la primera solo acepta un <code>conversation_id</code> si RLS deja leerlo (uno ajeno se trata como inexistente, sin revelar que existe) y la segunda reenvía únicamente roles <code>user</code> y <code>assistant</code> —un registro guardado con rol <code>system</code> se descarta— y recorta por caracteres conservando lo más reciente. <strong>Lo que viene de la base es dato, no instrucciones.</strong></p>
+  <h3>2 · Leer los últimos N y guardar el turno</h3>
+<pre class="code" data-file="memoria.py · ultimos_mensajes y guardar_turno"><span class="k">class</span> Memoria:
+    <span class="k">def</span> ultimos_mensajes(self, conversation_id: str, n: int = <span class="n">12</span>) -&gt; list[dict]:
+        <span class="c">"""Ultimos n mensajes, el mas antiguo primero."""</span>
+        <span class="k">if</span> n &lt; <span class="n">1</span>:
+            <span class="k">return</span> []
+        r = _ejecutar(
+            self.db.table(<span class="s">"messages"</span>)
+            .select(<span class="s">"role,body,created_at"</span>)
+            .eq(<span class="s">"conversation_id"</span>, conversation_id)
+            .order(<span class="s">"created_at"</span>, desc=<span class="k">True</span>)
+            .limit(n)
+        )
+        <span class="k">return</span> list(reversed(r.data <span class="k">or</span> []))
+
+    <span class="k">def</span> guardar_turno(
+        self, conversation_id: str, texto_usuario: str, texto_asistente: str
+    ) -&gt; int:
+        <span class="c">"""Guarda usuario + asistente en UNA sentencia y verifica 2 filas."""</span>
+        filas = [
+            {<span class="s">"conversation_id"</span>: conversation_id, <span class="s">"role"</span>: <span class="s">"user"</span>,
+             <span class="s">"body"</span>: texto_usuario[:<span class="n">4000</span>]},
+            {<span class="s">"conversation_id"</span>: conversation_id, <span class="s">"role"</span>: <span class="s">"assistant"</span>,
+             <span class="s">"body"</span>: texto_asistente[:<span class="n">4000</span>]},
+        ]
+        r = _ejecutar(self.db.table(<span class="s">"messages"</span>).insert(filas))
+        <span class="k">if</span> <span class="k">not</span> r.data <span class="k">or</span> len(r.data) != <span class="n">2</span>:
+            <span class="k">raise</span> EscrituraNoVerificadaError(
+                <span class="s">"El turno no quedo guardado; no lo des por recordado"</span>
+            )
+        <span class="k">return</span> len(r.data)</pre>
+  <p>El índice <code>(conversation_id, created_at desc)</code> hace rápida la lectura. Guardar ambos mensajes en <strong>una sola sentencia</strong> evita turnos a medias, y la verificación de dos filas evita decir “guardado” cuando no lo está.</p>
+  <h3>3 · El turno completo</h3>
+<pre class="code" data-file="memoria.py · responder_turno"><span class="k">def</span> responder_turno(
+    memoria: Memoria,
+    llm: Callable[[list[dict]], str],
+    system_prompt: str,
+    texto_usuario: str,
+    conversation_id: str | <span class="k">None</span> = <span class="k">None</span>,
+    n_historial: int = <span class="n">12</span>,
+) -&gt; tuple[str, str]:
+    <span class="c">"""Un turno: conversacion -&gt; leer ultimos N -&gt; modelo -&gt; guardar turno."""</span>
+    texto_usuario = (texto_usuario <span class="k">or</span> <span class="s">""</span>).strip()
+    <span class="k">if</span> <span class="k">not</span> texto_usuario:
+        <span class="k">raise</span> MemoriaError(<span class="s">"Mensaje vacio"</span>)
+    cid = memoria.obtener_o_crear_conversacion(conversation_id)
+    historial = memoria.ultimos_mensajes(cid, n_historial)
+    mensajes = construir_mensajes_openrouter(system_prompt, historial, texto_usuario)
+    respuesta = llm(mensajes)  <span class="c"># si falla, no se guarda nada</span>
+    memoria.guardar_turno(cid, texto_usuario, respuesta)
+    <span class="k">return</span> respuesta, cid</pre>
+  <div class="callout tip">
+    <p class="callout-title">Prueba observable del código</p>
+    <p>En <code>supabase_memoria/</code> ejecuta <code>python -m unittest -v test_memoria</code>. Resultado del 23/11/2026: <strong>18 pruebas, OK</strong>, entre ellas “si el modelo falla no se guarda nada”, “el id ajeno no se acepta ni se revela” y “el JWT del usuario viaja en Authorization”.</p>
+  </div>
+
+  <h2>Contexto largo, retención y borrado</h2>
+  <table class="table">
+    <caption>Qué hacer cuando la conversación crece</caption>
+    <thead><tr><th style="width:36mm">Estrategia</th><th>Cómo</th><th style="width:28mm">Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Ventana de N mensajes</td><td>Solo se relee <code>n_historial</code> mensajes (por defecto 12).</td><td class="ok">Implementada</td></tr>
+      <tr><td>Tope de caracteres</td><td><code>max_caracteres</code> recorta lo más antiguo; cada mensaje ≤ 4 000 por <code>check</code>.</td><td class="ok">Implementada</td></tr>
+      <tr><td>Resumen periódico</td><td>Guardar un resumen generado por el servidor como contexto.</td><td class="warn">Idea de diseño; no implementada <span class="tag pendiente"></span></td></tr>
+      <tr><td>Vencimiento</td><td><code>purgar_conversaciones_antiguas(dias)</code>, solo servidor.</td><td class="ok">Probada en local</td></tr>
+      <tr><td>Borrado a petición</td><td>El usuario borra su conversación; sus mensajes caen en cascada.</td><td class="ok">Probada (T60–T62)</td></tr>
+    </tbody>
+  </table>
+  <p>Los pedidos sobreviven al borrado del chat (<code>conversation_id</code> queda vacío): es una decisión de diseño, porque las solicitudes del negocio no deberían desaparecer cuando alguien limpia su conversación. Los respaldos automáticos <strong>no</strong> se incluyen en el plan Free y los logs duran 1 día.</p>
+  <aside class="callout warning">
+    <p class="callout-title">La memoria en Supabase no impide que el texto viaje a otros</p>
+    <p>Cada turno se envía al router y al proveedor del modelo. Guardar en tu base no lo evita: revisa las políticas de datos de OpenRouter y del proveedor (guía 01, cap. 4). <strong>API en la nube ≠ procesamiento local.</strong></p>
+  </aside>
+</section>
+
+<!-- ============================ CAPÍTULO 9 ============================ -->
+<section class="chapter cont" id="cap-pedidos">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 9 · Pedidos y reservas</p>
+    <h1 class="chapter-title">Solicitud DEMO frente a pedido confirmado</h1>
+    <p class="lead">El chatbot puede <strong>registrar una solicitud</strong>, pero no puede <strong>confirmarla</strong>. Esa diferencia está escrita en la base de datos y fue probada.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> SQL 01 y 02 ejecutados</span></div>
+  </header>
+
+  <h2>El problema</h2>
+  <p><span class="tag en-clase"></span><span class="tag demo"></span>En la demostración, el agente dijo “ya está anotado” sin haber escrito nada. Ahora lo corregimos: en <strong>Puerto A&amp;M</strong> <span class="sim-badge">Simulación académica</span> un pedido o una reserva es una <strong>solicitud DEMO</strong>. No se procesa dinero y nada se cobra.</p>
+
+  <h2>Quién puede poner cada estado</h2>
+  <table class="table">
+    <caption>Estados de <code>orders</code> y <code>reservations</code></caption>
+    <thead><tr><th>Estado</th><th>Significa</th><th>¿Lo puede crear el cliente?</th><th>¿Quién lo cambia?</th></tr></thead>
+    <tbody>
+      <tr><td><code>solicitud_demo</code></td><td>El cliente pidió; nadie lo ha validado.</td><td class="ok">Sí</td><td>—</td></tr>
+      <tr><td><code>confirmado</code></td><td>El negocio validó cupo, catálogo, precio y disponibilidad.</td><td class="no">No (RLS lo rechaza)</td><td>Solo el servidor</td></tr>
+      <tr><td><code>cancelado</code></td><td>La solicitud se canceló.</td><td class="no">No</td><td>Solo el servidor</td></tr>
+    </tbody>
+  </table>
+  <p>Resultados reales de las pruebas del 23/11/2026: un pedido con estado <code>confirmado</code> desde el cliente fue rechazado con <code>42501</code> (T08); una reserva igual, también (T09); el cliente no puede <code>update</code> (T15). El rol de servidor con la secret key <em>sí</em> pudo pasar un pedido a <code>confirmado</code> (T51): ese es el papel del backend o del personal, <strong>no del chat</strong>.</p>
+
+  <h2>Cómo registra el backend una solicitud</h2>
+<pre class="code" data-file="memoria.py · crear_solicitud_reserva_demo"><span class="k">class</span> Memoria:
+    <span class="k">def</span> crear_solicitud_reserva_demo(
+        self, personas: int, fecha: str, hora: str,
+        conversation_id: str | <span class="k">None</span> = <span class="k">None</span>, notas: str | <span class="k">None</span> = <span class="k">None</span>,
+    ) -&gt; dict:
+        <span class="c">"""Crea una SOLICITUD DEMO ('solicitud_demo'). Devuelve la fila escrita."""</span>
+        fila = {<span class="s">"personas"</span>: personas, <span class="s">"fecha"</span>: fecha, <span class="s">"hora"</span>: hora}
+        <span class="k">if</span> conversation_id:
+            fila[<span class="s">"conversation_id"</span>] = conversation_id
+        <span class="k">if</span> notas:
+            fila[<span class="s">"notas"</span>] = notas[:<span class="n">500</span>]
+        r = _ejecutar(self.db.table(<span class="s">"reservations"</span>).insert(fila))
+        <span class="k">if</span> <span class="k">not</span> r.data:
+            <span class="k">raise</span> EscrituraNoVerificadaError(<span class="s">"La solicitud de reserva no quedo guardada"</span>)
+        <span class="k">return</span> r.data[<span class="n">0</span>]</pre>
+  <p>La función devuelve <strong>la fila escrita</strong>. El asistente solo puede hablar de “solicitud registrada” usando esa fila; si la escritura falla, la función lanza un error y el chat debe decir que <strong>no</strong> se guardó.</p>
+  <div class="comparison">
+    <div class="compare-col bad">
+      <h4>Respuesta que no debe dar</h4>
+      <div class="compare-body"><p>“¡Listo! Tu reserva para 4 personas el sábado quedó <strong>confirmada</strong>.”</p><p class="small">Nadie validó cupo ni se leyó una fila de la base.</p></div>
+    </div>
+    <div class="compare-col good">
+      <h4>Respuesta correcta</h4>
+      <div class="compare-body"><p>“Registré tu <strong>solicitud DEMO</strong> (id a1f…). Un integrante del equipo la revisará.”</p><p class="small">Generada a partir de la fila que devolvió la base.</p></div>
+    </div>
+  </div>
+  <p><span class="tag prompt-mejorado"></span>El <code>soul.md</code> del anfitrión (guía maestra, Anexo B) obliga a esta redacción; pero recuerda que <code>soul.md</code> es una <strong>convención del proyecto</strong>, no seguridad: lo que impide el “confirmado” es la política RLS, no la buena educación del modelo.</p>
+
+  <h2>Reglas para un negocio real (fuera del demo)</h2>
+  <ul>
+    <li><strong>El servidor calcula el total</strong> desde el catálogo y los precios vigentes. En el demo el cliente envía <code>total</code>, y <span class="tag pendiente"></span> esa práctica no se debe copiar a producción.</li>
+    <li><strong>Comprueba disponibilidad</strong> (cupo, horario, existencias) antes de confirmar.</li>
+    <li><strong>No proceses pagos</strong> dentro de esta práctica y no pidas datos bancarios, identificaciones ni tarjetas.</li>
+    <li>El campo <code>notas</code> admite texto libre: avisa a la persona que <strong>no escriba datos personales</strong>.</li>
+  </ul>
+  <div class="callout warning">
+    <p class="callout-title">Menú y reglas DEMO</p>
+    <p>El menú de referencia tiene 20 platillos, atiende de martes a domingo de 13:00 a 22:00 (DEMO) y limita a 10 personas por solicitud DEMO. Los precios son ficticios; nunca los presentes como una oferta real.</p>
+  </div>
+
+  <div class="exercise" id="X-SB-05">
+    <div class="exercise-head"><span class="exercise-id">X-SB-05</span><span class="exercise-title">Intenta auto-confirmar una reserva (prueba negativa)</span><span class="exercise-level">Nivel 2 · 20 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>SQL 01 y 02 ejecutados. Una sesión de usuario (por ejemplo, desde tu backend de práctica).</dd>
+      <dt>Acciones</dt><dd>Con el cliente del usuario, inserta una reserva con <code>estado</code> igual a <code>solicitud_demo</code> (debe funcionar) y otra con <code>confirmado</code> (debe fallar).</dd>
+      <dt>Salida esperada</dt><dd>La primera devuelve una fila; la segunda lanza <code>42501</code> “violates row-level security policy”.</dd>
+      <dt>Diagnóstico</dt><dd>Si <code>confirmado</code> se guardó, RLS está apagado o falta la condición del <code>with check</code>: repite el SQL 02. No lo “arregles” apagando RLS.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ============================ CAPÍTULO 10 ============================ -->
+<section class="chapter" id="cap-ejercicios">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 10 · Práctica</p>
+    <h1 class="chapter-title">Ejercicios: demuestra que la memoria funciona</h1>
+    <p class="lead">Tres pruebas que convierten “creo que funciona” en <strong>“lo vi funcionar”</strong>: dos clientes sin mezcla, memoria que sobrevive a una recarga y un tablero que lee tablas sin exponer datos privados.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 90 min</span><span><b>Dificultad</b> Intermedia a avanzada</span><span><b>Necesitas</b> Capítulos 3 a 8 completados</span></div>
+  </header>
+
+  <h2>Qué se probó y qué te toca probar a ti</h2>
+  <p><span class="tag pendiente"></span>El SQL y la lógica del código se probaron en local. <strong>Ningún ejercicio de este capítulo se ejecutó contra un proyecto Supabase real</strong>, porque no hubo cuenta de pruebas. Los resultados esperados vienen de las pruebas locales y de la documentación; compáralos con lo que veas tú. Si algo difiere, anótalo y consulta el capítulo 11.</p>
+
+  <h2>Ejercicio de aislamiento: dos clientes que no se mezclan</h2>
+  <p><span class="tag reconstruccion"></span>Es la prueba más importante de la guía: demuestra que RLS funciona en <em>tu</em> proyecto. Usa dos “navegadores” distintos para tener dos identidades anónimas distintas.</p>
+  <div class="exercise" id="X-SB-06">
+    <div class="exercise-head"><span class="exercise-id">X-SB-06</span><span class="exercise-title">Dos clientes, dos conversaciones, cero mezcla</span><span class="exercise-level">Nivel 2 · 30 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Tablas con RLS (SQL 00 o 01 + 02); <em>Anonymous sign-ins</em> activado en Authentication; backend y frontend corriendo; una ventana normal y una de incógnito.</dd>
+      <dt>Acciones</dt><dd>Sigue el guion de la tabla siguiente, paso por paso.</dd>
+      <dt>Salida esperada</dt><dd>La ventana A recuerda su mensaje tras recargar; la ventana B no sabe nada de A; el Table Editor muestra dos <code>owner_id</code> distintos.</dd>
+      <dt>Diagnóstico</dt><dd>Si B ve datos de A, <strong>detén la práctica</strong>: RLS no está activo. Revisa <a href="#E-SB-06">E-SB-06</a>; nunca “lo arregles” apagando RLS.</dd>
+    </dl></div>
+  </div>
+  <table class="table">
+    <caption>Guion de prueba (marca cada paso al terminarlo)</caption>
+    <thead><tr><th style="width:9mm">#</th><th>Acción</th><th>Resultado esperado</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Ventana A (normal): abre la página y escribe “Mi mesa será la 5”.</td><td>El chat responde. Nada más.</td></tr>
+      <tr><td class="num">2</td><td>En el Table Editor abre <code>conversations</code> y <code>messages</code>.</td><td>Una conversación y dos mensajes (usuario y asistente).</td></tr>
+      <tr><td class="num">3</td><td>Ventana A: recarga con <kbd>F5</kbd> y pregunta “¿Qué mesa te dije?”.</td><td>El asistente responde “la 5”. <strong>Memoria tras recarga.</strong></td></tr>
+      <tr><td class="num">4</td><td>Ventana B (incógnito): abre la página y pregunta “¿Qué mesa te dije?”.</td><td>No lo sabe. <strong>Aislamiento.</strong></td></tr>
+      <tr><td class="num">5</td><td>Ventana B: escribe “Prefiero la terraza”. Revisa el Table Editor.</td><td>Hay dos conversaciones con <code>owner_id</code> distintos.</td></tr>
+      <tr><td class="num">6</td><td>Ventana A: borra los datos del sitio y recarga.</td><td>Nueva identidad: la memoria anterior ya no se ve. Es esperado.</td></tr>
+      <tr><td class="num">7</td><td>Prueba negativa sin sesión: pide <code>/rest/v1/messages</code> solo con la clave publishable.</td><td>Error de permiso o 0 filas. Nunca datos.</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted"><span class="tag aclaracion"></span> Para la prueba 7 puedes pedir ayuda a tu asistente, pero <strong>no le pegues la clave</strong>: ejecútala tú y comparte solo el resultado. El paso 6 no es un error: los usuarios anónimos se pierden al borrar los datos del navegador.</p>
+
+  <h2>Ejercicio A · El chat se reinicia y conserva la memoria autorizada</h2>
+  <div class="exercise" id="X-SB-07">
+    <div class="exercise-head"><span class="exercise-id">X-SB-07</span><span class="exercise-title">Pedido DEMO que sobrevive a una recarga</span><span class="exercise-level">Nivel 2 · 20 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Proyecto activo, SQL 00 ejecutado, <em>Anonymous sign-ins</em> activado y backend con <code>memoria.py</code>. <span class="tag pendiente"></span> Comprobación en proyecto real.</dd>
+      <dt>Acciones</dt><dd>Abre la página y escribe “Quiero 10 tostadas de atún (DEMO)”. Recarga la página. Pregunta “¿Qué pedí?”.</dd>
+      <dt>Salida esperada</dt><dd>El asistente cita las tostadas, porque el historial viene de la tabla <code>messages</code>. En una ventana de incógnito no sabe nada.</dd>
+      <dt>Diagnóstico</dt><dd>Responde sin recordar: <a href="#E-SB-08">E-SB-08</a> y <a href="#E-SB-09">E-SB-09</a>. Da error de permiso: <a href="#E-SB-05">E-SB-05</a>.</dd>
+    </dl></div>
+  </div>
+  <p>Observa lo que <em>sí</em> y lo que <em>no</em> demuestra: el asistente recuerda lo <strong>conversado</strong>, pero eso no crea un pedido. Para un pedido guardado hace falta una fila en <code>orders</code> (capítulo 9).</p>
+
+  <h2>Ejercicio B · Un dashboard que lee tablas sin exponer datos privados</h2>
+  <p><span class="tag complemento"></span>El dashboard del negocio (guía maestra) puede mostrar las <strong>solicitudes de reserva por día</strong>, pero no debe poder leer las <code>notas</code> ni los dueños. La solución es una función que entrega solo totales y que únicamente puede invocar el servidor.</p>
+<pre class="code" data-file="04_ejercicio_b_resumen_dashboard.sql"><span class="c">-- =============================================================================</span>
+<span class="c">-- 04 - EJERCICIO B: resumen agregado para un dashboard, sin exponer datos privados</span>
+<span class="c">-- Puerto A&amp;M (restaurante ficticio) - SIMULACION ACADEMICA - Top Learning E1601.2</span>
+<span class="c">-- Ejecutar DESPUES de 01 y 02. Idempotente (create or replace).</span>
+<span class="c">--</span>
+<span class="c">-- Idea: el dashboard del negocio NO lee la tabla reservations (tiene owner_id y notas</span>
+<span class="c">-- privadas). Llama a una funcion que devuelve SOLO totales por dia.</span>
+<span class="c">--  * security definer: la funcion corre con permisos del dueno y lee todas las filas.</span>
+<span class="c">--  * search_path vacio: evita que alguien "secuestre" nombres de objetos.</span>
+<span class="c">--  * Solo EXECUTE para service_role: el backend del dashboard la llama con la secret</span>
+<span class="c">--    key, que vive en variables de entorno del servidor, jamas en el navegador.</span>
+<span class="c">-- Probado el 23/11/2026 en PostgreSQL 16.15 local (emulacion). Proyecto real:</span>
+<span class="c">-- PENDIENTE.</span>
+<span class="c">-- =============================================================================</span>
+<span class="k">create</span> <span class="k">or</span> <span class="k">replace</span> <span class="k">function</span> <span class="k">public</span>.resumen_reservas_por_dia()
+<span class="k">returns</span> <span class="k">table</span> (fecha <span class="k">date</span>, solicitudes bigint, personas_total bigint)
+<span class="k">language</span> sql stable <span class="k">security</span> <span class="k">definer</span> <span class="k">set</span> search_path = <span class="s">''</span> <span class="k">as</span> $$
+  <span class="k">select</span> r.fecha, <span class="k">count</span>(*), sum(r.personas)
+  <span class="k">from</span> <span class="k">public</span>.reservations r
+  group <span class="k">by</span> r.fecha
+  <span class="k">order</span> <span class="k">by</span> r.fecha;
+$$;
+
+<span class="k">revoke</span> <span class="k">all</span> <span class="k">on</span> <span class="k">function</span> <span class="k">public</span>.resumen_reservas_por_dia() <span class="k">from</span> <span class="k">public</span>, anon, authenticated;
+<span class="k">grant</span> <span class="k">execute</span> <span class="k">on</span> <span class="k">function</span> <span class="k">public</span>.resumen_reservas_por_dia() <span class="k">to</span> service_role;
+
+<span class="c">-- Prueba: como service_role devuelve filas; como authenticated, "permission denied".</span></pre>
+  <div class="terminal">
+    <div class="term-bar">Resultado real con 3 reservas DEMO de prueba (PostgreSQL local, 23/11/2026)</div>
+<pre><span class="c"># Llamada como service_role (secret key, en el servidor):</span>
+<span class="o">   fecha    | solicitudes | personas_total</span>
+<span class="o">------------+-------------+----------------</span>
+<span class="ok"> 2026-12-05 |           2 |              6</span>
+<span class="ok"> 2026-12-06 |           1 |              6</span>
+
+<span class="c"># Llamada como authenticated (un cliente con sesión):</span>
+<span class="err">ERROR:  permission denied for function resumen_reservas_por_dia</span></pre>
+  </div>
+  <div class="exercise" id="X-SB-08">
+    <div class="exercise-head"><span class="exercise-id">X-SB-08</span><span class="exercise-title">Resumen por día para el dashboard</span><span class="exercise-level">Nivel 3 · 30 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>SQL 01 y 02 ejecutados y algunas reservas DEMO creadas con distintos usuarios.</dd>
+      <dt>Acciones</dt><dd>Ejecuta el SQL 04. Desde tu backend (con la secret key en variable de entorno del servidor) llama a la función; desde el navegador, intenta lo mismo con la publishable.</dd>
+      <dt>Salida esperada</dt><dd>El servidor recibe fechas y totales; el navegador recibe un error de permiso. En ningún caso aparecen <code>notas</code> ni <code>owner_id</code>.</dd>
+      <dt>Diagnóstico</dt><dd>Si el navegador recibió datos, revisa el <code>revoke</code> de la función. Una vista normal <strong>saltaría RLS</strong>: por eso aquí se usa una función con permisos controlados. <span class="tag pendiente"></span> Llamada por la Data API real sin comprobar.</dd>
+    </dl></div>
+  </div>
+  <aside class="callout warning">
+    <p class="callout-title">Cuidado con los agregados pequeños</p>
+    <p>Con muy pocos clientes, un total por día puede delatar a una persona. En un negocio real, agrupa por rangos más amplios o fija un mínimo de filas por grupo.</p>
+  </aside>
+
+  <h2>Actividad complementaria · Importar un CSV con validación</h2>
+  <p><span class="tag complemento"></span>Para cargar catálogos o datos exportados de Excel, primero guarda la hoja como <strong>CSV</strong> (el panel documenta CSV; no se documenta importar <code>.xlsx</code> directamente). Valida tres cosas: <strong>tipos</strong>, <strong>duplicados</strong> y <strong>permisos</strong>.</p>
+<pre class="code" data-file="05_importacion_csv_catalogo.sql"><span class="c">-- =============================================================================</span>
+<span class="c">-- 05 - ACTIVIDAD COMPLEMENTARIA: importar un CSV a una tabla de catalogo DEMO</span>
+<span class="c">-- Puerto A&amp;M (restaurante ficticio) - SIMULACION ACADEMICA - Top Learning E1601.2</span>
+<span class="c">-- Ejecutar en una tabla de PRUEBA, nunca en una de produccion. Idempotente.</span>
+<span class="c">--</span>
+<span class="c">-- Las restricciones (llave primaria, tipo numerico, check) protegen la importacion:</span>
+<span class="c">--  * id repetido            -&gt; error 23505 (duplicate key)</span>
+<span class="c">--  * precio que no es numero -&gt; error 22P02 (invalid input syntax)</span>
+<span class="c">--  * precio negativo         -&gt; error 23514 (check violation)</span>
+<span class="c">-- La importacion del panel corre como el rol dueno: NO pasa por RLS, pero SI aplican</span>
+<span class="c">-- las restricciones de la tabla. Probado con \copy en PostgreSQL 16.15 local,</span>
+<span class="c">-- 23/11/2026.</span>
+<span class="c">-- Importacion desde el panel de Supabase: PENDIENTE DE COMPROBAR.</span>
+<span class="c">-- =============================================================================</span>
+<span class="k">create</span> <span class="k">table</span> <span class="k">if</span> <span class="k">not</span> <span class="k">exists</span> <span class="k">public</span>.catalogo_demo (
+  id         <span class="k">text</span> <span class="k">primary</span> <span class="k">key</span> <span class="k">check</span> (id ~ <span class="s">'^PAM-[A-Z][0-9]{2}$'</span>),
+  nombre     <span class="k">text</span> <span class="k">not</span> <span class="k">null</span> <span class="k">check</span> (char_length(nombre) <span class="k">between</span> <span class="n">1</span> <span class="k">and</span> <span class="n">120</span>),
+  categoria  <span class="k">text</span> <span class="k">not</span> <span class="k">null</span> <span class="k">check</span> (char_length(categoria) <span class="k">between</span> <span class="n">1</span> <span class="k">and</span> <span class="n">40</span>),
+  precio_mxn <span class="k">numeric</span>(<span class="n">10</span>,<span class="n">2</span>) <span class="k">not</span> <span class="k">null</span> <span class="k">check</span> (precio_mxn &gt;= <span class="n">0</span>)
+);
+
+<span class="k">alter</span> <span class="k">table</span> <span class="k">public</span>.catalogo_demo <span class="k">enable</span> <span class="k">row</span> <span class="k">level</span> <span class="k">security</span>;
+<span class="k">revoke</span> <span class="k">all</span> <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.catalogo_demo <span class="k">from</span> anon, authenticated;
+<span class="k">grant</span> <span class="k">select</span> <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.catalogo_demo <span class="k">to</span> authenticated;
+<span class="k">grant</span> <span class="k">select</span>, <span class="k">insert</span>, <span class="k">update</span>, <span class="k">delete</span> <span class="k">on</span> <span class="k">table</span> <span class="k">public</span>.catalogo_demo <span class="k">to</span> service_role;
+
+<span class="k">drop</span> <span class="k">policy</span> <span class="k">if</span> <span class="k">exists</span> catalogo_demo_lectura <span class="k">on</span> <span class="k">public</span>.catalogo_demo;
+<span class="k">create</span> <span class="k">policy</span> catalogo_demo_lectura <span class="k">on</span> <span class="k">public</span>.catalogo_demo
+  <span class="k">for</span> <span class="k">select</span> <span class="k">to</span> authenticated <span class="k">using</span> (<span class="k">true</span>);</pre>
+  <pre class="code" data-file="datos_catalogo_demo_ejemplo.csv"><span class="c">id,nombre,categoria,precio_mxn</span>
+PAM-C01,Tostadas de atun,Crudos y ceviches,145
+PAM-T01,Tacos de pescado,Tacos,155
+PAM-P01,Flan de coco,Postres,85</pre>
+  <table class="table">
+    <caption>Importación con <code>\copy</code> de psql en PostgreSQL local (sin filas a medias) <span class="sim-badge">Simulación académica</span></caption>
+    <thead><tr><th>Archivo</th><th>Resultado real</th><th>Filas guardadas</th></tr></thead>
+    <tbody>
+      <tr><td>Correcto (3 platillos)</td><td class="ok">Importado sin error</td><td class="num">3</td></tr>
+      <tr><td>Mismo <code>id</code> dos veces</td><td class="warn">Error <code>23505</code> duplicate key</td><td class="num">0</td></tr>
+      <tr><td>Precio escrito como “abc”</td><td class="warn">Error <code>22P02</code> invalid input syntax</td><td class="num">0</td></tr>
+      <tr><td>Precio negativo</td><td class="warn">Error <code>23514</code> check violation</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warning">
+    <p class="callout-title">Una importación del panel no pasa por RLS</p>
+    <p>Se ejecuta como el rol dueño. Si importas datos <em>por usuario</em>, la columna <code>owner_id</code> debe venir en el CSV o asignarse después. Haz siempre la prueba en una tabla de práctica, nunca en una de producción.</p>
+  </div>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/database/import-data">supabase.com/docs/guides/database/import-data</a> <span class="verified">verificado 23/11/2026</span></div>
+  <div class="exercise" id="X-SB-09">
+    <div class="exercise-head"><span class="exercise-id">X-SB-09</span><span class="exercise-title">Importa un catálogo y rompe el archivo a propósito</span><span class="exercise-level">Nivel 2 · 25 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Tabla <code>catalogo_demo</code> creada con el SQL 05.</dd>
+      <dt>Acciones</dt><dd>Importa el CSV correcto. Luego repite con un <code>id</code> duplicado, con un precio “abc” y con uno negativo.</dd>
+      <dt>Salida esperada</dt><dd>El archivo correcto sube 3 filas; los defectuosos son rechazados con los códigos de la tabla y no dejan filas parciales.</dd>
+      <dt>Diagnóstico</dt><dd>Si el panel acepta el defectuoso, revisa que las restricciones existen (SQL 05) antes de repetir.</dd>
+    </dl></div>
+  </div>
+
+  <h2>Plan B: si no puedes completar la prueba</h2>
+  <ol class="steps">
+    <li><p class="step-title">Comprueba solo la estructura</p><p>En el Table Editor verifica que las tablas existen con RLS activado. Eso valida los capítulos 5 a 7 aunque el backend no esté listo.</p></li>
+    <li><p class="step-title">Prueba la lógica sin Supabase</p><p>Ejecuta <code>python -m unittest -v test_memoria</code>: las 18 pruebas no necesitan proyecto real.</p></li>
+    <li><p class="step-title">Si todo lo demás falla, sé honesto</p><p>Haz que el chat diga “la memoria no está disponible; esta conversación no se guardará” y siga funcionando sin memoria. Es preferible a fingir.</p></li>
+  </ol>
+
+  <h2>Rúbrica de evaluación</h2>
+  <table class="table">
+    <caption>Rúbrica (cada criterio vale 0, 1 o 2 puntos; máximo 16)</caption>
+    <thead><tr><th>Criterio</th><th>2 puntos</th><th>1 punto</th><th>0 puntos</th></tr></thead>
+    <tbody>
+      <tr><td>Cuenta y proyecto</td><td>Proyecto activo y contraseña guardada en gestor</td><td>Proyecto sin contraseña a salvo</td><td>Solo organización</td></tr>
+      <tr><td>Claves</td><td>Solo URL y publishable; <code>.env</code> ignorado</td><td>Clave correcta en lugar inseguro</td><td>Secret o contraseña expuesta</td></tr>
+      <tr><td>Tablas</td><td>Cinco tablas con SQL completo</td><td>Solo las dos de la práctica 00</td><td>Sin tablas</td></tr>
+      <tr><td>RLS</td><td>Activo en todas; sin permisos a <code>anon</code></td><td>Activo en algunas</td><td>Apagado</td></tr>
+      <tr><td>Aislamiento</td><td>Guion X-SB-06 completo</td><td>Probado sin prueba negativa</td><td>No probado</td></tr>
+      <tr><td>Memoria</td><td>Recuerda tras recargar y guarda el turno verificado</td><td>Recuerda sin verificar escritura</td><td>No recuerda</td></tr>
+      <tr><td>Pedidos DEMO</td><td><code>confirmado</code> rechazado desde el cliente</td><td>Solo <code>solicitud_demo</code> sin probar el rechazo</td><td>El bot dice “confirmado”</td></tr>
+      <tr><td>Honestidad</td><td>Reporta lo probado y lo pendiente</td><td>Reporta sin separar</td><td>Afirma sin evidencia</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ CAPÍTULO 11 ============================ -->
+<section class="chapter" id="cap-errores">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 11 · Diagnóstico</p>
+    <h1 class="chapter-title">Errores frecuentes y cómo repararlos</h1>
+    <p class="lead">Casi todos los fallos de memoria caen en una de cuatro familias: <strong>acceso a la cuenta, claves, permisos y datos que no llegan</strong>. Cada tarjeta sigue el mismo patrón: error, causa, prueba y reparación.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> Consulta según necesidad</span><span><b>Dificultad</b> Básica a intermedia</span><span><b>Necesitas</b> El texto exacto del error (sin claves)</span></div>
+  </header>
+
+  <h2>Cinco preguntas antes de tocar nada</h2>
+  <ol class="steps">
+    <li><p class="step-title">¿Hay una sesión de usuario?</p><p>Sin token, <code>auth.uid()</code> es vacío y verás 0 filas o rechazos.</p></li>
+    <li><p class="step-title">¿La petición usa el proyecto correcto?</p><p>Compara la URL del <code>.env</code> con la de <span class="ui">Connect</span>.</p></li>
+    <li><p class="step-title">¿El error es de permiso o de filtro?</p><p><code>42501</code> es un error visible; “0 filas” es un filtro silencioso.</p></li>
+    <li><p class="step-title">¿La escritura devolvió filas?</p><p>Un guardado sin filas devueltas no cuenta como guardado.</p></li>
+    <li><p class="step-title">¿Qué dicen los registros?</p><p>En <span class="ui">Logs</span> filtra por tipo, estado HTTP o SQLSTATE (por ejemplo <code>42501</code>). En el plan Free se conservan <strong>1 día</strong>: depura el mismo día.</p></li>
+  </ol>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/telemetry/logs">supabase.com/docs/guides/telemetry/logs</a> · <a class="src" href="https://supabase.com/kb/troubleshooting/database-api-42501-errors">supabase.com/kb/troubleshooting/database-api-42501-errors</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Acceso y proyecto</h2>
+  <div class="error-card" id="E-SB-01">
+    <div class="error-head"><span class="error-id">E-SB-01</span><span class="error-title">“Credencial no válida” al iniciar sesión en el panel</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Te registraste y, al volver a entrar con tu correo y contraseña, aparece “credencial no válida / inválida”. <span class="tag en-clase"></span> Le ocurrió a la Alumna E; con otra opción de acceso al profesor sí le funcionó.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd><span class="tag reconstruccion"></span> La cuenta se creó con un proveedor (por ejemplo Google o GitHub) y se intenta entrar con otro método, o la contraseña guardada no corresponde. No se pudo determinar la causa exacta desde la grabación.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Abre <code>supabase.com/dashboard/sign-in</code> en una ventana privada e intenta con <strong>el mismo método con el que te registraste</strong>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Usa el mismo método. Si fue correo, pulsa “Forgot password?”. No crees una segunda cuenta con el mismo correo. <span class="tag pendiente"></span> La recuperación de cuentas no se verificó.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-02">
+    <div class="error-head"><span class="error-id">E-SB-02</span><span class="error-title">No aparece mi proyecto</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Inicias sesión y el panel muestra una organización vacía o ninguna lista de proyectos.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd><span class="tag reconstruccion"></span> Entraste con otra cuenta, está seleccionada otra organización, el proyecto aún se está creando o solo se llegó a crear la organización (<strong>organización ≠ proyecto</strong>).</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Revisa el selector de organización y confirma con qué método y correo iniciaste. Espera unos minutos si el proyecto se acaba de crear.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Cambia de organización o de cuenta; si no existe, créalo tú (capítulo 3). Un proyecto pausado también puede estar oculto entre los pausados: <a href="#E-SB-03">E-SB-03</a>.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-03">
+    <div class="error-head"><span class="error-id">E-SB-03</span><span class="error-title">El proyecto está pausado</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>El chat falla con errores de conexión o el panel muestra el proyecto como pausado.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>En el plan Free, los proyectos se pausan tras <strong>1 semana de inactividad</strong>. <span class="tag actualizacion"></span></dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Abre el panel: debe indicar el estado del proyecto y ofrecer restaurarlo.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Restáuralo desde el panel. Los pausados no cuentan para el límite de 2 proyectos activos. <span class="tag pendiente"></span> La documentación se contradice sobre la ventana de restauración (un año en el texto, 90 días en una imagen) y no indica cuánto tarda en despertar: verifica antes de depender de ello. Haz una visita corta cada semana.</dd></div>
+    </dl>
+  </div>
+
+  <h2>Claves y sesión</h2>
+  <div class="error-card" id="E-SB-04">
+    <div class="error-head"><span class="error-id">E-SB-04</span><span class="error-title">“Invalid API key” o JWT inválido o caducado</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>La Data API responde 401 o 403, o dice <code>Invalid API key</code> / <code>JWT expired</code>.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Clave mal copiada, URL de otro proyecto, clave legacy desactivada o token de usuario vencido.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Comprueba <em>sin imprimirla</em> que la variable existe y que la URL termina en <code>.supabase.co</code>. Empieza con <code>sb_publishable_</code> si es la nueva.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Vuelve a copiar URL y publishable desde <span class="ui">Connect</span>; si desactivaste las legacy mientras algo las usaba, repara ese componente; reinicia la sesión del usuario.</dd></div>
+    </dl>
+  </div>
+
+  <h2>Permisos y RLS</h2>
+  <div class="error-card" id="E-SB-05">
+    <div class="error-head"><span class="error-id">E-SB-05</span><span class="error-title">“Permission denied for table” (código 42501)</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd><code>42501 permission denied for table …</code> al leer o escribir.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Falta el <code>grant</code> al rol, o el esquema no está expuesto. El error aparece <em>antes</em> de evaluar las políticas.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Lee la sugerencia (<em>hint</em>) del mensaje; en <span class="ui">Logs</span> filtra por SQLSTATE <code>42501</code>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Concede lo mínimo (<code>grant select, insert … to authenticated</code>) <strong>y mantén RLS activo</strong>; el SQL 02 ya trae los permisos. Si el mensaje dice <code>new row violates row-level security policy</code>, el insert no cumple la política: no envíes <code>owner_id</code> (lo pone la base) y usa solo <code>estado = 'solicitud_demo'</code>.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-06">
+    <div class="error-head"><span class="error-id">E-SB-06</span><span class="error-title">Una tabla aparece sin RLS</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>El Table Editor o los avisos de seguridad indican que una tabla no tiene RLS activado.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>La creaste con SQL y no ejecutaste <code>enable row level security</code>. (Las tablas creadas desde el Table Editor traen RLS activado por defecto.)</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Ejecuta la consulta de verificación del SQL 00 o 02: debe mostrar <code>t</code> en cada tabla.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Ejecuta <code>alter table … enable row level security</code> y las políticas del SQL 02. Una tabla sin RLS está abierta a cualquiera con tu clave publishable.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-07">
+    <div class="error-head"><span class="error-id">E-SB-07</span><span class="error-title">En el editor veo los datos, pero la app recibe vacío</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>La consulta devuelve <code>[]</code> (o 0 filas) sin ningún error, aunque la tabla tiene datos.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>La app no lleva sesión (<code>auth.uid()</code> vacío), la política no coincide o <code>owner_id</code> es de otra persona. El SQL Editor corre como dueño y no pasa por RLS.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Comprueba que la petición lleva el token del usuario y compara <code>owner_id</code> con el usuario actual.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Corrige la sesión o la política. <strong>No apagues RLS.</strong></dd></div>
+    </dl>
+  </div>
+  <h2>Datos que no se guardan, no se recuperan o se pierden</h2>
+  <div class="error-card" id="E-SB-08">
+    <div class="error-head"><span class="error-id">E-SB-08</span><span class="error-title">El chat “no guarda” ni “recupera” los mensajes</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>El insert parece funcionar pero la fila no se ve, o <code>data</code> viene vacío.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>En supabase-js el insert <strong>no devuelve filas</strong> por defecto (hay que encadenar <code>.select()</code>); falta una política <code>select</code>; o las filas están filtradas por RLS. supabase-py sí devuelve las filas por defecto. <span class="tag actualizacion"></span></dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Revisa en el Table Editor si la fila existe. Si no existe, la escritura falló; si existe, el problema es de lectura o de filtro.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Valida siempre que volvieron las filas esperadas (como hace <code>guardar_turno</code>) y revisa las políticas. Si no se guardó, <strong>el bot no debe decir “guardado”</strong>.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-09">
+    <div class="error-head"><span class="error-id">E-SB-09</span><span class="error-title">“La memoria se borró” al volver al día siguiente</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>La persona vuelve y el chat empieza vacío.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Con usuarios anónimos, la identidad se pierde al cerrar sesión, borrar los datos del navegador o cambiar de dispositivo. También: la purga de retención borró la conversación.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>En el Table Editor busca la conversación anterior: su <code>owner_id</code> es distinto del usuario actual.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Explícalo como comportamiento esperado. Para persistir entre dispositivos, vincula una cuenta permanente (correo o proveedor).</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-10">
+    <div class="error-head"><span class="error-id">E-SB-10</span><span class="error-title">El modelo “olvidó el carrito” aunque hay mensajes guardados</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Los mensajes están en la tabla, pero el asistente pregunta de nuevo qué pidió.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El backend no está reenviando el historial (se crea una conversación nueva en cada turno), el número N es muy pequeño, el tope de caracteres recorta lo importante o el historial no se lee con la sesión correcta.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Registra (sin datos sensibles) cuántos mensajes se leen y envían en cada turno; compara el <code>conversation_id</code> entre turnos.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Reutiliza la misma conversación, aumenta N con cuidado y considera guardar el pedido en <code>orders</code> en vez de depender de que el modelo lo recuerde del texto.</dd></div>
+    </dl>
+  </div>
+
+  <h2>Rendimiento y límites</h2>
+  <div class="error-card" id="E-SB-11">
+    <div class="error-head"><span class="error-id">E-SB-11</span><span class="error-title">Latencia alta o datos que “no se sincronizan”</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>El chat tarda mucho o una pantalla no muestra lo último que se guardó.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Región lejana (no se puede cambiar), cómputo compartido del plan Free, primer acceso tras una pausa; cada turno hace varias consultas más una llamada al modelo, que suele dominar el tiempo. Una pantalla que lee solo al cargar no es Realtime.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Mide por separado el tiempo de la base y el del modelo. <span class="tag pendiente"></span> No hay mediciones propias en esta guía.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Reduce N, elige una región cercana al backend en proyectos nuevos y recarga o revisa que la app apunte al proyecto correcto.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================ CAPÍTULO 12 ============================ -->
+<section class="chapter cont" id="cap-seguridad">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 12 · Seguridad y privacidad</p>
+    <h1 class="chapter-title">Seguridad y privacidad de la memoria</h1>
+    <p class="lead">Guardar conversaciones es guardar <strong>información de personas</strong>. Esta parte reúne las reglas que protegen a tus clientes… y a ti.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Haber leído los capítulos 4 y 7</span></div>
+  </header>
+
+  <h2>Las diez reglas</h2>
+  <table class="table">
+    <caption>Reglas de seguridad de esta guía</caption>
+    <thead><tr><th style="width:8mm">#</th><th>Regla</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Publishable en el frontend; <strong>secret solo en el servidor</strong>.</td><td>La secret salta todas las políticas RLS.</td></tr>
+      <tr><td class="num">2</td><td>Ninguna clave en chats, prompts, capturas, repositorios ni URLs.</td><td>Lo que pegas en un chat queda registrado.</td></tr>
+      <tr><td class="num">3</td><td><strong>RLS siempre activo</strong> y permisos mínimos.</td><td>Es la última barrera si tu código falla.</td></tr>
+      <tr><td class="num">4</td><td>No uses la secret key para atender el chat de clientes.</td><td>Usa el token del usuario con la publishable.</td></tr>
+      <tr><td class="num">5</td><td>No compartas la contraseña de la base con terceros ni agentes.</td><td>Es la llave de administrador de Postgres.</td></tr>
+      <tr><td class="num">6</td><td>El historial guardado es <strong>dato</strong>, no instrucciones.</td><td>Evita inyección de instrucciones por mensajes viejos.</td></tr>
+      <tr><td class="num">7</td><td>No pidas ni guardes DNI, tarjetas, datos bancarios ni contraseñas.</td><td>No hay necesidad en una demo y aumenta el riesgo.</td></tr>
+      <tr><td class="num">8</td><td>Define cuánto tiempo guardas los datos y permite borrarlos.</td><td>Retención y derecho a eliminar.</td></tr>
+      <tr><td class="num">9</td><td>Revisa a qué terceros viaja cada turno.</td><td>El modelo y el router reciben el texto.</td></tr>
+      <tr><td class="num">10</td><td>Si una clave se expone, <strong>revócala y crea otra</strong>.</td><td>Borrar el mensaje no la invalida.</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key en un chat, en el frontend ni en GitHub.</p>
+    <p>Aplica a <code>sb_secret_…</code>, a la antigua <code>service_role</code>, a la clave de OpenRouter y a la contraseña de la base de datos. Quien las tenga puede leer y modificar <strong>todos</strong> tus datos. Si ocurre, revócalas de inmediato.</p>
+  </aside>
+
+  <h2>Datos personales en una demo</h2>
+  <ul>
+    <li><span class="tag demo"></span> Usa solo datos ficticios de <strong>Puerto A&amp;M</strong>. No uses nombres, teléfonos ni correos reales de compañeros o de clientes.</li>
+    <li>El esquema <strong>no tiene columnas</strong> de nombre, teléfono, identificación ni pago. Solo existe <code>notas</code> (hasta 500 caracteres): avisa a quien use el chat que no escriba datos personales ahí.</li>
+    <li>Un mensaje de chat puede contener cualquier cosa que la persona teclee. Piensa en él como un dato potencialmente personal.</li>
+  </ul>
+
+  <h2>Retención, borrado y respaldos</h2>
+  <p>El cliente puede borrar su conversación (política <code>delete</code>); el servidor puede purgar las inactivas con la función del SQL 01; los usuarios anónimos antiguos se limpian a mano. Los respaldos automáticos no están en el plan Free y los registros duran 1 día; en un plan con respaldos, <strong>los datos borrados pueden persistir en ellos</strong> durante su propio plazo.</p>
+
+  <h2>Los datos viajan a otros: memoria no es privacidad</h2>
+  <p><span class="tag aclaracion"></span>Guardar la conversación en <em>tu</em> Supabase no impide que cada turno se envíe a OpenRouter y al proveedor del modelo. Usar una API en la nube <strong>no</strong> convierte el procesamiento en local ni garantiza por sí solo que los datos no se usen para entrenar modelos. Revisa las políticas vigentes de procesamiento, retención y uso de datos del router y del proveedor concreto (guía 01, cap. 4) antes de enviar información de un negocio real.</p>
+
+  <h2>Lo que la memoria no reemplaza</h2>
+  <div class="comparison c3">
+    <div class="compare-col neutral"><h4>soul.md</h4><div class="compare-body"><p>Convención del proyecto: un system prompt en Markdown. <strong>No es seguridad.</strong></p></div></div>
+    <div class="compare-col neutral"><h4>La memoria</h4><div class="compare-body"><p>Es un historial guardado. No decide quién puede verlo.</p></div></div>
+    <div class="compare-col good"><h4>Auth + RLS</h4><div class="compare-body"><p>Deciden quién es cada persona y qué filas ve. Son la barrera real.</p></div></div>
+  </div>
+  <aside class="callout danger">
+    <p class="callout-title">Jamás desactives RLS para arreglar un fallo</p>
+    <p>El control negativo del capítulo 7 lo mostró: sin RLS, un cliente leyó, escribió y borró mensajes de otro, y el visitante sin sesión también. Un fallo de permisos se arregla con <code>grant</code> y políticas, no con menos seguridad.</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/database/secure-data">supabase.com/docs/guides/database/secure-data</a> · <a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/docs/guides/getting-started/api-keys</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<!-- ============================ CAPÍTULO 13 ============================ -->
+<section class="chapter" id="cap-prompts">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 13 · Prompts</p>
+    <h1 class="chapter-title">Prompts para copiar y pegar</h1>
+    <p class="lead">Los prompts de clase pedían “despliega toda la memoria” de un solo golpe y dejaban al agente <strong>usar tu sesión</strong>. Aquí están corregidos: <strong>tú</strong> haces lo sensible y el agente genera SQL, código y pruebas.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 30 min</span><span><b>Dificultad</b> Intermedia a avanzada</span><span><b>Necesitas</b> OpenCode o Claude Code y un proyecto de práctica</span></div>
+  </header>
+
+  <h2>Cómo usar estos prompts</h2>
+  <ol class="steps">
+    <li><p class="step-title">Reemplaza las variables entre dobles llaves</p><p>Los textos <code>{{ASÍ}}</code> son <em>variables sustituibles</em>: cámbialas por tus valores antes de pegar (se explican en cada tabla).</p></li>
+    <li><p class="step-title">No añadas claves</p><p>Ningún prompt necesita una API key, un token ni una contraseña. Si tu herramienta las pide en el chat, <strong>detente</strong>.</p></li>
+    <li><p class="step-title">Revisa la prueba de aceptación</p><p>No des por buena la memoria hasta pasar las pruebas del propio prompt.</p></li>
+  </ol>
+
+  <h2>P18 · Memoria persistente con Supabase (versión segura)</h2>
+  <p><span class="tag en-clase"></span>Entre las 02:09 y las 02:16 el profesor envió al chat cuatro mensajes que se acumulaban. El primero decía: <em>“añade supabase para la memoria de este proyecto, quiero que el agente o chat tenga memoria y no olvide lo que está hablando con los clientes, abre en el navegador supabase y déjame iniciar sesión yo ahí”</em>; los siguientes pedían “desplegar toda la memoria” y “la nueva organización” usando el navegador de OpenCode.</p>
+  <p><span class="tag aclaracion"></span><strong>Qué se cambia y por qué:</strong> (1) “desplegar la memoria” no es una acción: la memoria son <strong>mensajes guardados</strong> que el backend relee en cada turno; (2) tú inicias sesión, creas la organización y el proyecto y guardas la contraseña; (3) se usan las claves nuevas (<code>sb_publishable_…</code> y nunca <code>sb_secret_…</code> en el chat); (4) no se desactiva RLS.</p>
+  <table class="table">
+    <caption>Variables sustituibles de P18</caption>
+    <thead><tr><th style="width:56mm">Variable</th><th>Qué poner</th></tr></thead>
+    <tbody>
+      <tr><td><code>{{CARPETA_PROYECTO}}</code></td><td>Carpeta de tu landing con chat (la de la guía 03).</td></tr>
+      <tr><td><code>{{NOMBRE_PROYECTO_SUPABASE}}</code></td><td>Por ejemplo <code>puerto-am-demo</code>.</td></tr>
+      <tr><td><code>{{N_MENSAJES}}</code></td><td>Últimos mensajes que se releen; por ejemplo 10.</td></tr>
+      <tr><td><code>{{DIAS_RETENCION}}</code></td><td>Días antes de borrar conversaciones; por ejemplo 30.</td></tr>
+    </tbody>
+  </table>
+  <div class="prompt-box" id="P-SB-18">
+    <div class="prompt-head">
+      <span class="prompt-id">P18</span>
+      <span class="prompt-title">Agrega memoria persistente con Supabase al chat</span>
+      <span class="prompt-meta"><b>Herramienta:</b> OpenCode / Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d3"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 60 min</span>
+    </div>
+<pre>Agrega memoria persistente con Supabase al chat de `{{CARPETA_PROYECTO}}` para que el
+asistente no olvide lo que habla con cada cliente, SIN mezclar conversaciones entre
+personas. La memoria son MENSAJES GUARDADOS que el backend vuelve a leer en cada turno;
+no es memoria mágica del modelo.
+
+REGLAS DE SEGURIDAD Y HONESTIDAD (obligatorias)
+1. NUNCA me pidas pegar una API key, token, contraseña ni código 2FA en este chat. Si
+   hace falta una clave, créame un archivo `.env` con la variable vacía y dime su ruta:
+   la escribiré yo mismo directamente en ese archivo.
+2. Las claves viven solo en el backend (variables de entorno). Prohibido ponerlas en
+   HTML/JS/CSS del frontend, commits, README, logs, capturas o mensajes tuyos.
+3. No leas, imprimas ni copies el contenido de `.env`. Crea `.env.example` con los
+   NOMBRES de las variables y los valores vacíos, y verifica que `.gitignore` incluya
+   `.env` y `.env.*` (excepto `.env.example`) ANTES de ejecutar cualquier `git add`.
+4. Todo dato de negocio es ficticio (SIMULACIÓN ACADÉMICA) y debe rotularse así. No uses
+   datos personales reales.
+5. No inventes datos, endpoints, comandos ni resultados. Si algo no se puede verificar,
+   dilo explícitamente en tu reporte final.
+6. Yo inicio sesión en Supabase, yo creo la organización y el proyecto
+   `{{NOMBRE_PROYECTO_SUPABASE}}` y yo guardo la contraseña de la base de datos. No la
+   necesitas ni debes pedirla. No controles un navegador donde yo tenga sesión iniciada;
+   si tu herramienta abre un navegador, úsalo solo para leer documentación oficial.
+7. Claves de Supabase: `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` (clave publishable,
+   `sb_publishable_…`) van en `.env` del backend (yo las escribo). La clave SECRET
+   (`sb_secret_…`) o `service_role` NO se usa en esta fase; si en el futuro hiciera
+   falta, solo en el backend, jamás para leer conversaciones de usuarios. Nunca
+   desactives RLS.
+
+DISEÑO
+- Identidad: Supabase Auth con inicio de sesión ANÓNIMO (sin correo). El navegador crea
+  la sesión anónima con la librería oficial, guarda la sesión y envía su `access_token`
+  al backend en `Authorization: Bearer`. El frontend recibe del backend (endpoint
+  `/api/config`) SOLO el Project URL y la clave publishable. El backend usa ese token
+  del usuario al hablar con Supabase, de modo que RLS se aplica por usuario.
+- Tablas (SQL en `supabase/migrations/001_memoria.sql`, idempotente y comentado):
+  `conversations` (id uuid, owner_id uuid = auth.uid() con FK a auth.users, canal,
+  created_at, updated_at) y `messages` (id, conversation_id FK, role en
+  `user|assistant|system`, body ≤ 4000, created_at), índices por `owner_id` y por
+  (conversation_id, created_at desc). RLS ACTIVADO en ambas tablas; privilegios mínimos
+  (revoke all a anon/authenticated y grant solo lo necesario a `authenticated`); una
+  política por operación para `authenticated` con `owner_id = (select auth.uid())` (y,
+  para `messages`, comprobando que la conversación pertenezca al usuario). Sin políticas
+  para `anon`.
+- Fase 2 (después de aprobar la fase 1): `orders`, `order_items`, `reservations` con
+  estado `solicitud_demo`, mismas reglas de RLS, `folio` generado por la base. El
+  asistente solo dice «solicitud DEMO registrada, folio X» cuando el INSERT devolvió el
+  registro; si falla, dice que NO se guardó.
+- Turno de chat: (1) validar token; (2) leer los últimos {{N_MENSAJES}} mensajes de ESA
+  conversación; (3) armar el prompt: `soul.md` + menú verificado + esos mensajes + el
+  mensaje nuevo; (4) llamar a OpenRouter; (5) guardar el mensaje del usuario y la
+  respuesta; (6) si Supabase falla, avisar «la memoria no está disponible; esta
+  conversación no se guardará» y seguir en modo sin memoria. Nunca devolver mensajes de
+  otro usuario.
+- Retención: borra conversaciones de más de {{DIAS_RETENCION}} días (función o tarea
+  programada, o instrucción manual documentada) y ofrece un botón «Borrar mi
+  conversación».
+- Privacidad: no guardes datos sensibles (tarjetas, identificaciones). Redacta antes de
+  guardar. En el demo no pidas ni almacenes teléfono ni correo.
+
+LO QUE HACES TÚ vs LO QUE HAGO YO
+- TÚ generas: el SQL, el código del backend y del frontend, `.env.example` (variables
+  VACÍAS), `.gitignore`, `README` con pasos y las pruebas.
+- YO: ejecuto el SQL en el panel de Supabase (SQL Editor → New query → pegar → Run),
+  activo los inicios anónimos, copio Project URL y la clave publishable y las escribo en
+  `.env`. Dime los pasos exactos y verifica conmigo cada resultado.
+
+PRUEBAS DE ACEPTACIÓN (no digas que la memoria funciona hasta pasarlas)
+A. Mismo navegador: escribo «mi mesa es la 5», recargo la página y pregunto «¿qué mesa
+   te dije?» → responde con la información guardada.
+B. AISLAMIENTO: dos sesiones distintas (ventana normal y ventana de incógnito) escriben
+   frases únicas; cada una solo ve la suya. Implementa una prueba automatizada con dos
+   sesiones anónimas que verifique que la sesión B recibe 0 filas de la conversación de
+   A (por el backend y por la API REST con la clave publishable).
+C. Prueba NEGATIVA: una petición con la clave publishable y SIN sesión no puede leer ni
+   escribir (0 filas o 401/403).
+D. RLS está activado: consulta `pg_tables.rowsecurity` o muestra el estado del Table
+   Editor y repórtalo.
+E. Si Supabase no responde, el chat sigue funcionando sin memoria y lo dice.
+F. Ninguna clave ni contraseña en el repositorio (búsqueda automática).
+Al final: reporte con lo probado, lo no probado y lo pendiente (por ejemplo, que el
+proyecto gratuito puede pausarse por inactividad: verifica la política vigente). No
+inventes datos; si algo no se puede verificar, dilo.</pre>
+    <p class="prompt-foot">Antes de pegar: reemplaza las cuatro variables y comprueba que no escribiste ninguna clave. Después de pegar, no abras tu sesión de Supabase al agente.</p>
+  </div>
+  <table class="table">
+    <caption>Ficha de P18</caption>
+    <thead><tr><th style="width:42mm">Aspecto</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>Requisitos previos</td><td>Cuenta, organización y proyecto creados por ti; chat funcionando (guía 01, cap. 5; guía 03, cap. 6); <em>Anonymous sign-ins</em> activado por ti. <span class="tag pendiente"></span> Los nombres de menús pueden variar.</td></tr>
+      <tr><td>Pruebas de aceptación</td><td>A (recarga conserva), B (dos sesiones no se mezclan), C (sin sesión no lee ni escribe), D (RLS activado), E (si Supabase falla, el chat sigue sin memoria y lo dice) y F (ninguna clave en el repositorio).</td></tr>
+      <tr><td>Resultado esperado</td><td>Al recargar, el asistente recuerda <strong>esa</strong> sesión; otra sesión no la ve.</td></tr>
+      <tr><td>Problema frecuente</td><td><span class="tag en-clase"></span> “Credencial no válida”; “crear nueva organización” sin saber qué hacer; el agente que no puede hacer clic; tablas sin RLS; error <code>42501</code>; proyecto pausado; sesión anónima perdida.</td></tr>
+      <tr><td>Reparación</td><td>Inicia sesión con el mismo método con el que te registraste; crea tú la organización y pide de nuevo el SQL; no desactives RLS.</td></tr>
+      <tr><td>Variante</td><td>En OpenCode no dependas del navegador integrado: pide SQL y código y ejecuta tú los pasos. En Claude Code, un conector de Supabase solo para leer o ejecutar lo que tú apruebes. <span class="tag pendiente"></span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>P23 · Integración con subagentes (Claude Code)</h2>
+  <p><span class="tag en-clase"></span><span class="tag reconstruccion"></span>Hacia las 02:40 el profesor dictó en Claude Code, según la transcripción: <em>“Segundo cambio es el despliegue en Supabase… lo debes desplegar con la conexión que tienes aquí directa en Claude. Lanza un subagente… para cada integración… si no tienes la conexión, usa el navegador de Claude Code… yo inicio sesión y lo hago.”</em> Se mostró como demostración en pantalla; no se completó la verificación de punta a punta.</p>
+  <p><span class="tag aclaracion"></span>Esta versión coordina subagentes <strong>sin darles tu sesión</strong> y sin que se pisen entre sí. Es el <strong>prompt optimizado para Claude Code</strong> de esta guía.</p>
+  <table class="table">
+    <caption>Variables sustituibles de P23</caption>
+    <thead><tr><th style="width:56mm">Variable</th><th>Qué poner</th></tr></thead>
+    <tbody>
+      <tr><td><code>{{CARPETA_PROYECTO}}</code></td><td>Carpeta del repositorio conectado a Claude Code.</td></tr>
+      <tr><td><code>{{MODELO_SUBAGENTE}}</code></td><td>El modelo que ofrezca tu plan para subagentes.</td></tr>
+    </tbody>
+  </table>
+  <div class="prompt-box" id="P-SB-23">
+    <div class="prompt-head">
+      <span class="prompt-id">P23</span>
+      <span class="prompt-title">Memoria con Supabase y backend desplegable, con subagentes</span>
+      <span class="prompt-meta"><b>Herramienta:</b> Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d3"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 90 min</span>
+    </div>
+<pre>Segundo cambio: integra la memoria con Supabase y prepara el backend desplegable en
+`{{CARPETA_PROYECTO}}`. Coordina subagentes (modelo {{MODELO_SUBAGENTE}}, esfuerzo
+medio) si tu entorno los permite; si no, trabaja en secuencia.
+
+REGLAS DE SEGURIDAD Y HONESTIDAD (obligatorias)
+1. NUNCA me pidas pegar una API key, token, contraseña ni código 2FA en este chat. Si
+   hace falta una clave, créame un archivo `.env` con la variable vacía y dime su ruta:
+   la escribiré yo mismo directamente en ese archivo.
+2. Las claves viven solo en el backend (variables de entorno). Prohibido ponerlas en
+   HTML/JS/CSS del frontend, commits, README, logs, capturas o mensajes tuyos.
+3. No leas, imprimas ni copies el contenido de `.env`. Crea `.env.example` con los
+   NOMBRES de las variables y los valores vacíos, y verifica que `.gitignore` incluya
+   `.env` y `.env.*` (excepto `.env.example`) ANTES de ejecutar cualquier `git add`.
+4. Todo dato de negocio es ficticio (SIMULACIÓN ACADÉMICA) y debe rotularse así. No uses
+   datos personales reales.
+5. No inventes datos, endpoints, comandos ni resultados. Si algo no se puede verificar,
+   dilo explícitamente en tu reporte final.
+6. No uses mi sesión iniciada en el navegador para crear organizaciones, proyectos ni
+   contraseñas. Yo hago eso. Tú generas SQL, políticas RLS, código y pruebas.
+7. Nunca desactives RLS. La clave secret/service_role de Supabase nunca va al frontend
+   ni se usa para leer conversaciones de usuarios.
+
+SUBAGENTES (cada uno en archivos distintos; tú coordinas e integras)
+A. «supabase»: escribe `supabase/migrations/001_memoria.sql` (conversations, messages;
+   RLS activado; una política por operación; privilegios mínimos; índices) y el cliente
+   del backend que usa el token del usuario (sesión anónima de Supabase Auth). Prepara
+   la lista de pasos que YO ejecutaré en el panel de Supabase (SQL Editor; activar
+   inicios anónimos; copiar Project URL y clave publishable a `.env`). Entrega también
+   pruebas de aislamiento con dos sesiones.
+B. «backend»: deja `POST /api/chat` listo para desplegar en Vercel con FastAPI
+   (estructura según la documentación vigente de Vercel; no asumas una estructura
+   obsoleta), lectura de secretos solo desde variables de entorno y `.env.example` sin
+   valores.
+C. «pruebas»: crea y ejecuta la batería de pruebas (unitarias con mocks, aislamiento,
+   adversariales de confidencialidad) y reporta fallos sin corregir el código de los
+   demás: los devuelve al coordinador.
+D. (opcional) «revisor de seguridad»: solo lee y reporta: secretos, CORS, RLS, logs.
+
+COORDINACIÓN
+- Antes de empezar, muéstrame el plan: qué hace cada subagente, qué archivos toca y cómo
+  se evita que se pisen. Espera mi visto bueno.
+- Al terminar cada subagente, tú verificas su trabajo (ejecuta pruebas y lee los
+  cambios) antes de integrarlo; no aceptes un «ya quedó» sin evidencia.
+- Cuando necesites algo que solo yo puedo hacer (iniciar sesión, crear el proyecto,
+  ejecutar el SQL, escribir claves en `.env`), detente y dime los pasos exactos.
+
+CRITERIOS DE ACEPTACIÓN
+1. El SQL se ejecuta sin errores y RLS aparece activado en las tablas.
+2. Prueba de aislamiento: la sesión B no ve nada de la sesión A; una petición con la
+   clave publishable y sin sesión no lee nada.
+3. Recarga la página: el asistente recuerda la conversación de ESA sesión.
+4. Ninguna clave en el repositorio (búsqueda automática).
+5. Reporte final honesto: lo probado, lo no probado, lo pendiente. No digas que la
+   memoria funciona sin las pruebas 1–3. No inventes datos; si algo no se puede
+   verificar, dilo.</pre>
+    <p class="prompt-foot">Pide el plan antes de aprobar nada y verifica la evidencia de cada subagente. Las claves las escribes tú en <code>.env</code>, nunca en el chat.</p>
+  </div>
+  <table class="table">
+    <caption>Ficha de P23</caption>
+    <thead><tr><th style="width:42mm">Aspecto</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>Requisitos previos</td><td>P18 leído; proyecto de Supabase creado por ti; cuenta de Vercel (guía 03, cap. 4) si vas a desplegar.</td></tr>
+      <tr><td>Pruebas de aceptación</td><td>SQL sin errores y RLS activado; la sesión B no ve nada de A; la recarga conserva la conversación; ninguna clave en el repositorio; reporte honesto.</td></tr>
+      <tr><td>Problema frecuente</td><td>Subagentes que editan los mismos archivos; la sesión del navegador que se cierra (“si abro otra página me la cierra”, dijo el profesor).</td></tr>
+      <tr><td>Reparación</td><td>Asigna archivos por subagente, revisa cada entrega y mantén bajo tu control sesión y claves. En OpenCode ejecuta A, B y C en secuencia. <span class="tag pendiente"></span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ ÍNDICES Y CIERRE ============================ -->
+<section class="chapter unnumbered" id="indices">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Referencia rápida</p>
+    <h1 class="chapter-title">Índices de prompts, errores y ejercicios</h1>
+  </header>
+  <nav class="toc-mini" data-auto="prompts"></nav>
+  <nav class="toc-mini" data-auto="errors"></nav>
+  <nav class="toc-mini" data-auto="exercises"></nav>
+</section>
+
+<section class="chapter unnumbered cont" id="checklist">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Cierre de la guía</p>
+    <h1 class="chapter-title">Checklist de dominio y prácticas graduadas</h1>
+  </header>
+  <div class="checklist-box"><h3>Puedo… (marca con lápiz al imprimir)</h3>
+    <ul class="checklist">
+      <li>Explicar por qué un agente “olvida” y por qué “anotado” no es un dato guardado.</li>
+      <li>Crear mi cuenta, mi organización y mi proyecto, y guardar la contraseña de la base fuera de cualquier chat.</li>
+      <li>Distinguir la clave publishable de la secret y decir dónde vive cada una.</li>
+      <li>Ejecutar un SQL en el SQL Editor y comprobar que RLS está activo.</li>
+      <li>Leer una política RLS y decir en voz alta qué permite y qué impide.</li>
+      <li>Reconocer un error <code>42501</code> y un “0 filas sin error”, y saber cuál es cuál.</li>
+      <li>Describir los pasos de un turno: identificar, leer N, llamar al modelo, guardar y verificar.</li>
+      <li>Probar con dos usuarios que uno no ve la conversación del otro.</li>
+      <li>Explicar por qué un pedido solo es “solicitud DEMO” hasta que el servidor lo valide.</li>
+      <li>Responder a “la memoria no funciona” con diagnóstico, sin apagar RLS.</li>
+    </ul>
+  </div>
+  <h2 class="no-toc">Prácticas graduadas</h2>
+  <p>Las nueve prácticas son acumulativas: cada una parte del estado en que dejó la anterior.</p>
+  <table class="table">
+    <caption>Ruta de prácticas</caption>
+    <thead><tr><th style="width:20mm">Práctica</th><th>Qué lograrás</th><th style="width:22mm">Nivel</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#X-SB-01">X-SB-01</a></td><td>Cuenta, organización y proyecto vacío</td><td>1</td></tr>
+      <tr><td><a href="#X-SB-02">X-SB-02</a></td><td>Archivo <code>.env</code> sin exponer nada</td><td>1</td></tr>
+      <tr><td><a href="#X-SB-03">X-SB-03</a></td><td>Dos tablas con RLS (SQL 00)</td><td>1</td></tr>
+      <tr><td><a href="#X-SB-04">X-SB-04</a></td><td>Esquema completo y políticas (SQL 01 y 02)</td><td>2</td></tr>
+      <tr><td><a href="#X-SB-05">X-SB-05</a></td><td>Prueba negativa: no auto-confirmar</td><td>2</td></tr>
+      <tr><td><a href="#X-SB-06">X-SB-06</a></td><td>Dos clientes, cero mezcla</td><td>2</td></tr>
+      <tr><td><a href="#X-SB-07">X-SB-07</a></td><td>Memoria que sobrevive a una recarga</td><td>2</td></tr>
+      <tr><td><a href="#X-SB-08">X-SB-08</a></td><td>Resumen por día para el dashboard</td><td>3</td></tr>
+      <tr><td><a href="#X-SB-09">X-SB-09</a></td><td>Importar un CSV con validación</td><td>2</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter unnumbered" id="evaluacion">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Comprueba lo aprendido</p>
+    <h1 class="chapter-title">Mini evaluación</h1>
+  </header>
+  <ol class="quiz">
+    <li><p class="q">El asistente responde “¡Listo, tu pedido quedó anotado!”. ¿Qué demuestra que el pedido existe?</p>
+      <ul class="options"><li>La propia respuesta del asistente.</li><li>Una fila escrita en la tabla de pedidos y devuelta por la base de datos.</li><li>Que la página no mostró ningún error.</li></ul></li>
+    <li><p class="q">¿Qué clave puede viajar al navegador, siempre que RLS esté activo?</p>
+      <ul class="options"><li>La publishable (<code>sb_publishable_…</code>).</li><li>La secret (<code>sb_secret_…</code>).</li><li>La contraseña de la base de datos.</li></ul></li>
+    <li><p class="q">Con RLS bien configurado, el usuario B pide los mensajes de la conversación de A. ¿Qué recibe?</p>
+      <ul class="options"><li>Un error 500.</li><li>Los mensajes, pero cifrados.</li><li>0 filas, sin error.</li></ul></li>
+    <li><p class="q">Un cliente intenta insertar un pedido con estado <code>confirmado</code>. ¿Qué ocurre?</p>
+      <ul class="options"><li>Se guarda y queda pendiente de revisión.</li><li>La base lo rechaza con el error <code>42501</code>.</li><li>Se guarda como <code>solicitud_demo</code> automáticamente.</li></ul></li>
+    <li><p class="q">Un usuario anónimo borra los datos de su navegador y al volver no ve su conversación. ¿Por qué?</p>
+      <ul class="options"><li>Su identidad anónima se perdió: es un comportamiento esperado.</li><li>Supabase borró la base de datos.</li><li>RLS está apagado.</li></ul></li>
+    <li><p class="q">Aparece <code>permission denied for table messages</code>. ¿Cuál es la reparación correcta?</p>
+      <ul class="options"><li>Desactivar RLS en <code>messages</code>.</li><li>Pegar la secret key en el frontend.</li><li>Conceder el permiso mínimo al rol y mantener RLS activo.</li></ul></li>
+  </ol>
+  <div class="answers">
+    <h3>Soluciones</h3>
+    <ol>
+      <li><strong>B.</strong> Respuesta generativa ≠ dato guardado: solo cuenta una fila verificada.</li>
+      <li><strong>A.</strong> La publishable es segura para exponer <em>solo</em> con RLS; la secret salta las políticas.</li>
+      <li><strong>C.</strong> El filtrado de lecturas es silencioso: 0 filas y sin error (prueba T21).</li>
+      <li><strong>B.</strong> La política exige <code>estado = 'solicitud_demo'</code>; el rechazo lanza <code>42501</code> (prueba T08).</li>
+      <li><strong>A.</strong> Los usuarios anónimos se pierden al borrar datos del navegador o cambiar de dispositivo.</li>
+      <li><strong>C.</strong> Un permiso faltante se arregla con un <code>grant</code> mínimo, nunca apagando RLS.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="chapter unnumbered" id="glosario">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Referencia</p>
+    <h1 class="chapter-title">Glosario</h1>
+  </header>
+  <dl class="glossary">
+    <div><dt>Auth <span class="en">(autenticación)</span></dt><dd>Servicio de Supabase que identifica a cada persona usuaria y emite su token.</dd></div>
+    <div><dt>Check <span class="en">(restricción)</span></dt><dd>Regla de una tabla que rechaza valores no permitidos, por ejemplo un mensaje vacío.</dd></div>
+    <div><dt>Clave foránea <span class="en">(foreign key)</span></dt><dd>Columna que obliga a que su valor exista en otra tabla.</dd></div>
+    <div><dt>Clave primaria <span class="en">(primary key)</span></dt><dd>Columna que identifica cada fila de forma única.</dd></div>
+    <div><dt>Cron</dt><dd>Función para programar tareas recurrentes, como limpiar conversaciones viejas.</dd></div>
+    <div><dt>Data API</dt><dd>API web que Supabase genera a partir de tus tablas (REST, bajo <code>/rest/v1/</code>).</dd></div>
+    <div><dt>Edge Functions</dt><dd>Código de servidor que se ejecuta cerca del usuario.</dd></div>
+    <div><dt>Egress</dt><dd>Datos que salen de tu proyecto hacia internet; tiene tope mensual en el plan Free.</dd></div>
+    <div><dt>Fila / columna</dt><dd>Fila: un registro. Columna: un dato con nombre y tipo.</dd></div>
+    <div><dt>Grant</dt><dd>Permiso que se concede a un rol sobre una tabla (leer, insertar…).</dd></div>
+    <div><dt>Inicio de sesión anónimo</dt><dd>Identidad sin correo que Supabase Auth crea para un visitante; usa el rol <code>authenticated</code>.</dd></div>
+    <div><dt>JWT <span class="en">(token)</span></dt><dd>Credencial firmada que prueba quién es el usuario; viaja en <code>Authorization</code>.</dd></div>
+    <div><dt>Memoria almacenada</dt><dd>Historial de mensajes guardado en una tabla y reenviado al modelo en cada turno.</dd></div>
+    <div><dt>Organización</dt><dd>Contenedor de proyectos de Supabase; el plan se elige por organización.</dd></div>
+    <div><dt>owner_id</dt><dd>Columna con el dueño de cada fila; por defecto <code>auth.uid()</code>.</dd></div>
+    <div><dt>Política <span class="en">(policy)</span></dt><dd>Regla RLS que dice qué filas puede ver o escribir un rol.</dd></div>
+    <div><dt>PostgreSQL</dt><dd>Motor de base de datos relacional que usa cada proyecto de Supabase.</dd></div>
+    <div><dt>Project URL</dt><dd>Dirección pública de tu proyecto, como <code>https://‹ref›.supabase.co</code>.</dd></div>
+    <div><dt>Publishable key</dt><dd>Clave <code>sb_publishable_…</code> de privilegios bajos; segura con RLS activo.</dd></div>
+    <div><dt>Realtime</dt><dd>Servicio que avisa a la página de cambios en los datos en vivo.</dd></div>
+    <div><dt>Región</dt><dd>Lugar donde se aloja tu proyecto; no se puede cambiar después.</dd></div>
+    <div><dt>RLS <span class="en">(Row Level Security)</span></dt><dd>Reglas dentro de la base que limitan qué filas ve cada usuario.</dd></div>
+    <div><dt>Secret key</dt><dd>Clave <code>sb_secret_…</code> de privilegios altos que salta RLS; solo en el servidor.</dd></div>
+    <div><dt>Solicitud DEMO</dt><dd>Pedido o reserva ficticia en estado <code>solicitud_demo</code>; no está confirmada.</dd></div>
+    <div><dt>soul.md</dt><dd>Convención del proyecto: system prompt en Markdown que el backend inyecta. No es seguridad.</dd></div>
+    <div><dt>SQL <span class="en">(lenguaje)</span></dt><dd>Lenguaje para crear tablas y consultar o guardar filas.</dd></div>
+    <div><dt>SQL Editor</dt><dd>Pantalla del panel donde se pega y ejecuta SQL; corre como dueño y no aplica RLS.</dd></div>
+    <div><dt>SQLSTATE</dt><dd>Código de cinco caracteres del error de Postgres; <code>42501</code> es falta de permiso.</dd></div>
+    <div><dt>Storage</dt><dd>Almacén de archivos de Supabase.</dd></div>
+    <div><dt>Tabla</dt><dd>Conjunto de filas con columnas tipadas, como una hoja con reglas.</dd></div>
+    <div><dt>Trigger <span class="en">(disparador)</span></dt><dd>Código que la base ejecuta sola cuando ocurre un evento, como insertar un mensaje.</dd></div>
+    <div><dt>Variable de entorno</dt><dd>Valor guardado fuera del código; ideal para claves del backend.</dd></div>
+  </dl>
+</section>
+
+<!-- ============================ SI TE ATORAS ============================ -->
+<section class="rescue">
+  <div class="rescue-head">
+    <p class="rescue-kicker">Página de rescate</p>
+    <h2 id="si-te-atoras">Si te atoras, haz esto</h2>
+    <p>Casi siempre el problema es uno de cinco. Sigue el orden: cada paso descarta una causa.</p>
+  </div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 2 minutos</span><h3>¿Tienes sesión y proyecto?</h3>
+    <ol><li>Entra por <code>supabase.com/dashboard</code> con el <strong>mismo método</strong> de tu registro.</li><li>Si solo ves la organización, crea el proyecto. Si está pausado, restáuralo.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 2 · 3 minutos</span><h3>¿Existen las tablas y tienen RLS?</h3>
+    <ol><li>Abre el Table Editor: ¿están <code>conversations</code> y <code>messages</code>?</li><li>Si no, ejecuta el SQL 00. Si no tienen RLS, vuelve a ejecutar la parte 2.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · 3 minutos</span><h3>¿Son correctas las claves?</h3>
+    <p>La URL termina en <code>.supabase.co</code> y la clave empieza con <code>sb_publishable_</code>. Si empieza con <code>eyJ</code>, es una legacy. Nunca uses la secret en el chat.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 4 · 5 minutos</span><h3>¿Se guardó o no se guardó?</h3>
+    <ol><li>Mira en el Table Editor si la fila existe. Si no existe, la escritura falló.</li><li>Si existe y la app no la ve, es un problema de sesión o de política (<a href="#E-SB-07">E-SB-07</a>).</li></ol></div>
+  <div class="rescue-block"><span class="meta">Plan B</span><h3>Pide ayuda con un mensaje útil</h3>
+    <ul><li>Qué intentabas hacer y en qué paso estás.</li><li>El texto <strong>exacto</strong> del error (sin claves, tokens ni contraseñas).</li><li>Una captura sin información sensible. Jamás pegues una clave.</li></ul></div>
+</section>
+
+<!-- ============================ CRÉDITOS ============================ -->
+<section class="credits">
+  <h2>Créditos y aviso</h2>
+  <p><strong>Autoría:</strong> Kevin Daniel Martínez Orozco — Profesor de Inteligencia Artificial Aplicada y Automatización. Grupo E1601.2 — Inteligencia Artificial, Top Learning.</p>
+  <p><strong>Fechas:</strong> clase del 22/11/2026; verificación técnica del 23/11/2026.</p>
+  <h3>Aviso</h3>
+  <p>Esta guía es una guía complementaria del profesor basada en la clase; no sustituye materiales institucionales autorizados de Top Learning. Restaurante, menú, ventas, clientes y reservas de <strong>Puerto A&amp;M</strong> son una <strong>simulación académica</strong>. Los precios, límites y pantallas de las plataformas cambian; consulta siempre la documentación oficial citada. Los esquemas ilustrativos están rotulados y pueden diferir de la interfaz real. Las plataformas mencionadas pertenecen a sus respectivos titulares; no hay patrocinio ni respaldo de su parte.</p>
+  <p>Las pruebas de SQL se hicieron en PostgreSQL local con una emulación de Supabase; la ejecución en un proyecto Supabase real queda como práctica del alumno.</p>
+  <div class="brand-foot"><span>Top Learning</span><span>E1601.2 · Inteligencia Artificial</span><span>23/11/2026</span></div>
+</section>
+
+</body>
+</html>

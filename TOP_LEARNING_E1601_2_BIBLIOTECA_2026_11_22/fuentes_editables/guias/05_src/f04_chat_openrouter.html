@@ -1,0 +1,92 @@
+<section class="chapter" id="cap-chat-openrouter">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 4 · Práctica 1, ampliación (≈ 01:03–01:35)</p>
+    <h1 class="chapter-title">El chat del dashboard y la conexión con OpenRouter</h1>
+    <p class="lead">Un asistente que contesta con IA sobre tus datos necesita tres cosas: <strong>cifras calculadas por código</strong>, un <strong>modelo</strong> que las redacte y una <strong>clave guardada solo en el backend</strong>. Aquí se construyen, se prueban y se corrigen las prácticas inseguras de la clase.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Dashboard P03 funcionando · cuenta de OpenRouter (Guía 01, cap. 2)</span></div>
+  </header>
+
+  <h2 id="chat-anclado">El problema: un chat que inventa</h2>
+  <p><span class="tag en-clase"></span>A las 01:03:28 el profesor dictó al chat el siguiente paso: agregar al dashboard un chat de IA <strong>«con una regla estricta de que solo esté basado en los datos del dashboard y del Excel»</strong>, que no invente nada y tenga un buen <code>soul.md</code>. Un modelo de lenguaje, por sí solo, <em>completa</em> texto de manera plausible: si no tiene el dato, puede fabricarlo. Anclarlo significa <strong>darle solo cifras ya calculadas</strong> y reglas que le prohíban salir de ahí.</p>
+  <h3>Chat anclado a datos: la regla de arquitectura</h3>
+  <ol class="steps">
+    <li><p class="step-title">El backend calcula</p><p>Ventas, pedidos, ticket y demás los calcula <code>kpis.py</code> con código determinista, no el modelo.</p></li>
+    <li><p class="step-title">Al modelo solo viaja un resumen</p><p>El kit envía el JSON de KPIs ya calculados y <code>soul_financiero.md</code>; <strong>no envía las filas del Excel</strong>.</p></li>
+    <li><p class="step-title">El modelo redacta; si falta el dato, lo dice</p><p>Ante un pedido concreto o un cliente, responde que ese dato no está en los indicadores.</p></li>
+    <li><p class="step-title">Sin IA configurada, el chat lo avisa</p><p>El kit responde «503 IA no configurada» en lugar de inventar una respuesta.</p></li>
+  </ol>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">http://127.0.0.1:8000 · Asistente financiero</span></div>
+      <img src="../../recursos_visuales/capturas/kit_dashboard_chat_sin_key.png" alt="Panel Asistente financiero. El usuario pregunta cómo va el margen bruto y el sistema responde, en un recuadro rojo, que la IA no está configurada porque faltan OPENROUTER_API_KEY y OPENROUTER_MODEL en el entorno del servidor, y que las cifras del dashboard siguen disponibles.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>Comportamiento honesto del kit <strong>sin</strong> clave: avisa en lugar de inventar. Es el estado esperado antes de configurar OpenRouter.<span class="credit">Captura del kit ejecutándose en Linux · 23/11/2026 · <span class="sim-badge">Simulación académica</span></span></figcaption>
+  </figure>
+
+  <h2 id="soul-md">Qué es soul.md (pregunta de Alumna D)</h2>
+  <p><span class="tag en-clase"></span><strong>Alumna D</strong> preguntó a las 01:04:04: «¿qué es un soulmd?». El profesor respondió que es un archivo Markdown con «el alma» del agente, es decir, un <em>system prompt</em>.</p>
+  <div class="callout warning">
+    <p class="callout-title"><span class="tag aclaracion"></span> Una convención del proyecto, no un estándar</p>
+    <p>Es correcto en espíritu, con tres matices. (1) <code>soul.md</code> es <strong>un archivo de texto que define este proyecto</strong>: funciona solo si <em>tu backend</em> lo lee y lo envía como mensaje <code>system</code>; no es una función de OpenRouter, OpenCode ni de los modelos. (2) <strong>No reemplaza</strong> la autenticación, la autorización por usuario ni las reglas de acceso (RLS). (3) Lo confidencial se filtra <strong>antes</strong> de construir el prompt: si el dato llega al modelo, una instrucción de «no lo digas» no es una barrera.</p>
+  </div>
+  <p>Los dos <code>soul.md</code> completos de la biblioteca están dentro de los prompts P08 (analista del dashboard) y P17 (anfitrión de la landing).</p>
+
+  <h2 id="p08-bloque">Prompt del chat anclado (01:03)</h2>
+  @@P08@@
+
+  <h2 id="openrouter">OpenRouter: de la cuenta a la respuesta del modelo</h2>
+  <p><strong>Problema.</strong> El chat necesita un modelo, y los modelos viven en servidores de terceros. <strong>Concepto.</strong> <strong>OpenRouter</strong> es un sitio web con una única API que da acceso a cientos de modelos de distintos proveedores; no se instala en tu computadora (en clase, <strong>Alumna E</strong> creyó que debía «instalarlo»). Tú eliges un <em>modelo</em> y envías tu petición con una <strong>API key</strong>, una cadena secreta que identifica y cobra a tu cuenta. <strong>Por qué importa.</strong> Con una sola integración puedes cambiar de modelo cuando uno se sature.</p>
+  <p><span class="tag en-clase"></span>A las 01:05 el profesor envió el enlace; <strong>Alumna B</strong> pidió «desde cero porfa». Los pasos que mostró fueron: iniciar sesión con Google, <span class="ui">Get API key</span>, poner un nombre («clase E1601.2»), recomendar una <strong>expiración de 7 días</strong> y un <strong>límite de crédito</strong>. El profesor dijo que la clave «solo se puede ver una vez»; cópiala en el momento de crearla (la documentación lo afirma solo para claves de gestión: <span class="tag pendiente"></span>, Guía 01, cap. 2).</p>
+  <figure class="figure schematic inline-label">
+    <img src="../../recursos_visuales/diagramas/esquema_openrouter_crear_api_key.svg" alt="Esquema genérico de la pantalla para crear una API key en OpenRouter: menú con claves, botón crear, ventana con nombre y límite, y panel que muestra la clave una sola vez.">
+    <figcaption>Dónde se crea la clave (esquema genérico). El paso a paso con la interfaz vigente está en la Guía 01, cap. 2.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+  </figure>
+
+  <h3>La práctica insegura de la clase y su corrección</h3>
+  <figure class="figure narrow">
+    <img src="../../recursos_visuales/diagramas/flujo_seguro_api_key.svg" alt="Dos paneles: a la izquierda el camino incorrecto con la clave en el frontend, en un chat o en un .env subido a un repositorio público; a la derecha el camino correcto: el navegador llama al backend, que lee la clave de una variable de entorno y es el único que habla con OpenRouter.">
+    <figcaption>Dónde guardar la API key: incorrecto frente a correcto.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <div class="comparison">
+    <div class="compare-col bad"><h4>Lo que se hizo en clase (01:11)</h4><div class="compare-body"><ul>
+      <li>Pegar la clave dentro del prompt a OpenCode, «solo para ir más rápido».</li>
+      <li>Repetirlo después en Claude Code (≈02:50).</li>
+      <li>Decir que sin fondos «no hay riesgo de nada».</li>
+    </ul></div></div>
+    <div class="compare-col good"><h4>Lo correcto</h4><div class="compare-body"><ul>
+      <li>Crear la clave tú, con <strong>vencimiento y límite</strong>.</li>
+      <li>Escribirla tú en <code>.env</code> (<code>OPENROUTER_API_KEY=</code>) o en las variables de entorno de la plataforma; <code>.env.example</code> va vacío.</li>
+      <li>Sin fondos <strong>no</strong> significa riesgo cero: una clave filtrada puede agotar tu cuota y bloquearte.</li>
+    </ul></div></div>
+  </div>
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key en un chat, en el frontend ni en GitHub.</p>
+    <p>Si crees que se expuso, <strong>revócala de inmediato</strong> en OpenRouter y crea otra. Borrar el mensaje o el repositorio <strong>no</strong> deshace la exposición.</p>
+  </aside>
+
+  <h3>Modelo gratuito: consúltalo en vivo</h3>
+  <p><span class="tag actualizacion"></span>La lista de modelos gratuitos cambia a diario; por eso ningún prompt fija uno. Foto del día: el 23/11/2026 el catálogo público tenía <strong>477 modelos de texto, 15 con precio cero</strong>, incluido el enrutador <code>openrouter/free</code>. Según la documentación, los modelos <code>:free</code> tienen un tope de <strong>20 peticiones por minuto</strong> y <strong>50 al día</strong> (con menos de 10 créditos comprados; 1,000 al día con al menos 10), compartido entre todos los modelos gratuitos. <span class="tag pendiente"></span> las cifras pueden haber cambiado.</p>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://openrouter.ai/docs/api_reference/limits">openrouter.ai/docs/api_reference/limits</a>
+    <a class="src" href="https://openrouter.ai/api/v1/models">openrouter.ai/api/v1/models</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <p><span class="tag demo"></span>Prueba real hecha para esta biblioteca (sin cuenta): una llamada a <code>POST /api/v1/chat/completions</code> con una clave claramente falsa devolvió <strong>HTTP 401</strong> («User not found.»). Eso confirma que el endpoint responde y que, sin una clave válida, <strong>no hay modelo</strong>; la llamada exitosa con tu clave queda <span class="tag pendiente"></span> en tu equipo. Más detalle: Guía 01, cap. 4.</p>
+
+  <h2 id="p09-bloque">Prompt de conexión segura (01:11)</h2>
+  @@P09@@
+
+  <h2 id="p10-bloque">Pruebas «irracionales» (≈ 01:24)</h2>
+  <p><span class="tag en-clase"></span>El profesor explicó que la mejor forma de probar un chat es hacerle preguntas absurdas: si tienes una cafetería y le preguntas si vende palas o cemento, y responde «sí, y te paso el link de pago», <strong>el agente está haciendo muy mal su trabajo</strong>. En clase se probó «crea una imagen de un gato» y «véndeme un costal de cemento»; con datos confidenciales el asistente «no estaba contestando como debería» y se propuso reforzar el <code>soul.md</code>.</p>
+  @@P10@@
+
+  <h2 id="atascos">01:27–01:32 · Cuando OpenCode «piensa» y no avanza</h2>
+  <p><span class="tag en-clase"></span><strong>Alumna C</strong> y <strong>Alumno F</strong> reportaron que OpenCode no terminaba ningún proceso. El profesor envió dos veces el mismo mensaje (el segundo con «Acelera los procesos» al inicio). Poco después <strong>Alumna H</strong> recibió «No puedo consultar pedidos individuales en línea…» y se envió el prompt de resincronización con la captura del error.</p>
+  @@P11@@
+  @@P12@@
+
+  <h2 id="p13-bloque">01:32 · Repositorio y GitHub Pages del dashboard</h2>
+  <p><span class="tag en-clase"></span>A las 01:32:42 el profesor pidió a OpenCode un repositorio nuevo y una página pública. El agente revisó si GitHub CLI estaba disponible y «tardó mucho» en desplegar. Mientras tanto, el profesor planteó el problema real: <strong>un dashboard en la web sin base de datos solo se actualiza si tu computadora está encendida</strong>; la solución es una base de datos en la nube (nivel 2).</p>
+  <aside class="callout warning"><p class="callout-title"><span class="tag aclaracion"></span> Qué publica realmente GitHub Pages</p><p>Pages sirve <strong>archivos estáticos</strong>. No ve el Excel de tu laptop, no ejecuta FastAPI y no protege claves. Lo que se publica es una <em>instantánea</em> del dashboard, no «el dashboard sincronizado». Y <strong>nunca publiques un dashboard con datos reales sin autenticación</strong>: «difícil de encontrar» no es «protegido».</p></aside>
+  @@P13@@
+  <p class="small">Para los pasos detallados de <code>gh auth login</code>, 2FA, <code>gh repo create</code> y Pages, ve a la <strong>Guía 02</strong>, cap. 6 y 7 (GitHub web y CLI).</p>
+</section>

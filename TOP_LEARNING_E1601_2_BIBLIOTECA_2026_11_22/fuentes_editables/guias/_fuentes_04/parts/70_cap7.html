@@ -1,0 +1,121 @@
+<!-- ============================ CAPÍTULO 7 ============================ -->
+<section class="chapter" id="cap-rls">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 7 · Seguridad por filas</p>
+    <h1 class="chapter-title">RLS: que cada cliente vea solo lo suyo</h1>
+    <p class="lead">RLS (<em>Row Level Security</em>) es la regla que impide que una persona lea o escriba filas de otra. Aquí la aplicamos y <strong>la ponemos a prueba con resultados reales</strong>.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 45 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Las tablas del capítulo 5 o 6</span></div>
+  </header>
+
+  <h2>Qué es RLS, con una analogía</h2>
+  <p>Imagina que cada consulta a la base de datos lleva escondida una cláusula <code>where owner_id = «tú»</code> que <strong>nadie puede quitar</strong>. Eso es una política RLS: la documentación oficial la describe como “añadir una cláusula <code>WHERE</code> a cada consulta”. Aunque tu código tenga un error, Postgres sigue entregando solo tus filas.</p>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/database/postgres/row-level-security">supabase.com/docs/guides/database/postgres/row-level-security</a> <span class="verified">verificado 23/11/2026</span></div>
+  <h2>Dos capas, dos tipos de fallo</h2>
+  <p>Hay dos candados distintos. Saber cuál falló te ahorra horas:</p>
+  <table class="table">
+    <caption>Cómo se manifiesta cada capa (observado en las pruebas del 23/11/2026)</caption>
+    <thead><tr><th>Qué pasa</th><th>Resultado</th><th>Cómo leerlo</th></tr></thead>
+    <tbody>
+      <tr><td>Falta un permiso (<code>grant</code>)</td><td><code>42501 permission denied for table …</code></td><td>Error visible, antes de mirar las políticas.</td></tr>
+      <tr><td><code>INSERT</code> que viola la política (<code>with check</code>)</td><td><code>42501 new row violates row-level security policy</code></td><td>Error visible. <strong>No es silencioso.</strong></td></tr>
+      <tr><td><code>SELECT</code>, <code>UPDATE</code> o <code>DELETE</code> filtrado (<code>using</code>)</td><td><strong>0 filas, sin error</strong></td><td>El “silencio”: la base finge que esas filas no existen.</td></tr>
+      <tr><td>Sesión caducada o ausente (<code>auth.uid()</code> vacío)</td><td>0 filas; los inserts se rechazan</td><td>Parece “no guarda”; en realidad no hay usuario.</td></tr>
+      <tr><td>Valor prohibido por <code>check</code></td><td><code>23514</code></td><td>Restricción de la tabla, no de RLS.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout info">
+    <p class="callout-title">Corrección a una creencia común</p>
+    <p>Se dice que “RLS bloquea los inserts en silencio”. <span class="tag aclaracion"></span> No es exacto: un insert rechazado <strong>lanza error</strong>. Lo silencioso son las lecturas, actualizaciones y borrados filtrados. Aun así, un código que ignora los errores sí <em>parece</em> fallar en silencio; por eso <code>memoria.py</code> verifica las filas devueltas.</p>
+  </aside>
+
+  <h2>Tres detalles que confunden a todo el mundo</h2>
+  <ol class="steps">
+    <li><p class="step-title"><code>anon</code> no es “usuario anónimo”</p><p><code>anon</code> es el rol de un visitante <em>sin sesión</em>. Un usuario creado con “inicio de sesión anónimo” <strong>sí tiene sesión</strong> y usa el rol <code>authenticated</code>.</p></li>
+    <li><p class="step-title"><code>using</code> filtra lo que ves; <code>with check</code> valida lo que escribes</p><p>Para <code>insert</code> solo existe <code>with check</code>; para <code>select</code> y <code>delete</code>, solo <code>using</code>.</p></li>
+    <li><p class="step-title">Una vista salta RLS por defecto</p><p>Si algún día creas una vista, hazlo con <code>security_invoker = true</code> (Postgres 15 o superior). Este esquema no tiene vistas.</p></li>
+  </ol>
+
+  <h2>El SQL 02, íntegro</h2>
+  <p><span class="tag complemento"></span>Archivo: <code>fuentes_editables/sql/02_rls_politicas.sql</code>. Se ejecuta <strong>después del 01</strong> y es idempotente. Pega las tres partes en orden.</p>
+  <h3>Parte 1 · Activar RLS, permisos mínimos y políticas de conversaciones y mensajes</h3>
+@@SQL 02_rls_politicas 19-66 | 02_rls_politicas.sql (parte 1 de 3)@@
+  <p>El cliente puede <em>ver</em>, <em>crear</em> y <em>borrar</em> sus conversaciones (derecho a borrar su memoria), pero <strong>no actualizar</strong>. Con la secret key, el servidor sí tiene todos los permisos, y por eso esa clave nunca debe llegar al navegador.</p>
+  <h3>Parte 2 · Pedidos, renglones y reservas: solo solicitudes DEMO propias</h3>
+@@SQL 02_rls_politicas 67-97 | 02_rls_politicas.sql (parte 2 de 3)@@
+  <p>La condición <code>estado = 'solicitud_demo'</code> en el <code>with check</code> es lo que <strong>impide al cliente auto-confirmarse</strong> un pedido. No existe política de <code>update</code> para <code>authenticated</code>: solo el servidor puede cambiar el estado.</p>
+  <h3>Parte 3 · Verificación rápida y nota sobre usuarios anónimos</h3>
+@@SQL 02_rls_politicas 98-115 | 02_rls_politicas.sql (parte 3 de 3)@@
+  <div class="terminal">
+    <div class="term-bar">Resultado esperado de la verificación (esquema completo, ejecución local)</div>
+<pre><span class="o">    tabla      | rls_activado | politicas</span>
+<span class="o">---------------+--------------+-----------</span>
+<span class="ok"> conversations | t            |         3</span>
+<span class="ok"> messages      | t            |         3</span>
+<span class="ok"> order_items   | t            |         2</span>
+<span class="ok"> orders        | t            |         2</span>
+<span class="ok"> reservations  | t            |         2</span></pre>
+  </div>
+  <p class="small muted"><span class="tag complemento"></span> Salida obtenida el 23/11/2026 al ejecutar en PostgreSQL local <strong>el mismo SQL impreso en esta guía</strong> (extraído del propio documento). En tu proyecto, la presentación visual será distinta, pero los valores deben coincidir.</p>
+
+  <h2>Pruebas positivas y negativas: lo que se midió</h2>
+  <p><span class="tag complemento"></span>Una regla de seguridad que no se prueba <strong>es solo una esperanza</strong>. Para esta guía se escribieron 57 pruebas automáticas que suplantan a dos usuarios (A y B) y al visitante sin sesión, en PostgreSQL 16.15 con una emulación mínima de los roles de Supabase. Una prueba <strong>positiva</strong> comprueba que lo permitido funciona; una <strong>negativa</strong>, que lo prohibido falla.</p>
+  <table class="table">
+    <caption>Extracto de resultados reales (23/11/2026)</caption>
+    <thead><tr><th style="width:14mm">ID</th><th>Se intenta</th><th>Resultado real</th><th style="width:20mm">Tipo</th></tr></thead>
+    <tbody>
+      <tr><td>T01</td><td>A crea su conversación</td><td class="ok">1 fila creada</td><td>Positiva</td></tr>
+      <tr><td>T03</td><td>A lee sus mensajes</td><td class="ok">2 mensajes</td><td>Positiva</td></tr>
+      <tr><td>T21</td><td>B lee los mensajes de A</td><td class="ok">0 filas, sin error</td><td>Negativa</td></tr>
+      <tr><td>T23</td><td>B pide la conversación de A por su ID exacto</td><td class="ok">0 filas (ni siquiera revela que existe)</td><td>Negativa</td></tr>
+      <tr><td>T24</td><td>B inserta un mensaje en la conversación de A</td><td class="ok">Error <code>42501</code></td><td>Negativa</td></tr>
+      <tr><td>T28</td><td>B intenta borrar mensajes de A</td><td class="ok">0 filas, sin error</td><td>Negativa</td></tr>
+      <tr><td>T08</td><td>A crea un pedido con estado <code>confirmado</code></td><td class="ok">Error <code>42501</code></td><td>Negativa</td></tr>
+      <tr><td>T40c</td><td>Visitante sin sesión lee <code>messages</code></td><td class="ok">Error <code>42501</code> (permiso)</td><td>Negativa</td></tr>
+      <tr><td>T43</td><td>Sesión sin usuario lee conversaciones</td><td class="ok">0 filas</td><td>Negativa</td></tr>
+      <tr><td>T60</td><td>A borra su conversación</td><td class="ok">1 fila; sus mensajes caen en cascada</td><td>Positiva</td></tr>
+    </tbody>
+  </table>
+  <table class="table">
+    <caption>Los cinco escenarios probados</caption>
+    <thead><tr><th>Escenario</th><th class="num">Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Primera práctica (SQL 00)</td><td class="num ok">7 / 7</td></tr>
+      <tr><td>Esquema completo con privilegios por defecto muy amplios (peor caso)</td><td class="num ok">57 / 57</td></tr>
+      <tr><td>Idempotencia: 00, luego 01 y 02 sobre las mismas tablas</td><td class="num ok">57 / 57</td></tr>
+      <tr><td>Sin privilegios automáticos (el comportamiento nuevo que anuncia Supabase)</td><td class="num ok">57 / 57</td></tr>
+      <tr><td><strong>Control negativo:</strong> RLS apagado en <code>messages</code> y permiso a <code>anon</code></td><td class="num warn">49 / 57</td></tr>
+    </tbody>
+  </table>
+
+  <h2>El control negativo: por qué apagar RLS es peligroso</h2>
+  <p>Una prueba que nunca falla no demuestra nada. Por eso se hizo un <strong>sabotaje deliberado</strong>: se apagó RLS en <code>messages</code> y se dio permiso a <code>anon</code>. La batería pasó de 57 aprobadas a <strong>49 aprobadas y 8 fallidas</strong>: la prueba <em>sí detecta</em> la fuga. Esto es lo que se filtró:</p>
+  <table class="table">
+    <caption>Fallos esperados al apagar RLS (control negativo)</caption>
+    <thead><tr><th style="width:14mm">ID</th><th>Consecuencia observada</th></tr></thead>
+    <tbody>
+      <tr><td>T00a</td><td>Solo 4 de las 5 tablas tenían RLS activado.</td></tr>
+      <tr><td>T00c</td><td><code>anon</code> tenía privilegios sobre una tabla.</td></tr>
+      <tr><td>T21</td><td><strong>B veía 2 mensajes de A.</strong></td></tr>
+      <tr><td>T24</td><td>B <strong>pudo insertar</strong> un mensaje en la conversación de A.</td></tr>
+      <tr><td>T28, T32</td><td>B <strong>borró 3 mensajes ajenos</strong>; la conversación de A quedó sin mensajes.</td></tr>
+      <tr><td>T40c, T41b</td><td>El visitante sin sesión <strong>leyó y escribió</strong> en <code>messages</code>.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout danger">
+    <p class="callout-title">No “arregles” un error apagando RLS</p>
+    <p>Es exactamente lo que ocurre cuando alguien desactiva RLS “para que funcione”. Si algo falla, revisa <strong>permisos y políticas</strong>; jamás apagues RLS ni uses la secret key en el chat de clientes.</p>
+  </aside>
+
+  <p><span class="tag pendiente"></span><strong>Limitación honesta:</strong> las pruebas corrieron en PostgreSQL local con una <em>emulación</em> de los roles de Supabase, no en un proyecto real (sin Data API, Auth real ni tokens firmados). La prueba definitiva en tu proyecto es el ejercicio con dos usuarios del capítulo 10. Scripts: <code>sql/03_pruebas_aislamiento.sql</code> y <code>00b_prueba_simple_aislamiento.sql</code>.</p>
+  <div class="sources"><span class="label">Evidencia</span> <code>evidencias_qa/supabase_sql_pruebas.md</code> · <a class="src" href="https://supabase.com/docs/guides/database/secure-data">supabase.com/docs/guides/database/secure-data</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <div class="exercise" id="X-SB-04">
+    <div class="exercise-head"><span class="exercise-id">X-SB-04</span><span class="exercise-title">Activa y revisa las políticas del esquema completo</span><span class="exercise-level">Nivel 2 · 25 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>SQL 01 ejecutado; todavía no el 02.</dd>
+      <dt>Acciones</dt><dd>Ejecuta las tres partes del SQL 02. Lee en voz alta las políticas de <code>reservations</code> y explica con tus palabras qué impide <code>estado = 'solicitud_demo'</code>.</dd>
+      <dt>Salida esperada</dt><dd>La consulta de verificación muestra <code>t</code> en las cinco tablas y sus políticas.</dd>
+      <dt>Diagnóstico</dt><dd>Falla con “relation does not exist”: ejecuta primero el 01. Dudas sobre un error 42501: <a href="#E-SB-05">E-SB-05</a>.</dd>
+    </dl></div>
+  </div>
+</section>

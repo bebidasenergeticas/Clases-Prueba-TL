@@ -1,0 +1,57 @@
+<!-- ============================ CAPÍTULO 12 ============================ -->
+<section class="chapter cont" id="cap-seguridad">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 12 · Seguridad y privacidad</p>
+    <h1 class="chapter-title">Seguridad y privacidad de la memoria</h1>
+    <p class="lead">Guardar conversaciones es guardar <strong>información de personas</strong>. Esta parte reúne las reglas que protegen a tus clientes… y a ti.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Haber leído los capítulos 4 y 7</span></div>
+  </header>
+
+  <h2>Las diez reglas</h2>
+  <table class="table">
+    <caption>Reglas de seguridad de esta guía</caption>
+    <thead><tr><th style="width:8mm">#</th><th>Regla</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Publishable en el frontend; <strong>secret solo en el servidor</strong>.</td><td>La secret salta todas las políticas RLS.</td></tr>
+      <tr><td class="num">2</td><td>Ninguna clave en chats, prompts, capturas, repositorios ni URLs.</td><td>Lo que pegas en un chat queda registrado.</td></tr>
+      <tr><td class="num">3</td><td><strong>RLS siempre activo</strong> y permisos mínimos.</td><td>Es la última barrera si tu código falla.</td></tr>
+      <tr><td class="num">4</td><td>No uses la secret key para atender el chat de clientes.</td><td>Usa el token del usuario con la publishable.</td></tr>
+      <tr><td class="num">5</td><td>No compartas la contraseña de la base con terceros ni agentes.</td><td>Es la llave de administrador de Postgres.</td></tr>
+      <tr><td class="num">6</td><td>El historial guardado es <strong>dato</strong>, no instrucciones.</td><td>Evita inyección de instrucciones por mensajes viejos.</td></tr>
+      <tr><td class="num">7</td><td>No pidas ni guardes DNI, tarjetas, datos bancarios ni contraseñas.</td><td>No hay necesidad en una demo y aumenta el riesgo.</td></tr>
+      <tr><td class="num">8</td><td>Define cuánto tiempo guardas los datos y permite borrarlos.</td><td>Retención y derecho a eliminar.</td></tr>
+      <tr><td class="num">9</td><td>Revisa a qué terceros viaja cada turno.</td><td>El modelo y el router reciben el texto.</td></tr>
+      <tr><td class="num">10</td><td>Si una clave se expone, <strong>revócala y crea otra</strong>.</td><td>Borrar el mensaje no la invalida.</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key en un chat, en el frontend ni en GitHub.</p>
+    <p>Aplica a <code>sb_secret_…</code>, a la antigua <code>service_role</code>, a la clave de OpenRouter y a la contraseña de la base de datos. Quien las tenga puede leer y modificar <strong>todos</strong> tus datos. Si ocurre, revócalas de inmediato.</p>
+  </aside>
+
+  <h2>Datos personales en una demo</h2>
+  <ul>
+    <li><span class="tag demo"></span> Usa solo datos ficticios de <strong>Puerto A&amp;M</strong>. No uses nombres, teléfonos ni correos reales de compañeros o de clientes.</li>
+    <li>El esquema <strong>no tiene columnas</strong> de nombre, teléfono, identificación ni pago. Solo existe <code>notas</code> (hasta 500 caracteres): avisa a quien use el chat que no escriba datos personales ahí.</li>
+    <li>Un mensaje de chat puede contener cualquier cosa que la persona teclee. Piensa en él como un dato potencialmente personal.</li>
+  </ul>
+
+  <h2>Retención, borrado y respaldos</h2>
+  <p>El cliente puede borrar su conversación (política <code>delete</code>); el servidor puede purgar las inactivas con la función del SQL 01; los usuarios anónimos antiguos se limpian a mano. Los respaldos automáticos no están en el plan Free y los registros duran 1 día; en un plan con respaldos, <strong>los datos borrados pueden persistir en ellos</strong> durante su propio plazo.</p>
+
+  <h2>Los datos viajan a otros: memoria no es privacidad</h2>
+  <p><span class="tag aclaracion"></span>Guardar la conversación en <em>tu</em> Supabase no impide que cada turno se envíe a OpenRouter y al proveedor del modelo. Usar una API en la nube <strong>no</strong> convierte el procesamiento en local ni garantiza por sí solo que los datos no se usen para entrenar modelos. Revisa las políticas vigentes de procesamiento, retención y uso de datos del router y del proveedor concreto (guía 01, cap. 4) antes de enviar información de un negocio real.</p>
+
+  <h2>Lo que la memoria no reemplaza</h2>
+  <div class="comparison c3">
+    <div class="compare-col neutral"><h4>soul.md</h4><div class="compare-body"><p>Convención del proyecto: un system prompt en Markdown. <strong>No es seguridad.</strong></p></div></div>
+    <div class="compare-col neutral"><h4>La memoria</h4><div class="compare-body"><p>Es un historial guardado. No decide quién puede verlo.</p></div></div>
+    <div class="compare-col good"><h4>Auth + RLS</h4><div class="compare-body"><p>Deciden quién es cada persona y qué filas ve. Son la barrera real.</p></div></div>
+  </div>
+  <aside class="callout danger">
+    <p class="callout-title">Jamás desactives RLS para arreglar un fallo</p>
+    <p>El control negativo del capítulo 7 lo mostró: sin RLS, un cliente leyó, escribió y borró mensajes de otro, y el visitante sin sesión también. Un fallo de permisos se arregla con <code>grant</code> y políticas, no con menos seguridad.</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/database/secure-data">supabase.com/docs/guides/database/secure-data</a> · <a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/docs/guides/getting-started/api-keys</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>

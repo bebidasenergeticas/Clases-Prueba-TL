@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d">
+<title id="t">Los cuatro códigos distintos de GitHub</title>
+<desc id="d">Cuatro tarjetas. 1) Código de la app autenticadora TOTP, de 6 dígitos: aparece tras la contraseña si tienes 2FA, se escribe en el navegador y cambia cada pocos segundos. 2) Código de recuperación 2FA: solo si perdiste el segundo factor, se escribe en el navegador en More options, es de un solo uso. 3) Código de verificación de dispositivo: llega al correo cuando entras desde un dispositivo nuevo sin 2FA, se escribe en el navegador y vale una hora. 4) Código de un solo uso de gh con formato XXXX-XXXX: aparece en la terminal al ejecutar gh auth login, se escribe en github.com/login/device y caduca en unos 15 minutos. Regla: un flujo a la vez y nunca pegar un código en un chat.</desc>
+<rect x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+<text x="16" y="30" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#0B1230" text-anchor="start">Cuatro códigos, cuatro lugares</text>
+<text x="16" y="50" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#454D6B" text-anchor="start">Si GitHub te pide «un código», primero averigua cuál de estos es</text>
+<rect x="12" y="70" width="382" height="200" rx="14" fill="#ECE8FB" stroke="#5B3FD9" stroke-width="2"/>
+<rect x="12" y="70" width="382" height="44" rx="14" fill="#5B3FD9"/>
+<rect x="12" y="94" width="382" height="20" rx="0" fill="#5B3FD9"/>
+<text x="28" y="98" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="start">1 · App autenticadora (TOTP)</text>
+<rect x="308.64765625" y="130" width="69.35234375" height="22" rx="5" fill="#5B3FD9"/>
+<text x="316.64765625" y="143.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0.3">6 dígitos</text>
+<text x="28" y="170" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Aparece: al iniciar sesión, después de la contraseña, si</text>
+<text x="28" y="187" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">activaste 2FA.</text>
+<text x="28" y="213" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Se escribe: en el navegador, en github.com.</text>
+<text x="28" y="239" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Caduca: cambia cada pocos segundos.</text>
+<rect x="406" y="70" width="382" height="200" rx="14" fill="#FDEBD9" stroke="#B8500A" stroke-width="2"/>
+<rect x="406" y="70" width="382" height="44" rx="14" fill="#B8500A"/>
+<rect x="406" y="94" width="382" height="20" rx="0" fill="#B8500A"/>
+<text x="422" y="98" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="start">2 · Código de recuperación 2FA</text>
+<rect x="667.35859375" y="130" width="104.64140625" height="22" rx="5" fill="#B8500A"/>
+<text x="675.35859375" y="143.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0.3">de un solo uso</text>
+<text x="422" y="170" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Aparece: no llega solo; lo guardaste al activar 2FA.</text>
+<text x="422" y="196" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Se escribe: en el navegador, en «More options».</text>
+<text x="422" y="222" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Caduca: cada código sirve una sola vez.</text>
+<rect x="12" y="290" width="382" height="200" rx="14" fill="#DDF3F1" stroke="#0A7C78" stroke-width="2"/>
+<rect x="12" y="290" width="382" height="44" rx="14" fill="#0A7C78"/>
+<rect x="12" y="314" width="382" height="20" rx="0" fill="#0A7C78"/>
+<text x="28" y="318" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="start">3 · Verificación de dispositivo</text>
+<rect x="274.8828125" y="350" width="103.1171875" height="22" rx="5" fill="#0A7C78"/>
+<text x="282.8828125" y="363.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0.3">llega al correo</text>
+<text x="28" y="390" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Aparece: al entrar desde un dispositivo nuevo, sin 2FA.</text>
+<text x="28" y="416" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Se escribe: en el navegador; el código llega a tu</text>
+<text x="28" y="433" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">correo.</text>
+<text x="28" y="459" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Caduca: vale una hora.</text>
+<rect x="406" y="290" width="382" height="200" rx="14" fill="#E4EEFB" stroke="#1F5FBF" stroke-width="2"/>
+<rect x="406" y="290" width="382" height="44" rx="14" fill="#1F5FBF"/>
+<rect x="406" y="314" width="382" height="20" rx="0" fill="#1F5FBF"/>
+<text x="422" y="318" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="start">4 · Código de gh</text>
+<rect x="626.11484375" y="350" width="145.88515625" height="22" rx="5" fill="#1F5FBF"/>
+<text x="634.11484375" y="363.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0.3">formato XXXX-XXXX</text>
+<text x="422" y="390" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Aparece: en la terminal, al ejecutar gh auth login.</text>
+<text x="422" y="416" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Se escribe: en github.com/login/device (en el</text>
+<text x="422" y="433" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">navegador).</text>
+<text x="422" y="459" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Caduca: unos 15 minutos; repite el comando si pasó.</text>
+<rect x="12" y="506" width="776" height="76" rx="14" fill="#0B1230"/>
+<circle cx="40" cy="544" r="14" fill="#FF9A3C"/>
+<text x="40" y="550.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21.0" font-weight="800" fill="#FFFFFF" text-anchor="middle">!</text>
+<text x="66" y="535" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" text-anchor="start">Regla de oro: un flujo a la vez, y ningún código va a un chat.</text>
+<text x="66" y="558" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#D9D6EE" text-anchor="start">Ni al chat de la clase, ni a un prompt, ni a un repositorio. Los de recuperación se guardan sin conexión.</text>
+</svg>

@@ -1,0 +1,127 @@
+<!-- ============================ CAPÍTULO 11 ============================ -->
+<section class="chapter" id="cap-errores">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 11 · Diagnóstico</p>
+    <h1 class="chapter-title">Errores frecuentes y cómo repararlos</h1>
+    <p class="lead">Casi todos los fallos de memoria caen en una de cuatro familias: <strong>acceso a la cuenta, claves, permisos y datos que no llegan</strong>. Cada tarjeta sigue el mismo patrón: error, causa, prueba y reparación.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> Consulta según necesidad</span><span><b>Dificultad</b> Básica a intermedia</span><span><b>Necesitas</b> El texto exacto del error (sin claves)</span></div>
+  </header>
+
+  <h2>Cinco preguntas antes de tocar nada</h2>
+  <ol class="steps">
+    <li><p class="step-title">¿Hay una sesión de usuario?</p><p>Sin token, <code>auth.uid()</code> es vacío y verás 0 filas o rechazos.</p></li>
+    <li><p class="step-title">¿La petición usa el proyecto correcto?</p><p>Compara la URL del <code>.env</code> con la de <span class="ui">Connect</span>.</p></li>
+    <li><p class="step-title">¿El error es de permiso o de filtro?</p><p><code>42501</code> es un error visible; “0 filas” es un filtro silencioso.</p></li>
+    <li><p class="step-title">¿La escritura devolvió filas?</p><p>Un guardado sin filas devueltas no cuenta como guardado.</p></li>
+    <li><p class="step-title">¿Qué dicen los registros?</p><p>En <span class="ui">Logs</span> filtra por tipo, estado HTTP o SQLSTATE (por ejemplo <code>42501</code>). En el plan Free se conservan <strong>1 día</strong>: depura el mismo día.</p></li>
+  </ol>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/telemetry/logs">supabase.com/docs/guides/telemetry/logs</a> · <a class="src" href="https://supabase.com/kb/troubleshooting/database-api-42501-errors">supabase.com/kb/troubleshooting/database-api-42501-errors</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Acceso y proyecto</h2>
+  <div class="error-card" id="E-SB-01">
+    <div class="error-head"><span class="error-id">E-SB-01</span><span class="error-title">“Credencial no válida” al iniciar sesión en el panel</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Te registraste y, al volver a entrar con tu correo y contraseña, aparece “credencial no válida / inválida”. <span class="tag en-clase"></span> Le ocurrió a la Alumna E; con otra opción de acceso al profesor sí le funcionó.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd><span class="tag reconstruccion"></span> La cuenta se creó con un proveedor (por ejemplo Google o GitHub) y se intenta entrar con otro método, o la contraseña guardada no corresponde. No se pudo determinar la causa exacta desde la grabación.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Abre <code>supabase.com/dashboard/sign-in</code> en una ventana privada e intenta con <strong>el mismo método con el que te registraste</strong>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Usa el mismo método. Si fue correo, pulsa “Forgot password?”. No crees una segunda cuenta con el mismo correo. <span class="tag pendiente"></span> La recuperación de cuentas no se verificó.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-02">
+    <div class="error-head"><span class="error-id">E-SB-02</span><span class="error-title">No aparece mi proyecto</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Inicias sesión y el panel muestra una organización vacía o ninguna lista de proyectos.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd><span class="tag reconstruccion"></span> Entraste con otra cuenta, está seleccionada otra organización, el proyecto aún se está creando o solo se llegó a crear la organización (<strong>organización ≠ proyecto</strong>).</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Revisa el selector de organización y confirma con qué método y correo iniciaste. Espera unos minutos si el proyecto se acaba de crear.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Cambia de organización o de cuenta; si no existe, créalo tú (capítulo 3). Un proyecto pausado también puede estar oculto entre los pausados: <a href="#E-SB-03">E-SB-03</a>.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-03">
+    <div class="error-head"><span class="error-id">E-SB-03</span><span class="error-title">El proyecto está pausado</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>El chat falla con errores de conexión o el panel muestra el proyecto como pausado.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>En el plan Free, los proyectos se pausan tras <strong>1 semana de inactividad</strong>. <span class="tag actualizacion"></span></dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Abre el panel: debe indicar el estado del proyecto y ofrecer restaurarlo.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Restáuralo desde el panel. Los pausados no cuentan para el límite de 2 proyectos activos. <span class="tag pendiente"></span> La documentación se contradice sobre la ventana de restauración (un año en el texto, 90 días en una imagen) y no indica cuánto tarda en despertar: verifica antes de depender de ello. Haz una visita corta cada semana.</dd></div>
+    </dl>
+  </div>
+
+  <h2>Claves y sesión</h2>
+  <div class="error-card" id="E-SB-04">
+    <div class="error-head"><span class="error-id">E-SB-04</span><span class="error-title">“Invalid API key” o JWT inválido o caducado</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>La Data API responde 401 o 403, o dice <code>Invalid API key</code> / <code>JWT expired</code>.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Clave mal copiada, URL de otro proyecto, clave legacy desactivada o token de usuario vencido.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Comprueba <em>sin imprimirla</em> que la variable existe y que la URL termina en <code>.supabase.co</code>. Empieza con <code>sb_publishable_</code> si es la nueva.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Vuelve a copiar URL y publishable desde <span class="ui">Connect</span>; si desactivaste las legacy mientras algo las usaba, repara ese componente; reinicia la sesión del usuario.</dd></div>
+    </dl>
+  </div>
+
+  <h2>Permisos y RLS</h2>
+  <div class="error-card" id="E-SB-05">
+    <div class="error-head"><span class="error-id">E-SB-05</span><span class="error-title">“Permission denied for table” (código 42501)</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd><code>42501 permission denied for table …</code> al leer o escribir.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Falta el <code>grant</code> al rol, o el esquema no está expuesto. El error aparece <em>antes</em> de evaluar las políticas.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Lee la sugerencia (<em>hint</em>) del mensaje; en <span class="ui">Logs</span> filtra por SQLSTATE <code>42501</code>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Concede lo mínimo (<code>grant select, insert … to authenticated</code>) <strong>y mantén RLS activo</strong>; el SQL 02 ya trae los permisos. Si el mensaje dice <code>new row violates row-level security policy</code>, el insert no cumple la política: no envíes <code>owner_id</code> (lo pone la base) y usa solo <code>estado = 'solicitud_demo'</code>.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-06">
+    <div class="error-head"><span class="error-id">E-SB-06</span><span class="error-title">Una tabla aparece sin RLS</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>El Table Editor o los avisos de seguridad indican que una tabla no tiene RLS activado.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>La creaste con SQL y no ejecutaste <code>enable row level security</code>. (Las tablas creadas desde el Table Editor traen RLS activado por defecto.)</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Ejecuta la consulta de verificación del SQL 00 o 02: debe mostrar <code>t</code> en cada tabla.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Ejecuta <code>alter table … enable row level security</code> y las políticas del SQL 02. Una tabla sin RLS está abierta a cualquiera con tu clave publishable.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-07">
+    <div class="error-head"><span class="error-id">E-SB-07</span><span class="error-title">En el editor veo los datos, pero la app recibe vacío</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>La consulta devuelve <code>[]</code> (o 0 filas) sin ningún error, aunque la tabla tiene datos.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>La app no lleva sesión (<code>auth.uid()</code> vacío), la política no coincide o <code>owner_id</code> es de otra persona. El SQL Editor corre como dueño y no pasa por RLS.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Comprueba que la petición lleva el token del usuario y compara <code>owner_id</code> con el usuario actual.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Corrige la sesión o la política. <strong>No apagues RLS.</strong></dd></div>
+    </dl>
+  </div>
+  <h2>Datos que no se guardan, no se recuperan o se pierden</h2>
+  <div class="error-card" id="E-SB-08">
+    <div class="error-head"><span class="error-id">E-SB-08</span><span class="error-title">El chat “no guarda” ni “recupera” los mensajes</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>El insert parece funcionar pero la fila no se ve, o <code>data</code> viene vacío.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>En supabase-js el insert <strong>no devuelve filas</strong> por defecto (hay que encadenar <code>.select()</code>); falta una política <code>select</code>; o las filas están filtradas por RLS. supabase-py sí devuelve las filas por defecto. <span class="tag actualizacion"></span></dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Revisa en el Table Editor si la fila existe. Si no existe, la escritura falló; si existe, el problema es de lectura o de filtro.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Valida siempre que volvieron las filas esperadas (como hace <code>guardar_turno</code>) y revisa las políticas. Si no se guardó, <strong>el bot no debe decir “guardado”</strong>.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-09">
+    <div class="error-head"><span class="error-id">E-SB-09</span><span class="error-title">“La memoria se borró” al volver al día siguiente</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>La persona vuelve y el chat empieza vacío.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Con usuarios anónimos, la identidad se pierde al cerrar sesión, borrar los datos del navegador o cambiar de dispositivo. También: la purga de retención borró la conversación.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>En el Table Editor busca la conversación anterior: su <code>owner_id</code> es distinto del usuario actual.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Explícalo como comportamiento esperado. Para persistir entre dispositivos, vincula una cuenta permanente (correo o proveedor).</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-SB-10">
+    <div class="error-head"><span class="error-id">E-SB-10</span><span class="error-title">El modelo “olvidó el carrito” aunque hay mensajes guardados</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Los mensajes están en la tabla, pero el asistente pregunta de nuevo qué pidió.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El backend no está reenviando el historial (se crea una conversación nueva en cada turno), el número N es muy pequeño, el tope de caracteres recorta lo importante o el historial no se lee con la sesión correcta.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Registra (sin datos sensibles) cuántos mensajes se leen y envían en cada turno; compara el <code>conversation_id</code> entre turnos.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Reutiliza la misma conversación, aumenta N con cuidado y considera guardar el pedido en <code>orders</code> en vez de depender de que el modelo lo recuerde del texto.</dd></div>
+    </dl>
+  </div>
+
+  <h2>Rendimiento y límites</h2>
+  <div class="error-card" id="E-SB-11">
+    <div class="error-head"><span class="error-id">E-SB-11</span><span class="error-title">Latencia alta o datos que “no se sincronizan”</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>El chat tarda mucho o una pantalla no muestra lo último que se guardó.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Región lejana (no se puede cambiar), cómputo compartido del plan Free, primer acceso tras una pausa; cada turno hace varias consultas más una llamada al modelo, que suele dominar el tiempo. Una pantalla que lee solo al cargar no es Realtime.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Mide por separado el tiempo de la base y el del modelo. <span class="tag pendiente"></span> No hay mediciones propias en esta guía.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Reduce N, elige una región cercana al backend en proyectos nuevos y recarga o revisa que la app apunte al proyecto correcto.</dd></div>
+    </dl>
+  </div>
+</section>

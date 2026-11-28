@@ -1,0 +1,89 @@
+<!-- ============================ CAPÍTULO 3 ============================ -->
+<section class="chapter cont" id="cap-cuenta">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 3 · Cuenta y proyecto</p>
+    <h1 class="chapter-title">Crea tu cuenta, tu organización y tu proyecto</h1>
+    <p class="lead">Tú inicias sesión, tú creas el proyecto y tú guardas la contraseña de la base de datos. <strong>Nadie más —ni un agente de IA— la necesita.</strong></p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Correo o cuenta de GitHub y un gestor de contraseñas</span></div>
+  </header>
+
+  <h2>Antes de empezar: entra por el sitio correcto</h2>
+  <p><span class="tag en-clase"></span>El profesor advirtió en clase que al buscar “Supabase” los primeros resultados suelen ser anuncios patrocinados y que algunos llevan a páginas falsas. Escribe tú mismo la dirección oficial: <code>supabase.com</code> y, para el panel, <code>supabase.com/dashboard</code>.</p>
+
+  <h2>Paso 1 · Elige cómo iniciar sesión</h2>
+  <p><span class="tag actualizacion"></span>La pantalla pública de acceso consultada el 23/11/2026 ofrece cuatro caminos. La de registro (“Get started”) ofrece los mismos.</p>
+  <div class="two-col">
+    <figure class="screenshot">
+      <div class="shot-frame">
+        <div class="browser-bar"><span class="dots"></span><span class="url">supabase.com/dashboard/sign-in</span></div>
+        <img src="../../recursos_visuales/capturas/supabase_dashboard_signin_recorte.png" alt="Recorte de la pantalla Welcome back de Supabase: botones Continue with GitHub, Continue with ChatGPT y Continue with SSO, separador or, y campos de correo y contraseña con el botón Sign in. Los campos están vacíos.">
+      </div>
+      <figcaption><span class="shot-badge">Captura real</span>Acceso al panel (recorte, sin cuenta).<span class="credit">Fuente: supabase.com · capturada el 23/11/2026</span></figcaption>
+    </figure>
+    <div>
+      <ul>
+        <li><strong>GitHub.</strong> La opción que el profesor recomendó en clase “para que ya tengan todo sincronizado”.</li>
+        <li><strong>ChatGPT.</strong> Con ella entró el profesor durante la demostración.</li>
+        <li><strong>SSO.</strong> Para cuentas de empresa; no la necesitas.</li>
+        <li><strong>Correo y contraseña.</strong> Con enlace “Forgot password?” si la olvidas.</li>
+      </ul>
+      <aside class="callout warning"><p class="callout-title">Google ya no se vio</p><p>En clase se dijo “Google, GitHub o correo”, pero la captura de hoy <strong>no muestra</strong> un botón de Google. <span class="tag pendiente"></span> Podría aparecer en otros contextos.</p></aside>
+    </div>
+  </div>
+  <aside class="callout tip">
+    <p class="callout-title">Regla práctica</p>
+    <p>Entra siempre <strong>con el mismo método con el que te registraste</strong>. Una cuenta creada con un botón de proveedor no se abre con correo y contraseña escritos a mano. Es la causa más probable del error “credencial no válida” (ver <a href="#E-SB-01">E-SB-01</a>).</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/dashboard/sign-in">supabase.com/dashboard/sign-in</a> · <a class="src" href="https://supabase.com/dashboard/sign-up">supabase.com/dashboard/sign-up</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Paso 2 · Organización y proyecto</h2>
+  <p>Supabase agrupa tus proyectos dentro de una <strong>organización</strong>. La facturación y el plan se eligen por organización; cada proyecto corre en su propia base de datos. Con el plan Free puedes tener <strong>2 proyectos activos</strong> y los pausados no cuentan.</p>
+  <aside class="callout warning">
+    <p class="callout-title">Crear la organización no es crear la memoria</p>
+    <p>En clase, al pedirle al agente que “despliegue la memoria”, algunos compañeros terminaron solo con una organización nueva. Una organización es un contenedor <strong>vacío</strong>: todavía faltan el proyecto, las tablas, las reglas y el backend.</p>
+  </aside>
+  <p>Con tu sesión iniciada, pulsa el botón para crear un proyecto nuevo y completa el formulario. Las etiquetas exactas pueden variar; el esquema te muestra qué decidir en cada punto.</p>
+  <figure class="figure schematic inline-label">
+    <img src="../../recursos_visuales/diagramas/esquema_supabase_new_project.svg" alt="Formulario genérico para crear un proyecto: organización, nombre del proyecto puerto-am-demo, contraseña de la base de datos con opción de generarla, región y botón Create new project, con los puntos numerados del 1 al 5 explicados a la derecha.">
+    <figcaption>Formulario de proyecto nuevo (esquema genérico; el nombre de ejemplo es <code>puerto-am-demo</code>).<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+  </figure>
+  <p class="small muted"><span class="tag pendiente"></span> Las etiquetas exactas del formulario no se pudieron capturar porque no hubo una cuenta de pruebas. Si algo difiere, guíate por el significado de cada campo.</p>
+
+  <ol class="steps">
+    <li><p class="step-title">Escribe un nombre de proyecto sin datos personales</p><p>Por ejemplo <code>puerto-am-demo</code>. El nombre es visible para quien administre la organización.</p></li>
+    <li><p class="step-title">Genera la contraseña de la base de datos y guárdala</p><p>Usa la opción de generar contraseña y copia el resultado a tu <strong>gestor de contraseñas</strong>. No la pegues en ningún chat, prompt ni archivo del repositorio.</p></li>
+    <li><p class="step-title">Elige la región</p><p>Mira la sección siguiente: no se puede cambiar después.</p></li>
+    <li><p class="step-title">Crea el proyecto y espera</p><p>Pulsa el botón de crear y espera a que termine la preparación.</p><p class="expect">el panel del proyecto, con el menú lateral (Table Editor, SQL Editor, Authentication…).</p></li>
+  </ol>
+
+  <h2>La región: una decisión que no se deshace</h2>
+  <p>Cada proyecto vive en <strong>una región primaria</strong>. No puedes cambiarla después: tendrías que crear otro proyecto y migrar los datos. La documentación recomienda elegir la más cercana a tus usuarios. <span class="tag actualizacion"></span> En la lista consultada <strong>no figura México</strong>; las opciones más cercanas son las de Estados Unidos (este y oeste). <span class="tag reconstruccion"></span> Elegir por cercanía es un criterio razonable, pero no se midió la latencia real desde México. <span class="tag pendiente"></span></p>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/platform/regions">supabase.com/docs/guides/platform/regions</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p class="small muted">Elegir una región controla <em>dónde</em> se almacenan los datos; no es una garantía de cumplimiento normativo.</p>
+
+  <h2>La contraseña de la base de datos</h2>
+  <p>Es la contraseña del rol <code>postgres</code>, el administrador de tu base. La documentación es tajante: no se la des a un tercero en el que no confíes plenamente. Úsala solo si algún día te conectas con una herramienta externa; <strong>la memoria de esta guía no la necesita</strong>, porque trabaja por la Data API con reglas RLS.</p>
+  <ul>
+    <li>Genera una de al menos 12 caracteres y guárdala en un gestor de contraseñas.</li>
+    <li>Si tiene símbolos especiales, en una cadena de conexión deben escribirse codificados (por ejemplo, <code>=</code> pasa a <code>%3D</code>).</li>
+    <li>Puedes cambiarla después en la configuración de la base de datos del proyecto.</li>
+  </ul>
+  <p><span class="tag en-clase"></span><span class="tag aclaracion"></span>En clase, Claude Code rellenó la región, la contraseña y el nombre del proyecto <em>sin que el profesor tocara el teclado</em>. Sirve para ver el flujo, pero en un proyecto real <strong>la contraseña debe generarla y guardarla una persona</strong>, no pasar por un chat ni por un prompt.</p>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/database/postgres/roles">supabase.com/docs/guides/database/postgres/roles</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Comprueba que lo lograste</h2>
+  <div class="two-col">
+    <div class="callout tip"><p class="callout-title">Prueba observable</p><p>Abre <code>supabase.com/dashboard</code> en una ventana nueva e inicia sesión con el mismo método. Debe aparecer tu proyecto en la lista.</p></div>
+    <div class="callout note"><p class="callout-title">Resultado esperado</p><p>El proyecto aparece con estado activo y puedes abrir su menú lateral. Si solo ves la organización, el proyecto no se creó.</p></div>
+  </div>
+
+  <div class="exercise" id="X-SB-01">
+    <div class="exercise-head"><span class="exercise-id">X-SB-01</span><span class="exercise-title">Cuenta, organización y proyecto vacío</span><span class="exercise-level">Nivel 1 · 25 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Sin cuenta de Supabase (o con cuenta y sin proyecto).</dd>
+      <dt>Acciones</dt><dd>1) Entra por <code>supabase.com/dashboard</code>. 2) Inicia sesión con GitHub o correo. 3) Crea el proyecto <code>puerto-am-demo</code> y guarda la contraseña en tu gestor. 4) Cierra sesión y vuelve a entrar con el mismo método.</dd>
+      <dt>Salida esperada</dt><dd>Ves tu proyecto en el panel después de volver a entrar. Aún no hay tablas.</dd>
+      <dt>Diagnóstico</dt><dd>“Credencial no válida”: <a href="#E-SB-01">E-SB-01</a>. No aparece el proyecto: <a href="#E-SB-02">E-SB-02</a>.</dd>
+    </dl></div>
+  </div>
+</section>

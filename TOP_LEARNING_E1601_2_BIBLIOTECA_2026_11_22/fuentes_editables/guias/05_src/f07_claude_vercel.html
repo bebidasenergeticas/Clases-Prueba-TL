@@ -1,0 +1,55 @@
+<section class="chapter" id="cap-claude-vercel">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 7 · Claude Code y Vercel (≈ 02:35–03:00)</p>
+    <h1 class="chapter-title">Claude Code, subagentes y el backend en Vercel</h1>
+    <p class="lead">En los últimos 25 minutos de práctica el profesor pasó de OpenCode a <strong>Claude Code</strong> para mejorar el repositorio y encaminar el backend con IA en <strong>Vercel</strong>. Fue una <strong>demostración en su pantalla</strong>, no una práctica de todo el grupo, y <strong>terminó en proceso</strong>.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 45 min</span><span><b>Dificultad</b> Avanzada</span><span><b>Necesitas</b> Repositorio en GitHub (cap. 6) · Guía 02, cap. 7; Guía 03, cap. 4</span></div>
+  </header>
+
+  <h2 id="cc-transicion">02:35 · Del «cascarón» gratuito a una herramienta más potente</h2>
+  <p><span class="tag en-clase"></span>El profesor explicó el orden de trabajo: primero se hace «el cascarón» con OpenCode (gratuito) y luego se mejora con Claude Code. Para eso <strong>le dio la URL del repositorio</strong> y le pidió conectarse; el agente reportó las carpetas <code>frontend</code>, <code>backend</code>, <code>supabase</code>, <code>data</code> y <code>knowledge</code>. A veces no reconocía el repositorio hasta decirle «usa la terminal y usa el repositorio».</p>
+  <aside class="callout note"><p class="callout-title">Nombres de modelos dichos en clase</p><p>El profesor mencionó un modelo principal y subagentes «de un nivel por debajo con esfuerzo medio». Los nombres que dejó la transcripción automática no se verificaron, así que los prompts usan la variable <code>{{MODELO_SUBAGENTE}}</code> y no fijan ninguno. <span class="tag pendiente"></span></p></aside>
+  @@P21@@
+
+  <h2 id="cc-p22">02:37 · Primer cambio: rediseño costero con un subagente</h2>
+  <p><span class="tag en-clase"></span>Se pidió una landing con diseño de restaurante costero y animaciones. El resultado se vio en vivo: «peces animados», nueva tipografía y un menú inventado por el agente; al profesor le «faltaban imágenes realistas». Un <strong>subagente</strong> es una instancia auxiliar del agente que recibe una tarea acotada y reporta al principal; permite trabajar en paralelo.</p>
+  @@P22@@
+
+  <h2 id="cc-p23">02:40 · Segundo cambio: Supabase y backend con subagentes</h2>
+  <p><span class="tag en-clase"></span>El profesor lanzó tres subagentes en paralelo (rediseño, Supabase y backend del agente de IA en Vercel) y mostró que, al intentar iniciar sesión en Supabase, la página se cerraba porque el agente controlaba el navegador; tras entrar con otra cuenta, el agente creó el proyecto eligiendo región, contraseña de base de datos y nombre «sin que yo toque el teclado».</p>
+  <aside class="callout danger"><p class="callout-title">Lo que no debes copiar de esa demostración</p><p>La contraseña de la base de datos, la sesión iniciada y la creación de la organización son <strong>tuyas</strong>: no las delegues a un agente que controla el navegador. Pídele SQL y código; ejecuta tú los pasos con tus credenciales.</p></aside>
+  @@P23@@
+
+  <h2 id="cc-p24">02:50–03:00 · Poner la API a funcionar y desplegar en Vercel</h2>
+  <p><span class="tag en-clase"></span>A las ≈02:50 el profesor pidió «pon la API funcionando, termina el despliegue de Supabase y dame el link de Vercel». <span class="tag aclaracion"></span> <strong>Volvió a pegar su clave de OpenRouter dentro de Claude Code</strong> («como no viaja en datos tenemos que ponerla también en Claude»): es la misma práctica insegura de las 01:11. La clave debe ir en las variables de entorno de Vercel, nunca en el prompt.</p>
+  <p>Después compartió por el chat el enlace de GitHub Pages (02:52:08) y uno de Vercel (02:53:05, reenviado a las 02:56:53, 02:59:51 y 03:00:31). Lo observado: la landing rediseñada <strong>se veía</strong> en Pages («la publicación terminó bien»), pero «el último link todavía no sirve… está haciendo el backend en Vercel», y luego «les va a pedir iniciar sesión».</p>
+  <h3>Por qué un enlace de Vercel puede pedir inicio de sesión o no responder</h3>
+  <table class="table">
+    <thead><tr><th>Causa</th><th>Cómo comprobarlo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Deployment Protection</strong> activa: restringe quién abre las URL de preview y producción.</td><td>Panel del proyecto, apartado de protección; prueba en una ventana de incógnito.</td></tr>
+      <tr><td>El despliegue aún se construye o falló.</td><td>Estado del despliegue y registros (<em>logs</em>) en el panel.</td></tr>
+      <tr><td>Variables de entorno recién definidas: solo aplican a despliegues <strong>nuevos</strong>.</td><td>Vuelve a desplegar y consulta <code>/api/health</code>.</td></tr>
+      <tr><td>FastAPI no encontró la instancia <code>app</code> (en <code>app.py</code>, <code>index.py</code>, <code>server.py</code>, <code>main.py</code>…).</td><td>Revisa el nombre del archivo y la instancia; mira los registros de construcción.</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/docs/frameworks/backend/fastapi</a>
+    <a class="src" href="https://vercel.com/docs/environment-variables">vercel.com/docs/environment-variables</a>
+    <a class="src" href="https://vercel.com/docs/deployment-protection">vercel.com/docs/deployment-protection</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <p class="small">El tutorial completo (importar el repositorio, variables, redespliegue, prueba de <code>/api/chat</code>) está en la <strong>Guía 03</strong> (cap. 4 a 7 y 10). Límites de duración de funciones y precios: <span class="tag pendiente"></span> en tu plan. <span class="tag actualizacion"></span>El plan Hobby de Vercel es gratuito, pero solo para uso personal o no comercial, y en Hobby los Términos permiten a Vercel usar «Your Content» para entrenar modelos: no subas datos reales de clientes (<code>vercel.com/legal/terms</code>, verificado 23/11/2026; Guía 03, cap. 12).</p>
+  @@P24@@
+
+  <h2 id="cc-estado">Qué quedó al cerrar el bloque de despliegue</h2>
+  <table class="table">
+    <thead><tr><th>Pieza</th><th>Estado</th><th>Qué NO se puede afirmar</th></tr></thead>
+    <tbody>
+      <tr><td>Rediseño costero de la landing</td><td class="ok">Visible en GitHub Pages</td><td>Que tenga chat con IA en esa URL.</td></tr>
+      <tr><td>Proyecto de Vercel conectado a GitHub</td><td class="warn">Existía; sitio no accesible al cierre</td><td>Que el backend respondiera.</td></tr>
+      <tr><td>Proyecto de Supabase «puerto AM landing»</td><td class="warn">Creado, según narró el profesor</td><td>Que existieran tablas, RLS o memoria.</td></tr>
+      <tr><td>Sistema completo de punta a punta</td><td class="no">No demostrado</td><td>Que «quedó terminado».</td></tr>
+    </tbody>
+  </table>
+  <p>El profesor anunció que la <strong>siguiente clase será de despliegue desde cero</strong> y que hace falta «una clase de subagentes». Por eso esta guía describe lo previsto sin declararlo realizado.</p>
+</section>

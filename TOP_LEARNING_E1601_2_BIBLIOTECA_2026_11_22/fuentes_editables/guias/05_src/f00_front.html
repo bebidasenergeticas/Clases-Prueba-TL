@@ -1,0 +1,90 @@
+<section class="cover" data-guide-number="05">
+  <div class="cover-top"><span class="brand">Top Learning</span><span>Biblioteca de clase · E1601.2</span></div>
+  <div class="cover-main">
+    <p class="kicker">Guía 05 de 05 · Guía maestra</p>
+    <h1 class="cover-title">Guía 05 · Guía maestra de la clase completa</h1>
+    <p class="cover-subtitle">Semana 13 · Vibe coding y dashboards con prompts. Toda la sesión en orden, los 25 prompts mejorados y rutas para retomar donde te perdiste.</p>
+  </div>
+  <dl class="cover-meta">
+    <div><dt>Grupo</dt><dd>E1601.2 — Inteligencia Artificial</dd></div>
+    <div><dt>Módulo</dt><dd>Vibe Coding y Análisis de Datos · Semana 13/28, Nivel 1</dd></div>
+    <div><dt>Profesor</dt><dd>Kevin Daniel Martínez Orozco —<br>Profesor de IA Aplicada y Automatización</dd></div>
+    <div><dt>Número de guía</dt><dd>Guía 05 de 05</dd></div>
+    <div><dt>Fecha de la clase</dt><dd>Fecha de la clase: 22/11/2026</dd></div>
+    <div><dt>Verificación técnica</dt><dd>Verificación técnica: 23/11/2026</dd></div>
+  </dl>
+</section>
+
+<section class="toc-page">
+  <h1 class="toc-title">Contenido</h1>
+  <nav class="toc" data-auto aria-label="Tabla de contenido"></nav>
+</section>
+
+<section class="chapter unnumbered" id="bienvenida">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Antes de empezar</p>
+    <h1 class="chapter-title">Bienvenida, ruta didáctica y cómo usar esta guía</h1>
+    <p class="lead">Esta guía reúne <strong>toda la sesión del 22/11/2026</strong> en su orden real. Si no pudiste asistir, o te perdiste a mitad de clase, aquí está cómo <strong>reconstruir las dos prácticas</strong> y qué evidencia publicar en el muro.</p>
+  </header>
+
+  <h2 id="mensaje-profesor">Mensaje del profesor</h2>
+  <blockquote>
+    <p><span class="tag complemento"></span>Durante la clase me comprometí a entregarles una guía completa de la sesión y una guía individual para GitHub, OpenRouter, Supabase y Vercel, todas «desde cero», con los prompts mejorados y organizados, y con una ruta alternativa para quien trabaja con Claude. Este documento es esa guía completa: respeta el orden en que ocurrieron las cosas, dice con honestidad qué funcionó, qué fue una demostración y qué quedó en proceso, y corrige con respeto algunas explicaciones que di de forma apresurada.</p>
+    <p>No tienen que haber seguido el ritmo en vivo. Elijan el punto donde se quedaron, hagan la ruta de rescate de 15 minutos y avancen a su paso. Cuando algo falle, casi siempre es un paso intermedio que falta, no falta de talento. Nos vemos en el muro y en la siguiente sesión, que será de despliegues desde cero.</p>
+    <cite>Kevin Daniel Martínez Orozco · Profesor de Inteligencia Artificial Aplicada y Automatización</cite>
+  </blockquote>
+  <p class="small muted">Texto de bienvenida redactado a partir de las promesas registradas en la sesión (ver «Tarea prometida» en el apéndice); no es una cita literal de la grabación.</p>
+
+  <h2 id="objetivos">Objetivos y ruta didáctica</h2>
+  <p>Al terminar esta guía podrás, con evidencia observable:</p>
+  <ol>
+    <li>Explicar qué es el <strong>vibe coding</strong>, sus límites y por qué sigues siendo la persona que supervisa y comprueba.</li>
+    <li>Reconstruir el <strong>dashboard Puerto A&amp;M</strong> con Excel, FastAPI y Chart.js, y comprobar que sus cifras son correctas.</li>
+    <li>Reconstruir la <strong>landing con agente de servicio al cliente</strong> (sin n8n) con un menú ficticio verificable y un <code>soul.md</code> honesto.</li>
+    <li>Conectar un modelo mediante OpenRouter <strong>sin exponer la API key</strong> y distinguir lo local de lo publicado.</li>
+    <li>Decir qué plataforma hace qué: GitHub, Pages, Vercel, Supabase, OpenRouter, Claude Code, OpenCode y ChatGPT.</li>
+    <li>Diagnosticar los fallos más frecuentes y saber qué evidencia subir al muro sin datos sensibles.</li>
+  </ol>
+
+  <h2 id="ruta-lectura">Ruta recomendada de lectura</h2>
+  <p>La biblioteca son cinco PDF. Esta guía es el eje; las otras cuatro son el «paso a paso desde cero» de cada herramienta. Cuando aquí hace falta un tutorial técnico completo, se remite a la guía correspondiente en lugar de duplicarlo.</p>
+  <table class="table">
+    <thead><tr><th>Orden</th><th>Guía</th><th>Úsala cuando…</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><strong>Guía 05</strong> · Maestra (esta)</td><td>Quieres el panorama, la cronología y todos los prompts.</td></tr>
+      <tr><td class="num">2</td><td><strong>Guía 01</strong> · OpenRouter desde cero</td><td>Vas a crear tu cuenta, tu API key y elegir un modelo gratuito.</td></tr>
+      <tr><td class="num">3</td><td><strong>Guía 02</strong> · GitHub web y CLI</td><td>Vas a subir tu proyecto y publicar una página estática.</td></tr>
+      <tr><td class="num">4</td><td><strong>Guía 03</strong> · Vercel</td><td>Vas a desplegar el backend con variables de entorno.</td></tr>
+      <tr><td class="num">5</td><td><strong>Guía 04</strong> · Supabase</td><td>Vas a darle memoria al asistente con reglas de acceso (RLS).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="etiquetas">Etiquetas de contenido</h2>
+  <p>Cada fragmento dice <em>de dónde viene</em>. Nunca dependen solo del color: siempre llevan texto.</p>
+  <table class="table">
+    <thead><tr><th style="width:52mm">Etiqueta</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag en-clase"></span></td><td>Ocurrió o se dijo en la sesión del 22/11/2026.</td></tr>
+      <tr><td><span class="tag prompt-mejorado"></span></td><td>Prompt recuperado del chat y mejorado después de la clase.</td></tr>
+      <tr><td><span class="tag complemento"></span></td><td>Material adicional del profesor; no es documentación oficial de la plataforma.</td></tr>
+      <tr><td><span class="tag actualizacion"></span></td><td>Dato de documentación oficial, con URL y fecha de verificación.</td></tr>
+      <tr><td><span class="tag demo"></span></td><td>Dato o resultado de práctica ficticia (<span class="sim-badge">Simulación académica</span>).</td></tr>
+      <tr><td><span class="tag pendiente"></span></td><td>No se pudo comprobar; verifícalo antes de depender de ello.</td></tr>
+      <tr><td><span class="tag aclaracion"></span></td><td>Precisión técnica posterior a la clase, con fuente.</td></tr>
+      <tr><td><span class="tag reconstruccion"></span></td><td>Reconstruido para enseñar; no sucedió literalmente así en vivo.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="convenciones">Convenciones de esta guía</h2>
+  <ul>
+    <li><strong>Minutos aproximados.</strong> La transcripción solo trae marcas cada 5 minutos; el chat sí trae hora exacta. Un «≈» significa intervalo aproximado.</li>
+    <li><strong>Variables <code>{{ASÍ}}</code>.</strong> En los prompts, lo que va entre dobles llaves lo sustituyes tú (incluidas las llaves) antes de pegar. Cada ficha explica qué poner.</li>
+    <li><strong>Alumnos por código.</strong> Alumna A … Alumno J y «otro participante»; no se reproducen nombres, usuarios ni enlaces personales.</li>
+    <li><strong>Prompts P01–P25.</strong> Aparecen en el punto cronológico de uso. Excepción declarada: P04 y P05 (00:45) se presentan al abrir la Práctica 2 porque inician ese proyecto.</li>
+  </ul>
+
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key en un chat, en el frontend ni en GitHub.</p>
+    <p>Solo vive en el backend, en una variable de entorno. <strong>En clase se pegó una clave dentro de un prompt</strong> «para ir más rápido» y se reconoció como mala práctica: aquí ningún prompt te pide hacerlo. Si expones una clave, <strong>revócala de inmediato</strong> y crea otra con vencimiento y límite.</p>
+  </aside>
+</section>

@@ -1,0 +1,50 @@
+<section class="chapter" id="cap-linea-tiempo">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 1 · La sesión completa</p>
+    <h1 class="chapter-title">La clase en una línea de tiempo</h1>
+    <p class="lead">Una sesión dominical extendida de <strong>≈ 3 h 15 min</strong> (no 90 minutos), con dos prácticas paralelas: un <strong>dashboard</strong> y una <strong>landing con agente</strong> para el restaurante ficticio Puerto A&amp;M.</p>
+    <div class="chapter-meta"><span><b>Lectura</b> 10 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Nada: es el mapa de todo lo demás</span></div>
+  </header>
+
+  <h2>El problema: llegar a una clase de 3 horas y perderse</h2>
+  <p><span class="tag en-clase"></span>En la sesión pasaron muchas cosas a la vez: el profesor dictaba prompts por el chat, varios alumnos tenían herramientas distintas (OpenCode, Claude Code, ChatGPT) y los mensajes llegaban casi juntos. Dos alumnas escribieron «me perdí» a las 00:27. Esta línea de tiempo te da un <strong>mapa para ubicarte</strong>: en qué bloque estás, qué prompt tocaba y qué debías tener listo.</p>
+  <p>Todos los minutos son <strong>aproximados</strong>: la transcripción trae marcas cada 5 minutos; las horas exactas solo existen en el chat. Por eso la tabla usa intervalos. El detalle por prompt está en los capítulos siguientes.</p>
+
+  <figure class="figure narrow">
+    <img src="../../recursos_visuales/diagramas/linea_tiempo_sesion.svg" alt="Línea de tiempo horizontal de 00:00 a 03:15 con nueve hitos aproximados: teoría, dashboard, landing, OpenRouter, GitHub, Supabase, Claude Code y Vercel, dudas y cierre.">
+    <figcaption>Línea de tiempo aproximada de la sesión del 22/11/2026 (minutos reconstruidos a partir de la transcripción).<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h2>Cronología resumida</h2>
+  <table class="table">
+    <caption>Cronología resumida de la sesión (intervalos aproximados) — fuente: Mapa de fuentes y cronología</caption>
+    <thead><tr><th>Intervalo ≈</th><th>Qué ocurrió</th><th>Herramienta</th><th>Estado</th><th>Prompts</th></tr></thead>
+    <tbody>
+      <tr><td class="nowrap">00:00–00:20</td><td>Saludo; semana 13; qué es el vibe coding, Karpathy, comunicación con la IA y dashboards como caso de negocio.</td><td>Presentación</td><td class="ok">Expuesto</td><td>—</td></tr>
+      <tr><td class="nowrap">00:20–00:27</td><td>Abren OpenCode; <strong>Alumna A</strong> pregunta por el metaprompting; el profesor envía el meta-prompt y un prompt largo que se trunca.</td><td>OpenCode, ChatGPT</td><td class="warn">Un mensaje truncado</td><td>P01, P02</td></tr>
+      <tr><td class="nowrap">00:27–00:45</td><td>Se aclara que se pega <strong>solo el último</strong> prompt del dashboard; el profesor termina su dashboard en ≈ 15 min.</td><td>OpenCode</td><td class="ok">Local</td><td>P03</td></tr>
+      <tr><td class="nowrap">00:45–00:57</td><td>Arranca la landing en paralelo; se prueba editar el Excel; aparece «permiso denegado» con el archivo abierto.</td><td>OpenCode, Excel</td><td class="ok">Local</td><td>P04, P05, P06</td></tr>
+      <tr><td class="nowrap">00:57–01:03</td><td><strong>Alumna C</strong> pregunta por Excel reales de varias áreas; opciones: conectar varios o unificar.</td><td>OpenCode</td><td class="warn">Solo explicado</td><td>P07</td></tr>
+      <tr><td class="nowrap">01:03–01:11</td><td>Chat de IA anclado a los datos; <strong>Alumna D</strong> pregunta qué es un <code>soul.md</code>.</td><td>OpenCode</td><td class="ok">Local</td><td>P08</td></tr>
+      <tr><td class="nowrap">01:05–01:20</td><td>OpenRouter: cuenta, API key, modelo gratuito; la clave se pegó en un prompt (práctica insegura).</td><td>OpenRouter</td><td class="warn">Corregido aquí</td><td>P09</td></tr>
+      <tr><td class="nowrap">01:20–01:32</td><td>Primeras respuestas con IA; «fail to fetch»; preguntas «irracionales»; atascos de OpenCode; resincronizar y corregir <code>soul.md</code>.</td><td>OpenCode</td><td class="warn">Parcial</td><td>P10, P11, P12</td></tr>
+      <tr><td class="nowrap">01:32–01:36</td><td>Repositorio nuevo y GitHub Pages para el dashboard.</td><td>GitHub CLI</td><td class="warn">En proceso</td><td>P13</td></tr>
+      <tr><td class="nowrap">01:36–01:41</td><td>Descanso de ≈ 5 min.</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td class="nowrap">01:41–01:50</td><td>«Pendiente de conexión»; el webhook de n8n vacío; se retira n8n del MVP; llegan los primeros enlaces.</td><td>OpenCode</td><td class="ok">MVP sin n8n</td><td>P14, P15</td></tr>
+      <tr><td class="nowrap">01:50–01:56</td><td>Menú costero ficticio y <code>soul.md</code> de ventas, reservas y pedidos.</td><td>OpenCode</td><td class="ok">Local</td><td>P16, P17</td></tr>
+      <tr><td class="nowrap">01:56–02:05</td><td>Presentación de Supabase; se publica la landing de una alumna; <strong>el agente olvida el pedido</strong>.</td><td>Supabase (web)</td><td class="warn">Demostración</td><td>—</td></tr>
+      <tr><td class="nowrap">02:05–02:24</td><td>Memoria con Supabase: OpenCode abre el navegador pero no puede operarlo; organización por crear.</td><td>OpenCode, Supabase</td><td class="no">No concluyó</td><td>P18</td></tr>
+      <tr><td class="nowrap">02:24–02:35</td><td>Repo y Pages de la landing: el chat con IA <strong>no funciona</strong> en Pages; se pausa la práctica grupal.</td><td>GitHub Pages</td><td class="warn">Solo estático</td><td>P19, P20</td></tr>
+      <tr><td class="nowrap">02:35–03:00</td><td>Claude Code: rediseño costero, Supabase y backend en Vercel con subagentes; el último enlace no abre.</td><td>Claude Code, Vercel</td><td class="no">En proceso</td><td>P21–P24</td></tr>
+      <tr><td class="nowrap">03:00–03:15</td><td>Dudas y soporte (OpenCode sin modelos, 2FA de GitHub, GitHub frente a Vercel); tarea y cierre.</td><td>Terminal</td><td class="warn">Pendiente</td><td>P25</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Estado: «Local» = funcionó en el equipo del profesor o de algún alumno; «Solo estático» = publicado sin IA ni persistencia; «En proceso» = sin prueba de punta a punta. La grabación termina a las 03:14:59, a mitad de la respuesta a <strong>Alumna D</strong>.</p>
+
+  <h2>Cómo usar esta línea de tiempo</h2>
+  <ol class="steps">
+    <li><p class="step-title">Ubica tu punto de interrupción</p><p>Busca el último momento en que tu pantalla coincidía con lo que se veía en clase.</p></li>
+    <li><p class="step-title">Lee la fila y el capítulo correspondiente</p><p>Cada prompt está en el capítulo del bloque donde se usó; el índice de prompts al final te dice la página.</p></li>
+    <li><p class="step-title">Haz la ruta de rescate de 15 minutos</p><p>Hay una página por punto de interrupción (00:27, 00:50, 01:11, 01:44, 02:09, 02:35). Están al final, con fondo oscuro.</p><p class="expect">un estado verificable (por ejemplo, el dashboard abierto en <code>http://127.0.0.1:8000</code>).</p></li>
+  </ol>
+</section>

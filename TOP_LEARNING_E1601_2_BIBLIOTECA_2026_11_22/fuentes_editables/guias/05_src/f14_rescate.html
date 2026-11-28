@@ -1,0 +1,82 @@
+<section class="chapter unnumbered" id="cap-rescate-intro">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Rutas de rescate</p>
+    <h1 class="chapter-title">Si te perdiste en la clase: rutas de 15 minutos</h1>
+    <p class="lead">Una página por punto de interrupción. Cada ruta te lleva a un <strong>estado verificable</strong> en unos 15 minutos de trabajo activo. Elige el punto donde tu pantalla dejó de coincidir con la clase.</p>
+  </header>
+  <table class="table">
+    <caption>Índice de rutas de rescate</caption>
+    <thead><tr><th>Si te perdiste en…</th><th>Qué estaba pasando</th><th>Haz esto</th><th>Prompts</th></tr></thead>
+    <tbody>
+      <tr><td><strong>00:27</strong></td><td>Dashboard: se acaban de enviar tres mensajes seguidos.</td><td>Carpeta nueva y solo P03.</td><td>P03</td></tr>
+      <tr><td><strong>00:50</strong></td><td>Prueba de edición del Excel y bloqueo.</td><td>Editar, guardar, cerrar, actualizar.</td><td>P06</td></tr>
+      <tr><td><strong>01:11</strong></td><td>OpenRouter, clave y modelo.</td><td>Clave tuya en <code>.env</code>; P09; si falla, P14.</td><td>P09, P14</td></tr>
+      <tr><td><strong>01:44</strong></td><td>Landing, «pendiente de conexión» y n8n.</td><td>Quitar n8n; menú; <code>soul.md</code>.</td><td>P15–P17</td></tr>
+      <tr><td><strong>02:09</strong></td><td>Memoria con Supabase.</td><td>Cuenta y proyecto tuyos; SQL; pruebas.</td><td>P18</td></tr>
+      <tr><td><strong>02:35 y 03:06</strong></td><td>Pages, Claude Code, Vercel y OpenCode sin modelos.</td><td>Estático primero; backend después.</td><td>P19–P25</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout tip"><p class="callout-title">Regla común a todas las rutas</p><p>Haz <strong>un paso, comprueba, y solo entonces el siguiente</strong>. Si algo falla, no avances: ve a la matriz de fallos o pega el error exacto (sin claves) en tu mensaje de ayuda.</p></aside>
+</section>
+
+<section class="rescue" id="rescate-0027">
+  <div class="rescue-head"><p class="rescue-kicker">Ruta de rescate · 15 minutos</p><h2 id="rescate-00-27">Me perdí en 00:27: el dashboard</h2><p>Se enviaron tres mensajes seguidos y casi nadie sabía cuál pegar. La respuesta del profesor: <strong>solo el último</strong>.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 3 minutos</span><h3>Prepara una carpeta y un agente limpios</h3>
+    <ol><li>Crea una carpeta nueva y vacía (por ejemplo <code>puerto-am-dashboard</code>).</li><li>Abre OpenCode (o Claude Code) en esa carpeta y elige un modelo con <span class="ui">/models</span>.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 2 · 2 minutos</span><h3>Pega solo P03, con las variables sustituidas</h3>
+    <p>No pegues P02 (el truncado). Sustituye <code>{{CARPETA_PROYECTO}}</code>, <code>{{PUERTO}}</code> y las demás variables. Prompt P03, capítulo 3.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · mientras espera</span><h3>Deja trabajar al agente y no cambies de ventana</h3>
+    <p>Con modelos gratuitos puede tardar varios minutos (en clase, más de 15). Mientras tanto, lee la auditoría de KPIs del capítulo 3.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 4 · 5 minutos</span><h3>Verifica que de verdad funciona</h3>
+    <ol><li>El agente te da una URL local (por ejemplo <code>http://127.0.0.1:8000</code>); ábrela.</li><li>Debes ver el aviso «Simulación académica», las tarjetas de KPIs y el botón <span class="ui">Actualizar datos</span>.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Plan B</span><h3>Si el agente no avanza</h3>
+    <p>Usa P11 («abre el dashboard… y apura el proceso»), cambia de modelo gratuito o empieza una sesión nueva con P20. Si nada funciona, pide ayuda con un mensaje útil (paso, error exacto, captura sin datos sensibles).</p></div>
+</section>
+
+<section class="rescue" id="rescate-0050">
+  <div class="rescue-head"><p class="rescue-kicker">Ruta de rescate · 15 minutos</p><h2 id="rescate-00-50">Me perdí en 00:50: editar el Excel y el bloqueo</h2><p>El profesor añadió «varios ceros», el dashboard no cambió, y luego apareció «permiso denegado».</p></div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 2 minutos</span><h3>Anota las cifras actuales</h3><p>Ventas, pedidos y unidades que muestra el dashboard.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 2 · 3 minutos</span><h3>Cambia una cantidad, guarda y cierra el Excel</h3>
+    <ol><li>Abre el archivo de la hoja <code>Ventas</code> y cambia una cantidad.</li><li>Guarda con <kbd>Ctrl</kbd> + <kbd>S</kbd> y <strong>cierra Excel</strong>.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · 2 minutos</span><h3>Pulsa «Actualizar datos»</h3><p class="expect">las ventas cambian exactamente por cantidad × precio de esa línea.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 4 · 5 minutos</span><h3>Agrega un pedido con IDs nuevos</h3><p>Una fila con <code>id_venta</code> e <code>id_pedido</code> que no existan. Si copias una fila, <strong>cambia ambos IDs</strong>: en clase una fila copiada subió los pedidos de 360 a 361 con un ID repetido.</p></div>
+  <div class="rescue-block"><span class="meta">Plan B</span><h3>Si sigue sin cambiar</h3><p>Pega P06. Recuerda que el bloqueo depende de cómo esté abierto el archivo: no siempre ocurre.</p></div>
+</section>
+
+<section class="rescue" id="rescate-0111">
+  <div class="rescue-head"><p class="rescue-kicker">Ruta de rescate · 15 minutos</p><h2 id="rescate-01-11">Me perdí en 01:11: OpenRouter y la clave</h2><p>En clase la clave se pegó dentro del prompt. Aquí se hace bien, con la clave solo en tu <code>.env</code>.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 4 minutos</span><h3>Cuenta y clave (Guía 01, cap. 2)</h3>
+    <ol><li>Inicia sesión en OpenRouter y entra a la sección de claves.</li><li>Crea una clave con nombre, <strong>vencimiento (7 días)</strong> y <strong>límite de crédito</strong>.</li><li>Cópiala a un gestor de contraseñas en el momento de crearla; si la pierdes, crea otra.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 2 · 2 minutos</span><h3>Escríbela tú en <code>.env</code></h3>
+    <p><code>OPENROUTER_API_KEY=</code> con el valor, solo en tu computadora. Comprueba que <code>.gitignore</code> incluye <code>.env</code>. <strong>No la pegues en ningún chat.</strong></p></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · 5 minutos</span><h3>Pega P09 (sin la clave)</h3><p>El prompt pide al agente elegir un modelo gratuito disponible hoy y probarlo.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 4 · 3 minutos</span><h3>Verifica con una pregunta real</h3><p class="expect">una respuesta del asistente con cifras del dashboard. Sin clave debe decir «IA no configurada».</p></div>
+  <div class="rescue-block"><span class="meta">Plan B</span><h3>Si falla</h3><p>Usa P14 (diagnóstico) y el flujo de depuración. Si crees que la clave se expuso: <strong>revócala</strong> y crea otra.</p></div>
+</section>
+
+<section class="rescue" id="rescate-0144">
+  <div class="rescue-head"><p class="rescue-kicker">Ruta de rescate · 15 minutos</p><h2 id="rescate-01-44">Me perdí en 01:44: landing, menú y soul.md</h2><p>Tu landing dice «pendiente de conexión» o «sin webhook». Se retira n8n y se añade menú.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 3 minutos</span><h3>Elimina n8n del MVP</h3><p>Pega P15: «solo por ahora landing y chat de servicio al cliente, sin n8n».</p></div>
+  <div class="rescue-block"><span class="meta">Paso 2 · 3 minutos</span><h3>Abre la landing local</h3><p class="expect">la landing en una URL <code>127.0.0.1</code>. Ese enlace es tuyo: no lo compartas como si fuera público.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · 4 minutos</span><h3>Añade el menú DEMO (P16)</h3><p>Usa el menú de 20 platillos del capítulo 5.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 4 · 5 minutos</span><h3>Pega P17 y prueba</h3><p>Corre la batería del capítulo 5: menú, «no lo tengo en el menú demo», rechazo de lo ajeno y solicitud DEMO sin «confirmado».</p></div>
+  <div class="rescue-block"><span class="meta">Plan B</span><h3>Si el chat sigue «pendiente»</h3><p>P14 clasifica la causa con evidencia: clave, modelo saturado, backend apagado.</p></div>
+</section>
+
+<section class="rescue" id="rescate-0209">
+  <div class="rescue-head"><p class="rescue-kicker">Ruta de rescate · 15 minutos</p><h2 id="rescate-02-09">Me perdí en 02:09: memoria con Supabase</h2><p>Abrir Supabase no es memoria funcionando. Aquí lo haces tú, paso a paso.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 4 minutos</span><h3>Cuenta, organización y proyecto, hechos por ti</h3><p>Entra con el <strong>mismo método</strong> con que te registraste. Si pide una organización, créala con un nombre libre. Guarda la contraseña de la base de datos. Guía 04, cap. 3.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 2 · 3 minutos</span><h3>Pega P18</h3><p>El agente genera SQL, políticas RLS y código; <strong>no le des tu sesión ni tu contraseña</strong>.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · 4 minutos</span><h3>Ejecuta el SQL tú mismo</h3><p>En <span class="ui">SQL Editor</span> pega y pulsa <span class="ui">Run</span>. <span class="tag pendiente"></span> los nombres de menús pueden variar.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 4 · 4 minutos</span><h3>Pruebas de aislamiento</h3><p class="expect">al recargar, el asistente recuerda <em>tu</em> conversación; otra sesión no la ve.</p></div>
+  <div class="rescue-block"><span class="meta">Plan B</span><h3>Si algo falla</h3><p>Error 42501: revisa permisos y políticas. <strong>No desactives RLS.</strong> Si tu sesión anónima se pierde al borrar datos del navegador, es esperado.</p></div>
+</section>
+
+<section class="rescue" id="rescate-0235">
+  <div class="rescue-head"><p class="rescue-kicker">Ruta de rescate · 15 minutos</p><h2 id="rescate-02-35">Me perdí en 02:35 o 03:06: Pages, Claude Code, Vercel y modelos</h2><p>Primero lo estático, después el backend. Y si OpenCode no lista modelos, un diagnóstico ordenado.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 5 minutos</span><h3>Publica solo la parte estática (P19)</h3><p>Repositorio nuevo con nombre único, sin claves ni datos reales. GitHub Pages mostrará la landing <strong>sin IA</strong>: es lo esperado. Guía 02, cap. 9.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 2 · 3 minutos</span><h3>Claude Code sobre tu repositorio (P21)</h3><p>Usa <strong>tu</strong> repositorio, no el del profesor (era un ejemplo histórico). El agente inspecciona y propone un plan antes de tocar nada.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · 4 minutos</span><h3>Backend en Vercel (P24 y Guía 03, cap. 6 y 7)</h3><p>Variables de entorno en Vercel, nuevo despliegue y prueba de <code>/api/chat</code>. Si te pide iniciar sesión, revisa Deployment Protection. Si no lo logras hoy, <strong>es el estado en que terminó la clase</strong>.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 4 · 3 minutos</span><h3>OpenCode sin lista de modelos (P25)</h3><p>En PowerShell ejecuta los comandos de la ficha P25, usa <code>/connect</code> y <span class="ui">/models</span>, y si es necesario actualiza o reinstala.</p></div>
+  <div class="rescue-block"><span class="meta">Plan B</span><h3>Pide ayuda con un mensaje útil</h3><p>Qué intentabas, en qué paso estás, el texto <strong>exacto</strong> del error (sin claves) y una captura sin datos sensibles.</p></div>
+</section>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 468" width="800" height="468" role="img" aria-labelledby="t d">
+<title id="t">Por qué una Vercel Function no lee el Excel de tu laptop</title>
+<desc id="d">Diagrama de tres zonas de izquierda a derecha. A la izquierda, tu laptop con el archivo Puerto_AM_Base_Datos_DEMO.xlsx, que solo existe en ese equipo. En el centro, una Vercel Function en la nube de Vercel, con sistema de archivos de solo lectura y una carpeta temporal /tmp que es efímera y propia de cada instancia. Una flecha punteada roja del Excel hacia la Function indica que no hay lectura en vivo. A la derecha, una base de datos externa como Supabase, donde sí persisten los datos. Una flecha verde lleva los datos del Excel a la base mediante exportación o sincronización, y otra flecha lleva las lecturas y escrituras de la Function a la base.</desc>
+<rect x="0" y="0" width="800" height="468" fill="#FFFFFF"/>
+<text x="16" y="30" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#0B1230" text-anchor="start">El Excel de tu laptop no existe para la nube</text>
+<text x="16" y="50" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#454D6B" text-anchor="start">Una Function corre en servidores de Vercel, no en tu computadora</text>
+<rect x="16" y="74" width="210" height="290" rx="14" fill="#ECE8FB" stroke="#5B3FD9" stroke-width="2"/>
+<text x="121" y="100" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#43299F" text-anchor="middle">Tu laptop</text>
+<rect x="310" y="74" width="210" height="290" rx="14" fill="#DDF3F1" stroke="#0A7C78" stroke-width="2"/>
+<text x="415" y="100" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#0A7C78" text-anchor="middle">Nube de Vercel</text>
+<rect x="604" y="74" width="180" height="290" rx="14" fill="#FDEBD9" stroke="#B8500A" stroke-width="2"/>
+<text x="694" y="100" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#B8500A" text-anchor="middle">Base externa</text>
+<rect x="30" y="130" width="182" height="86" rx="12" fill="#FFFFFF" stroke="#5B3FD9" stroke-width="2"/>
+<text x="121.0" y="157.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#0B1230" text-anchor="middle">Excel de Puerto A&amp;M</text>
+<text x="121.0" y="182.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">Puerto_AM_Base_</text>
+<text x="121.0" y="200.05" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">Datos_DEMO.xlsx</text>
+<rect x="30" y="236" width="182" height="100" rx="12" fill="#FFFFFF" stroke="#B9B09A" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="121.0" y="261.675" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#0B1230" text-anchor="middle">Ruta local</text>
+<text x="121.0" y="287.175" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">C:\Users\…\datos.xlsx</text>
+<text x="121.0" y="304.425" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">No es una dirección de</text>
+<text x="121.0" y="321.675" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">Internet</text>
+<rect x="324" y="130" width="182" height="86" rx="12" fill="#FFFFFF" stroke="#0A7C78" stroke-width="2"/>
+<text x="415.0" y="166.25" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0B1230" text-anchor="middle">Vercel Function</text>
+<text x="415.0" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">Tu FastAPI, bajo demanda</text>
+<rect x="324" y="236" width="182" height="100" rx="12" fill="#FFFFFF" stroke="#B3261E" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="415.0" y="261.675" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#0B1230" text-anchor="middle">Disco de la Function</text>
+<text x="415.0" y="287.175" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">Solo lectura + /tmp</text>
+<text x="415.0" y="304.425" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">efímero</text>
+<text x="415.0" y="321.675" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">Se pierde al detenerse</text>
+<path d="M676 124.4 V151.6 A18.0 6.4 0 0 0 712 151.6 V124.4" fill="#FFFFFF" stroke="#B8500A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="694.0" cy="124.4" rx="18.0" ry="6.4" fill="#FFFFFF" stroke="#B8500A" stroke-width="2.2"/>
+<path d="M676 138.0 A18.0 6.4 0 0 0 712 138.0" fill="none" stroke="#B8500A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="618" y="170" width="152" height="76" rx="12" fill="#FFFFFF" stroke="#B8500A" stroke-width="2"/>
+<text x="694.0" y="192.175" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#0B1230" text-anchor="middle">Supabase</text>
+<text x="694.0" y="209.675" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#0B1230" text-anchor="middle">(Postgres)</text>
+<text x="694.0" y="235.175" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">Datos que persisten</text>
+<rect x="618" y="262" width="152" height="74" rx="12" fill="#FFFFFF" stroke="#B9B09A" stroke-width="2"/>
+<text x="694.0" y="274.7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0B1230" text-anchor="middle">Pedidos y</text>
+<text x="694.0" y="291.575" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0B1230" text-anchor="middle">reservas</text>
+<text x="694.0" y="316.45" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">Sobreviven a</text>
+<text x="694.0" y="333.7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="middle">reinicios</text>
+<path d="M212.0 173.0 L324.0 173.0" fill="none" stroke="#B3261E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<polygon points="324.0,173.0 314.0,167.5 314.0,178.5" fill="#B3261E"/>
+<circle cx="268" cy="173" r="11" fill="#B3261E"/>
+<path d="M263.38 168.38 L272.62 177.62 M272.62 168.38 L263.38 177.62" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="146" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#B3261E" text-anchor="middle">sin lectura</text>
+<text x="268" y="160" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#B3261E" text-anchor="middle">en vivo</text>
+<path d="M506.0 200.0 L618.0 208.0" fill="none" stroke="#0A7C78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="618.0,208.0 608.4,201.8 607.6,212.8" fill="#0A7C78"/>
+<text x="562" y="190" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0A7C78" text-anchor="middle">lee y escribe</text>
+<path d="M121 340 L121 400 L694 400 L694 340" fill="none" stroke="#0A7C78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M694.0 380.0 L694.0 342.0" fill="none" stroke="#0A7C78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="694.0,342.0 688.5,352.0 699.5,352.0" fill="#0A7C78"/>
+<rect x="210" y="386" width="420" height="28" rx="6" fill="#FFFFFF"/>
+<text x="420" y="405" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0A7C78" text-anchor="middle">Exportar o sincronizar (lo diseñas y lo pruebas)</text>
+<circle cx="30" cy="448" r="9" fill="#B8500A"/>
+<text x="30" y="452.05" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">!</text>
+<text x="46" y="453" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#171D33" text-anchor="start">Cada cambio del Excel exige exportar, subir y volver a desplegar; la nube no lo ve sola.</text>
+</svg>

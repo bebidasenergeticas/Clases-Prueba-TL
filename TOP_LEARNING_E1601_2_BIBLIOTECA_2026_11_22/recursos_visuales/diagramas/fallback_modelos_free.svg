@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 530" width="800" height="530" role="img" aria-labelledby="t d">
+<title id="t">Fallback seguro entre modelos gratuitos</title>
+<desc id="d">Flujo vertical. Una petición del backend va al modelo principal gratuito. Si responde 200 con texto, se entrega. Si devuelve 429 o 5xx, se espera con retroceso exponencial y se reintenta; si sigue fallando se pasa al siguiente modelo de respaldo, que también debe terminar en :free. Si todos fallan, la aplicación responde en modo sin IA y lo rotula. A la derecha, una advertencia roja: un modelo de respaldo de pago se cobra aunque el primero fuera gratuito. Los errores 401, 402 y 403 no se reintentan.</desc>
+<rect x="0" y="0" width="800" height="530" fill="#FFFFFF"/>
+<text x="16" y="30" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#0B1230" text-anchor="start">Fallback seguro: solo entre modelos gratuitos</text>
+<text x="16" y="50" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#454D6B" text-anchor="start">Reintentar con calma, cambiar de modelo y, si todo falla, decirlo</text>
+<rect x="16" y="78" width="440" height="62" rx="12" fill="#FFFFFF" stroke="#5B3FD9" stroke-width="2.2"/>
+<circle cx="40" cy="109.0" r="13" fill="#5B3FD9"/>
+<text x="40" y="114.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="64" y="104" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0B1230" text-anchor="start">Modelo principal :free</text>
+<text x="64" y="124" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="start">OPENROUTER_MODEL  (por defecto openrouter/free)</text>
+<path d="M236.0 141.0 L236.0 159.0" fill="none" stroke="#454D6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="236.0,159.0 240.4,151.0 231.6,151.0" fill="#454D6B"/>
+<rect x="16" y="160" width="440" height="62" rx="12" fill="#FFFFFF" stroke="#0A7C78" stroke-width="2.2"/>
+<circle cx="40" cy="191.0" r="13" fill="#0A7C78"/>
+<text x="40" y="196.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="64" y="186" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0B1230" text-anchor="start">¿200 con texto?  →  entregar la respuesta</text>
+<text x="64" y="206" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="start">Revisa también errores escondidos dentro de un 200.</text>
+<path d="M236.0 223.0 L236.0 241.0" fill="none" stroke="#454D6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="236.0,241.0 240.4,233.0 231.6,233.0" fill="#454D6B"/>
+<rect x="16" y="242" width="440" height="62" rx="12" fill="#FFFFFF" stroke="#B8500A" stroke-width="2.2"/>
+<circle cx="40" cy="273.0" r="13" fill="#B8500A"/>
+<text x="40" y="278.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="64" y="268" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0B1230" text-anchor="start">¿429, 408 o 5xx?  →  esperar y reintentar</text>
+<text x="64" y="288" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="start">Respeta Retry-After; si no, 1 s, 2 s, 4 s (con azar).</text>
+<path d="M236.0 305.0 L236.0 323.0" fill="none" stroke="#454D6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="236.0,323.0 240.4,315.0 231.6,315.0" fill="#454D6B"/>
+<rect x="16" y="324" width="440" height="62" rx="12" fill="#FFFFFF" stroke="#1F5FBF" stroke-width="2.2"/>
+<circle cx="40" cy="355.0" r="13" fill="#1F5FBF"/>
+<text x="40" y="360.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="64" y="350" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0B1230" text-anchor="start">¿Sigue fallando o 404?  →  siguiente :free</text>
+<text x="64" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="start">Lista de respaldo: solo IDs que terminan en :free.</text>
+<path d="M236.0 387.0 L236.0 405.0" fill="none" stroke="#454D6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="236.0,405.0 240.4,397.0 231.6,397.0" fill="#454D6B"/>
+<rect x="16" y="406" width="440" height="62" rx="12" fill="#FFFFFF" stroke="#B3261E" stroke-width="2.2"/>
+<circle cx="40" cy="437.0" r="13" fill="#B3261E"/>
+<text x="40" y="442.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="64" y="432" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0B1230" text-anchor="start">¿Todos fallaron?  →  «Modo sin IA»</text>
+<text x="64" y="452" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#454D6B" text-anchor="start">Respuesta local rotulada. Nunca finjas IA conectada.</text>
+<rect x="484" y="78" width="300" height="190" rx="14" fill="#FCE9E7" stroke="#B3261E" stroke-width="2"/>
+<circle cx="510" cy="106" r="13" fill="#B3261E"/>
+<text x="510" y="111.85" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">!</text>
+<text x="532" y="112" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#7F1710" text-anchor="start">Ojo con el dinero</text>
+<text x="500" y="140" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#7F1710" text-anchor="start">Un modelo de respaldo SIN :free se</text>
+<text x="500" y="158" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#7F1710" text-anchor="start">cobra a su propio precio, aunque el</text>
+<text x="500" y="176" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#7F1710" text-anchor="start">primero fuera gratuito.</text>
+<text x="500" y="206" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Para no gastar: respaldo solo con :free, o</text>
+<text x="500" y="224" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">usa openrouter/free por sí solo.</text>
+<rect x="484" y="284" width="300" height="150" rx="14" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="500" y="310" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#7F1710" text-anchor="start">No se reintentan</text>
+<text x="500" y="334" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">401 y 403: clave o permisos. 402: créditos</text>
+<text x="500" y="351" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">o límite de la clave. 400: petición mal</text>
+<text x="500" y="368" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">formada. Reintentar no los arregla: se</text>
+<text x="500" y="385" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">informa.</text>
+<rect x="268.267578125" y="482.0" width="263.46484375" height="24" rx="12.0" fill="#DDF3F1" stroke="#0A7C78" stroke-width="1.2"/>
+<text x="400" y="498.375" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0A7C78" text-anchor="middle">Nunca imprimas la clave en los registros</text>
+</svg>

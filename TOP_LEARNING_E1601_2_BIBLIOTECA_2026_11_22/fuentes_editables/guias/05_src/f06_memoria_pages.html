@@ -1,0 +1,73 @@
+<section class="chapter" id="cap-memoria-pages">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 6 · Memoria y publicación (≈ 01:56–02:35)</p>
+    <h1 class="chapter-title">Memoria con Supabase y publicación estática en GitHub Pages</h1>
+    <p class="lead">Tras la demostración del agente que olvida, el grupo intentó darle memoria con <strong>Supabase</strong> y publicar la landing. Aquí se explica <strong>qué se intentó, qué no concluyó y cómo se hace bien</strong>: la memoria son mensajes guardados con reglas de acceso, y Pages solo publica lo estático.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60 min</span><span><b>Dificultad</b> Avanzada</span><span><b>Necesitas</b> Cuenta de Supabase y de GitHub creadas por ti (Guía 02, cap. 2 y 4; Guía 04, cap. 3)</span></div>
+  </header>
+
+  <h2 id="mem-concepto">El problema y el concepto: memoria = mensajes guardados</h2>
+  <p><span class="tag en-clase"></span>Entre 01:55 y 01:58 el profesor explicó por qué un agente necesita memoria: un cliente que recarga la página pierde la conversación. Entre 01:56 y 02:02 presentó <strong>Supabase</strong> como una plataforma con base de datos <strong>PostgreSQL</strong>, autenticación, datos en tiempo real, almacenamiento de archivos y funciones; dijo que usarían la base de datos y la autenticación. Las cifras de planes que mencionó oralmente (usuarios, megabytes, precio) son <span class="tag actualizacion"></span> variables: consúltalas en <code>supabase.com/pricing</code> (<span class="tag pendiente"></span>).</p>
+  <p><strong>Por qué importa.</strong> El modelo no recuerda nada entre llamadas. «Memoria» significa que el backend <strong>lee los últimos mensajes de <em>esa</em> conversación</strong>, los incluye en el prompt y <strong>guarda</strong> el turno nuevo. Eso exige tablas, un identificador de sesión y reglas para que una persona no lea la conversación de otra.</p>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/flujo_turno_memoria.svg" alt="Seis pasos de un turno de chat con memoria: el navegador envía el ID de sesión y el mensaje; el backend lee los últimos mensajes de esa sesión en Supabase filtrando por usuario; construye el prompt con soul.md, historial y mensaje nuevo; llama a OpenRouter; guarda el turno en Supabase y devuelve la respuesta.">
+    <figcaption>Un turno de chat con memoria. El filtrado por usuario ocurre <strong>antes</strong> de llamar al modelo.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <figure class="figure narrow">
+    <img src="../../recursos_visuales/diagramas/modelo_datos_memoria.svg" alt="Cinco tablas de PostgreSQL: conversations, messages, reservations, orders y order_items, con claves primarias y foráneas y seguridad por filas en todas.">
+    <figcaption>Modelo de datos de la memoria (alineado con <code>sql/01_schema_memoria.sql</code>). Datos de Puerto A&amp;M: <span class="sim-badge">Simulación académica</span>.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h3>Qué es seguro y qué no (claves de Supabase)</h3>
+  <table class="table">
+    <caption>Las dos claves actuales de un proyecto de Supabase</caption>
+    <thead><tr><th>Clave</th><th>Forma</th><th>¿Va en el navegador?</th><th>Efecto sobre RLS</th></tr></thead>
+    <tbody>
+      <tr><td>Publishable</td><td><code>sb_publishable_…</code></td><td class="ok">Sí, <strong>solo con RLS activo</strong></td><td>Respeta las reglas (RLS)</td></tr>
+      <tr><td>Secret</td><td><code>sb_secret_…</code></td><td class="no">Nunca</td><td><strong>Salta RLS</strong>: solo en el backend</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/docs/guides/getting-started/api-keys</a>
+    <a class="src" href="https://supabase.com/docs/guides/database/postgres/row-level-security">supabase.com/docs/guides/database/postgres/row-level-security</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <aside class="callout danger"><p class="callout-title">No desactives RLS «para que funcione»</p><p>La seguridad por filas (RLS) es lo que impide que una persona lea los mensajes de otra. Si algo falla (por ejemplo, error 42501), corrige la política o los permisos; no apagues la protección.</p></aside>
+  <p><span class="tag demo"></span>El SQL de la biblioteca (<code>sql/01_schema_memoria.sql</code> y <code>02_rls_politicas.sql</code>) se probó en <strong>PostgreSQL 16 local con una emulación de Supabase</strong>: 57 pruebas de aislamiento aprobadas de 57 y, con RLS desactivado a propósito (control negativo), 8 fallaron, es decir, las pruebas sí detectan la fuga. <strong>No se probó en un proyecto real de Supabase</strong> (<span class="tag pendiente"></span>). Detalle y pasos en la <strong>Guía 04</strong>, cap. 5 a 7.</p>
+
+  <h2 id="mem-clase">02:09–02:24 · Qué se intentó en clase</h2>
+  <p><span class="tag en-clase"></span>A las 02:09:13 el profesor envió «añade Supabase para la memoria… abre en el navegador Supabase y déjame iniciar sesión yo», y en los minutos siguientes cuatro mensajes acumulativos. Resultado observado:</p>
+  <ul>
+    <li>El agente confirmó que no conservaba los mensajes y OpenCode <strong>abrió</strong> Supabase en el navegador, pero informó: «no tengo herramientas de navegador para hacer clic dentro del dashboard, solo puedo abrir URLs».</li>
+    <li><strong>Alumno F</strong> llegó a «crear nueva organización» sin saber qué responder; más tarde dijo que Supabase «solo funciona de forma local» y le pedía dos claves para hacerlo público.</li>
+    <li><strong>Alumna E</strong> se registró con Google y al iniciar sesión recibió «credencial no válida».</li>
+    <li>El profesor <strong>pausó</strong> Supabase y se centró en el despliegue en GitHub; en su pantalla, con Claude Code, el agente creó un proyecto («puerto AM landing»), pero <strong>no se mostró</strong> ninguna tabla, regla de acceso ni memoria funcionando.</li>
+  </ul>
+  <aside class="callout warning"><p class="callout-title">Abrir Supabase no es memoria funcionando</p><p>Ni «abrí el navegador», ni «se creó una organización», ni «hay un proyecto» demuestran que existan las tablas, las reglas RLS, la conexión desde el backend y un historial que se recupere. Cada una se comprueba por separado.</p></aside>
+
+  <h3>La versión segura: lo que hace cada quien</h3>
+  <ol class="steps">
+    <li><p class="step-title">Tú creas cuenta, organización y proyecto</p><p>Inicia sesión con el <strong>mismo método</strong> con que te registraste (Google no es lo mismo que correo y contraseña: causa frecuente de «credencial no válida»). Guarda tú la contraseña de la base de datos y no se la des al agente.</p></li>
+    <li><p class="step-title">El agente genera el SQL y el código; tú ejecutas el SQL</p><p>En el panel, abre <span class="ui">SQL Editor</span>, pega el SQL y pulsa <span class="ui">Run</span>.</p><p class="expect">mensaje de éxito y las tablas en el editor de tablas.</p></li>
+    <li><p class="step-title">Activa el inicio de sesión anónimo</p><p>Para el demo, cada visitante recibe una identidad sin datos personales. Ver la Guía 04, cap. 8 (el nombre del menú puede variar: <span class="tag pendiente"></span>).</p></li>
+    <li><p class="step-title">Escribe las variables solo en el backend</p><p><code>SUPABASE_URL</code> y <code>SUPABASE_PUBLISHABLE_KEY</code>; la clave secret solo si es indispensable y solo en servidor.</p></li>
+    <li><p class="step-title">Prueba el aislamiento</p><p>Dos sesiones distintas: cada una solo ve su conversación. Al recargar la página, el asistente recuerda <em>esa</em> conversación.</p></li>
+  </ol>
+  <figure class="figure schematic inline-label">
+    <img src="../../recursos_visuales/diagramas/esquema_supabase_sql_editor.svg" alt="Esquema genérico del SQL Editor de Supabase con barra lateral, pestaña de consulta, área de edición, botón Run y panel de resultados.">
+    <figcaption>Dónde se pega y ejecuta el SQL (esquema genérico). Pasos con la interfaz vigente: Guía 04, cap. 5.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+  </figure>
+  @@P18@@
+
+  <h2 id="pages-bloque">02:24–02:35 · Publicar la landing en GitHub Pages</h2>
+  <p><span class="tag en-clase"></span>A las 02:24:33 el profesor pidió «crea un nuevo repositorio en GitHub y despliega en una page pública esta landing con la IA desplegada igual». Después explicó el límite central: <strong>GitHub no puede ejecutar Python ni guardar la clave de OpenRouter</strong>, así que en Pages la landing queda con respuestas predefinidas; para la IA hace falta un backend (Vercel, «la siguiente clase») y, para la memoria, Supabase. Mostró su propia landing publicada: el chat solo corría con el «motor local».</p>
+  <ul>
+    <li><strong>Alumno F</strong> recibió de GitHub un aviso de restricción temporal de su cuenta («tecleando a velocidad superhumana», según la transcripción). La causa <strong>no se verificó</strong>; documenta el aviso con una captura sin datos personales y no uses cuentas nuevas para saltar una restricción (<span class="tag pendiente"></span>).</li>
+    <li><strong>Alumna E</strong> no vio el código de verificación de GitHub (2FA): ver la Guía 02, cap. 2 (verificación en dos pasos).</li>
+  </ul>
+  <aside class="callout warning"><p class="callout-title"><span class="tag aclaracion"></span> «Con la IA desplegada igual» no se logra solo con Pages</p><p>Pages publica la parte estática. Un chat con IA necesita un backend aparte que guarde la clave. La versión mejorada publica la landing estática en modo demo, deja listo el apuntador al backend y <strong>no incluye claves</strong>.</p></aside>
+  @@P19@@
+
+  <h2 id="p20-bloque">≈ 02:30 · Retomar la práctica desde la guía</h2>
+  <p><span class="tag en-clase"></span><strong>Alumna C</strong> tenía a OpenCode «estático» cada vez que cambiaba de ventana. El profesor sugirió cambiar a otro modelo gratuito y, al terminar la clase, <strong>mandarle el PDF paso a paso y dejar que OpenCode lo trabaje</strong>. Ese consejo se convierte en un prompt de reanudación. Las rutas de rescate por punto de interrupción están al final de esta guía.</p>
+  @@P20@@
+</section>

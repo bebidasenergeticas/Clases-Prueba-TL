@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d">
+<title id="t">Ciclo de vida de una API key</title>
+<desc id="d">Cinco pasos en fila: 1 crear la clave con nombre, límite de crédito y caducidad; 2 copiarla una sola vez a tu archivo .env o a las variables de entorno del servidor; 3 usarla solo desde el backend; 4 revisar su uso y su estado; 5 rotarla antes de que caduque creando una nueva, moviendo la aplicación y deshabilitando la anterior. Debajo, una rama roja: si la clave se expone en un chat, en el frontend o en GitHub, se revoca de inmediato, se crea otra y se revisa el uso.</desc>
+<rect x="0" y="0" width="800" height="440" fill="#FFFFFF"/>
+<text x="16" y="30" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#0B1230" text-anchor="start">Ciclo de vida de una API key</text>
+<text x="16" y="50" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#454D6B" text-anchor="start">Tú decides cuándo nace, dónde vive y cuándo muere</text>
+<rect x="16" y="80" width="142" height="150" rx="14" fill="#FFFFFF" stroke="#5B3FD9" stroke-width="2.4"/>
+<rect x="16" y="80" width="142" height="38" rx="14" fill="#5B3FD9"/>
+<rect x="16" y="104" width="142" height="14" rx="0" fill="#5B3FD9"/>
+<circle cx="38" cy="99" r="12" fill="#FFFFFF"/>
+<text x="38" y="104" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#5B3FD9" text-anchor="middle">1</text>
+<text x="58" y="105" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Crear</text>
+<text x="28" y="146" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Nombre, límite de</text>
+<text x="28" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">crédito y</text>
+<text x="28" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">caducidad corta.</text>
+<path d="M159.0 155.0 L171.0 155.0" fill="none" stroke="#454D6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="171.0,155.0 163.0,150.6 163.0,159.4" fill="#454D6B"/>
+<rect x="172" y="80" width="142" height="150" rx="14" fill="#FFFFFF" stroke="#0A7C78" stroke-width="2.4"/>
+<rect x="172" y="80" width="142" height="38" rx="14" fill="#0A7C78"/>
+<rect x="172" y="104" width="142" height="14" rx="0" fill="#0A7C78"/>
+<circle cx="194" cy="99" r="12" fill="#FFFFFF"/>
+<text x="194" y="104" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#0A7C78" text-anchor="middle">2</text>
+<text x="214" y="105" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Guardar</text>
+<text x="184" y="146" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Pégala solo en</text>
+<text x="184" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">.env o en</text>
+<text x="184" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">variables del</text>
+<text x="184" y="200" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">servidor.</text>
+<path d="M315.0 155.0 L327.0 155.0" fill="none" stroke="#454D6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="327.0,155.0 319.0,150.6 319.0,159.4" fill="#454D6B"/>
+<rect x="328" y="80" width="142" height="150" rx="14" fill="#FFFFFF" stroke="#1F5FBF" stroke-width="2.4"/>
+<rect x="328" y="80" width="142" height="38" rx="14" fill="#1F5FBF"/>
+<rect x="328" y="104" width="142" height="14" rx="0" fill="#1F5FBF"/>
+<circle cx="350" cy="99" r="12" fill="#FFFFFF"/>
+<text x="350" y="104" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#1F5FBF" text-anchor="middle">3</text>
+<text x="370" y="105" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Usar</text>
+<text x="340" y="146" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Solo el backend la</text>
+<text x="340" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">lee y la envía a</text>
+<text x="340" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">OpenRouter.</text>
+<path d="M471.0 155.0 L483.0 155.0" fill="none" stroke="#454D6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="483.0,155.0 475.0,150.6 475.0,159.4" fill="#454D6B"/>
+<rect x="484" y="80" width="142" height="150" rx="14" fill="#FFFFFF" stroke="#B8500A" stroke-width="2.4"/>
+<rect x="484" y="80" width="142" height="38" rx="14" fill="#B8500A"/>
+<rect x="484" y="104" width="142" height="14" rx="0" fill="#B8500A"/>
+<circle cx="506" cy="99" r="12" fill="#FFFFFF"/>
+<text x="506" y="104" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#B8500A" text-anchor="middle">4</text>
+<text x="526" y="105" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Revisar</text>
+<text x="496" y="146" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Mira uso, límite</text>
+<text x="496" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">restante y fecha</text>
+<text x="496" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">de caducidad.</text>
+<path d="M627.0 155.0 L639.0 155.0" fill="none" stroke="#454D6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="639.0,155.0 631.0,150.6 631.0,159.4" fill="#454D6B"/>
+<rect x="640" y="80" width="142" height="150" rx="14" fill="#FFFFFF" stroke="#5B3FD9" stroke-width="2.4"/>
+<rect x="640" y="80" width="142" height="38" rx="14" fill="#5B3FD9"/>
+<rect x="640" y="104" width="142" height="14" rx="0" fill="#5B3FD9"/>
+<circle cx="662" cy="99" r="12" fill="#FFFFFF"/>
+<text x="662" y="104" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#5B3FD9" text-anchor="middle">5</text>
+<text x="682" y="105" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="start">Rotar</text>
+<text x="652" y="146" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">Crea otra, mueve</text>
+<text x="652" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">la app y</text>
+<text x="652" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">deshabilita la</text>
+<text x="652" y="200" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#171D33" text-anchor="start">vieja.</text>
+<rect x="16" y="258" width="768" height="164" rx="14" fill="#FCE9E7" stroke="#B3261E" stroke-width="1.8"/>
+<circle cx="44" cy="288" r="13" fill="#B3261E"/>
+<text x="44" y="293.85" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">!</text>
+<text x="66" y="294" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#7F1710" text-anchor="start">Si la clave se expone (chat, frontend, GitHub, captura)</text>
+<rect x="32" y="316" width="176" height="92" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.4"/>
+<circle cx="52" cy="336" r="11" fill="#B3261E"/>
+<text x="52" y="341" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="70" y="341" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#7F1710" text-anchor="start">Revócala YA</text>
+<text x="44" y="372.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">En el panel de claves:</text>
+<text x="44" y="388.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">deshabilitar o archivar.</text>
+<rect x="218" y="316" width="176" height="92" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.4"/>
+<circle cx="238" cy="336" r="11" fill="#B3261E"/>
+<text x="238" y="341" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="256" y="341" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#7F1710" text-anchor="start">Crea otra</text>
+<text x="230" y="372.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">Con límite y caducidad.</text>
+<text x="230" y="388.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">Escríbela solo en .env.</text>
+<rect x="404" y="316" width="176" height="92" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.4"/>
+<circle cx="424" cy="336" r="11" fill="#B3261E"/>
+<text x="424" y="341" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="442" y="341" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#7F1710" text-anchor="start">Revisa el uso</text>
+<text x="416" y="372.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">¿Hubo peticiones que</text>
+<text x="416" y="388.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">no hiciste tú?</text>
+<rect x="590" y="316" width="176" height="92" rx="10" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.4"/>
+<circle cx="610" cy="336" r="11" fill="#B3261E"/>
+<text x="610" y="341" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="628" y="341" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#7F1710" text-anchor="start">Borrar no basta</text>
+<text x="602" y="372.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">Borrar el repo no</text>
+<text x="602" y="388.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">revoca: quien la vio ya</text>
+<text x="602" y="405.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#171D33" text-anchor="start">pudo copiarla.</text>
+</svg>

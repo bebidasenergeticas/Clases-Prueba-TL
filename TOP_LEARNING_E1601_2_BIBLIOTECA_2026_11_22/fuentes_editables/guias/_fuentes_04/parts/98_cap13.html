@@ -1,0 +1,82 @@
+<!-- ============================ CAPÍTULO 13 ============================ -->
+<section class="chapter" id="cap-prompts">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 13 · Prompts</p>
+    <h1 class="chapter-title">Prompts para copiar y pegar</h1>
+    <p class="lead">Los prompts de clase pedían “despliega toda la memoria” de un solo golpe y dejaban al agente <strong>usar tu sesión</strong>. Aquí están corregidos: <strong>tú</strong> haces lo sensible y el agente genera SQL, código y pruebas.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 30 min</span><span><b>Dificultad</b> Intermedia a avanzada</span><span><b>Necesitas</b> OpenCode o Claude Code y un proyecto de práctica</span></div>
+  </header>
+
+  <h2>Cómo usar estos prompts</h2>
+  <ol class="steps">
+    <li><p class="step-title">Reemplaza las variables entre dobles llaves</p><p>Los textos <code>{{ASÍ}}</code> son <em>variables sustituibles</em>: cámbialas por tus valores antes de pegar (se explican en cada tabla).</p></li>
+    <li><p class="step-title">No añadas claves</p><p>Ningún prompt necesita una API key, un token ni una contraseña. Si tu herramienta las pide en el chat, <strong>detente</strong>.</p></li>
+    <li><p class="step-title">Revisa la prueba de aceptación</p><p>No des por buena la memoria hasta pasar las pruebas del propio prompt.</p></li>
+  </ol>
+
+  <h2>P18 · Memoria persistente con Supabase (versión segura)</h2>
+  <p><span class="tag en-clase"></span>Entre las 02:09 y las 02:16 el profesor envió al chat cuatro mensajes que se acumulaban. El primero decía: <em>“añade supabase para la memoria de este proyecto, quiero que el agente o chat tenga memoria y no olvide lo que está hablando con los clientes, abre en el navegador supabase y déjame iniciar sesión yo ahí”</em>; los siguientes pedían “desplegar toda la memoria” y “la nueva organización” usando el navegador de OpenCode.</p>
+  <p><span class="tag aclaracion"></span><strong>Qué se cambia y por qué:</strong> (1) “desplegar la memoria” no es una acción: la memoria son <strong>mensajes guardados</strong> que el backend relee en cada turno; (2) tú inicias sesión, creas la organización y el proyecto y guardas la contraseña; (3) se usan las claves nuevas (<code>sb_publishable_…</code> y nunca <code>sb_secret_…</code> en el chat); (4) no se desactiva RLS.</p>
+  <table class="table">
+    <caption>Variables sustituibles de P18</caption>
+    <thead><tr><th style="width:56mm">Variable</th><th>Qué poner</th></tr></thead>
+    <tbody>
+      <tr><td><code>{{CARPETA_PROYECTO}}</code></td><td>Carpeta de tu landing con chat (la de la guía 03).</td></tr>
+      <tr><td><code>{{NOMBRE_PROYECTO_SUPABASE}}</code></td><td>Por ejemplo <code>puerto-am-demo</code>.</td></tr>
+      <tr><td><code>{{N_MENSAJES}}</code></td><td>Últimos mensajes que se releen; por ejemplo 10.</td></tr>
+      <tr><td><code>{{DIAS_RETENCION}}</code></td><td>Días antes de borrar conversaciones; por ejemplo 30.</td></tr>
+    </tbody>
+  </table>
+  <div class="prompt-box" id="P-SB-18">
+    <div class="prompt-head">
+      <span class="prompt-id">P18</span>
+      <span class="prompt-title">Agrega memoria persistente con Supabase al chat</span>
+      <span class="prompt-meta"><b>Herramienta:</b> OpenCode / Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d3"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 60 min</span>
+    </div>
+<pre>@@PROMPT P18@@</pre>
+    <p class="prompt-foot">Antes de pegar: reemplaza las cuatro variables y comprueba que no escribiste ninguna clave. Después de pegar, no abras tu sesión de Supabase al agente.</p>
+  </div>
+  <table class="table">
+    <caption>Ficha de P18</caption>
+    <thead><tr><th style="width:42mm">Aspecto</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>Requisitos previos</td><td>Cuenta, organización y proyecto creados por ti; chat funcionando (guía 01, cap. 5; guía 03, cap. 6); <em>Anonymous sign-ins</em> activado por ti. <span class="tag pendiente"></span> Los nombres de menús pueden variar.</td></tr>
+      <tr><td>Pruebas de aceptación</td><td>A (recarga conserva), B (dos sesiones no se mezclan), C (sin sesión no lee ni escribe), D (RLS activado), E (si Supabase falla, el chat sigue sin memoria y lo dice) y F (ninguna clave en el repositorio).</td></tr>
+      <tr><td>Resultado esperado</td><td>Al recargar, el asistente recuerda <strong>esa</strong> sesión; otra sesión no la ve.</td></tr>
+      <tr><td>Problema frecuente</td><td><span class="tag en-clase"></span> “Credencial no válida”; “crear nueva organización” sin saber qué hacer; el agente que no puede hacer clic; tablas sin RLS; error <code>42501</code>; proyecto pausado; sesión anónima perdida.</td></tr>
+      <tr><td>Reparación</td><td>Inicia sesión con el mismo método con el que te registraste; crea tú la organización y pide de nuevo el SQL; no desactives RLS.</td></tr>
+      <tr><td>Variante</td><td>En OpenCode no dependas del navegador integrado: pide SQL y código y ejecuta tú los pasos. En Claude Code, un conector de Supabase solo para leer o ejecutar lo que tú apruebes. <span class="tag pendiente"></span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>P23 · Integración con subagentes (Claude Code)</h2>
+  <p><span class="tag en-clase"></span><span class="tag reconstruccion"></span>Hacia las 02:40 el profesor dictó en Claude Code, según la transcripción: <em>“Segundo cambio es el despliegue en Supabase… lo debes desplegar con la conexión que tienes aquí directa en Claude. Lanza un subagente… para cada integración… si no tienes la conexión, usa el navegador de Claude Code… yo inicio sesión y lo hago.”</em> Se mostró como demostración en pantalla; no se completó la verificación de punta a punta.</p>
+  <p><span class="tag aclaracion"></span>Esta versión coordina subagentes <strong>sin darles tu sesión</strong> y sin que se pisen entre sí. Es el <strong>prompt optimizado para Claude Code</strong> de esta guía.</p>
+  <table class="table">
+    <caption>Variables sustituibles de P23</caption>
+    <thead><tr><th style="width:56mm">Variable</th><th>Qué poner</th></tr></thead>
+    <tbody>
+      <tr><td><code>{{CARPETA_PROYECTO}}</code></td><td>Carpeta del repositorio conectado a Claude Code.</td></tr>
+      <tr><td><code>{{MODELO_SUBAGENTE}}</code></td><td>El modelo que ofrezca tu plan para subagentes.</td></tr>
+    </tbody>
+  </table>
+  <div class="prompt-box" id="P-SB-23">
+    <div class="prompt-head">
+      <span class="prompt-id">P23</span>
+      <span class="prompt-title">Memoria con Supabase y backend desplegable, con subagentes</span>
+      <span class="prompt-meta"><b>Herramienta:</b> Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d3"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 90 min</span>
+    </div>
+<pre>@@PROMPT P23@@</pre>
+    <p class="prompt-foot">Pide el plan antes de aprobar nada y verifica la evidencia de cada subagente. Las claves las escribes tú en <code>.env</code>, nunca en el chat.</p>
+  </div>
+  <table class="table">
+    <caption>Ficha de P23</caption>
+    <thead><tr><th style="width:42mm">Aspecto</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>Requisitos previos</td><td>P18 leído; proyecto de Supabase creado por ti; cuenta de Vercel (guía 03, cap. 4) si vas a desplegar.</td></tr>
+      <tr><td>Pruebas de aceptación</td><td>SQL sin errores y RLS activado; la sesión B no ve nada de A; la recarga conserva la conversación; ninguna clave en el repositorio; reporte honesto.</td></tr>
+      <tr><td>Problema frecuente</td><td>Subagentes que editan los mismos archivos; la sesión del navegador que se cierra (“si abro otra página me la cierra”, dijo el profesor).</td></tr>
+      <tr><td>Reparación</td><td>Asigna archivos por subagente, revisa cada entrega y mantén bajo tu control sesión y claves. En OpenCode ejecuta A, B y C en secuencia. <span class="tag pendiente"></span></td></tr>
+    </tbody>
+  </table>
+</section>

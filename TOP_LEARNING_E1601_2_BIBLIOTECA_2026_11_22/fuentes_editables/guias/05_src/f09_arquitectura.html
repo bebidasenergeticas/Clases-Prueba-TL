@@ -1,0 +1,73 @@
+<section class="chapter" id="cap-arquitectura">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 9 · Mapa técnico</p>
+    <h1 class="chapter-title">Arquitectura progresiva y mapa de herramientas</h1>
+    <p class="lead">Todo lo que se vio en clase cabe en <strong>cuatro niveles</strong> que se construyen uno sobre otro, con <strong>una pieza responsable de cada cosa</strong>. Entender «quién hace qué» te ahorra la mitad de los errores.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Capítulos 3 a 7</span></div>
+  </header>
+
+  <h2 id="arq-4-niveles">Arquitectura progresiva de cuatro niveles</h2>
+  <p><strong>Problema.</strong> En clase se mezclaron cosas que viven en lugares distintos: el Excel en una laptop, una página en GitHub, una API en Vercel y una memoria en Supabase. <strong>Concepto.</strong> Cada nivel añade <em>una</em> capacidad y un riesgo nuevo; no se salta ninguno.</p>
+  <figure class="figure narrow">
+    <img src="../../recursos_visuales/diagramas/arquitectura_4_niveles.svg" alt="Escalera de cuatro niveles: 1 Excel y dashboard local; 2 landing local con chat simulado; 3 landing y API backend segura desplegada; 4 memoria y datos persistentes en Supabase con reglas de acceso. Arriba, en línea punteada, arquitectura futura opcional con n8n marcada como no implementada.">
+    <figcaption>Arquitectura progresiva de cuatro niveles. La rama de n8n es opcional, futura y <strong>no implementada</strong> en la práctica.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <table class="table">
+    <caption>Los cuatro niveles: qué hay, dónde corre y en qué estado quedó la clase</caption>
+    <thead><tr><th>Nivel</th><th>Qué se construye</th><th>Dónde corre</th><th>Estado el 22/11</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1</strong> Excel + dashboard local</td><td>Excel DEMO, FastAPI, Chart.js y un asistente anclado a cifras.</td><td>Tu computadora</td><td class="ok">Funcionó en local</td></tr>
+      <tr><td><strong>2</strong> Landing local + chat</td><td>Landing, menú DEMO, <code>soul.md</code>; chat con motor local o con IA.</td><td>Tu computadora</td><td class="ok">Funcionó en local, sin memoria</td></tr>
+      <tr><td><strong>3</strong> API backend segura desplegada</td><td>Un <code>/api/chat</code> con la clave en variables de entorno.</td><td>Vercel (u otro backend)</td><td class="warn">En proceso, sin prueba de punta a punta</td></tr>
+      <tr><td><strong>4</strong> Memoria y datos persistentes</td><td>Mensajes, pedidos y reservas en PostgreSQL con RLS.</td><td>Supabase</td><td class="no">No verificado en clase</td></tr>
+    </tbody>
+  </table>
+  <p><span class="tag aclaracion"></span><strong>Lo que no puede ocurrir por arte de magia:</strong> la versión local que lee un Excel de tu laptop no se convierte en un backend en la nube que lee ese archivo mientras tu computadora está apagada. Para publicar con datos vivos hace falta una base de datos o un almacenamiento accesible en la nube y un backend realmente operativo. Y no se usan «datos simulados escritos en JavaScript» para fingir una sincronización.</p>
+  <p><span class="tag pendiente"></span><strong>n8n (futuro).</strong> El profesor dijo que n8n se vería en el «nivel dos». Un flujo de n8n recibiría eventos por un webhook (con secreto) enviados <em>desde el backend</em>, nunca desde el navegador, y su URL sería una credencial. Esa arquitectura está en el prompt P05 y en el esquema del capítulo 5; no se implementó.</p>
+
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/arquitectura_general.svg" alt="Diagrama de izquierda a derecha: navegador y frontend en la zona pública; el frontend envía POST /api/chat al backend seguro de la zona privada, que lee la API key de las variables de entorno, llama a OpenRouter y a Supabase.">
+    <figcaption>Arquitectura general del nivel 3 y 4: navegador → frontend → backend seguro → OpenRouter y Supabase. La clave nunca llega al navegador ni a GitHub.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h2 id="lugares">Dónde vive cada cosa: localhost, GitHub Pages y Vercel</h2>
+  <figure class="figure narrow">
+    <img src="../../recursos_visuales/diagramas/localhost_vs_pages_vs_vercel.svg" alt="Tabla visual de tres columnas: localhost, solo tu computadora, ejecuta el backend mientras el servidor esté encendido; GitHub Pages, sitio estático público que no ejecuta Python ni protege claves; Vercel, URL pública con vista previa y producción, variables de entorno y funciones de servidor.">
+    <figcaption>Comparación de los tres lugares donde puede «vivir» tu proyecto.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages">docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2 id="responsabilidades">Tabla de responsabilidades, con una analogía</h2>
+  <p>Imagina que Puerto A&amp;M es un restaurante real. Cada herramienta ocupa un lugar en él:</p>
+  <table class="table">
+    <caption>Quién hace qué en el proyecto Puerto A&amp;M (analogía del restaurante)</caption>
+    <thead><tr><th>Pieza</th><th>Analogía</th><th>Qué hace</th><th>Qué NO hace</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Repositorio de GitHub</strong></td><td>El archivo con el recetario y los planos.</td><td>Guarda y versiona tu código; permite colaborar.</td><td>No ejecuta nada ni oculta secretos por sí solo.</td></tr>
+      <tr><td><strong>GitHub Pages</strong></td><td>El menú impreso pegado en la puerta.</td><td>Publica archivos estáticos (HTML, CSS, JS).</td><td>No cocina: sin Python ni FastAPI, sin claves.</td></tr>
+      <tr><td><strong>Vercel</strong></td><td>La cocina y el mesero que atienden a la gente.</td><td>Despliega el sitio y ejecuta tu API; guarda variables de entorno.</td><td>No guarda por sí misma el historial de conversaciones.</td></tr>
+      <tr><td><strong>Supabase</strong></td><td>El libro de reservas con llave por cliente.</td><td>Base de datos PostgreSQL, autenticación y reglas RLS.</td><td>No genera respuestas ni reemplaza tu backend.</td></tr>
+      <tr><td><strong>OpenRouter</strong></td><td>La agencia que te conecta con muchos chefs consultores.</td><td>Una API y una clave para elegir entre cientos de modelos.</td><td>No es local ni garantiza por sí sola cómo se tratan tus datos.</td></tr>
+      <tr><td><strong>OpenCode</strong></td><td>El ayudante de obra gratuito.</td><td>Agente de código que escribe y ejecuta en tu carpeta, con el modelo que conectes.</td><td>No aloja tu sitio ni sustituye las pruebas.</td></tr>
+      <tr><td><strong>Claude Code</strong></td><td>El ayudante de obra con más herramientas.</td><td>Agente de código que puede operar un repositorio y subagentes (según plan).</td><td>No debe recibir tus claves en el prompt.</td></tr>
+      <tr><td><strong>ChatGPT</strong></td><td>El consultor al que le pides el encargo por escrito.</td><td>Chatbot: ayuda a escribir y mejorar prompts (metaprompting).</td><td>No ejecuta ni despliega tu proyecto.</td></tr>
+    </tbody>
+  </table>
+  <p><span class="tag aclaracion"></span>Una API de IA alojada en la nube, incluso mediante OpenRouter, <strong>no es procesamiento local</strong> ni garantiza por sí sola cómo se tratan tus datos: revisa las políticas del router y del proveedor del modelo (<span class="tag pendiente"></span> por modelo; detalle en el capítulo 11).</p>
+
+  <h2 id="variables">Variables de entorno comunes a las cinco guías</h2>
+  <table class="table">
+    <thead><tr><th>Variable</th><th>Qué contiene</th><th>¿Dónde vive?</th></tr></thead>
+    <tbody>
+      <tr><td><code>OPENROUTER_API_KEY</code></td><td>Tu clave de OpenRouter</td><td>Solo backend (<code>.env</code> local o variable Secret de Vercel)</td></tr>
+      <tr><td><code>OPENROUTER_MODEL</code></td><td>El modelo elegido</td><td>Backend</td></tr>
+      <tr><td><code>SUPABASE_URL</code></td><td>URL de tu proyecto</td><td>Backend (y, si hace falta, frontend)</td></tr>
+      <tr><td><code>SUPABASE_PUBLISHABLE_KEY</code></td><td>Clave pública, segura <em>solo</em> con RLS</td><td>Backend o frontend</td></tr>
+      <tr><td><code>SUPABASE_SECRET_KEY</code></td><td>Clave que salta RLS</td><td><strong>Solo servidor</strong>; nunca en frontend ni GitHub</td></tr>
+      <tr><td><code>ALLOWED_ORIGINS</code></td><td>Orígenes que pueden llamar a tu API (CORS)</td><td>Backend; nunca <code>*</code> con datos privados</td></tr>
+    </tbody>
+  </table>
+  <p class="small">En Vercel, la clave se define como variable de entorno de tipo <strong>Secret</strong> (Guía 03, cap. 7) y <strong>requiere un nuevo despliegue</strong> para aplicarse. <code>.env</code> va en <code>.gitignore</code>; <code>.env.example</code> lleva los nombres con valores vacíos.</p>
+</section>

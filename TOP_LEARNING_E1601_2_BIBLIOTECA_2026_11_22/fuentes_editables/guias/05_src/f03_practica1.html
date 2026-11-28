@@ -1,0 +1,124 @@
+<section class="chapter" id="cap-practica1">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 3 · Práctica 1 (≈ 00:27–01:00)</p>
+    <h1 class="chapter-title">Práctica 1: dashboard Puerto A&amp;M conectado a Excel</h1>
+    <p class="lead">Un <strong>dashboard</strong> es un tablero que convierte filas de datos en cifras y gráficas. En esta práctica el Excel es la fuente, FastAPI calcula y Chart.js dibuja; tú <strong>auditas que las cifras sean correctas</strong>.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60–90 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> OpenCode o Claude Code, un modelo, Windows, Python 3</span></div>
+  </header>
+
+  <h2 id="p1-problema">El problema y la arquitectura local</h2>
+  <p><span class="tag en-clase"></span>El profesor quería mostrar que una persona sin programación puede obtener un dashboard empresarial en minutos si sabe pedirlo. El proyecto se llamó <strong>«Puerto A&amp;M | Business Intelligence»</strong>, del restaurante ficticio Puerto A&amp;M. Todo dato es <span class="sim-badge">Simulación académica</span>.</p>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/excel_fastapi_dashboard_asistente.svg" alt="Flujo local de cuatro pasos: un Excel con datos simulados se lee con FastAPI, que calcula los KPIs; el dashboard los muestra y el asistente responde usando esas cifras. Una nota aclara que el Excel vive en la computadora.">
+    <figcaption>Nivel 1 de la arquitectura: Excel → FastAPI → dashboard → asistente, todo en tu computadora.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <aside class="callout info"><p class="callout-title">Concepto clave</p><p><strong>FastAPI</strong> es una librería de Python que crea el <em>backend</em>: el programa que lee el Excel y calcula. <strong>Chart.js</strong> es una librería de JavaScript para dibujar gráficas. <strong>openpyxl</strong> lee y escribe archivos Excel desde Python. El profesor no nombró estas tecnologías en voz alta: aparecen en el prompt del chat.</p></aside>
+
+  <h2 id="p1-paso0">Paso 0: prerrequisitos y proyecto separado</h2>
+  <ol class="steps">
+    <li><p class="step-title">Crea una carpeta nueva y vacía</p><p>Por ejemplo <code>puerto-am-dashboard</code>. <strong>Cada práctica va en su propia carpeta</strong>: el profesor insistió en usar una carpeta o conversación distinta para la landing «para que no borre el dashboard».</p></li>
+    <li><p class="step-title">Abre tu agente en esa carpeta</p><p>En clase, OpenCode (gratuito, en Windows). Si usas Claude Code, ábrelo en la misma carpeta.</p></li>
+    <li><p class="step-title">Elige un modelo disponible</p><p>En OpenCode, escribe <span class="ui">/models</span> y elige uno gratuito. Si la lista sale vacía, ve a la ruta de rescate de 02:35–03:15 o al prompt P25.</p></li>
+    <li><p class="step-title">Comprueba que Python existe</p><p>Pídele al agente que ejecute <code>python --version</code>. <span class="tag pendiente"></span> depende de tu equipo.</p><p class="expect">un número de versión de Python 3.</p></li>
+    <li><p class="step-title">Conserva una sola conversación activa</p><p>Varias sesiones «pensando» a la vez saturan los modelos gratuitos.</p></li>
+  </ol>
+
+  <h3>OpenCode y Claude Code: qué se usó y por qué</h3>
+  <table class="table">
+    <thead><tr><th>Herramienta</th><th>En clase</th><th>Para esta práctica</th></tr></thead>
+    <tbody>
+      <tr><td>OpenCode</td><td>Herramienta principal de los alumnos; gratuita con modelos gratuitos; a veces lenta (más de 15 min en generar) o «estática» si cambias de ventana.</td><td>Suficiente para generar el «cascarón»; mantén la ventana visible.</td></tr>
+      <tr><td>Claude Code</td><td>El profesor la usó desde las 02:35 para mejorar el repositorio.</td><td>Opcional; planes y disponibilidad <span class="tag pendiente"></span>.</td></tr>
+      <tr><td>ChatGPT</td><td>Solo para metaprompting.</td><td>No ejecuta tu proyecto: escribe el prompt.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="p1-prompt">El prompt: qué se envió y qué debías pegar</h2>
+  <p><span class="tag en-clase"></span>A las 00:26:36 el profesor envió un prompt muy largo que <strong>el chat truncó</strong> (termina en «Los filtros deberán actualizar»). Entre los alumnos hubo confusión: <strong>Alumna B</strong> escribió «me perdí, ¿qué vamos a poner de estas opciones?» y <strong>Alumna E</strong> avisó oralmente que había dos prompts. A las 00:27:22 llegó la versión compacta y el profesor aclaró: <strong>pega solo el último</strong>.</p>
+  @@P02@@
+  @@P03@@
+
+  <h2 id="p1-resultado">Qué debe construirse y cómo se ve</h2>
+  <table class="table">
+    <caption>Archivos y hojas del kit de referencia de la biblioteca (el agente de cada alumno generó su propia versión)</caption>
+    <thead><tr><th>Pieza</th><th>Qué es</th><th>Dónde</th></tr></thead>
+    <tbody>
+      <tr><td>Hojas <code>Ventas</code>, <code>Productos</code>, <code>Metas</code>, <code>Instrucciones</code></td><td>Una fila por línea de venta (fecha, id_venta, id_pedido, producto, categoría, cantidad, precio, costo, canal, método de pago, estado); catálogo; metas hipotéticas; explicación de columnas.</td><td><code>Puerto_AM_Base_Datos_DEMO.xlsx</code></td></tr>
+      <tr><td><code>kpis.py</code> y <code>app.py</code></td><td>Lectura robusta del Excel y cálculo de indicadores; API FastAPI con <code>/api/kpis</code>, <code>/api/ventas</code>, <code>/api/refresh</code>, <code>/api/chat</code> y <code>/api/health</code>.</td><td>Backend</td></tr>
+      <tr><td><code>static/index.html</code></td><td>Dashboard con tarjetas, gráficas de Chart.js y asistente.</td><td>Frontend</td></tr>
+    </tbody>
+  </table>
+
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">http://127.0.0.1:8000</span></div>
+      <img src="../../recursos_visuales/capturas/kit_dashboard_local.png" alt="Dashboard Puerto A&amp;M con aviso de simulación académica, filtros, diez tarjetas de indicadores (ventas totales 116,860 pesos, 154 pedidos, ticket 758.83), gráficas de ventas contra costos y por categoría, productos más vendidos, cumplimiento de metas, tabla de últimas ventas y un asistente financiero.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>El kit de referencia funcionando en local con el Excel DEMO. El asistente aún no tiene IA configurada.<span class="credit">Captura del kit ejecutándose en Linux · 23/11/2026 · <span class="sim-badge">Simulación académica</span></span></figcaption>
+  </figure>
+
+  <figure class="figure">
+    <img src="../../recursos_visuales/capturas/kit_excel_vista_previa.png" alt="Tabla de las primeras 14 filas de la hoja Ventas con columnas fecha, id_venta, id_pedido, producto, categoría, cantidad, precio, costo, canal, método de pago y estado, y pestañas Ventas, Productos, Metas e Instrucciones.">
+    <figcaption><strong>Vista previa del archivo DEMO</strong> (hoja Ventas, primeras 14 de 403 filas). <em>Es una imagen generada desde el archivo con openpyxl, no una captura de Excel.</em><span class="credit">Render del kit · 23/11/2026 · Simulación académica</span></figcaption>
+  </figure>
+
+  <h2 id="p1-kpis">Auditoría de KPIs: no confíes, comprueba</h2>
+  <p><strong>Problema.</strong> En clase, el profesor mostró un dashboard con indicadores y ventas «del orden de 117 mil», pero no se narró ninguna verificación independiente de esas cifras. <strong>Concepto.</strong> Una <em>auditoría de KPIs</em> es recalcular cada cifra por otro camino (otra librería, a mano) y comparar. <strong>Por qué importa.</strong> Un modelo puede producir un dashboard bonito con una fórmula equivocada.</p>
+  <h3>Valores reales del kit de referencia <span class="sim-badge">Simulación académica</span></h3>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="kpi-value">$116,860</span><span class="kpi-label">Ventas totales</span><span class="kpi-note">solo estado Completada</span></div>
+    <div class="kpi"><span class="kpi-value">154</span><span class="kpi-label">Pedidos únicos</span><span class="kpi-note">IDs distintos válidos</span></div>
+    <div class="kpi"><span class="kpi-value">$758.83</span><span class="kpi-label">Ticket promedio</span><span class="kpi-note">ventas ÷ pedidos</span></div>
+    <div class="kpi"><span class="kpi-value">65.8 %</span><span class="kpi-label">Margen bruto</span><span class="kpi-note">utilidad ÷ ventas</span></div>
+  </div>
+  <p class="small muted">Otros valores del mismo archivo: unidades 688; costos $39,921; utilidad bruta $76,939; crecimiento marzo frente a febrero −17.8 %; cumplimiento de metas 96.6 % ($116,860 de $121,000); 403 líneas, de las cuales 20 canceladas y 22 devueltas no suman. Fuente: <code>evidencias_qa/dashboard_kpis_pruebas.md</code>.</p>
+  <table class="table">
+    <caption>Cómo se calcula cada indicador (fuente única: <code>kpis.py</code>)</caption>
+    <thead><tr><th>KPI</th><th>Fórmula</th><th>Trampa frecuente</th></tr></thead>
+    <tbody>
+      <tr><td>Ventas</td><td>Σ cantidad × precio de líneas <em>Completada</em></td><td>Sumar también canceladas y devueltas.</td></tr>
+      <tr><td>Pedidos únicos</td><td>Número de <code>id_pedido</code> distintos</td><td>Contar filas en lugar de pedidos.</td></tr>
+      <tr><td>Ticket promedio</td><td>Ventas ÷ pedidos únicos</td><td>Dividir entre líneas.</td></tr>
+      <tr><td>Margen bruto</td><td>(Ventas − costos) ÷ ventas</td><td>Dividir entre los costos.</td></tr>
+      <tr><td>Crecimiento mensual</td><td>(mes − mes anterior) ÷ mes anterior</td><td>Mostrar 0 % o infinito: debe decir N/A sin mes previo.</td></tr>
+    </tbody>
+  </table>
+  <p><span class="tag demo"></span>El kit trae <strong>26 pruebas automáticas</strong> (pytest, 26 aprobadas el 23/11/2026) que recalculan con pandas y con un libro «dorado» de 5 líneas con resultados hechos a mano (ventas 850, costos 330, utilidad 520, 2 pedidos). Una prueba de control —hacer que <code>kpis.py</code> contara todos los estados— hizo fallar 8 pruebas: las pruebas sí detectan un cálculo malo.</p>
+  <div class="sources"><span class="label">Evidencia</span><span class="src">evidencias_qa/dashboard_kpis_pruebas.md</span> <span class="verified">ejecutado 23/11/2026 en Linux; no probado en Windows</span></div>
+
+  <h2 id="p1-pruebas">Pruebas con el Excel: editar un valor y agregar un pedido</h2>
+  <p><span class="tag en-clase"></span>A las ≈00:47 el profesor añadió «varios ceros» a una cifra y el dashboard <strong>no cambió</strong>; más tarde copió una fila de pedido y los pedidos pasaron de 360 a 361. La segunda prueba enseñó algo útil: <strong>una fila copiada con el mismo ID altera las cifras</strong>. Por eso los IDs deben ser únicos.</p>
+  <ol class="steps">
+    <li><p class="step-title">Anota las cifras iniciales</p><p>En el kit: ventas $116,860, pedidos 154, unidades 688.</p></li>
+    <li><p class="step-title">Cambia una cantidad</p><p>En la hoja <code>Ventas</code>, celda <code>F5</code> (línea VTA-00001), cambia 2 por 3 y guarda con <kbd>Ctrl</kbd> + <kbd>S</kbd>. Cierra el archivo.</p></li>
+    <li><p class="step-title">Pulsa «Actualizar datos»</p><p class="expect">ventas $116,905 (+$45), unidades 689 y pedidos sin cambio (154).</p></li>
+    <li><p class="step-title">Agrega un pedido nuevo con IDs nuevos</p><p>Una fila con <code>id_venta</code> VTA-00404, <code>id_pedido</code> PED-0171, 2 tostadas de atún a $145, estado Completada. Guarda, cierra y actualiza.</p><p class="expect">ventas $117,195, pedidos 155 y unidades 691.</p></li>
+    <li><p class="step-title">Repite un id_venta a propósito</p><p>El dashboard debe avisar el duplicado y <strong>no contarlo dos veces</strong>.</p></li>
+  </ol>
+  <p class="small"><span class="tag demo"></span>Las cifras de los pasos 3 y 4 se verificaron el 23/11/2026 con el kit sobre una copia del archivo; tus números cambiarán si tu agente genera otro Excel.</p>
+
+  <h2 id="p1-bloqueo">Excel abierto o bloqueado (sin universalizar)</h2>
+  <p><span class="tag en-clase"></span>A las ≈00:49 el agente informó «permiso denegado al abrir el Excel» y el profesor explicó que Windows bloquea la lectura mientras el archivo está abierto. Al cerrarlo, «ya funcionó». Para decirlo con precisión:</p>
+  <div class="comparison">
+    <div class="compare-col good"><h4>Lo que sí es cierto</h4><div class="compare-body"><ul>
+      <li>Esa fue la causa observada <em>en ese código</em>.</li>
+      <li>Lo no guardado no está en disco: el dashboard no lo ve.</li>
+      <li>Cerrar y guardar antes de actualizar es la práctica segura.</li>
+    </ul></div></div>
+    <div class="compare-col bad"><h4>Lo que no se debe generalizar</h4><div class="compare-body"><ul>
+      <li>«Excel siempre bloquea el archivo»: depende del programa y del modo de apertura.</li>
+      <li>«Se actualiza al instante»: solo cuando tú pulsas actualizar o hay un intervalo.</li>
+      <li>«Funciona igual en la nube»: allí no existe tu archivo.</li>
+    </ul></div></div>
+  </div>
+  <p><span class="tag aclaracion"></span>La solución del kit: intentar leer, copiar a un temporal si hay bloqueo, reintentar y, si sigue fallando, responder con un aviso claro y conservar los últimos datos válidos. El bloqueo real en Windows <strong>no se probó</strong>: se simuló con un error de permiso en las pruebas (<span class="tag pendiente"></span> en tu equipo).</p>
+  @@P06@@
+
+  <h2 id="p1-estructura">Refactor de estructura</h2>
+  <p>Cuando el primer prompt genera todo en un solo archivo, conviene ordenar. La estructura sugerida por el prompt (<code>backend/</code>, <code>frontend/</code>, <code>data/</code>, <code>scripts/</code>, <code>tests/</code>, <code>.env.example</code>, <code>.gitignore</code> y <code>README.md</code>) separa lo público de lo privado y hace posible el despliegue posterior. Pide el refactor con una instrucción corta («ordena el proyecto en carpetas y no cambies el comportamiento; ejecuta las pruebas antes y después») y comprueba que las pruebas sigan pasando.</p>
+
+  <h2 id="p1-varios-excel">Varios Excel por áreas distintas</h2>
+  <p><span class="tag en-clase"></span><strong>Alumna C</strong> preguntó cómo sacar un dashboard de sus Excel reales: cuatro áreas y un archivo acumulado del año, algunos tan grandes que «ya no jalan». El profesor ofreció dos caminos: conectar varios archivos con un <strong>selector de dataset</strong>, o unificar en uno y, cuando crezcan, pasar a una base de datos (Supabase, nivel 2).</p>
+  <aside class="callout warning"><p class="callout-title"><span class="tag aclaracion"></span> «No hay límite técnico real»</p><p>Fue una sobrepromesa: requiere diseño, pruebas y esquemas homogéneos. Y «no te dañará los Excel porque no los modificas» solo es cierto con acceso de <strong>solo lectura</strong>. Con datos reales: nada de esto se sube a GitHub, Pages ni Vercel.</p></aside>
+  @@P07@@
+</section>

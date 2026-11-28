@@ -1,0 +1,14 @@
+Modelos en el catalogo: 477 | gratis (:free y router): 13
+inclusionai/ling-3.2-flash:free                         contexto= 1048576  caduca=-
+particle-ai/particle-1:free                             contexto= 1048576  caduca=-
+baidu/ernie-5.5-flash-preview:free                      contexto= 1024000  caduca=-
+nvidia/nemotron-3.5-super-vl:free                       contexto= 1000000  caduca=-
+nvidia/nemotron-3.5-lightning:free                      contexto= 1000000  caduca=-
+nvidia/nemotron-3-ultra-550b-a55b:free                  contexto= 1000000  caduca=-
+dots-studio/dots-3-note-preview:free                    contexto=  512000  caduca=2026-12-31
+liquid/lfm-3-1.7b:free                                  contexto=  262144  caduca=-
+recursive/flint-v1.0:free                               contexto=  262144  caduca=-
+google/gemma-4-26b-a4b-it:free                          contexto=  262144  caduca=-
+google/gemma-4-31b-it:free                              contexto=  262144  caduca=-
+nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free      contexto=  256000  caduca=-
+openrouter/free                                         contexto=  200000  caduca=-

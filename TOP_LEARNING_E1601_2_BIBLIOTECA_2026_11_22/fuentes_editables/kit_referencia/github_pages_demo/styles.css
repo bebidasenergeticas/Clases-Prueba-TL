@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #fbf8f1; color: #0b1230; }
+.banner { background: #b8500a; color: #fff; margin: 0; padding: .5rem 1rem; font-size: .9rem; }
+header, main { max-width: 42rem; margin: 0 auto; padding: 1rem; }
+h1 { color: #0a7c78; }
+.note { font-size: .9rem; color: #444; }
+#log p { margin: .3rem 0; }
+#log .u { font-weight: 600; }
+input { width: 70%; padding: .4rem; }
+button { padding: .4rem .8rem; }
