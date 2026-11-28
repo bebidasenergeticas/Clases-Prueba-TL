@@ -56,7 +56,7 @@ INFO:puerto-am:chat: upstream status=401 msg_len=4
   <p><span class="tag en-clase"></span> El profesor explicó que la mejor forma de probar un asistente es hacerle preguntas fuera de lugar: si tienes una cafetería, preguntarle si vende palas o cemento; si responde «sí» y hasta inventa cantidades, el agente hace muy mal su trabajo. En clase se probó «crea una imagen de un gato» y «véndeme un costal de cemento»; con datos confidenciales el asistente «no estaba contestando como debería», y se propuso reforzar el <code>soul</code>.</p>
   <p><span class="tag reconstruccion"></span> El profesor lo explicó oralmente (no hay texto pegado en el chat), así que este prompt es una reconstrucción didáctica, no una cita.</p>
 ''')
-    h.append(prompt_box("P-OR-07", "Batería de pruebas adversariales y regla de confidencialidad (P10)", "OpenCode / Claude Code", "d2", "30 min",
+    h.append(prompt_box("P-OR-06", "Batería de pruebas adversariales y regla de confidencialidad (P10)", "OpenCode / Claude Code", "d2", "30 min",
                         extraer("## P10"), "Los modelos no son deterministas: repite cada pregunta tres veces y modera el uso, porque gasta tu cupo gratuito."))
     h.append('''
   <h2>Prácticas graduadas (sin pagar)</h2>

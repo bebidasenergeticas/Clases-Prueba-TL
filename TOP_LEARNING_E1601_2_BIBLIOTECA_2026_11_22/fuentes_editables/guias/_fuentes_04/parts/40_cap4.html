@@ -67,7 +67,7 @@
     <li><p class="step-title">Retira la clave comprometida</p><p>Si alguien la está usando activamente, retírala de inmediato. Si fue una <code>service_role</code> legacy, retira también la <code>anon</code> legacy y migra a las claves nuevas.</p></li>
   </ol>
   <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/security/rotate-leaked-api-keys">supabase.com/docs/guides/security/rotate-leaked-api-keys</a> <span class="verified">verificado 23/11/2026</span></div>
-  <p class="small muted"><span class="tag en-clase"></span>En clase el profesor pegó la API key de <em>OpenRouter</em> en el agente; esa clave debe tratarse como expuesta y rotarse (ver la guía 01). En Supabase no se mostró ninguna clave secret.</p>
+  <p class="small muted"><span class="tag en-clase"></span>En clase el profesor pegó la API key de <em>OpenRouter</em> en el agente; esa clave debe tratarse como expuesta y rotarse (ver la guía 01, cap. 2). En Supabase no se mostró ninguna clave secret.</p>
 
   <h2>Calendario de retiro de las claves legacy</h2>
   <p><span class="tag actualizacion"></span>La documentación dice que Supabase “está deprecando las claves <code>anon</code> y <code>service_role</code> para finales de 2026”. Es la única fecha publicada: <strong>no hay día de retiro ni hitos intermedios</strong>. Crear claves nuevas <em>no</em> revoca las antiguas; ambas funcionan en paralelo hasta que desactivas las legacy, un paso separado y reversible. Hoy es 23/11/2026, así que esta guía enseña publishable y secret.</p>

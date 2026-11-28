@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supabase: memoria y bases de datos · Top Learning E1601.2</title>
+<title>Guía 04 · Supabase: memoria y bases de datos · Top Learning E1601.2</title>
 <meta name="description" content="Guía 04: cómo crear una cuenta y un proyecto de Supabase, diseñar tablas con SQL probado, protegerlas con RLS y dar memoria real y separada por cliente al asistente de Puerto A&M.">
 <meta name="keywords" content="Supabase, PostgreSQL, RLS, memoria de chatbot, publishable key, secret key, SQL, Auth anónimo, Puerto A&M, E1601.2, Top Learning">
 </head>
@@ -17,7 +17,7 @@
   </div>
   <div class="cover-main">
     <p class="kicker">Guía 04 de 05 · Supabase</p>
-    <h1 class="cover-title">Supabase: memoria y bases de datos</h1>
+    <h1 class="cover-title">Guía 04 · Supabase: memoria y bases de datos</h1>
     <p class="cover-subtitle">Del agente que “anotó” un pedido y lo olvidó a una memoria que se guarda, se recupera y no se mezcla entre clientes.</p>
   </div>
   <dl class="cover-meta">
@@ -446,7 +446,7 @@ OPENROUTER_API_KEY=</pre>
     <li><p class="step-title">Retira la clave comprometida</p><p>Si alguien la está usando activamente, retírala de inmediato. Si fue una <code>service_role</code> legacy, retira también la <code>anon</code> legacy y migra a las claves nuevas.</p></li>
   </ol>
   <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/security/rotate-leaked-api-keys">supabase.com/docs/guides/security/rotate-leaked-api-keys</a> <span class="verified">verificado 23/11/2026</span></div>
-  <p class="small muted"><span class="tag en-clase"></span>En clase el profesor pegó la API key de <em>OpenRouter</em> en el agente; esa clave debe tratarse como expuesta y rotarse (ver la guía 01). En Supabase no se mostró ninguna clave secret.</p>
+  <p class="small muted"><span class="tag en-clase"></span>En clase el profesor pegó la API key de <em>OpenRouter</em> en el agente; esa clave debe tratarse como expuesta y rotarse (ver la guía 01, cap. 2). En Supabase no se mostró ninguna clave secret.</p>
 
   <h2>Calendario de retiro de las claves legacy</h2>
   <p><span class="tag actualizacion"></span>La documentación dice que Supabase “está deprecando las claves <code>anon</code> y <code>service_role</code> para finales de 2026”. Es la única fecha publicada: <strong>no hay día de retiro ni hitos intermedios</strong>. Crear claves nuevas <em>no</em> revoca las antiguas; ambas funcionan en paralelo hasta que desactivas las legacy, un paso separado y reversible. Hoy es 23/11/2026, así que esta guía enseña publishable y secret.</p>
@@ -1112,7 +1112,7 @@ OPENROUTER_API_KEY=</pre>
   <p>Los pedidos sobreviven al borrado del chat (<code>conversation_id</code> queda vacío): es una decisión de diseño, porque las solicitudes del negocio no deberían desaparecer cuando alguien limpia su conversación. Los respaldos automáticos <strong>no</strong> se incluyen en el plan Free y los logs duran 1 día.</p>
   <aside class="callout warning">
     <p class="callout-title">La memoria en Supabase no impide que el texto viaje a otros</p>
-    <p>Cada turno se envía al router y al proveedor del modelo. Guardar en tu base no lo evita: revisa las políticas de datos de OpenRouter y del proveedor (guía 01). <strong>API en la nube ≠ procesamiento local.</strong></p>
+    <p>Cada turno se envía al router y al proveedor del modelo. Guardar en tu base no lo evita: revisa las políticas de datos de OpenRouter y del proveedor (guía 01, cap. 4). <strong>API en la nube ≠ procesamiento local.</strong></p>
   </aside>
 </section>
 
@@ -1551,7 +1551,7 @@ PAM-P01,Flan de coco,Postres,85</pre>
   <p>El cliente puede borrar su conversación (política <code>delete</code>); el servidor puede purgar las inactivas con la función del SQL 01; los usuarios anónimos antiguos se limpian a mano. Los respaldos automáticos no están en el plan Free y los registros duran 1 día; en un plan con respaldos, <strong>los datos borrados pueden persistir en ellos</strong> durante su propio plazo.</p>
 
   <h2>Los datos viajan a otros: memoria no es privacidad</h2>
-  <p><span class="tag aclaracion"></span>Guardar la conversación en <em>tu</em> Supabase no impide que cada turno se envíe a OpenRouter y al proveedor del modelo. Usar una API en la nube <strong>no</strong> convierte el procesamiento en local ni garantiza por sí solo que los datos no se usen para entrenar modelos. Revisa las políticas vigentes de procesamiento, retención y uso de datos del router y del proveedor concreto (guía 01) antes de enviar información de un negocio real.</p>
+  <p><span class="tag aclaracion"></span>Guardar la conversación en <em>tu</em> Supabase no impide que cada turno se envíe a OpenRouter y al proveedor del modelo. Usar una API en la nube <strong>no</strong> convierte el procesamiento en local ni garantiza por sí solo que los datos no se usen para entrenar modelos. Revisa las políticas vigentes de procesamiento, retención y uso de datos del router y del proveedor concreto (guía 01, cap. 4) antes de enviar información de un negocio real.</p>
 
   <h2>Lo que la memoria no reemplaza</h2>
   <div class="comparison c3">
@@ -1689,7 +1689,7 @@ inventes datos; si algo no se puede verificar, dilo.</pre>
     <caption>Ficha de P18</caption>
     <thead><tr><th style="width:42mm">Aspecto</th><th>Detalle</th></tr></thead>
     <tbody>
-      <tr><td>Requisitos previos</td><td>Cuenta, organización y proyecto creados por ti; chat funcionando (guía 01 y 03); <em>Anonymous sign-ins</em> activado por ti. <span class="tag pendiente"></span> Los nombres de menús pueden variar.</td></tr>
+      <tr><td>Requisitos previos</td><td>Cuenta, organización y proyecto creados por ti; chat funcionando (guía 01, cap. 5; guía 03, cap. 6); <em>Anonymous sign-ins</em> activado por ti. <span class="tag pendiente"></span> Los nombres de menús pueden variar.</td></tr>
       <tr><td>Pruebas de aceptación</td><td>A (recarga conserva), B (dos sesiones no se mezclan), C (sin sesión no lee ni escribe), D (RLS activado), E (si Supabase falla, el chat sigue sin memoria y lo dice) y F (ninguna clave en el repositorio).</td></tr>
       <tr><td>Resultado esperado</td><td>Al recargar, el asistente recuerda <strong>esa</strong> sesión; otra sesión no la ve.</td></tr>
       <tr><td>Problema frecuente</td><td><span class="tag en-clase"></span> “Credencial no válida”; “crear nueva organización” sin saber qué hacer; el agente que no puede hacer clic; tablas sin RLS; error <code>42501</code>; proyecto pausado; sesión anónima perdida.</td></tr>
@@ -1776,7 +1776,7 @@ CRITERIOS DE ACEPTACIÓN
     <caption>Ficha de P23</caption>
     <thead><tr><th style="width:42mm">Aspecto</th><th>Detalle</th></tr></thead>
     <tbody>
-      <tr><td>Requisitos previos</td><td>P18 leído; proyecto de Supabase creado por ti; cuenta de Vercel (guía 03) si vas a desplegar.</td></tr>
+      <tr><td>Requisitos previos</td><td>P18 leído; proyecto de Supabase creado por ti; cuenta de Vercel (guía 03, cap. 4) si vas a desplegar.</td></tr>
       <tr><td>Pruebas de aceptación</td><td>SQL sin errores y RLS activado; la sesión B no ve nada de A; la recarga conserva la conversación; ninguna clave en el repositorio; reporte honesto.</td></tr>
       <tr><td>Problema frecuente</td><td>Subagentes que editan los mismos archivos; la sesión del navegador que se cierra (“si abro otra página me la cierra”, dijo el profesor).</td></tr>
       <tr><td>Reparación</td><td>Asigna archivos por subagente, revisa cada entrega y mantén bajo tu control sesión y claves. En OpenCode ejecuta A, B y C en secuencia. <span class="tag pendiente"></span></td></tr>

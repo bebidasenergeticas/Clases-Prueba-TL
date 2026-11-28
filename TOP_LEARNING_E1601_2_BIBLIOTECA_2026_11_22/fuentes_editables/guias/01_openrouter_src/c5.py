@@ -119,7 +119,7 @@ $r.choices[0].message.content     # texto de la respuesta''', "ps"))
         ["429 de OpenRouter", "429 <code>rate_limited</code>", "Espera un momento."],
         ["Otro error ≥ 400, JSON raro, red o tiempo agotado", "502 / 504", "Mensaje genérico, sin detalles internos."],
     ]))
-    h.append('''  <p><span class="tag actualizacion"></span> Evidencia del 23/11/2026: con una clave falsa contra OpenRouter real el backend devolvió <code>502 upstream_auth</code> y el registro mostró solo <code>chat: upstream status=401 msg_len=4</code>; <code>grep</code> de la clave en los registros dio 0 coincidencias. Los demás casos se probaron con un servidor simulado. <span class="tag pendiente"></span> La respuesta de un modelo real y el despliegue en Vercel quedan pendientes (guía 03).</p>
+    h.append('''  <p><span class="tag actualizacion"></span> Evidencia del 23/11/2026: con una clave falsa contra OpenRouter real el backend devolvió <code>502 upstream_auth</code> y el registro mostró solo <code>chat: upstream status=401 msg_len=4</code>; <code>grep</code> de la clave en los registros dio 0 coincidencias. Los demás casos se probaron con un servidor simulado. <span class="tag pendiente"></span> La respuesta de un modelo real y el despliegue en Vercel quedan pendientes (guía 03, cap. 6 y 10).</p>
   <h3>Arráncalo en local</h3>
 ''')
     h.append(terminal("Windows PowerShell · backend local", '''

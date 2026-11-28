@@ -26,7 +26,7 @@ Mensaje del profesor (firmado, redactado a partir de promesas reales) · objetiv
 6. Se descartó (y borró) una captura propia de la landing mínima del kit porque mostraba un menú de 3 platillos distinto del menú DEMO único.
 
 ## Verificación de texto (pdftotext)
-- Nombres de alumnos (Sandra, Fabiola, Estela, Iliana, Erika, Víctor, Sam, Viri), `trycloudflare`, `codespaces`: **0**. Solo aparecen los enlaces del profesor `asternodelab.github.io` y `puerto-am-landing-eduvo1.vercel.app`, rotulados «ejemplo histórico; puede no estar disponible».
+- Nombres y apellidos de todos los asistentes que figuran en la transcripción y el chat, `trycloudflare`, `codespaces`: **0**. Solo aparecen los enlaces del profesor `asternodelab.github.io` y `puerto-am-landing-eduvo1.vercel.app`, rotulados «ejemplo histórico; puede no estar disponible».
 - Secretos (`sk-or-v1-…` reales, `eyJ…`, `ghp_`): **0** (solo patrones de búsqueda dentro de prompts).
 - «confirmad»: todas las apariciones son reglas del soul/prompts («nunca digas confirmado») o ejemplos de lo que NO debe hacer el asistente.
 - `TODO`/`lorem`: 0 (coincidencias de «todo» en castellano). Las `{{VARIABLES}}` son las de los prompts y están explicadas en «Convenciones».

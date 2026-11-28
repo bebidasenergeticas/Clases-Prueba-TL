@@ -3,10 +3,10 @@
 Fecha: 23/11/2026 (producción) · PDF: `03_VERCEL_DESPLIEGUE_DESDE_CERO_E1601_2.pdf` · Fuente: `fuentes_editables/guias/03_vercel.html` (generada por partes; el HTML final es autosuficiente).
 
 ## Resultado de compilación
-- **77 páginas** (A4), 14 capítulos + índices, checklist, mini evaluación (6 preguntas con soluciones), glosario (27 términos), referencias, página «Si te atoras» y créditos.
+- **76 páginas** (77 antes de la auditoría cruzada del 28/11/2026) (A4), 14 capítulos + índices, checklist, mini evaluación (6 preguntas con soluciones), glosario (27 términos), referencias, página «Si te atoras» y créditos.
 - `build.py`: 0 advertencias de WeasyPrint, 0 enlaces internos rotos, 0 `<img>` sin `alt`, 0 páginas casi vacías; 59 entradas de TOC (2 páginas); 37 URL externas únicas.
-- Metadatos: título, autor (Kevin Daniel Martínez Orozco · Top Learning), 77 páginas, texto seleccionable.
-- **Extensión: 77 páginas, por encima del rango orientativo de 30–45.** Causa: cubre todos los imprescindibles (≈25 temas) y el sistema visual no parte callouts, tarjetas, figuras ni pasos (≈20 % de aire). Se redujo de 89 a 77 (recortes de capturas, fusión de tarjetas de error de 14 a 12, capítulos `cont`, tablas con anchos explícitos). Si se quiere un PDF más corto, candidatos a quitar: P-VC-02 (rediseño, solo contexto), capítulo 14 y referencias.
+- Metadatos: título, autor (Kevin Daniel Martínez Orozco · Top Learning), 76 páginas, texto seleccionable.
+- **Extensión: 76 páginas, por encima del rango orientativo de 30–45.** Causa: cubre todos los imprescindibles (≈25 temas) y el sistema visual no parte callouts, tarjetas, figuras ni pasos (≈20 % de aire). Se redujo de 89 a 77 (recortes de capturas, fusión de tarjetas de error de 14 a 12, capítulos `cont`, tablas con anchos explícitos). Si se quiere un PDF más corto, candidatos a quitar: P-VC-02 (rediseño, solo contexto), capítulo 14 y referencias.
 
 ## Qué se revisó visualmente (Read sobre renders)
 Portada y TOC; «Cómo usar»; capítulo 1 (timeline, tabla de estado, aclaraciones); capítulo 2 (tabla de conceptos); capítulo 3 (tabla 5 columnas); código de `app.py` (2 bloques con partición); tarjetas de error; tablas de resultados reales; tabla Hobby; guion de pruebas; prompts P-VC-03/P-VC-04 (tabla con cabecera repetida); checklist, mini evaluación y créditos. Además las 4 hojas de contactos (`evidencias_qa/render/03_VERCEL_DESPLIEGUE_DESDE_CERO_E1601_2/`).

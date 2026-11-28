@@ -225,7 +225,7 @@
     <span class="verified">verificado 23/11/2026</span></div>
   <aside class="callout info">
     <p class="callout-title">Y OpenRouter, ¿dónde queda?</p>
-    <p>OpenRouter no hospeda nada tuyo: es el <strong>servicio que da acceso a modelos de IA</strong> mediante una API. Es la quinta pieza: sin ella, el backend no tiene a quién preguntarle. Se explica en la Guía 01.</p>
+    <p>OpenRouter no hospeda nada tuyo: es el <strong>servicio que da acceso a modelos de IA</strong> mediante una API. Es la quinta pieza: sin ella, el backend no tiene a quién preguntarle. Se explica en la Guía 01, cap. 2.</p>
   </aside>
 
   <figure class="figure">
@@ -595,7 +595,7 @@ app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS,
               name=<span class="s">"public-local"</span>)</pre>
   <ul>
     <li><code>/api/health</code> diagnostica sin revelar nada: <code>chat_configured</code> dice si la variable existe <em>en ese despliegue</em>.</li>
-    <li>El modelo por defecto es <code>openrouter/free</code>; <strong>los identificadores de modelos cambian</strong>, por eso se configura con <code>OPENROUTER_MODEL</code> y se confirma en el catálogo (Guía 01).</li>
+    <li>El modelo por defecto es <code>openrouter/free</code>; <strong>los identificadores de modelos cambian</strong>, por eso se configura con <code>OPENROUTER_MODEL</code> y se confirma en el catálogo (Guía 01, cap. 3).</li>
     <li>Los <code>...</code> sustituyen los mensajes de texto del archivo, y se omiten <code>err()</code>, <code>log</code>, <code>BASE_DIR</code> y los <code>try/except</code> (están en el archivo completo).</li>
     <li>El <code>if not os.getenv("VERCEL")</code> final respeta la regla de la documentación: en Vercel <strong>no se monta <code>public/</code></strong>; en tu computadora, <code>uvicorn</code> sí lo necesita para mostrar la landing.</li>
   </ul>
@@ -667,7 +667,7 @@ __pycache__/
     </li>
     <li>
       <p class="step-title">Súbelo a GitHub</p>
-      <p>Haz <em>commit</em> y <em>push</em> (Guía 02). Revisa que <code>git status</code> no liste <code>.env</code>.</p>
+      <p>Haz <em>commit</em> y <em>push</em> (Guía 02, cap. 7). Revisa que <code>git status</code> no liste <code>.env</code>.</p>
     </li>
     <li>
       <p class="step-title">Impórtalo en Vercel y despliega <em>sin</em> la clave</p>
@@ -736,12 +736,12 @@ __pycache__/
       <tr><td><code>OPENROUTER_API_KEY</code></td><td class="ok">Sí</td><td>Secret</td><td>Autentica las llamadas a OpenRouter. Solo backend.</td></tr>
       <tr><td><code>OPENROUTER_MODEL</code></td><td>Opcional</td><td>Config</td><td>ID del modelo; por defecto <code>openrouter/free</code>. Los IDs cambian: verifícalo en el catálogo.</td></tr>
       <tr><td><code>ALLOWED_ORIGINS</code></td><td>Solo caso B</td><td>Config</td><td>Orígenes permitidos por CORS, separados por comas.</td></tr>
-      <tr><td><code>SUPABASE_URL</code></td><td>Con memoria</td><td>Config</td><td>URL del proyecto de Supabase (Guía 04).</td></tr>
+      <tr><td><code>SUPABASE_URL</code></td><td>Con memoria</td><td>Config</td><td>URL del proyecto de Supabase (Guía 04, cap. 4).</td></tr>
       <tr><td><code>SUPABASE_PUBLISHABLE_KEY</code></td><td>Con memoria</td><td>Config</td><td>Clave pública; solo alcanza lo que permitan las políticas RLS.</td></tr>
       <tr><td><code>SUPABASE_SECRET_KEY</code></td><td>Casi nunca</td><td>Secret</td><td>Solo servidor; nunca en <code>public/</code> ni para leer conversaciones de usuarios.</td></tr>
     </tbody>
   </table>
-  <p class="small muted">El kit de esta guía implementa solo las tres primeras. Las de Supabase se usan en la Guía 04.</p>
+  <p class="small muted">El kit de esta guía implementa solo las tres primeras. Las de Supabase se usan en la Guía 04 (cap. 4 y 8).</p>
   <div class="sources"><span class="label">Fuente oficial</span>
     <a class="src" href="https://vercel.com/docs/environment-variables">vercel.com/docs/environment-variables</a>
     <a class="src" href="https://vercel.com/docs/environment-variables/sensitive-environment-variables">…/sensitive-environment-variables</a>
@@ -1045,7 +1045,7 @@ __pycache__/
       <div><dt class="e-error">Error</dt><dd>La respuesta dice que algo quedó guardado, pero al recargar o en la siguiente petición ya no existe.</dd></div>
       <div><dt class="e-cause">Causa probable</dt><dd>Se escribió en el disco de la Function (solo lectura + <code>/tmp</code> efímero), o solo lo «dijo» el modelo.</dd></div>
       <div><dt class="e-test">Prueba</dt><dd>Busca en el código escrituras a <code>.xlsx</code>, <code>.csv</code>, <code>.json</code> o SQLite. Revisa la tabla en la base.</dd></div>
-      <div><dt class="e-fix">Reparación</dt><dd>Guarda en una base externa (Supabase, Guía 04) y no digas «confirmado» sin la escritura validada (capítulo 11).</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Guarda en una base externa (Supabase, Guía 04, cap. 9) y no digas «confirmado» sin la escritura validada (capítulo 11).</dd></div>
     </dl>
   </div>
 
@@ -1133,7 +1133,7 @@ __pycache__/
     <ul>
       <li><strong>Ningún despliegue real</strong> en Vercel (no hubo cuenta ni sesión): tiempos de build, <code>/api/chat</code> real, registros del panel, <code>GET /api/chat</code> (¿405 o 404?).</li>
       <li><strong>Respuesta real de un modelo</strong> de OpenRouter con una clave válida: solo se vio el 401 con clave falsa.</li>
-      <li><strong>Persistencia con Supabase</strong> desde Vercel (Guía 04): no se probó en el despliegue.</li>
+      <li><strong>Persistencia con Supabase</strong> desde Vercel (Guía 04, cap. 8): no se probó en el despliegue.</li>
     </ul>
   </aside>
   <div class="sources"><span class="label">Fuente</span>
@@ -1204,7 +1204,7 @@ __pycache__/
   <div class="sources"><span class="label">Fuente oficial</span>
     <a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/docs/guides/getting-started/api-keys</a>
     <span class="verified">verificado 23/11/2026</span></div>
-  <p>La memoria con Supabase, el esquema de tablas y las políticas RLS se explican paso a paso en la <strong>Guía 04</strong>. Aquí solo importa la regla: <strong>no desactives RLS</strong> para «arreglar» algo y mantén la clave secret fuera del navegador.</p>
+  <p>La memoria con Supabase, el esquema de tablas y las políticas RLS se explican paso a paso en la <strong>Guía 04</strong> (cap. 5 a 7). Aquí solo importa la regla: <strong>no desactives RLS</strong> para «arreglar» algo y mantén la clave secret fuera del navegador.</p>
 </section>
 
 <!-- ============================ CAP 12: HOBBY, DOMINIO, CLI ============================ -->
@@ -1656,7 +1656,7 @@ No inventes datos; si algo no se puede verificar, dilo.</pre>
 
   <h2 class="no-toc">El diagrama que vas a hacer realidad</h2>
   <p><span class="tag demo"></span>Proyecto ficticio <span class="sim-badge">Simulación académica</span>. Imprime el diagrama y marca con lápiz <strong>qué piezas viven en tu equipo y cuáles en Vercel</strong> antes y después.</p>
-  <figure class="figure narrow">
+  <figure class="figure narrow" style="width:62%">
     <img src="../../recursos_visuales/diagramas/arquitectura_general.svg" alt="Diagrama de arquitectura: navegador, frontend, backend seguro con candado, OpenRouter y Supabase, con la API key guardada en variables de entorno del backend.">
     <figcaption>El objetivo: frontend y backend seguro en Vercel, clave solo en variables de entorno.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
   </figure>
@@ -1675,7 +1675,7 @@ No inventes datos; si algo no se puede verificar, dilo.</pre>
       <tr><td>Registros</td><td>Terminal local</td><td>Logs de Vercel sin secretos.</td><td>&nbsp;</td></tr>
     </tbody>
   </table>
-  <p class="small muted"><span class="tag pendiente"></span>La columna «Después» es el resultado <em>esperado</em>, no un resultado ya obtenido: ningún despliegue real se hizo al producir esta guía.</p>
+  <p class="small muted"><span class="tag pendiente"></span>«Después» es el resultado <em>esperado</em>: no se hizo ningún despliegue real al producir esta guía.</p>
 
   <h2>Prácticas graduadas</h2>
   <div class="exercise" id="X-VC-03">
@@ -1690,19 +1690,19 @@ No inventes datos; si algo no se puede verificar, dilo.</pre>
   <div class="exercise" id="X-VC-04">
     <div class="exercise-head"><span class="exercise-id">X-VC-04</span><span class="exercise-title">Diagnostica un acceso protegido</span><span class="exercise-level">Nivel 2 · 30 min</span></div>
     <div class="exercise-body"><dl>
-      <dt>Estado inicial</dt><dd>Un despliegue accesible. Abre su URL de <em>preview</em> y la de producción en ventana privada.</dd>
+      <dt>Estado inicial</dt><dd>Un despliegue accesible; abre su URL de <em>preview</em> y la de producción en ventana privada.</dd>
       <dt>Acciones</dt><dd>Anota cuál pide inicio de sesión. Revisa <em>Settings → Deployment Protection</em> y registra método y alcance. Prueba <code>curl.exe -i</code> sobre ambas.</dd>
-      <dt>Salida esperada</dt><dd>Una nota de tres líneas: qué URL estaba protegida, por qué (método y alcance) y qué decidiste (dejar, abrir o compartir un Shareable Link).</dd>
-      <dt>Diagnóstico</dt><dd>Si ninguna pide sesión, la causa del login de clase no era la protección de tu cuenta: queda <span class="tag pendiente"></span> para la de él.</dd>
+      <dt>Salida esperada</dt><dd>Una nota de tres líneas: qué URL estaba protegida, por qué (método y alcance) y qué decidiste.</dd>
+      <dt>Diagnóstico</dt><dd>Si ninguna pide sesión, la causa del login visto en clase no era la protección de tu cuenta; su origen queda <span class="tag pendiente"></span>.</dd>
     </dl></div>
   </div>
   <div class="exercise" id="X-VC-05">
     <div class="exercise-head"><span class="exercise-id">X-VC-05</span><span class="exercise-title">Auditoría con Claude Code (opcional)</span><span class="exercise-level">Nivel 3 · 45 min</span></div>
     <div class="exercise-body"><dl>
-      <dt>Estado inicial</dt><dd>Repositorio y despliegue de X-VC-02. Claude Code instalado y con sesión iniciada por ti.</dd>
-      <dt>Acciones</dt><dd>Ejecuta P-VC-03 antes de un cambio y P-VC-05 después. Compara sus informes con tu propio registro.</dd>
+      <dt>Estado inicial</dt><dd>Repositorio y despliegue de X-VC-02; Claude Code con sesión iniciada por ti.</dd>
+      <dt>Acciones</dt><dd>Ejecuta P-VC-03 antes de un cambio y P-VC-05 después; compara los informes con tu registro.</dd>
       <dt>Salida esperada</dt><dd><code>docs/verificacion_despliegue.md</code> con ocho filas, comandos y códigos reales, sin secretos.</dd>
-      <dt>Diagnóstico</dt><dd>Si el agente declara «funciona» sin evidencia, devuélvelo con el criterio de aceptación del prompt.</dd>
+      <dt>Diagnóstico</dt><dd>Si el agente dice «funciona» sin evidencia, devuélvelo con el criterio de aceptación.</dd>
     </dl></div>
   </div>
 </section>

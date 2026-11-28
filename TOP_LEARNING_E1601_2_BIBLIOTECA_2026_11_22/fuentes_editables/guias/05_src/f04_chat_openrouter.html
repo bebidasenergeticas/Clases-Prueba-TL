@@ -3,7 +3,7 @@
     <p class="chapter-kicker">Parte 4 · Práctica 1, ampliación (≈ 01:03–01:35)</p>
     <h1 class="chapter-title">El chat del dashboard y la conexión con OpenRouter</h1>
     <p class="lead">Un asistente que contesta con IA sobre tus datos necesita tres cosas: <strong>cifras calculadas por código</strong>, un <strong>modelo</strong> que las redacte y una <strong>clave guardada solo en el backend</strong>. Aquí se construyen, se prueban y se corrigen las prácticas inseguras de la clase.</p>
-    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Dashboard P03 funcionando · cuenta de OpenRouter (Guía 01)</span></div>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Dashboard P03 funcionando · cuenta de OpenRouter (Guía 01, cap. 2)</span></div>
   </header>
 
   <h2 id="chat-anclado">El problema: un chat que inventa</h2>
@@ -36,10 +36,10 @@
 
   <h2 id="openrouter">OpenRouter: de la cuenta a la respuesta del modelo</h2>
   <p><strong>Problema.</strong> El chat necesita un modelo, y los modelos viven en servidores de terceros. <strong>Concepto.</strong> <strong>OpenRouter</strong> es un sitio web con una única API que da acceso a cientos de modelos de distintos proveedores; no se instala en tu computadora (en clase, <strong>Alumna E</strong> creyó que debía «instalarlo»). Tú eliges un <em>modelo</em> y envías tu petición con una <strong>API key</strong>, una cadena secreta que identifica y cobra a tu cuenta. <strong>Por qué importa.</strong> Con una sola integración puedes cambiar de modelo cuando uno se sature.</p>
-  <p><span class="tag en-clase"></span>A las 01:05 el profesor envió el enlace; <strong>Alumna B</strong> pidió «desde cero porfa». Los pasos que mostró fueron: iniciar sesión con Google, <span class="ui">Get API key</span>, poner un nombre («clase E1601.2»), recomendar una <strong>expiración de 7 días</strong> y un <strong>límite de crédito</strong>. La clave se muestra <strong>una sola vez</strong>.</p>
+  <p><span class="tag en-clase"></span>A las 01:05 el profesor envió el enlace; <strong>Alumna B</strong> pidió «desde cero porfa». Los pasos que mostró fueron: iniciar sesión con Google, <span class="ui">Get API key</span>, poner un nombre («clase E1601.2»), recomendar una <strong>expiración de 7 días</strong> y un <strong>límite de crédito</strong>. El profesor dijo que la clave «solo se puede ver una vez»; cópiala en el momento de crearla (la documentación lo afirma solo para claves de gestión: <span class="tag pendiente"></span>, Guía 01, cap. 2).</p>
   <figure class="figure schematic inline-label">
     <img src="../../recursos_visuales/diagramas/esquema_openrouter_crear_api_key.svg" alt="Esquema genérico de la pantalla para crear una API key en OpenRouter: menú con claves, botón crear, ventana con nombre y límite, y panel que muestra la clave una sola vez.">
-    <figcaption>Dónde se crea la clave (esquema genérico). El paso a paso con la interfaz vigente está en la Guía 01.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+    <figcaption>Dónde se crea la clave (esquema genérico). El paso a paso con la interfaz vigente está en la Guía 01, cap. 2.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
   </figure>
 
   <h3>La práctica insegura de la clase y su corrección</h3>
@@ -70,7 +70,7 @@
     <a class="src" href="https://openrouter.ai/docs/api_reference/limits">openrouter.ai/docs/api_reference/limits</a>
     <a class="src" href="https://openrouter.ai/api/v1/models">openrouter.ai/api/v1/models</a>
     <span class="verified">verificado 23/11/2026</span></div>
-  <p><span class="tag demo"></span>Prueba real hecha para esta biblioteca (sin cuenta): una llamada a <code>POST /api/v1/chat/completions</code> con una clave claramente falsa devolvió <strong>HTTP 401</strong> («User not found.»). Eso confirma que el endpoint responde y que, sin una clave válida, <strong>no hay modelo</strong>; la llamada exitosa con tu clave queda <span class="tag pendiente"></span> en tu equipo. Más detalle: Guía 01.</p>
+  <p><span class="tag demo"></span>Prueba real hecha para esta biblioteca (sin cuenta): una llamada a <code>POST /api/v1/chat/completions</code> con una clave claramente falsa devolvió <strong>HTTP 401</strong> («User not found.»). Eso confirma que el endpoint responde y que, sin una clave válida, <strong>no hay modelo</strong>; la llamada exitosa con tu clave queda <span class="tag pendiente"></span> en tu equipo. Más detalle: Guía 01, cap. 4.</p>
 
   <h2 id="p09-bloque">Prompt de conexión segura (01:11)</h2>
   @@P09@@
@@ -88,5 +88,5 @@
   <p><span class="tag en-clase"></span>A las 01:32:42 el profesor pidió a OpenCode un repositorio nuevo y una página pública. El agente revisó si GitHub CLI estaba disponible y «tardó mucho» en desplegar. Mientras tanto, el profesor planteó el problema real: <strong>un dashboard en la web sin base de datos solo se actualiza si tu computadora está encendida</strong>; la solución es una base de datos en la nube (nivel 2).</p>
   <aside class="callout warning"><p class="callout-title"><span class="tag aclaracion"></span> Qué publica realmente GitHub Pages</p><p>Pages sirve <strong>archivos estáticos</strong>. No ve el Excel de tu laptop, no ejecuta FastAPI y no protege claves. Lo que se publica es una <em>instantánea</em> del dashboard, no «el dashboard sincronizado». Y <strong>nunca publiques un dashboard con datos reales sin autenticación</strong>: «difícil de encontrar» no es «protegido».</p></aside>
   @@P13@@
-  <p class="small">Para los pasos detallados de <code>gh auth login</code>, 2FA, <code>gh repo create</code> y Pages, ve a la <strong>Guía 02</strong> (GitHub web y CLI).</p>
+  <p class="small">Para los pasos detallados de <code>gh auth login</code>, 2FA, <code>gh repo create</code> y Pages, ve a la <strong>Guía 02</strong>, cap. 6 y 7 (GitHub web y CLI).</p>
 </section>

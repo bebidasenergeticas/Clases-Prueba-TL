@@ -21,7 +21,7 @@ def build():
         ("Confirma tu correo si te lo piden", "Abre el mensaje de verificación y sigue el enlace. No compartas códigos con nadie.", "la sesión iniciada, con tu nombre o correo arriba a la derecha."),
     ]))
     h.append('''  <p><span class="tag pendiente"></span> En esta producción no se pudo abrir el formulario de registro (el widget de inicio de sesión no cargó en el entorno de trabajo). <strong>No se confirma</strong> qué métodos ofrece hoy (Google, GitHub o correo) ni qué ocurre exactamente si entras con Google o con GitHub. Lo razonable es que tu cuenta de OpenRouter quede asociada a esa identidad; verifícalo en tu pantalla.</p>
-  <p><span class="tag complemento"></span> Si entras con Google o GitHub, protege primero <em>esa</em> cuenta (verificación en dos pasos): quien la controle, controla tu OpenRouter. La guía 02 explica el 2FA de GitHub.</p>
+  <p><span class="tag complemento"></span> Si entras con Google o GitHub, protege primero <em>esa</em> cuenta (verificación en dos pasos): quien la controle, controla tu OpenRouter. La guía 02 (cap. 2) explica el 2FA de GitHub.</p>
 
   <h2>Encuentra la sección de claves</h2>
   <p>La documentación indica que las claves se administran en <code>openrouter.ai/keys</code>. Desde la página principal también llegas con <span class="ui">Get API key</span>. Requiere sesión iniciada, por eso aquí no hay captura real: usa este esquema para ubicarte.</p>

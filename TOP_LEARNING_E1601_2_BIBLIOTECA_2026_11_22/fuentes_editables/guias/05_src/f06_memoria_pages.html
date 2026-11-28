@@ -3,7 +3,7 @@
     <p class="chapter-kicker">Parte 6 · Memoria y publicación (≈ 01:56–02:35)</p>
     <h1 class="chapter-title">Memoria con Supabase y publicación estática en GitHub Pages</h1>
     <p class="lead">Tras la demostración del agente que olvida, el grupo intentó darle memoria con <strong>Supabase</strong> y publicar la landing. Aquí se explica <strong>qué se intentó, qué no concluyó y cómo se hace bien</strong>: la memoria son mensajes guardados con reglas de acceso, y Pages solo publica lo estático.</p>
-    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60 min</span><span><b>Dificultad</b> Avanzada</span><span><b>Necesitas</b> Cuenta de Supabase y de GitHub creadas por ti (Guías 02 y 04)</span></div>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60 min</span><span><b>Dificultad</b> Avanzada</span><span><b>Necesitas</b> Cuenta de Supabase y de GitHub creadas por ti (Guía 02, cap. 2 y 4; Guía 04, cap. 3)</span></div>
   </header>
 
   <h2 id="mem-concepto">El problema y el concepto: memoria = mensajes guardados</h2>
@@ -32,7 +32,7 @@
     <a class="src" href="https://supabase.com/docs/guides/database/postgres/row-level-security">supabase.com/docs/guides/database/postgres/row-level-security</a>
     <span class="verified">verificado 23/11/2026</span></div>
   <aside class="callout danger"><p class="callout-title">No desactives RLS «para que funcione»</p><p>La seguridad por filas (RLS) es lo que impide que una persona lea los mensajes de otra. Si algo falla (por ejemplo, error 42501), corrige la política o los permisos; no apagues la protección.</p></aside>
-  <p><span class="tag demo"></span>El SQL de la biblioteca (<code>sql/01_schema_memoria.sql</code> y <code>02_rls_politicas.sql</code>) se probó en <strong>PostgreSQL 16 local con una emulación de Supabase</strong>: 57 pruebas de aislamiento aprobadas de 57 y, con RLS desactivado a propósito (control negativo), 8 fallaron, es decir, las pruebas sí detectan la fuga. <strong>No se probó en un proyecto real de Supabase</strong> (<span class="tag pendiente"></span>). Detalle y pasos en la <strong>Guía 04</strong>.</p>
+  <p><span class="tag demo"></span>El SQL de la biblioteca (<code>sql/01_schema_memoria.sql</code> y <code>02_rls_politicas.sql</code>) se probó en <strong>PostgreSQL 16 local con una emulación de Supabase</strong>: 57 pruebas de aislamiento aprobadas de 57 y, con RLS desactivado a propósito (control negativo), 8 fallaron, es decir, las pruebas sí detectan la fuga. <strong>No se probó en un proyecto real de Supabase</strong> (<span class="tag pendiente"></span>). Detalle y pasos en la <strong>Guía 04</strong>, cap. 5 a 7.</p>
 
   <h2 id="mem-clase">02:09–02:24 · Qué se intentó en clase</h2>
   <p><span class="tag en-clase"></span>A las 02:09:13 el profesor envió «añade Supabase para la memoria… abre en el navegador Supabase y déjame iniciar sesión yo», y en los minutos siguientes cuatro mensajes acumulativos. Resultado observado:</p>
@@ -48,13 +48,13 @@
   <ol class="steps">
     <li><p class="step-title">Tú creas cuenta, organización y proyecto</p><p>Inicia sesión con el <strong>mismo método</strong> con que te registraste (Google no es lo mismo que correo y contraseña: causa frecuente de «credencial no válida»). Guarda tú la contraseña de la base de datos y no se la des al agente.</p></li>
     <li><p class="step-title">El agente genera el SQL y el código; tú ejecutas el SQL</p><p>En el panel, abre <span class="ui">SQL Editor</span>, pega el SQL y pulsa <span class="ui">Run</span>.</p><p class="expect">mensaje de éxito y las tablas en el editor de tablas.</p></li>
-    <li><p class="step-title">Activa el inicio de sesión anónimo</p><p>Para el demo, cada visitante recibe una identidad sin datos personales. Ver la Guía 04 (el nombre del menú puede variar: <span class="tag pendiente"></span>).</p></li>
+    <li><p class="step-title">Activa el inicio de sesión anónimo</p><p>Para el demo, cada visitante recibe una identidad sin datos personales. Ver la Guía 04, cap. 8 (el nombre del menú puede variar: <span class="tag pendiente"></span>).</p></li>
     <li><p class="step-title">Escribe las variables solo en el backend</p><p><code>SUPABASE_URL</code> y <code>SUPABASE_PUBLISHABLE_KEY</code>; la clave secret solo si es indispensable y solo en servidor.</p></li>
     <li><p class="step-title">Prueba el aislamiento</p><p>Dos sesiones distintas: cada una solo ve su conversación. Al recargar la página, el asistente recuerda <em>esa</em> conversación.</p></li>
   </ol>
   <figure class="figure schematic inline-label">
     <img src="../../recursos_visuales/diagramas/esquema_supabase_sql_editor.svg" alt="Esquema genérico del SQL Editor de Supabase con barra lateral, pestaña de consulta, área de edición, botón Run y panel de resultados.">
-    <figcaption>Dónde se pega y ejecuta el SQL (esquema genérico). Pasos con la interfaz vigente: Guía 04.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+    <figcaption>Dónde se pega y ejecuta el SQL (esquema genérico). Pasos con la interfaz vigente: Guía 04, cap. 5.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
   </figure>
   @@P18@@
 
@@ -62,7 +62,7 @@
   <p><span class="tag en-clase"></span>A las 02:24:33 el profesor pidió «crea un nuevo repositorio en GitHub y despliega en una page pública esta landing con la IA desplegada igual». Después explicó el límite central: <strong>GitHub no puede ejecutar Python ni guardar la clave de OpenRouter</strong>, así que en Pages la landing queda con respuestas predefinidas; para la IA hace falta un backend (Vercel, «la siguiente clase») y, para la memoria, Supabase. Mostró su propia landing publicada: el chat solo corría con el «motor local».</p>
   <ul>
     <li><strong>Alumno F</strong> recibió de GitHub un aviso de restricción temporal de su cuenta («tecleando a velocidad superhumana», según la transcripción). La causa <strong>no se verificó</strong>; documenta el aviso con una captura sin datos personales y no uses cuentas nuevas para saltar una restricción (<span class="tag pendiente"></span>).</li>
-    <li><strong>Alumna E</strong> no vio el código de verificación de GitHub (2FA): ver la Guía 02, apartado de autenticación de dos factores.</li>
+    <li><strong>Alumna E</strong> no vio el código de verificación de GitHub (2FA): ver la Guía 02, cap. 2 (verificación en dos pasos).</li>
   </ul>
   <aside class="callout warning"><p class="callout-title"><span class="tag aclaracion"></span> «Con la IA desplegada igual» no se logra solo con Pages</p><p>Pages publica la parte estática. Un chat con IA necesita un backend aparte que guarde la clave. La versión mejorada publica la landing estática en modo demo, deja listo el apuntador al backend y <strong>no incluye claves</strong>.</p></aside>
   @@P19@@

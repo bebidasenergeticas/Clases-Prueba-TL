@@ -63,7 +63,7 @@ def build():
     <div class="compare-col good"><h4>Respuesta honesta (DEMO)</h4><div class="compare-body"><p class="small">«Tengo tu solicitud DEMO lista; aún no está guardada.»<br>Solo cuando el backend devuelve un folio: «Solicitud DEMO registrada, folio …».</p></div></div>
   </div>
   <p>Por eso el anfitrión solo prepara <strong>solicitudes DEMO</strong> y el subtotal lo calcula el código. El <code>soul.md</code> completo (Anexo B) lleva el menú de 20 platillos, las reglas de reservación y la regla estricta sobre la palabra «confirmado».</p>
-  <p><span class="tag prompt-mejorado"></span> <strong>P17</strong> es el prompt que pide a tu agente crear <code>backend/soul.md</code>, validar solicitudes contra el menú y calcular el subtotal en código. Por extensión se publica íntegro en el <code>00_INDICE_DE_PROMPTS.md</code> y en la guía maestra (05); aquí tienes el <code>soul.md</code> que ese prompt instala. La escritura real de pedidos y reservas llega con Supabase (guía 04, P18).</p>
+  <p><span class="tag prompt-mejorado"></span> <strong>P17</strong> es el prompt que pide a tu agente crear <code>backend/soul.md</code>, validar solicitudes contra el menú y calcular el subtotal en código. Por extensión se publica íntegro en el <code>00_INDICE_DE_PROMPTS.md</code> y en la guía maestra (05); aquí tienes el <code>soul.md</code> que ese prompt instala. La escritura real de pedidos y reservas llega con Supabase (guía 04, cap. 9 y P18).</p>
   <p class="small"><span class="tag pendiente"></span> El kit <code>vercel_landing</code> incluye una versión <em>breve</em> de <code>soul.md</code> y no procesa los bloques <code>&lt;&lt;SOLICITUD&gt;&gt;</code> ni guarda pedidos: eso lo implementa el prompt P17/P18 y no se probó en esta producción.</p>
 ''')
     h.append('''
@@ -75,7 +75,7 @@ def build():
   <h2>El <code>soul.md</code> del anfitrión con el menú DEMO (Anexo B)</h2>
   <p>Guárdalo como <code>backend/soul.md</code>. El menú de 20 platillos es <span class="tag demo"></span> y se mantiene idéntico en todas las guías (fuente única: <code>kit_referencia/menu_demo.json</code>). Si existe ese JSON, que el backend construya la sección «MENÚ DEMO» desde él.</p>
 ''')
-    h.append(prompt_box("P-OR-04", "soul.md · Anfitrión y vendedor de Puerto A&M (Anexo B)", "archivo <code>backend/soul.md</code>", "d2", "10 min",
+    h.append(prompt_box("P-OR-03", "soul.md · Anfitrión y vendedor de Puerto A&M (Anexo B)", "archivo <code>backend/soul.md</code>", "d2", "10 min",
                         extraer("## Anexo B", "markdown"), "Convención del proyecto. No sustituye autenticación ni reglas de acceso a datos."))
     h.append("</section>\n")
     return "\n".join(h)

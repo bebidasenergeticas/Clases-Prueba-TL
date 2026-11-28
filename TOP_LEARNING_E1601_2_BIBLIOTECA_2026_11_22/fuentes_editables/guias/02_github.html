@@ -448,7 +448,7 @@
     <tbody>
       <tr><td><code>http://localhost:8000</code> o <code>127.0.0.1</code></td><td>Solo tu computadora, mientras el programa esté encendido</td><td>Tu PC</td></tr>
       <tr><td><code>https://USUARIO.github.io/REPO</code></td><td>Cualquier persona con el enlace</td><td>Servidores de GitHub Pages (estático)</td></tr>
-      <tr><td><code>https://NOMBRE.vercel.app</code></td><td>Quien tenga el enlace, según la protección configurada</td><td>Vercel (ver guía 03)</td></tr>
+      <tr><td><code>https://NOMBRE.vercel.app</code></td><td>Quien tenga el enlace, según la protección configurada</td><td>Vercel (ver guía 03, cap. 4)</td></tr>
     </tbody>
   </table>
   <p>Los sitios <code>github.io</code> se sirven por HTTPS automáticamente. <span class="tag aclaracion"></span>Un enlace <code>localhost</code> compartido por error en el muro no sirve a nadie más: si lo ves, la persona debe <em>publicar</em> y compartir la URL pública. Y una URL pública que carga <strong>no demuestra</strong> que la aplicación funcione de punta a punta.</p>
@@ -967,7 +967,7 @@ document.getElementById(&quot;form&quot;).addEventListener(&quot;submit&quot;, f
       </ul></div>
     </div>
   </div>
-  <p><span class="tag aclaracion"></span>«Pantalla publicada» no es «aplicación operativa». La IA con clave y la memoria necesitan un backend (guía 03, Vercel) y una base de datos (guía 04, Supabase).</p>
+  <p><span class="tag aclaracion"></span>«Pantalla publicada» no es «aplicación operativa». La IA con clave y la memoria necesitan un backend (guía 03, Vercel, cap. 6 y 10) y una base de datos (guía 04, Supabase, cap. 5 a 9).</p>
 </section>
 
 <section class="chapter" id="cap-limites">
@@ -1007,8 +1007,8 @@ document.getElementById(&quot;form&quot;).addEventListener(&quot;submit&quot;, f
     <tbody>
       <tr><td><strong>Qué es</strong></td><td>Almacén de código con historial</td><td>Hosting <strong>estático</strong> desde un repo</td><td>Plataforma de despliegue conectada a Git</td></tr>
       <tr><td><strong>¿Ejecuta Python/FastAPI?</strong></td><td class="no">No</td><td class="no">No</td><td class="ok">Sí (runtime de Python)</td></tr>
-      <tr><td><strong>¿Guarda claves?</strong></td><td class="no">No deben ir ahí</td><td class="no">No: es público</td><td class="ok">Variables de entorno cifradas</td></tr>
-      <tr><td><strong>Costo para el alumno</strong></td><td>Cuenta Free</td><td>Gratis con repos públicos (Free)</td><td>Plan Hobby gratuito con cuotas</td></tr>
+      <tr><td><strong>¿Guarda claves?</strong></td><td class="no">No deben ir ahí</td><td class="no">No: es público</td><td class="ok">Variables de entorno (la clave, tipo Secret; guía 03, cap. 7)</td></tr>
+      <tr><td><strong>Costo para el alumno</strong></td><td>Cuenta Free</td><td>Gratis con repos públicos (Free)</td><td>Plan Hobby gratuito con cuotas, para uso personal o no comercial (guía 03, cap. 12)</td></tr>
       <tr><td><strong>Cuándo usarlo</strong></td><td>Siempre, para guardar el código</td><td>Landing o sitio visual estático</td><td>Cuando hay backend, OpenRouter o base de datos</td></tr>
       <tr><td><strong>Relación</strong></td><td>La fuente</td><td>Se publica desde el repo</td><td>Importa el repo y despliega en cada push</td></tr>
       <tr><td><strong>URL típica</strong></td><td><code>github.com/USUARIO/REPO</code></td><td><code>USUARIO.github.io/REPO</code></td><td><code>NOMBRE.vercel.app</code></td></tr>
@@ -1108,7 +1108,7 @@ document.getElementById(&quot;form&quot;).addEventListener(&quot;submit&quot;, f
       <tr><td>E12</td><td>Restricción temporal o rate limit (caso Alumno F)</td><td>Límites de API primarios y secundarios; <code>403</code> o <code>429</code></td><td>Esperar el tiempo indicado, no reintentar en bucle, no automatizar clics</td></tr>
       <tr><td>E13</td><td>Pages: 404 en <code>USUARIO.github.io/REPO</code></td><td>Sin <code>index.html</code> exacto en la raíz; rama o carpeta equivocada; repo privado en Free</td><td>Seguir la lista del capítulo 4</td></tr>
       <tr><td>E14</td><td>Pages tarda o no muestra el cambio</td><td>Normal hasta 10 min; correo sin verificar; construcción fallida; caché</td><td>Pestaña Actions; esperar; <kbd>Ctrl</kbd>+<kbd>F5</kbd></td></tr>
-      <tr><td>E15</td><td>El sitio carga pero el chat de IA no responde</td><td>Pages es estático: no ejecuta Python ni guarda claves</td><td>Alojar un backend aparte (guía 03); mientras tanto, rotular el modo demostración</td></tr>
+      <tr><td>E15</td><td>El sitio carga pero el chat de IA no responde</td><td>Pages es estático: no ejecuta Python ni guarda claves</td><td>Alojar un backend aparte (guía 03, cap. 6); mientras tanto, rotular el modo demostración</td></tr>
       <tr><td>E16</td><td>Push rechazado por «secreto detectado»</td><td><em>Push protection</em> encontró una credencial conocida</td><td>Quitar el secreto, <strong>revocarlo</strong> y reintentar</td></tr>
       <tr><td>E17</td><td>Se subió <code>.env</code> o una clave</td><td><code>.gitignore</code> tardío o inexistente (<strong>PROBADO</strong>)</td><td><strong>Revocar la clave primero</strong>; luego <code>git rm --cached .env</code></td></tr>
       <tr><td>E18</td><td><code>Repository not found</code> / 404 al push o clone</td><td>URL del remoto errónea o repo ajeno, privado o borrado</td><td><code>git remote -v</code>; <code>git remote set-url origin URL</code></td></tr>
@@ -1304,7 +1304,7 @@ index.html</span>
       <div><dt class="e-error">Error</dt><dd><span class="tag en-clase"></span>La landing publicada contesta solo frases fijas, aunque en <code>localhost</code> usaba IA.</dd></div>
       <div><dt class="e-cause">Causa probable</dt><dd>Pages es estático: no ejecuta Python/FastAPI ni guarda la clave de OpenRouter. El chat solo funciona con reglas predefinidas.</dd></div>
       <div><dt class="e-test">Prueba</dt><dd>Abre el sitio en otro dispositivo y revisa la consola del navegador (<kbd>F12</kbd>); comprueba si <code>API_BASE_URL</code> está vacía.</dd></div>
-      <div><dt class="e-fix">Reparación</dt><dd>No es un error del despliegue: es un límite. Aloja un backend aparte con la clave en variables de entorno (guía 03) y deja el chat rotulado en «modo demostración» hasta entonces.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>No es un error del despliegue: es un límite. Aloja un backend aparte con la clave en variables de entorno (guía 03, cap. 7) y deja el chat rotulado en «modo demostración» hasta entonces.</dd></div>
     </dl>
     <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site</a> <a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/docs/frameworks/backend/fastapi</a> <span class="verified">verificado 23/11/2026</span></div>
   </div>

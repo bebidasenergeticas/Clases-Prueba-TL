@@ -40,7 +40,7 @@
     <caption>Ficha de P18</caption>
     <thead><tr><th style="width:42mm">Aspecto</th><th>Detalle</th></tr></thead>
     <tbody>
-      <tr><td>Requisitos previos</td><td>Cuenta, organización y proyecto creados por ti; chat funcionando (guía 01 y 03); <em>Anonymous sign-ins</em> activado por ti. <span class="tag pendiente"></span> Los nombres de menús pueden variar.</td></tr>
+      <tr><td>Requisitos previos</td><td>Cuenta, organización y proyecto creados por ti; chat funcionando (guía 01, cap. 5; guía 03, cap. 6); <em>Anonymous sign-ins</em> activado por ti. <span class="tag pendiente"></span> Los nombres de menús pueden variar.</td></tr>
       <tr><td>Pruebas de aceptación</td><td>A (recarga conserva), B (dos sesiones no se mezclan), C (sin sesión no lee ni escribe), D (RLS activado), E (si Supabase falla, el chat sigue sin memoria y lo dice) y F (ninguna clave en el repositorio).</td></tr>
       <tr><td>Resultado esperado</td><td>Al recargar, el asistente recuerda <strong>esa</strong> sesión; otra sesión no la ve.</td></tr>
       <tr><td>Problema frecuente</td><td><span class="tag en-clase"></span> “Credencial no válida”; “crear nueva organización” sin saber qué hacer; el agente que no puede hacer clic; tablas sin RLS; error <code>42501</code>; proyecto pausado; sesión anónima perdida.</td></tr>
@@ -73,7 +73,7 @@
     <caption>Ficha de P23</caption>
     <thead><tr><th style="width:42mm">Aspecto</th><th>Detalle</th></tr></thead>
     <tbody>
-      <tr><td>Requisitos previos</td><td>P18 leído; proyecto de Supabase creado por ti; cuenta de Vercel (guía 03) si vas a desplegar.</td></tr>
+      <tr><td>Requisitos previos</td><td>P18 leído; proyecto de Supabase creado por ti; cuenta de Vercel (guía 03, cap. 4) si vas a desplegar.</td></tr>
       <tr><td>Pruebas de aceptación</td><td>SQL sin errores y RLS activado; la sesión B no ve nada de A; la recarga conserva la conversación; ninguna clave en el repositorio; reporte honesto.</td></tr>
       <tr><td>Problema frecuente</td><td>Subagentes que editan los mismos archivos; la sesión del navegador que se cierra (“si abro otra página me la cierra”, dijo el profesor).</td></tr>
       <tr><td>Reparación</td><td>Asigna archivos por subagente, revisa cada entrega y mantén bajo tu control sesión y claves. En OpenCode ejecuta A, B y C en secuencia. <span class="tag pendiente"></span></td></tr>

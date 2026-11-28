@@ -22,7 +22,7 @@
 | 08 | Ejercicio respaldada/no respaldada con registros, P10, 6 prácticas graduadas | 57–62 |
 | — | Checklist, mini evaluación (6) con soluciones, índices, referencias, glosario, rescate, créditos | 63–69 |
 
-Prompts íntegros incluidos: **P08 (P-OR-02, con `soul_analista.md` completo), P09 (P-OR-01), P14 (P-OR-05), P12 (P-OR-06), P10 (P-OR-07)** y el **Anexo B completo (P-OR-04)**; P17 referenciado (publicado en el índice de prompts y la guía maestra). Tarjetas de error E-OR-01…07; ejercicios X-OR-01…06.
+Prompts íntegros incluidos: **P08 (P-OR-02, con `soul_analista.md` completo), P09 (P-OR-01), P14 (P-OR-04), P12 (P-OR-05), P10 (P-OR-06)** y el **Anexo B completo (P-OR-03)**; P17 referenciado (publicado en el índice de prompts y la guía maestra). Tarjetas de error E-OR-01…07; ejercicios X-OR-01…06.
 
 ## Revisión visual (Read sobre PNG)
 Revisadas: portada, TOC (2 págs.), «Cómo usar», apertura de cap. 1, págs. 9–12 (arquitectura, cap. 2), 17–23 (cap. 3: tablas, código, terminal, figura de fallback), 31 y 37 (código/terminal), 42 y 48 (prompt P08 y Anexo B), 49, 52, 53 (tablas HTTP, 401, tarjetas), 61 (ejercicios), 64, 67, 68, 69 (quiz, glosario, rescate, créditos) y las hojas de contactos. Una pasada por todas las miniaturas tras cada compilación (iteraciones: 6 compilaciones completas).

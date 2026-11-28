@@ -35,9 +35,9 @@
     <tbody>
       <tr><td><strong>5.</strong> La pantalla o el agente no responde</td><td>OpenCode «piensa» y se detiene al cambiar de ventana; modelo saturado.</td><td>¿Avanza el texto? ¿Hay otro proceso pendiente?</td><td>Ventana visible; <code>Acelera los procesos</code> (P11); otro modelo; sesión nueva (P20).</td></tr>
       <tr><td><strong>6.</strong> Modelo no listado (<code>/models</code> vacío)</td><td>OpenCode no recupera el catálogo; proveedor sin conectar.</td><td><code>opencode --help</code>; <code>/connect</code>.</td><td>Reconecta un proveedor, actualiza o reinstala (P25).</td></tr>
-      <tr><td><strong>7.</strong> CLI no autenticada (<code>gh</code>)</td><td>No hiciste <code>gh auth login</code> o el código caducó.</td><td><code>gh auth status</code> (es de GitHub, no de OpenCode).</td><td>Repite el inicio de sesión; ver Guía 02.</td></tr>
-      <tr><td><strong>8.</strong> Códigos de GitHub y 2FA</td><td>El código llega a otro dispositivo o app de autenticación.</td><td>Busca el código en tu app de autenticación; revisa dispositivos.</td><td>Usa tus métodos de recuperación; nunca compartas el código (Guía 02).</td></tr>
-      <tr><td><strong>9.</strong> Cuenta de OpenRouter sin configurar</td><td>No hay clave creada o el backend no la lee.</td><td><code>/api/health</code>; respuesta 401 o «IA no configurada».</td><td>Crea la clave tú, escríbela en <code>.env</code>, reinicia (Guía 01).</td></tr>
+      <tr><td><strong>7.</strong> CLI no autenticada (<code>gh</code>)</td><td>No hiciste <code>gh auth login</code> o el código caducó.</td><td><code>gh auth status</code> (es de GitHub, no de OpenCode).</td><td>Repite el inicio de sesión; ver Guía 02, cap. 6.</td></tr>
+      <tr><td><strong>8.</strong> Códigos de GitHub y 2FA</td><td>El código llega a otro dispositivo o app de autenticación.</td><td>Busca el código en tu app de autenticación; revisa dispositivos.</td><td>Usa tus métodos de recuperación; nunca compartas el código (Guía 02, cap. 2).</td></tr>
+      <tr><td><strong>9.</strong> Cuenta de OpenRouter sin configurar</td><td>No hay clave creada o el backend no la lee.</td><td><code>/api/health</code>; respuesta 401 o «IA no configurada».</td><td>Crea la clave tú, escríbela en <code>.env</code>, reinicia (Guía 01, cap. 7).</td></tr>
       <tr><td><strong>10.</strong> API agotada o modelo saturado</td><td>Tope de modelos gratuitos o proveedor lleno (429, 502, 503).</td><td>Código HTTP real en los registros.</td><td>Espera, cambia de modelo, usa <code>openrouter/free</code>; más cuentas no aumentan el límite.</td></tr>
       <tr><td><strong>11.</strong> Excel abierto o valores obsoletos</td><td>«Permiso denegado» o no guardaste el cambio.</td><td>¿Guardaste? ¿Excel está cerrado? Pulsa «Actualizar datos».</td><td>Guarda, cierra, actualiza; usa IDs únicos (P06).</td></tr>
     </tbody>
@@ -50,8 +50,8 @@
     <tbody>
       <tr><td><strong>12.</strong> «localhost» compartido como enlace</td><td><code>127.0.0.1</code> es tu propia computadora.</td><td>Abre el enlace desde el teléfono con datos móviles.</td><td>Publica de verdad (Pages o Vercel) y comparte esa URL.</td></tr>
       <tr><td><strong>13.</strong> Pages muestra la página pero el chat no usa IA</td><td>Pages solo sirve estáticos; no hay backend ni clave.</td><td>El chat responde frases fijas.</td><td>Backend aparte (Vercel) con variables de entorno.</td></tr>
-      <tr><td><strong>14.</strong> Vercel pide iniciar sesión o no abre</td><td>Deployment Protection, despliegue en curso o variables sin redesplegar.</td><td>Ventana de incógnito; estado y registros del despliegue.</td><td>Ajusta la protección; vuelve a desplegar (Guía 03).</td></tr>
-      <tr><td><strong>15.</strong> Supabase: login, organización o RLS</td><td>Método de acceso distinto; organización pendiente; falta de políticas.</td><td>¿Mismo método de registro? ¿Existe la organización?</td><td>Inicia con el mismo método; crea la organización tú; corrige políticas (Guía 04).</td></tr>
+      <tr><td><strong>14.</strong> Vercel pide iniciar sesión o no abre</td><td>Deployment Protection, despliegue en curso o variables sin redesplegar.</td><td>Ventana de incógnito; estado y registros del despliegue.</td><td>Ajusta la protección; vuelve a desplegar (Guía 03, cap. 8).</td></tr>
+      <tr><td><strong>15.</strong> Supabase: login, organización o RLS</td><td>Método de acceso distinto; organización pendiente; falta de políticas.</td><td>¿Mismo método de registro? ¿Existe la organización?</td><td>Inicia con el mismo método; crea la organización tú; corrige políticas (Guía 04, cap. 11).</td></tr>
       <tr><td><strong>16.</strong> El chat olvida los mensajes · webhook de n8n vacío</td><td>El modelo no tiene memoria; el prompt pidió n8n.</td><td>¿Hay tablas y un ID de sesión? ¿Existe «webhook» en el código?</td><td>Añade memoria con Supabase (P18); quita n8n del MVP (P15).</td></tr>
     </tbody>
   </table>
@@ -99,7 +99,7 @@
       <div><dt class="e-error">Error</dt><dd>Te registraste con Google y al entrar con correo y contraseña falla (le pasó a <strong>Alumna E</strong>).</dd></div>
       <div><dt class="e-cause">Causa probable</dt><dd>Estás usando un método de acceso distinto al del registro.</dd></div>
       <div><dt class="e-test">Prueba</dt><dd>Entra con el mismo botón que usaste al crear la cuenta.</dd></div>
-      <div><dt class="e-fix">Reparación</dt><dd>Usa el mismo método; si la pantalla pide una organización, créala tú con un nombre libre. Guía 04.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Usa el mismo método; si la pantalla pide una organización, créala tú con un nombre libre. Guía 04, cap. 3.</dd></div>
     </dl>
   </div>
   <div class="error-card" id="E-MA-06">

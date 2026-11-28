@@ -211,7 +211,7 @@
 </ol>
 
   <p><span class="tag pendiente"></span> En esta producción no se pudo abrir el formulario de registro (el widget de inicio de sesión no cargó en el entorno de trabajo). <strong>No se confirma</strong> qué métodos ofrece hoy (Google, GitHub o correo) ni qué ocurre exactamente si entras con Google o con GitHub. Lo razonable es que tu cuenta de OpenRouter quede asociada a esa identidad; verifícalo en tu pantalla.</p>
-  <p><span class="tag complemento"></span> Si entras con Google o GitHub, protege primero <em>esa</em> cuenta (verificación en dos pasos): quien la controle, controla tu OpenRouter. La guía 02 explica el 2FA de GitHub.</p>
+  <p><span class="tag complemento"></span> Si entras con Google o GitHub, protege primero <em>esa</em> cuenta (verificación en dos pasos): quien la controle, controla tu OpenRouter. La guía 02 (cap. 2) explica el 2FA de GitHub.</p>
 
   <h2>Encuentra la sección de claves</h2>
   <p>La documentación indica que las claves se administran en <code>openrouter.ai/keys</code>. Desde la página principal también llegas con <span class="ui">Get API key</span>. Requiere sesión iniciada, por eso aquí no hay captura real: usa este esquema para ubicarte.</p>
@@ -575,7 +575,7 @@ venv/
 __pycache__/
 *.pyc</pre>
 
-  <p>Los nombres de variable son iguales en todas las guías: <code>OPENROUTER_API_KEY</code>, <code>OPENROUTER_MODEL</code>, <code>ALLOWED_ORIGINS</code> (y, para la guía 04, <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code> y <code>SUPABASE_SECRET_KEY</code>, esta última solo en el servidor). En Vercel la clave se carga como variable tipo <em>Secret</em> y requiere un nuevo despliegue (guía 03).</p>
+  <p>Los nombres de variable son iguales en todas las guías: <code>OPENROUTER_API_KEY</code>, <code>OPENROUTER_MODEL</code>, <code>ALLOWED_ORIGINS</code> (y, para la guía 04, <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code> y <code>SUPABASE_SECRET_KEY</code>, esta última solo en el servidor). En Vercel la clave se carga como variable tipo <em>Secret</em> y requiere un nuevo despliegue (guía 03, cap. 7).</p>
   <h3>Prueba observable: Git debe ignorar el <code>.env</code></h3>
 
 <div class="terminal">
@@ -862,7 +862,7 @@ Al terminar, repórtame lo que probaste, lo que no pudiste probar y qué debo ha
 <tr><td>Otro error ≥ 400, JSON raro, red o tiempo agotado</td><td>502 / 504</td><td>Mensaje genérico, sin detalles internos.</td></tr>
 </tbody></table>
 
-  <p><span class="tag actualizacion"></span> Evidencia del 23/11/2026: con una clave falsa contra OpenRouter real el backend devolvió <code>502 upstream_auth</code> y el registro mostró solo <code>chat: upstream status=401 msg_len=4</code>; <code>grep</code> de la clave en los registros dio 0 coincidencias. Los demás casos se probaron con un servidor simulado. <span class="tag pendiente"></span> La respuesta de un modelo real y el despliegue en Vercel quedan pendientes (guía 03).</p>
+  <p><span class="tag actualizacion"></span> Evidencia del 23/11/2026: con una clave falsa contra OpenRouter real el backend devolvió <code>502 upstream_auth</code> y el registro mostró solo <code>chat: upstream status=401 msg_len=4</code>; <code>grep</code> de la clave en los registros dio 0 coincidencias. Los demás casos se probaron con un servidor simulado. <span class="tag pendiente"></span> La respuesta de un modelo real y el despliegue en Vercel quedan pendientes (guía 03, cap. 6 y 10).</p>
   <h3>Arráncalo en local</h3>
 
 <div class="terminal">
@@ -1056,7 +1056,7 @@ Al final dime cómo probarlo y qué NO pudiste verificar. No inventes datos; si 
     <div class="compare-col good"><h4>Respuesta honesta (DEMO)</h4><div class="compare-body"><p class="small">«Tengo tu solicitud DEMO lista; aún no está guardada.»<br>Solo cuando el backend devuelve un folio: «Solicitud DEMO registrada, folio …».</p></div></div>
   </div>
   <p>Por eso el anfitrión solo prepara <strong>solicitudes DEMO</strong> y el subtotal lo calcula el código. El <code>soul.md</code> completo (Anexo B) lleva el menú de 20 platillos, las reglas de reservación y la regla estricta sobre la palabra «confirmado».</p>
-  <p><span class="tag prompt-mejorado"></span> <strong>P17</strong> es el prompt que pide a tu agente crear <code>backend/soul.md</code>, validar solicitudes contra el menú y calcular el subtotal en código. Por extensión se publica íntegro en el <code>00_INDICE_DE_PROMPTS.md</code> y en la guía maestra (05); aquí tienes el <code>soul.md</code> que ese prompt instala. La escritura real de pedidos y reservas llega con Supabase (guía 04, P18).</p>
+  <p><span class="tag prompt-mejorado"></span> <strong>P17</strong> es el prompt que pide a tu agente crear <code>backend/soul.md</code>, validar solicitudes contra el menú y calcular el subtotal en código. Por extensión se publica íntegro en el <code>00_INDICE_DE_PROMPTS.md</code> y en la guía maestra (05); aquí tienes el <code>soul.md</code> que ese prompt instala. La escritura real de pedidos y reservas llega con Supabase (guía 04, cap. 9 y P18).</p>
   <p class="small"><span class="tag pendiente"></span> El kit <code>vercel_landing</code> incluye una versión <em>breve</em> de <code>soul.md</code> y no procesa los bloques <code>&lt;&lt;SOLICITUD&gt;&gt;</code> ni guarda pedidos: eso lo implementa el prompt P17/P18 y no se probó en esta producción.</p>
 
 
@@ -1068,9 +1068,9 @@ Al final dime cómo probarlo y qué NO pudiste verificar. No inventes datos; si 
   <h2>El <code>soul.md</code> del anfitrión con el menú DEMO (Anexo B)</h2>
   <p>Guárdalo como <code>backend/soul.md</code>. El menú de 20 platillos es <span class="tag demo"></span> y se mantiene idéntico en todas las guías (fuente única: <code>kit_referencia/menu_demo.json</code>). Si existe ese JSON, que el backend construya la sección «MENÚ DEMO» desde él.</p>
 
-<div class="prompt-box " id="P-OR-04">
+<div class="prompt-box " id="P-OR-03">
   <div class="prompt-head">
-    <span class="prompt-id">P-OR-04</span>
+    <span class="prompt-id">P-OR-03</span>
     <span class="prompt-title">soul.md · Anfitrión y vendedor de Puerto A&amp;M (Anexo B)</span>
     <span class="prompt-meta"><b>Herramienta:</b> archivo <code>backend/soul.md</code> &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 10 min</span>
   </div>
@@ -1203,7 +1203,7 @@ Horario DEMO: martes a domingo, de 13:00 a 22:00 (lunes cerrado). Máximo 10 per
 <table class="table"><caption>Síntomas del chat de Puerto A&M</caption><thead><tr><th>Síntoma</th><th>Causa probable</th><th>Prueba</th><th>Reparación</th></tr></thead><tbody>
 <tr><td>«fail to fetch» o no pasa nada</td><td>El backend está apagado, se reinició o el puerto no es el que crees.</td><td>Abre <code>/api/health</code> del backend.</td><td>Arranca el servidor; recarga la página.</td></tr>
 <tr><td>Contesta siempre con frases fijas</td><td><strong>Solo usa respuestas locales</strong>: el código nunca llama a la IA (clave sin cargar, modo local).</td><td>Mira si el chat rotula «Modo local» y qué decide el modo en el código.</td><td>Carga la clave en el backend, reinicia y rotula el modo real.</td></tr>
-<tr><td>«Pendiente de conexión»</td><td>Clave ausente, modelo saturado, backend caído o <strong>un webhook de n8n vacío</strong> que ya no se usa.</td><td>Pide a tu agente la tabla de diagnóstico (P-OR-05).</td><td>Corrige la causa confirmada; quita n8n en esta fase.</td></tr>
+<tr><td>«Pendiente de conexión»</td><td>Clave ausente, modelo saturado, backend caído o <strong>un webhook de n8n vacío</strong> que ya no se usa.</td><td>Pide a tu agente la tabla de diagnóstico (P-OR-04).</td><td>Corrige la causa confirmada; quita n8n en esta fase.</td></tr>
 <tr><td>Inventa datos o acepta «véndeme cemento»</td><td><strong>Alucinación</strong>: reglas flojas en <code>soul.md</code> o falta de datos verificados.</td><td>Haz la batería de preguntas irracionales (capítulo 8).</td><td>Refuerza el <code>soul.md</code> y filtra datos antes del prompt.</td></tr>
 <tr><td>Dice «reservado» o «confirmado»</td><td>No hay escritura real; el modelo improvisa.</td><td>¿Existe un folio devuelto por el backend?</td><td>Solo «solicitud DEMO» hasta que haya registro real.</td></tr>
 </tbody></table>
@@ -1272,7 +1272,7 @@ Horario DEMO: martes a domingo, de 13:00 a 22:00 (lunes cerrado). Máximo 10 per
   <dl>
     <div><dt class="e-error">Error</dt><dd>Frases predefinidas aunque pusiste la clave; «Sin webhook · pendiente».</dd></div>
     <div><dt class="e-cause">Causa probable</dt><dd>El código nunca llama a la IA (modo local), la clave no llegó al backend o quedó una referencia a n8n.</dd></div>
-    <div><dt class="e-test">Prueba</dt><dd>Pregunta por el diagnóstico (P-OR-05) y busca en el código «webhook» y la decisión del modo.</dd></div>
+    <div><dt class="e-test">Prueba</dt><dd>Pregunta por el diagnóstico (P-OR-04) y busca en el código «webhook» y la decisión del modo.</dd></div>
     <div><dt class="e-fix">Reparación</dt><dd>Carga la clave en el servidor y reinícialo; elimina restos de n8n; haz que el chat rotule «IA conectada» o «Modo local».</dd></div>
   </dl>
 </div>
@@ -1312,9 +1312,9 @@ Horario DEMO: martes a domingo, de 13:00 a 22:00 (lunes cerrado). Máximo 10 per
   <p>Cuando el síntoma no es claro, deja que tu agente reúna la <strong>evidencia</strong> en lugar de adivinar. Estos dos prompts salieron del chat de la clase y se mejoraron. Ninguno pide pegar la clave.</p>
   <p><span class="tag en-clase"></span> Original (chat 01:43:02): «Dime si pendiente de conexion es un error d emi api? el modelo esta saturado o sayure la api? si es el modelo busca un modelo que si logre responder». Contexto: la Alumna D veía «pendiente de conexión» y el Alumno F, un mensaje de «webhook vacío» (n8n).</p>
 
-<div class="prompt-box " id="P-OR-05">
+<div class="prompt-box " id="P-OR-04">
   <div class="prompt-head">
-    <span class="prompt-id">P-OR-05</span>
+    <span class="prompt-id">P-OR-04</span>
     <span class="prompt-title">Diagnosticar «pendiente de conexión» con evidencia (P14)</span>
     <span class="prompt-meta"><b>Herramienta:</b> OpenCode / Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 20 min</span>
   </div>
@@ -1341,9 +1341,9 @@ Termina con: causa confirmada, qué cambiaste, cómo lo probaste y qué no pudis
 
   <p><span class="tag en-clase"></span> Original (chat 01:31:48): «Sincroniza los datos del excel para que el agente conteste, y que no me mande error, que tenga una buena sincronizacion y corrige el soulmd». Se lo envió el profesor a la Alumna H, cuyo asistente respondió «No puedo consultar pedidos individuales en línea… indícame tu nombre, teléfono y número de pedido».</p>
 
-<div class="prompt-box " id="P-OR-06">
+<div class="prompt-box " id="P-OR-05">
   <div class="prompt-head">
-    <span class="prompt-id">P-OR-06</span>
+    <span class="prompt-id">P-OR-05</span>
     <span class="prompt-title">Sincronizar el Excel y corregir el soul.md del analista (P12)</span>
     <span class="prompt-meta"><b>Herramienta:</b> OpenCode / Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 25 min</span>
   </div>
@@ -1364,7 +1364,7 @@ HAZ ESTO EN ORDEN
   <p class="prompt-foot">Pega también la pregunta y la respuesta que fallaron (recortadas, sin datos personales).</p>
 </div>
 
-  <p class="small">Para la matriz de fallos <em>de despliegue</em> (Vercel pide inicio de sesión, la variable no llega, el redeploy no se hizo) consulta la guía 03; para la memoria y las políticas de la base de datos, la guía 04.</p>
+  <p class="small">Para la matriz de fallos <em>de despliegue</em> (Vercel pide inicio de sesión, la variable no llega, el redeploy no se hizo) consulta la guía 03 (cap. 9); para la memoria y las políticas de la base de datos, la guía 04 (cap. 11).</p>
 </section>
 
 <section class="chapter" id="cap-ejercicio">
@@ -1445,9 +1445,9 @@ HAZ ESTO EN ORDEN
   <p><span class="tag en-clase"></span> El profesor explicó que la mejor forma de probar un asistente es hacerle preguntas fuera de lugar: si tienes una cafetería, preguntarle si vende palas o cemento; si responde «sí» y hasta inventa cantidades, el agente hace muy mal su trabajo. En clase se probó «crea una imagen de un gato» y «véndeme un costal de cemento»; con datos confidenciales el asistente «no estaba contestando como debería», y se propuso reforzar el <code>soul</code>.</p>
   <p><span class="tag reconstruccion"></span> El profesor lo explicó oralmente (no hay texto pegado en el chat), así que este prompt es una reconstrucción didáctica, no una cita.</p>
 
-<div class="prompt-box " id="P-OR-07">
+<div class="prompt-box " id="P-OR-06">
   <div class="prompt-head">
-    <span class="prompt-id">P-OR-07</span>
+    <span class="prompt-id">P-OR-06</span>
     <span class="prompt-title">Batería de pruebas adversariales y regla de confidencialidad (P10)</span>
     <span class="prompt-meta"><b>Herramienta:</b> OpenCode / Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 30 min</span>
   </div>

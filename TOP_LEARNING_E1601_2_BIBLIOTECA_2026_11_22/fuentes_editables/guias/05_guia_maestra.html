@@ -494,7 +494,7 @@ El resultado debe parecer un software auténtico de Business Intelligence, con i
   </figure>
 
   <h2 id="p1-kpis">Auditoría de KPIs: no confíes, comprueba</h2>
-  <p><strong>Problema.</strong> En clase, el profesor mostró un dashboard con doce indicadores y ventas «del orden de 117 mil», pero no se narró ninguna verificación independiente de esas cifras. <strong>Concepto.</strong> Una <em>auditoría de KPIs</em> es recalcular cada cifra por otro camino (otra librería, a mano) y comparar. <strong>Por qué importa.</strong> Un modelo puede producir un dashboard bonito con una fórmula equivocada.</p>
+  <p><strong>Problema.</strong> En clase, el profesor mostró un dashboard con indicadores y ventas «del orden de 117 mil», pero no se narró ninguna verificación independiente de esas cifras. <strong>Concepto.</strong> Una <em>auditoría de KPIs</em> es recalcular cada cifra por otro camino (otra librería, a mano) y comparar. <strong>Por qué importa.</strong> Un modelo puede producir un dashboard bonito con una fórmula equivocada.</p>
   <h3>Valores reales del kit de referencia <span class="sim-badge">Simulación académica</span></h3>
   <div class="kpi-grid">
     <div class="kpi"><span class="kpi-value">$116,860</span><span class="kpi-label">Ventas totales</span><span class="kpi-note">solo estado Completada</span></div>
@@ -630,7 +630,7 @@ NOTA PARA MÍ: si un solo Excel se vuelve demasiado grande o lento, la ruta reco
     <p class="chapter-kicker">Parte 4 · Práctica 1, ampliación (≈ 01:03–01:35)</p>
     <h1 class="chapter-title">El chat del dashboard y la conexión con OpenRouter</h1>
     <p class="lead">Un asistente que contesta con IA sobre tus datos necesita tres cosas: <strong>cifras calculadas por código</strong>, un <strong>modelo</strong> que las redacte y una <strong>clave guardada solo en el backend</strong>. Aquí se construyen, se prueban y se corrigen las prácticas inseguras de la clase.</p>
-    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Dashboard P03 funcionando · cuenta de OpenRouter (Guía 01)</span></div>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Dashboard P03 funcionando · cuenta de OpenRouter (Guía 01, cap. 2)</span></div>
   </header>
 
   <h2 id="chat-anclado">El problema: un chat que inventa</h2>
@@ -770,10 +770,10 @@ Al final dime cómo probarlo y qué NO pudiste verificar. No inventes datos; si 
 
   <h2 id="openrouter">OpenRouter: de la cuenta a la respuesta del modelo</h2>
   <p><strong>Problema.</strong> El chat necesita un modelo, y los modelos viven en servidores de terceros. <strong>Concepto.</strong> <strong>OpenRouter</strong> es un sitio web con una única API que da acceso a cientos de modelos de distintos proveedores; no se instala en tu computadora (en clase, <strong>Alumna E</strong> creyó que debía «instalarlo»). Tú eliges un <em>modelo</em> y envías tu petición con una <strong>API key</strong>, una cadena secreta que identifica y cobra a tu cuenta. <strong>Por qué importa.</strong> Con una sola integración puedes cambiar de modelo cuando uno se sature.</p>
-  <p><span class="tag en-clase"></span>A las 01:05 el profesor envió el enlace; <strong>Alumna B</strong> pidió «desde cero porfa». Los pasos que mostró fueron: iniciar sesión con Google, <span class="ui">Get API key</span>, poner un nombre («clase E1601.2»), recomendar una <strong>expiración de 7 días</strong> y un <strong>límite de crédito</strong>. La clave se muestra <strong>una sola vez</strong>.</p>
+  <p><span class="tag en-clase"></span>A las 01:05 el profesor envió el enlace; <strong>Alumna B</strong> pidió «desde cero porfa». Los pasos que mostró fueron: iniciar sesión con Google, <span class="ui">Get API key</span>, poner un nombre («clase E1601.2»), recomendar una <strong>expiración de 7 días</strong> y un <strong>límite de crédito</strong>. El profesor dijo que la clave «solo se puede ver una vez»; cópiala en el momento de crearla (la documentación lo afirma solo para claves de gestión: <span class="tag pendiente"></span>, Guía 01, cap. 2).</p>
   <figure class="figure schematic inline-label">
     <img src="../../recursos_visuales/diagramas/esquema_openrouter_crear_api_key.svg" alt="Esquema genérico de la pantalla para crear una API key en OpenRouter: menú con claves, botón crear, ventana con nombre y límite, y panel que muestra la clave una sola vez.">
-    <figcaption>Dónde se crea la clave (esquema genérico). El paso a paso con la interfaz vigente está en la Guía 01.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+    <figcaption>Dónde se crea la clave (esquema genérico). El paso a paso con la interfaz vigente está en la Guía 01, cap. 2.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
   </figure>
 
   <h3>La práctica insegura de la clase y su corrección</h3>
@@ -804,7 +804,7 @@ Al final dime cómo probarlo y qué NO pudiste verificar. No inventes datos; si 
     <a class="src" href="https://openrouter.ai/docs/api_reference/limits">openrouter.ai/docs/api_reference/limits</a>
     <a class="src" href="https://openrouter.ai/api/v1/models">openrouter.ai/api/v1/models</a>
     <span class="verified">verificado 23/11/2026</span></div>
-  <p><span class="tag demo"></span>Prueba real hecha para esta biblioteca (sin cuenta): una llamada a <code>POST /api/v1/chat/completions</code> con una clave claramente falsa devolvió <strong>HTTP 401</strong> («User not found.»). Eso confirma que el endpoint responde y que, sin una clave válida, <strong>no hay modelo</strong>; la llamada exitosa con tu clave queda <span class="tag pendiente"></span> en tu equipo. Más detalle: Guía 01.</p>
+  <p><span class="tag demo"></span>Prueba real hecha para esta biblioteca (sin cuenta): una llamada a <code>POST /api/v1/chat/completions</code> con una clave claramente falsa devolvió <strong>HTTP 401</strong> («User not found.»). Eso confirma que el endpoint responde y que, sin una clave válida, <strong>no hay modelo</strong>; la llamada exitosa con tu clave queda <span class="tag pendiente"></span> en tu equipo. Más detalle: Guía 01, cap. 4.</p>
 
   <h2 id="p09-bloque">Prompt de conexión segura (01:11)</h2>
   <h2 id="P09" class="no-toc">P09 · «Es una API de prueba… añade la api y prueba que los modelos corran» — configuración segura de OpenRouter</h2>
@@ -812,7 +812,7 @@ Al final dime cómo probarlo y qué NO pudiste verificar. No inventes datos; si 
 <p class="small"><strong>Fuente.</strong> Chat 01:11:06 — «ES UNA API DE prueba , solamente para la demo, añade la api, y prueba que los modelos corran correctamente, quiero un modelo free de openrouter que si pueda copntestar correctamente y no se termine rapido el uso». En clase el profesor <strong>pegó su clave junto con este texto</strong> (y lo hizo explícitamente como «mala práctica solo para ir más rápido»; dijo que lo correcto es el archivo <code>.env</code>).</p>
 <p class="small"><strong>Estado.</strong> EN CLASE (práctica insegura) → <strong>PROMPT MEJORADO</strong>: sustituye «añade la api» (pegar el secreto) por una <strong>configuración segura</strong> y elige el modelo gratuito <strong>disponible hoy</strong>.</p>
 <p class="small"><strong>Propósito.</strong> Conectar el backend a OpenRouter sin exponer la clave, con un modelo gratuito verificado el día de uso, manejo de 429 y respaldo.</p>
-<p class="small"><strong>Requisitos previos.</strong> Cuenta en OpenRouter (en clase: inicio de sesión con Google); creaste <strong>tú</strong> una clave en la sección de claves («Get API key» → «Create key»): nombre libre (en clase: «clase E1601.2»), <strong>expiración recomendada de 7 días</strong> para pruebas, <strong>límite de crédito</strong> (si no has fondeado la cuenta se puede dejar «sin límite», pero no significa riesgo nulo; con crédito, pon un tope mínimo). <strong>La clave se muestra una sola vez:</strong> guárdala en un gestor de contraseñas o crea otra. <strong>ACTUALIZACIÓN EXTERNA</strong> (verificado 23/11/2026): el listado público de modelos está en <code>https://openrouter.ai/api/v1/models</code> (campo <code>pricing.prompt</code> y <code>pricing.completion</code> con valor <code>"0"</code> para los gratuitos) y existe el enrutador <code>openrouter/free</code> («Free Models Router»); la lista y la disponibilidad <strong>cambian todos los días</strong>. Límites y errores: <code>https://openrouter.ai/docs/api_reference/limits</code> y <code>https://openrouter.ai/docs/api_reference/errors-and-debugging</code> (<strong>PENDIENTE DE COMPROBAR</strong> las cifras vigentes de cuota gratuita; no se citan aquí).</p>
+<p class="small"><strong>Requisitos previos.</strong> Cuenta en OpenRouter (en clase: inicio de sesión con Google); creaste <strong>tú</strong> una clave en la sección de claves («Get API key» → «Create key»): nombre libre (en clase: «clase E1601.2»), <strong>expiración recomendada de 7 días</strong> para pruebas, <strong>límite de crédito</strong> (si no has fondeado la cuenta se puede dejar «sin límite», pero no significa riesgo nulo; con crédito, pon un tope mínimo). <strong>Cópiala en el momento de crearla</strong> y guárdala en un gestor de contraseñas; si la pierdes, crea otra y revoca la anterior (en clase se dijo que «solo se ve una vez»: <strong>PENDIENTE DE COMPROBAR</strong> en tu pantalla; guía 01, cap. 2). <strong>ACTUALIZACIÓN EXTERNA</strong> (verificado 23/11/2026): el listado público de modelos está en <code>https://openrouter.ai/api/v1/models</code> (campo <code>pricing.prompt</code> y <code>pricing.completion</code> con valor <code>"0"</code> para los gratuitos) y existe el enrutador <code>openrouter/free</code> («Free Models Router»); la lista y la disponibilidad <strong>cambian todos los días</strong>. Límites y errores: <code>https://openrouter.ai/docs/api_reference/limits</code> y <code>https://openrouter.ai/docs/api_reference/errors-and-debugging</code> (cuota gratuita documentada: 20 peticiones por minuto y 50 o 1 000 por día según créditos comprados, ver guía 01, cap. 3; <strong>PENDIENTE DE COMPROBAR</strong> que sigan vigentes el día que lo uses).</p>
 <p class="small"><strong>Variables.</strong> <code>{{CARPETA_PROYECTO}}</code>, <code>{{RUTA_BACKEND}}</code> (p. ej. <code>backend/</code>), <code>{{MODELO_PREFERIDO}}</code> (opcional; si lo dejas vacío, el script elige).</p>
 <div class="prompt-box" id="P09-box"><div class="prompt-head"><span class="prompt-id">P09</span><span class="prompt-title">«Es una API de prueba… añade la api y prueba que los modelos corran» — configuración segura de OpenRouter</span><span class="prompt-meta"><b>Herramienta:</b> OpenCode / Claude Code. &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span></span></div><pre>Configura en el backend de `{{CARPETA_PROYECTO}}` el acceso seguro a OpenRouter con un modelo GRATUITO que esté disponible HOY. No me pidas pegar ninguna clave en este chat.
 
@@ -997,7 +997,7 @@ No inventes datos; si algo no se puede verificar, dilo.</pre><p class="prompt-fo
 <p class="small"><strong>Problema frecuente.</strong> (a) los alumnos veían «el mismo dashboard» o el local del profesor (<code>localhost</code> no es Internet); (b) <span class="tag aclaracion"></span> en clase se dijo que, desplegado, «todos van a poder ver el dashboard con los datos que estén cambiando en mi computadora». No es así con GitHub Pages: sirve archivos estáticos y no ve el Excel de tu laptop. (c) códigos de autenticación o bloqueo temporal de la cuenta.</p>
 <p class="small"><strong>Reparación.</strong> Usa nombres de repositorio únicos; comprueba <code>gh auth status</code>; para sincronización real usa base de datos en la nube (nivel 2). <strong>Eliminar un repositorio no deshace una exposición ya ocurrida:</strong> si publicaste una clave o datos, revoca la clave y evalúa la fuga.</p>
 <p class="small muted mb0">Nivel de dificultad: ★★☆</p>
-  <p class="small">Para los pasos detallados de <code>gh auth login</code>, 2FA, <code>gh repo create</code> y Pages, ve a la <strong>Guía 02</strong> (GitHub web y CLI).</p>
+  <p class="small">Para los pasos detallados de <code>gh auth login</code>, 2FA, <code>gh repo create</code> y Pages, ve a la <strong>Guía 02</strong>, cap. 6 y 7 (GitHub web y CLI).</p>
 </section>
 
 <section class="chapter" id="cap-practica2">
@@ -1443,7 +1443,7 @@ Al final repórtame lo probado y lo que no pudiste verificar. No inventes datos;
   </table>
 
   <h2 id="p2-memoria">≈ 02:05 · La demostración de la falta de memoria</h2>
-  <p><span class="tag en-clase"></span>Entre 02:05 y 02:09 el profesor pidió el menú, hizo un pedido de «10 tostadas de atún» y un ceviche, y el agente los aceptó; al siguiente mensaje <strong>olvidó los platillos</strong>. Al preguntarle por qué, contestó que no conservaba los mensajes anteriores. Un modelo no tiene memoria entre llamadas: la memoria son <strong>mensajes guardados que el backend relee en cada turno</strong> (capítulo 6 y Guía 04).</p>
+  <p><span class="tag en-clase"></span>Entre 02:05 y 02:09 el profesor pidió el menú, hizo un pedido de «10 tostadas de atún» y un ceviche, y el agente los aceptó; al siguiente mensaje <strong>olvidó los platillos</strong>. Al preguntarle por qué, contestó que no conservaba los mensajes anteriores. Un modelo no tiene memoria entre llamadas: la memoria son <strong>mensajes guardados que el backend relee en cada turno</strong> (capítulo 6 y Guía 04, cap. 8).</p>
 
   <table class="table" id="p2-estado">
     <caption>Estado de la Práctica 2 al cerrar la clase</caption>
@@ -1471,7 +1471,7 @@ Al final repórtame lo probado y lo que no pudiste verificar. No inventes datos;
     <p class="chapter-kicker">Parte 6 · Memoria y publicación (≈ 01:56–02:35)</p>
     <h1 class="chapter-title">Memoria con Supabase y publicación estática en GitHub Pages</h1>
     <p class="lead">Tras la demostración del agente que olvida, el grupo intentó darle memoria con <strong>Supabase</strong> y publicar la landing. Aquí se explica <strong>qué se intentó, qué no concluyó y cómo se hace bien</strong>: la memoria son mensajes guardados con reglas de acceso, y Pages solo publica lo estático.</p>
-    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60 min</span><span><b>Dificultad</b> Avanzada</span><span><b>Necesitas</b> Cuenta de Supabase y de GitHub creadas por ti (Guías 02 y 04)</span></div>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 60 min</span><span><b>Dificultad</b> Avanzada</span><span><b>Necesitas</b> Cuenta de Supabase y de GitHub creadas por ti (Guía 02, cap. 2 y 4; Guía 04, cap. 3)</span></div>
   </header>
 
   <h2 id="mem-concepto">El problema y el concepto: memoria = mensajes guardados</h2>
@@ -1500,7 +1500,7 @@ Al final repórtame lo probado y lo que no pudiste verificar. No inventes datos;
     <a class="src" href="https://supabase.com/docs/guides/database/postgres/row-level-security">supabase.com/docs/guides/database/postgres/row-level-security</a>
     <span class="verified">verificado 23/11/2026</span></div>
   <aside class="callout danger"><p class="callout-title">No desactives RLS «para que funcione»</p><p>La seguridad por filas (RLS) es lo que impide que una persona lea los mensajes de otra. Si algo falla (por ejemplo, error 42501), corrige la política o los permisos; no apagues la protección.</p></aside>
-  <p><span class="tag demo"></span>El SQL de la biblioteca (<code>sql/01_schema_memoria.sql</code> y <code>02_rls_politicas.sql</code>) se probó en <strong>PostgreSQL 16 local con una emulación de Supabase</strong>: 57 pruebas de aislamiento aprobadas de 57 y, con RLS desactivado a propósito (control negativo), 8 fallaron, es decir, las pruebas sí detectan la fuga. <strong>No se probó en un proyecto real de Supabase</strong> (<span class="tag pendiente"></span>). Detalle y pasos en la <strong>Guía 04</strong>.</p>
+  <p><span class="tag demo"></span>El SQL de la biblioteca (<code>sql/01_schema_memoria.sql</code> y <code>02_rls_politicas.sql</code>) se probó en <strong>PostgreSQL 16 local con una emulación de Supabase</strong>: 57 pruebas de aislamiento aprobadas de 57 y, con RLS desactivado a propósito (control negativo), 8 fallaron, es decir, las pruebas sí detectan la fuga. <strong>No se probó en un proyecto real de Supabase</strong> (<span class="tag pendiente"></span>). Detalle y pasos en la <strong>Guía 04</strong>, cap. 5 a 7.</p>
 
   <h2 id="mem-clase">02:09–02:24 · Qué se intentó en clase</h2>
   <p><span class="tag en-clase"></span>A las 02:09:13 el profesor envió «añade Supabase para la memoria… abre en el navegador Supabase y déjame iniciar sesión yo», y en los minutos siguientes cuatro mensajes acumulativos. Resultado observado:</p>
@@ -1516,13 +1516,13 @@ Al final repórtame lo probado y lo que no pudiste verificar. No inventes datos;
   <ol class="steps">
     <li><p class="step-title">Tú creas cuenta, organización y proyecto</p><p>Inicia sesión con el <strong>mismo método</strong> con que te registraste (Google no es lo mismo que correo y contraseña: causa frecuente de «credencial no válida»). Guarda tú la contraseña de la base de datos y no se la des al agente.</p></li>
     <li><p class="step-title">El agente genera el SQL y el código; tú ejecutas el SQL</p><p>En el panel, abre <span class="ui">SQL Editor</span>, pega el SQL y pulsa <span class="ui">Run</span>.</p><p class="expect">mensaje de éxito y las tablas en el editor de tablas.</p></li>
-    <li><p class="step-title">Activa el inicio de sesión anónimo</p><p>Para el demo, cada visitante recibe una identidad sin datos personales. Ver la Guía 04 (el nombre del menú puede variar: <span class="tag pendiente"></span>).</p></li>
+    <li><p class="step-title">Activa el inicio de sesión anónimo</p><p>Para el demo, cada visitante recibe una identidad sin datos personales. Ver la Guía 04, cap. 8 (el nombre del menú puede variar: <span class="tag pendiente"></span>).</p></li>
     <li><p class="step-title">Escribe las variables solo en el backend</p><p><code>SUPABASE_URL</code> y <code>SUPABASE_PUBLISHABLE_KEY</code>; la clave secret solo si es indispensable y solo en servidor.</p></li>
     <li><p class="step-title">Prueba el aislamiento</p><p>Dos sesiones distintas: cada una solo ve su conversación. Al recargar la página, el asistente recuerda <em>esa</em> conversación.</p></li>
   </ol>
   <figure class="figure schematic inline-label">
     <img src="../../recursos_visuales/diagramas/esquema_supabase_sql_editor.svg" alt="Esquema genérico del SQL Editor de Supabase con barra lateral, pestaña de consulta, área de edición, botón Run y panel de resultados.">
-    <figcaption>Dónde se pega y ejecuta el SQL (esquema genérico). Pasos con la interfaz vigente: Guía 04.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+    <figcaption>Dónde se pega y ejecuta el SQL (esquema genérico). Pasos con la interfaz vigente: Guía 04, cap. 5.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
   </figure>
   <h2 id="P18" class="no-toc">P18 · «Añade Supabase para la memoria… abre en el navegador Supabase y déjame iniciar sesión yo» (versión segura)</h2>
 <p class="small mb0"><span class="tag en-clase"></span><span class="tag prompt-mejorado"></span><strong>Cuándo y dónde:</strong> 02:09:13 → 02:16:41 (chat: cuatro mensajes que se <strong>acumulan</strong>) · Práctica 2, memoria · <strong>OpenCode</strong> (con navegador integrado) / Claude Code.</p>
@@ -1574,7 +1574,7 @@ Al final: reporte con lo probado, lo no probado y lo pendiente (por ejemplo, que
   <p><span class="tag en-clase"></span>A las 02:24:33 el profesor pidió «crea un nuevo repositorio en GitHub y despliega en una page pública esta landing con la IA desplegada igual». Después explicó el límite central: <strong>GitHub no puede ejecutar Python ni guardar la clave de OpenRouter</strong>, así que en Pages la landing queda con respuestas predefinidas; para la IA hace falta un backend (Vercel, «la siguiente clase») y, para la memoria, Supabase. Mostró su propia landing publicada: el chat solo corría con el «motor local».</p>
   <ul>
     <li><strong>Alumno F</strong> recibió de GitHub un aviso de restricción temporal de su cuenta («tecleando a velocidad superhumana», según la transcripción). La causa <strong>no se verificó</strong>; documenta el aviso con una captura sin datos personales y no uses cuentas nuevas para saltar una restricción (<span class="tag pendiente"></span>).</li>
-    <li><strong>Alumna E</strong> no vio el código de verificación de GitHub (2FA): ver la Guía 02, apartado de autenticación de dos factores.</li>
+    <li><strong>Alumna E</strong> no vio el código de verificación de GitHub (2FA): ver la Guía 02, cap. 2 (verificación en dos pasos).</li>
   </ul>
   <aside class="callout warning"><p class="callout-title"><span class="tag aclaracion"></span> «Con la IA desplegada igual» no se logra solo con Pages</p><p>Pages publica la parte estática. Un chat con IA necesita un backend aparte que guarde la clave. La versión mejorada publica la landing estática en modo demo, deja listo el apuntador al backend y <strong>no incluye claves</strong>.</p></aside>
   <h2 id="P19" class="no-toc">P19 · «Crea un nuevo repositorio en github y despliega en una page pública esta landing page con la IA desplegada igual»</h2>
@@ -1658,7 +1658,7 @@ CÓMO QUIERO QUE TRABAJES
     <p class="chapter-kicker">Parte 7 · Claude Code y Vercel (≈ 02:35–03:00)</p>
     <h1 class="chapter-title">Claude Code, subagentes y el backend en Vercel</h1>
     <p class="lead">En los últimos 25 minutos de práctica el profesor pasó de OpenCode a <strong>Claude Code</strong> para mejorar el repositorio y encaminar el backend con IA en <strong>Vercel</strong>. Fue una <strong>demostración en su pantalla</strong>, no una práctica de todo el grupo, y <strong>terminó en proceso</strong>.</p>
-    <div class="chapter-meta"><span><b>Tiempo estimado</b> 45 min</span><span><b>Dificultad</b> Avanzada</span><span><b>Necesitas</b> Repositorio en GitHub (cap. 6) · Guías 02 y 03</span></div>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 45 min</span><span><b>Dificultad</b> Avanzada</span><span><b>Necesitas</b> Repositorio en GitHub (cap. 6) · Guía 02, cap. 7; Guía 03, cap. 4</span></div>
   </header>
 
   <h2 id="cc-transicion">02:35 · Del «cascarón» gratuito a una herramienta más potente</h2>
@@ -1794,7 +1794,7 @@ CRITERIOS DE ACEPTACIÓN
     <a class="src" href="https://vercel.com/docs/environment-variables">vercel.com/docs/environment-variables</a>
     <a class="src" href="https://vercel.com/docs/deployment-protection">vercel.com/docs/deployment-protection</a>
     <span class="verified">verificado 23/11/2026</span></div>
-  <p class="small">El tutorial completo (importar el repositorio, variables, redespliegue, prueba de <code>/api/chat</code>) está en la <strong>Guía 03</strong>. Límites de duración de funciones y precios: <span class="tag pendiente"></span> en tu plan.</p>
+  <p class="small">El tutorial completo (importar el repositorio, variables, redespliegue, prueba de <code>/api/chat</code>) está en la <strong>Guía 03</strong> (cap. 4 a 7 y 10). Límites de duración de funciones y precios: <span class="tag pendiente"></span> en tu plan. <span class="tag actualizacion"></span>El plan Hobby de Vercel es gratuito, pero solo para uso personal o no comercial, y en Hobby los Términos permiten a Vercel usar «Your Content» para entrenar modelos: no subas datos reales de clientes (<code>vercel.com/legal/terms</code>, verificado 23/11/2026; Guía 03, cap. 12).</p>
   <h2 id="P24" class="no-toc">P24 · «Pon la API funcionando, termina el despliegue y dame el link de Vercel» — backend en Vercel con verificación de punta a punta</h2>
 <p class="small mb0"><span class="tag en-clase"></span><span class="tag prompt-mejorado"></span><span class="tag reconstruccion"></span><strong>Cuándo y dónde:</strong> ~02:50–02:55 (nota de transcripción, líneas ~1900–1960) · Claude Code + Vercel · <strong>Claude Code</strong>.</p>
 <p class="small"><strong>Fuente.</strong> <strong>notas de transcripción, líneas ~1906 y ~1943–1945</strong> (dictado): «pon la API funcionando y también termina el despliegue de Supabase y dame el link de Vercel para probarlo»; «acelera el despliegue en Vercel y lanza subagentes de Sonnet 5.5 medio para lo que hace falta». Chat: el profesor compartió enlaces de GitHub Pages y de un proyecto en Vercel (02:52:08, 02:53:05, 02:56:53, 03:00:31).</p>
@@ -1898,7 +1898,7 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
 
   <h3>Alumna B · Qué prompt copiar e idioma de las instrucciones</h3>
   <p><strong>Preguntas</strong> (chat 00:27:12, 00:42:22 y 01:05:32): «me perdí, ¿qué vamos a poner de estas opciones?»; «¿la instrucción en inglés es mejor?»; «desde cero porfa» (OpenRouter).</p>
-  <p><strong>En clase:</strong> pega solo el último prompt; el inglés ahorraría ≈ 20 % de tokens. <strong>Ahora:</strong> el último es P03 (P02 es el truncado); la cifra del 20 % es una opinión no generalizable (capítulo 2); OpenRouter desde cero está en la Guía 01.</p>
+  <p><strong>En clase:</strong> pega solo el último prompt; el inglés ahorraría ≈ 20 % de tokens. <strong>Ahora:</strong> el último es P03 (P02 es el truncado); la cifra del 20 % es una opinión no generalizable (capítulo 2); OpenRouter desde cero está en la Guía 01, cap. 2.</p>
 
   <h3>Alumna C · Excel de varias áreas y OpenCode trabado</h3>
   <p><strong>Preguntas</strong> (voz): con Excel reales de cuatro áreas, ¿cómo saco el dashboard?; ¿se descarga el dashboard o se modifica sobre el enlace?; OpenCode «no hace nada» y no lista modelos.</p>
@@ -1910,16 +1910,16 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
   <ul>
     <li><strong>soul.md</strong>: convención del proyecto, no estándar ni seguridad (capítulo 4).</li>
     <li><strong>Privacidad:</strong> «difícil de encontrar» no es «protegido», y <strong>borrar el repositorio no deshace una exposición</strong>: revoca claves y evalúa la fuga. Nunca publiques datos reales sin autenticación.</li>
-    <li><strong>GitHub frente a Vercel:</strong> GitHub guarda tu código y, con Pages, publica archivos estáticos; Vercel despliega el sitio y puede ejecutar funciones de servidor (tu <code>/api/chat</code> con la clave segura). Ambos dan una dirección gratuita; un dominio propio es opcional y suele tener costo (<span class="tag pendiente"></span> precios). Ver tabla del capítulo 9 y Guía 03.</li>
+    <li><strong>GitHub frente a Vercel:</strong> GitHub guarda tu código y, con Pages, publica archivos estáticos; Vercel despliega el sitio y puede ejecutar funciones de servidor (tu <code>/api/chat</code> con la clave segura). Ambos dan una dirección gratuita; un dominio propio es opcional y suele tener costo (<span class="tag pendiente"></span> precios). Ver tabla del capítulo 9 y Guía 03, cap. 12.</li>
   </ul>
 
   <h3>Alumna E · API, Supabase y 2FA de GitHub</h3>
   <p><strong>Situaciones</strong> (chat 01:28:54 y voz): «me quedé desde la API, no tengo dada de alta esa aplicación»; se registró en Supabase y salió «credencial no válida»; no vio el código de verificación de GitHub; creyó que debía «instalar» OpenRouter.</p>
-  <p><strong>Ahora:</strong> OpenRouter es un sitio y una API, no se instala (Guía 01); en Supabase inicia sesión con el <strong>mismo método</strong> con que te registraste (Guía 04); el código de GitHub llega a tu aplicación de autenticación o a un método de respaldo, y <strong>tú</strong> lo escribes; nunca lo compartas (Guía 02).</p>
+  <p><strong>Ahora:</strong> OpenRouter es un sitio y una API, no se instala (Guía 01, cap. 1); en Supabase inicia sesión con el <strong>mismo método</strong> con que te registraste (Guía 04, cap. 3); el código de GitHub llega a tu aplicación de autenticación o a un método de respaldo, y <strong>tú</strong> lo escribes; nunca lo compartas (Guía 02, cap. 2).</p>
 
   <h3>Alumno F · Webhook de n8n y localhost</h3>
   <p><strong>Situaciones:</strong> «el webhook está vacío…» (chat 01:43:28); compartió un enlace <code>localhost</code>; Supabase «solo de forma local» pidiendo dos claves; aviso de restricción temporal de GitHub.</p>
-  <p><strong>Ahora:</strong> el webhook solo existía porque el prompt pidió n8n: usa P15. <code>localhost</code> es tu computadora, no Internet. Las claves de proyecto de Supabase son una pública (publishable) y una secreta (secret, solo backend): Guía 04. Documenta el aviso de GitHub con una captura sin datos y consulta la Guía 02 (<span class="tag pendiente"></span> causa no verificada).</p>
+  <p><strong>Ahora:</strong> el webhook solo existía porque el prompt pidió n8n: usa P15. <code>localhost</code> es tu computadora, no Internet. Las claves de proyecto de Supabase son una pública (publishable) y una secreta (secret, solo backend): Guía 04, cap. 4. Documenta el aviso de GitHub con una captura sin datos y consulta la Guía 02, cap. 10 (<span class="tag pendiente"></span> causa no verificada).</p>
 
   <h3>Participante G · ¿Puedo hacerlo solo con ChatGPT o Claude?</h3>
   <p><strong>Pregunta</strong> (chat 02:17:25): si puede centrarse en ChatGPT (o Claude) y hacer todo.</p>
@@ -2010,7 +2010,7 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
       <tr><td><code>ALLOWED_ORIGINS</code></td><td>Orígenes que pueden llamar a tu API (CORS)</td><td>Backend; nunca <code>*</code> con datos privados</td></tr>
     </tbody>
   </table>
-  <p class="small">En Vercel, la clave se define como variable de entorno y <strong>requiere un nuevo despliegue</strong> para aplicarse. <code>.env</code> va en <code>.gitignore</code>; <code>.env.example</code> lleva los nombres con valores vacíos.</p>
+  <p class="small">En Vercel, la clave se define como variable de entorno de tipo <strong>Secret</strong> (Guía 03, cap. 7) y <strong>requiere un nuevo despliegue</strong> para aplicarse. <code>.env</code> va en <code>.gitignore</code>; <code>.env.example</code> lleva los nombres con valores vacíos.</p>
 </section>
 
 <section class="chapter" id="cap-fallos">
@@ -2050,9 +2050,9 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
     <tbody>
       <tr><td><strong>5.</strong> La pantalla o el agente no responde</td><td>OpenCode «piensa» y se detiene al cambiar de ventana; modelo saturado.</td><td>¿Avanza el texto? ¿Hay otro proceso pendiente?</td><td>Ventana visible; <code>Acelera los procesos</code> (P11); otro modelo; sesión nueva (P20).</td></tr>
       <tr><td><strong>6.</strong> Modelo no listado (<code>/models</code> vacío)</td><td>OpenCode no recupera el catálogo; proveedor sin conectar.</td><td><code>opencode --help</code>; <code>/connect</code>.</td><td>Reconecta un proveedor, actualiza o reinstala (P25).</td></tr>
-      <tr><td><strong>7.</strong> CLI no autenticada (<code>gh</code>)</td><td>No hiciste <code>gh auth login</code> o el código caducó.</td><td><code>gh auth status</code> (es de GitHub, no de OpenCode).</td><td>Repite el inicio de sesión; ver Guía 02.</td></tr>
-      <tr><td><strong>8.</strong> Códigos de GitHub y 2FA</td><td>El código llega a otro dispositivo o app de autenticación.</td><td>Busca el código en tu app de autenticación; revisa dispositivos.</td><td>Usa tus métodos de recuperación; nunca compartas el código (Guía 02).</td></tr>
-      <tr><td><strong>9.</strong> Cuenta de OpenRouter sin configurar</td><td>No hay clave creada o el backend no la lee.</td><td><code>/api/health</code>; respuesta 401 o «IA no configurada».</td><td>Crea la clave tú, escríbela en <code>.env</code>, reinicia (Guía 01).</td></tr>
+      <tr><td><strong>7.</strong> CLI no autenticada (<code>gh</code>)</td><td>No hiciste <code>gh auth login</code> o el código caducó.</td><td><code>gh auth status</code> (es de GitHub, no de OpenCode).</td><td>Repite el inicio de sesión; ver Guía 02, cap. 6.</td></tr>
+      <tr><td><strong>8.</strong> Códigos de GitHub y 2FA</td><td>El código llega a otro dispositivo o app de autenticación.</td><td>Busca el código en tu app de autenticación; revisa dispositivos.</td><td>Usa tus métodos de recuperación; nunca compartas el código (Guía 02, cap. 2).</td></tr>
+      <tr><td><strong>9.</strong> Cuenta de OpenRouter sin configurar</td><td>No hay clave creada o el backend no la lee.</td><td><code>/api/health</code>; respuesta 401 o «IA no configurada».</td><td>Crea la clave tú, escríbela en <code>.env</code>, reinicia (Guía 01, cap. 7).</td></tr>
       <tr><td><strong>10.</strong> API agotada o modelo saturado</td><td>Tope de modelos gratuitos o proveedor lleno (429, 502, 503).</td><td>Código HTTP real en los registros.</td><td>Espera, cambia de modelo, usa <code>openrouter/free</code>; más cuentas no aumentan el límite.</td></tr>
       <tr><td><strong>11.</strong> Excel abierto o valores obsoletos</td><td>«Permiso denegado» o no guardaste el cambio.</td><td>¿Guardaste? ¿Excel está cerrado? Pulsa «Actualizar datos».</td><td>Guarda, cierra, actualiza; usa IDs únicos (P06).</td></tr>
     </tbody>
@@ -2065,8 +2065,8 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
     <tbody>
       <tr><td><strong>12.</strong> «localhost» compartido como enlace</td><td><code>127.0.0.1</code> es tu propia computadora.</td><td>Abre el enlace desde el teléfono con datos móviles.</td><td>Publica de verdad (Pages o Vercel) y comparte esa URL.</td></tr>
       <tr><td><strong>13.</strong> Pages muestra la página pero el chat no usa IA</td><td>Pages solo sirve estáticos; no hay backend ni clave.</td><td>El chat responde frases fijas.</td><td>Backend aparte (Vercel) con variables de entorno.</td></tr>
-      <tr><td><strong>14.</strong> Vercel pide iniciar sesión o no abre</td><td>Deployment Protection, despliegue en curso o variables sin redesplegar.</td><td>Ventana de incógnito; estado y registros del despliegue.</td><td>Ajusta la protección; vuelve a desplegar (Guía 03).</td></tr>
-      <tr><td><strong>15.</strong> Supabase: login, organización o RLS</td><td>Método de acceso distinto; organización pendiente; falta de políticas.</td><td>¿Mismo método de registro? ¿Existe la organización?</td><td>Inicia con el mismo método; crea la organización tú; corrige políticas (Guía 04).</td></tr>
+      <tr><td><strong>14.</strong> Vercel pide iniciar sesión o no abre</td><td>Deployment Protection, despliegue en curso o variables sin redesplegar.</td><td>Ventana de incógnito; estado y registros del despliegue.</td><td>Ajusta la protección; vuelve a desplegar (Guía 03, cap. 8).</td></tr>
+      <tr><td><strong>15.</strong> Supabase: login, organización o RLS</td><td>Método de acceso distinto; organización pendiente; falta de políticas.</td><td>¿Mismo método de registro? ¿Existe la organización?</td><td>Inicia con el mismo método; crea la organización tú; corrige políticas (Guía 04, cap. 11).</td></tr>
       <tr><td><strong>16.</strong> El chat olvida los mensajes · webhook de n8n vacío</td><td>El modelo no tiene memoria; el prompt pidió n8n.</td><td>¿Hay tablas y un ID de sesión? ¿Existe «webhook» en el código?</td><td>Añade memoria con Supabase (P18); quita n8n del MVP (P15).</td></tr>
     </tbody>
   </table>
@@ -2114,7 +2114,7 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
       <div><dt class="e-error">Error</dt><dd>Te registraste con Google y al entrar con correo y contraseña falla (le pasó a <strong>Alumna E</strong>).</dd></div>
       <div><dt class="e-cause">Causa probable</dt><dd>Estás usando un método de acceso distinto al del registro.</dd></div>
       <div><dt class="e-test">Prueba</dt><dd>Entra con el mismo botón que usaste al crear la cuenta.</dd></div>
-      <div><dt class="e-fix">Reparación</dt><dd>Usa el mismo método; si la pantalla pide una organización, créala tú con un nombre libre. Guía 04.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Usa el mismo método; si la pantalla pide una organización, créala tú con un nombre libre. Guía 04, cap. 3.</dd></div>
     </dl>
   </div>
   <div class="error-card" id="E-MA-06">
@@ -2185,7 +2185,7 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
       <tr><td>«La API es una llave segura encriptada.»</td><td>Una API key es una credencial secreta, no un cifrado: quien la tenga puede usar tu cuenta.</td><td><span class="tag aclaracion"></span></td></tr>
       <tr><td>«soul.md restringirá el acceso a datos confidenciales.»</td><td>Es texto de instrucciones. No sustituye autenticación, autorización por usuario ni RLS; lo confidencial no debe llegar al prompt.</td><td><span class="tag aclaracion"></span></td></tr>
       <tr><td>«Markdown es el lenguaje de los modelos»; «soul.md es un system prompt».</td><td>Markdown es un formato de texto. soul.md es una convención de este proyecto que el backend debe cargar.</td><td><span class="tag aclaracion"></span></td></tr>
-      <tr><td>«La key solo se ve una vez.»</td><td>Se muestra al crearla; si la pierdes, creas otra y revocas la anterior. Verifica la interfaz vigente.</td><td><span class="tag actualizacion"></span></td></tr>
+      <tr><td>«La key solo se ve una vez.»</td><td>La documentación lo afirma solo para las claves de gestión; para las normales, cópiala en el momento de crearla y, si la pierdes, crea otra y revoca la anterior (Guía 01, cap. 2).</td><td><span class="tag pendiente"></span></td></tr>
     </tbody>
   </table>
   <div class="sources"><span class="label">Fuente oficial</span>
@@ -2352,7 +2352,7 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
       <dt>Estado inicial</dt><dd>Landing local con menú DEMO; cuenta de GitHub con sesión iniciada; sin claves en la carpeta.</dd>
       <dt>Acciones</dt><dd>Pega P19; abre la URL pública desde el teléfono con datos móviles; escribe tres líneas: qué funciona, qué no y por qué.</dd>
       <dt>Salida esperada</dt><dd>Landing visible públicamente con chat en modo demo, y tu explicación de que la IA y la memoria necesitan backend y base de datos.</dd>
-      <dt>Diagnóstico</dt><dd>Si ves 404, revisa la fuente de publicación de Pages (Guía 02). Si el chat sí usa IA, comprueba que ninguna clave quedó en el código público.</dd>
+      <dt>Diagnóstico</dt><dd>Si ves 404, revisa la fuente de publicación de Pages (Guía 02, cap. 4). Si el chat sí usa IA, comprueba que ninguna clave quedó en el código público.</dd>
     </dl></div>
   </div>
 
@@ -2549,8 +2549,8 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
 
 <section class="rescue" id="rescate-0111">
   <div class="rescue-head"><p class="rescue-kicker">Ruta de rescate · 15 minutos</p><h2 id="rescate-01-11">Me perdí en 01:11: OpenRouter y la clave</h2><p>En clase la clave se pegó dentro del prompt. Aquí se hace bien, con la clave solo en tu <code>.env</code>.</p></div>
-  <div class="rescue-block"><span class="meta">Paso 1 · 4 minutos</span><h3>Cuenta y clave (Guía 01)</h3>
-    <ol><li>Inicia sesión en OpenRouter y entra a la sección de claves.</li><li>Crea una clave con nombre, <strong>vencimiento (7 días)</strong> y <strong>límite de crédito</strong>.</li><li>Cópiala a un gestor de contraseñas: se muestra una sola vez.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 4 minutos</span><h3>Cuenta y clave (Guía 01, cap. 2)</h3>
+    <ol><li>Inicia sesión en OpenRouter y entra a la sección de claves.</li><li>Crea una clave con nombre, <strong>vencimiento (7 días)</strong> y <strong>límite de crédito</strong>.</li><li>Cópiala a un gestor de contraseñas en el momento de crearla; si la pierdes, crea otra.</li></ol></div>
   <div class="rescue-block"><span class="meta">Paso 2 · 2 minutos</span><h3>Escríbela tú en <code>.env</code></h3>
     <p><code>OPENROUTER_API_KEY=</code> con el valor, solo en tu computadora. Comprueba que <code>.gitignore</code> incluye <code>.env</code>. <strong>No la pegues en ningún chat.</strong></p></div>
   <div class="rescue-block"><span class="meta">Paso 3 · 5 minutos</span><h3>Pega P09 (sin la clave)</h3><p>El prompt pide al agente elegir un modelo gratuito disponible hoy y probarlo.</p></div>
@@ -2569,7 +2569,7 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
 
 <section class="rescue" id="rescate-0209">
   <div class="rescue-head"><p class="rescue-kicker">Ruta de rescate · 15 minutos</p><h2 id="rescate-02-09">Me perdí en 02:09: memoria con Supabase</h2><p>Abrir Supabase no es memoria funcionando. Aquí lo haces tú, paso a paso.</p></div>
-  <div class="rescue-block"><span class="meta">Paso 1 · 4 minutos</span><h3>Cuenta, organización y proyecto, hechos por ti</h3><p>Entra con el <strong>mismo método</strong> con que te registraste. Si pide una organización, créala con un nombre libre. Guarda la contraseña de la base de datos. Guía 04.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 4 minutos</span><h3>Cuenta, organización y proyecto, hechos por ti</h3><p>Entra con el <strong>mismo método</strong> con que te registraste. Si pide una organización, créala con un nombre libre. Guarda la contraseña de la base de datos. Guía 04, cap. 3.</p></div>
   <div class="rescue-block"><span class="meta">Paso 2 · 3 minutos</span><h3>Pega P18</h3><p>El agente genera SQL, políticas RLS y código; <strong>no le des tu sesión ni tu contraseña</strong>.</p></div>
   <div class="rescue-block"><span class="meta">Paso 3 · 4 minutos</span><h3>Ejecuta el SQL tú mismo</h3><p>En <span class="ui">SQL Editor</span> pega y pulsa <span class="ui">Run</span>. <span class="tag pendiente"></span> los nombres de menús pueden variar.</p></div>
   <div class="rescue-block"><span class="meta">Paso 4 · 4 minutos</span><h3>Pruebas de aislamiento</h3><p class="expect">al recargar, el asistente recuerda <em>tu</em> conversación; otra sesión no la ve.</p></div>
@@ -2578,9 +2578,9 @@ REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qu
 
 <section class="rescue" id="rescate-0235">
   <div class="rescue-head"><p class="rescue-kicker">Ruta de rescate · 15 minutos</p><h2 id="rescate-02-35">Me perdí en 02:35 o 03:06: Pages, Claude Code, Vercel y modelos</h2><p>Primero lo estático, después el backend. Y si OpenCode no lista modelos, un diagnóstico ordenado.</p></div>
-  <div class="rescue-block"><span class="meta">Paso 1 · 5 minutos</span><h3>Publica solo la parte estática (P19)</h3><p>Repositorio nuevo con nombre único, sin claves ni datos reales. GitHub Pages mostrará la landing <strong>sin IA</strong>: es lo esperado. Guía 02.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 5 minutos</span><h3>Publica solo la parte estática (P19)</h3><p>Repositorio nuevo con nombre único, sin claves ni datos reales. GitHub Pages mostrará la landing <strong>sin IA</strong>: es lo esperado. Guía 02, cap. 9.</p></div>
   <div class="rescue-block"><span class="meta">Paso 2 · 3 minutos</span><h3>Claude Code sobre tu repositorio (P21)</h3><p>Usa <strong>tu</strong> repositorio, no el del profesor (era un ejemplo histórico). El agente inspecciona y propone un plan antes de tocar nada.</p></div>
-  <div class="rescue-block"><span class="meta">Paso 3 · 4 minutos</span><h3>Backend en Vercel (P24 y Guía 03)</h3><p>Variables de entorno en Vercel, nuevo despliegue y prueba de <code>/api/chat</code>. Si te pide iniciar sesión, revisa Deployment Protection. Si no lo logras hoy, <strong>es el estado en que terminó la clase</strong>.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · 4 minutos</span><h3>Backend en Vercel (P24 y Guía 03, cap. 6 y 7)</h3><p>Variables de entorno en Vercel, nuevo despliegue y prueba de <code>/api/chat</code>. Si te pide iniciar sesión, revisa Deployment Protection. Si no lo logras hoy, <strong>es el estado en que terminó la clase</strong>.</p></div>
   <div class="rescue-block"><span class="meta">Paso 4 · 3 minutos</span><h3>OpenCode sin lista de modelos (P25)</h3><p>En PowerShell ejecuta los comandos de la ficha P25, usa <code>/connect</code> y <span class="ui">/models</span>, y si es necesario actualiza o reinstala.</p></div>
   <div class="rescue-block"><span class="meta">Plan B</span><h3>Pide ayuda con un mensaje útil</h3><p>Qué intentabas, en qué paso estás, el texto <strong>exacto</strong> del error (sin claves) y una captura sin datos sensibles.</p></div>
 </section>

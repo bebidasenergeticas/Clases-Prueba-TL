@@ -54,7 +54,7 @@ OPENROUTER_MODEL=
 venv/
 __pycache__/
 *.pyc''', "env"))
-    h.append('''  <p>Los nombres de variable son iguales en todas las guías: <code>OPENROUTER_API_KEY</code>, <code>OPENROUTER_MODEL</code>, <code>ALLOWED_ORIGINS</code> (y, para la guía 04, <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code> y <code>SUPABASE_SECRET_KEY</code>, esta última solo en el servidor). En Vercel la clave se carga como variable tipo <em>Secret</em> y requiere un nuevo despliegue (guía 03).</p>
+    h.append('''  <p>Los nombres de variable son iguales en todas las guías: <code>OPENROUTER_API_KEY</code>, <code>OPENROUTER_MODEL</code>, <code>ALLOWED_ORIGINS</code> (y, para la guía 04, <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code> y <code>SUPABASE_SECRET_KEY</code>, esta última solo en el servidor). En Vercel la clave se carga como variable tipo <em>Secret</em> y requiere un nuevo despliegue (guía 03, cap. 7).</p>
   <h3>Prueba observable: Git debe ignorar el <code>.env</code></h3>
 ''')
     h.append(terminal("Prueba verificada el 23/11/2026 (Git en Linux; mismo resultado esperado en Windows)", '''
