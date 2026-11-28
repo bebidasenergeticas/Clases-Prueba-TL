@@ -8,7 +8,7 @@
 
   <h2 id="flujo-depuracion">Primero, el flujo general: «el chat no responde»</h2>
   <p>Casi todos los fallos del chat se resuelven recorriendo estas cinco preguntas <strong>en orden</strong>: cada una descarta una causa.</p>
-  <figure class="figure">
+  <figure class="figure narrow">
     <img src="../../recursos_visuales/diagramas/flujo_depuracion_chat.svg" alt="Diagrama de decisión vertical con cinco preguntas: ¿responde la interfaz?; ¿la petición llega al backend?; ¿el backend tiene la API key?; ¿qué código HTTP devuelve el proveedor? (401 o 403 clave inválida, 402 o 429 saldo o límite, 404 modelo o URL equivocados, 5xx falla del proveedor); ¿la interfaz muestra el campo reply?">
     <figcaption>Flujo de depuración cuando el chat no responde.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
   </figure>

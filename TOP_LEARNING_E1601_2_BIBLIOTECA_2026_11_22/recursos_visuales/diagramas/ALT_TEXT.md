@@ -133,3 +133,22 @@ Cada SVG incluye `<title>` y `<desc>` equivalentes. Úsalo como `alt` en `<img>`
 **Título:** Por qué una Vercel Function no lee el Excel de tu laptop
 
 **Descripción:** Diagrama de tres zonas de izquierda a derecha. A la izquierda, tu laptop con el archivo Puerto_AM_Base_Datos_DEMO.xlsx, que solo existe en ese equipo. En el centro, una Vercel Function en la nube de Vercel, con sistema de archivos de solo lectura y una carpeta temporal /tmp que es efímera y propia de cada instancia. Una flecha punteada roja del Excel hacia la Function indica que no hay lectura en vivo. A la derecha, una base de datos externa como Supabase, donde sí persisten los datos. Una flecha verde lleva los datos del Excel a la base mediante exportación o sincronización, y otra flecha lleva las lecturas y escrituras de la Function a la base.
+
+## github_cuatro_codigos.svg
+
+**Título:** Los cuatro códigos distintos de GitHub
+
+**Descripción:** Cuatro tarjetas. 1) Código de la app autenticadora TOTP, de 6 dígitos: aparece tras la contraseña si tienes 2FA, se escribe en el navegador y cambia cada pocos segundos. 2) Código de recuperación 2FA: solo si perdiste el segundo factor, se escribe en el navegador en More options, es de un solo uso. 3) Código de verificación de dispositivo: llega al correo cuando entras desde un dispositivo nuevo sin 2FA, se escribe en el navegador y vale una hora. 4) Código de un solo uso de gh con formato XXXX-XXXX: aparece en la terminal al ejecutar gh auth login, se escribe en github.com/login/device y caduca en unos 15 minutos. Regla: un flujo a la vez y nunca pegar un código en un chat.
+
+## flujo_gh_auth_login.svg
+
+**Título:** Flujo de gh auth login con código de dispositivo
+
+**Descripción:** Cinco pasos en orden. 1) En PowerShell escribes gh auth login y eliges GitHub.com y HTTPS. 2) La terminal muestra un código de un solo uso con formato XXXX-XXXX (en el dibujo es un ejemplo falso). 3) Pulsas Enter y se abre el navegador en github.com/login/device. 4) En el navegador inicias sesión, completas tu 2FA si la tienes, escribes el código y autorizas. 5) Vuelves a la terminal y ejecutas gh auth status para comprobar que la sesión quedó iniciada.
+
+## flujo_local_a_pages.svg
+
+**Título:** De carpeta local a sitio publicado con GitHub Pages
+
+**Descripción:** Seis estaciones de izquierda a derecha. Tu carpeta local con index.html y .gitignore; git add y git commit guardan una versión en tu computadora; gh repo create con push la sube al repositorio en GitHub; en Settings Pages eliges Deploy from a branch, rama main y carpeta raíz; GitHub construye el sitio; la URL pública es usuario.github.io/repositorio. El archivo .env queda fuera por el .gitignore y nunca sube. Pages solo sirve archivos estáticos.
+

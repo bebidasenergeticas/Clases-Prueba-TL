@@ -49,7 +49,7 @@
 
   <table class="table">
     <caption>Dos prácticas completas y un ejercicio integrador</caption>
-    <thead style="width:34mm"><tr><th style="width:100mm">Práctica</th><th style="width:36mm">Qué publicas</th><th style="width:36mm">Dónde está</th></tr></thead>
+    <thead><tr><th style="width:34mm">Práctica</th><th style="width:100mm">Qué publicas</th><th style="width:36mm">Dónde está</th></tr></thead>
     <tbody>
       <tr><td><strong>Práctica 1</strong> · Caso A</td><td>La landing estática de Puerto A&amp;M, sin claves ni backend.</td><td>Capítulo 5 · X-VC-01</td></tr>
       <tr><td><strong>Práctica 2</strong> · Caso C</td><td>Landing + API segura <code>POST /api/chat</code> (FastAPI) que llama a OpenRouter desde el servidor.</td><td>Capítulos 6 y 7 · X-VC-02</td></tr>
@@ -60,7 +60,7 @@
   <h2>Etiquetas de contenido</h2>
   <p>Cada fragmento lleva una etiqueta que dice <em>de dónde viene</em>. Nunca dependen solo del color.</p>
   <table class="table">
-    <thead style="width:52mm"><tr><th style="width:118mm">Etiqueta</th><th>Qué significa en esta guía</th></tr></thead>
+    <thead><tr><th style="width:52mm">Etiqueta</th><th style="width:118mm">Qué significa en esta guía</th></tr></thead>
     <tbody>
       <tr><td><span class="tag en-clase"></span></td><td>Ocurrió realmente en la sesión del 22/11/2026.</td></tr>
       <tr><td><span class="tag prompt-mejorado"></span></td><td>Prompt recuperado de la clase y mejorado después.</td></tr>
@@ -108,7 +108,7 @@
   <p>La tabla separa lo que se mostró en pantalla de lo que se comprobó.</p>
   <table class="table">
     <caption>Lo mostrado en pantalla frente a lo comprobado</caption>
-    <thead style="width:50mm"><tr><th style="width:36mm">Pieza</th><th style="width:84mm">Estado al cierre</th><th>Observación</th></tr></thead>
+    <thead><tr><th style="width:50mm">Pieza</th><th style="width:36mm">Estado al cierre</th><th style="width:84mm">Observación</th></tr></thead>
     <tbody>
       <tr><td>Landing rediseñada en GitHub Pages</td><td class="ok">Publicada</td><td>El chat solo tenía respuestas predefinidas: Pages no ejecuta Python.</td></tr>
       <tr><td>Proyecto en Vercel conectado a GitHub</td><td class="ok">Existe</td><td>Un proyecto conectado no implica un sitio operativo.</td></tr>
@@ -152,7 +152,7 @@
   <p>Cada concepto lleva una analogía con el restaurante ficticio.</p>
   <table class="table">
     <caption>Vocabulario mínimo de despliegue</caption>
-    <thead style="width:34mm"><tr><th style="width:88mm">Concepto</th><th style="width:48mm">Qué es</th><th style="width:48mm">En Puerto A&amp;M</th></tr></thead>
+    <thead><tr><th style="width:34mm">Concepto</th><th style="width:88mm">Qué es</th><th style="width:48mm">En Puerto A&amp;M</th></tr></thead>
     <tbody>
       <tr><td><strong>Hosting</strong> (alojamiento)</td><td>Una computadora de otra empresa, siempre encendida, que entrega tu sitio a quien lo pida.</td><td>El local donde abre el restaurante.</td></tr>
       <tr><td><strong>Frontend</strong></td><td>Lo que ve y toca la persona en su navegador: HTML, CSS y JavaScript. En Vercel se reparte desde una <strong>CDN</strong> (red de servidores cercanos al visitante).</td><td>El salón y la carta.</td></tr>
@@ -207,7 +207,7 @@
   <p>Lee la tabla por columnas: cada plataforma resuelve una pieza distinta.</p>
   <table class="table">
     <caption>Qué hace cada plataforma en el proyecto Puerto A&amp;M</caption>
-    <thead style="width:30mm"><tr><th style="width:30mm">Pregunta</th><th style="width:32mm">GitHub</th><th style="width:40mm">GitHub Pages</th><th style="width:38mm">Vercel</th><th>Supabase</th></tr></thead>
+    <thead><tr><th style="width:30mm">Pregunta</th><th style="width:30mm">GitHub</th><th style="width:32mm">GitHub Pages</th><th style="width:40mm">Vercel</th><th style="width:38mm">Supabase</th></tr></thead>
     <tbody>
       <tr><td><strong>¿Qué es?</strong></td><td>Guarda código y versiones.</td><td>Hosting de sitios estáticos desde un repo.</td><td>Plataforma de despliegue: frontend, Functions, CDN y previews.</td><td>Base de datos Postgres, Auth y Storage.</td></tr>
       <tr><td><strong>¿Ejecuta Python / FastAPI?</strong></td><td class="no">No</td><td class="no">No</td><td class="ok">Sí, como Function</td><td class="warn">No FastAPI (Edge Functions en TypeScript)</td></tr>
@@ -220,8 +220,8 @@
   </table>
   <div class="sources"><span class="label">Fuente oficial</span>
     <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">docs.github.com/…/what-is-github-pages</a>
-    <a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/docs/frameworks/backend/fastapi</a>
-    <a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/docs/guides/getting-started/api-keys</a>
+    <a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/…/backend/fastapi</a>
+    <a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/…/api-keys</a>
     <span class="verified">verificado 23/11/2026</span></div>
   <aside class="callout info">
     <p class="callout-title">Y OpenRouter, ¿dónde queda?</p>
@@ -254,7 +254,7 @@
   <h2 class="no-toc">¿Qué ruta me toca?</h2>
   <p>Elige según lo que necesites lograr.</p>
   <table class="table">
-    <thead style="width:100mm"><tr><th style="width:70mm">Si quieres…</th><th style="width:60mm">Usa…</th></tr></thead>
+    <thead><tr><th style="width:100mm">Si quieres…</th><th style="width:70mm">Usa…</th></tr></thead>
     <tbody>
       <tr><td>Solo mostrar una página bonita</td><td>Caso A: landing estática (Pages o Vercel).</td></tr>
       <tr><td>Un chatbot con IA y la clave protegida</td><td>Caso C: Vercel con FastAPI + <code>public/</code>.</td></tr>
@@ -357,7 +357,7 @@
   <p>Estos son los campos de la pantalla de configuración y qué poner en cada caso.</p>
   <table class="table">
     <caption>Campos de «Configure Project» en nuestros dos casos</caption>
-    <thead style="width:34mm"><tr><th style="width:64mm">Campo</th><th style="width:72mm">Caso A: landing estática</th><th>Caso C: landing + API FastAPI</th></tr></thead>
+    <thead><tr><th style="width:34mm">Campo</th><th style="width:64mm">Caso A: landing estática</th><th style="width:72mm">Caso C: landing + API FastAPI</th></tr></thead>
     <tbody>
       <tr><td><strong>Framework Preset</strong></td><td>Se queda en <em>Other</em> (no hay framework que detectar).</td><td>Vercel detecta Python/FastAPI si ve la dependencia en <code>requirements.txt</code>, <code>pyproject.toml</code> o <code>Pipfile</code>.</td></tr>
       <tr><td><strong>Root Directory</strong></td><td>La raíz del repo, salvo que tu <code>index.html</code> viva en una subcarpeta.</td><td>La carpeta donde está <code>app.py</code>. Si estaba en <code>backend/</code> y dejas la raíz, el build no encuentra el punto de entrada.</td></tr>
@@ -472,7 +472,7 @@
   <p><span class="tag actualizacion"></span>Antes de escribir código, estas son las reglas vigentes. Sirven también para detectar instrucciones obsoletas que a veces genera un asistente de IA.</p>
   <table class="table">
     <caption>FastAPI en Vercel: lo que sí está documentado</caption>
-    <thead style="width:38mm"><tr><th style="width:132mm">Tema</th><th>Regla vigente (23/11/2026)</th></tr></thead>
+    <thead><tr><th style="width:38mm">Tema</th><th style="width:132mm">Regla vigente (23/11/2026)</th></tr></thead>
     <tbody>
       <tr><td><strong>Detección del punto de entrada</strong></td><td>Vercel busca una instancia <code>FastAPI</code> llamada <code>app</code> en <code>app.py</code>, <code>index.py</code>, <code>server.py</code>, <code>main.py</code>, <code>wsgi.py</code> o <code>asgi.py</code> (o esos nombres dentro de <code>src/</code> o <code>app/</code>). Para otro módulo se declara <code>[tool.vercel] entrypoint = "paquete.modulo:app"</code> en <code>pyproject.toml</code>.</td></tr>
       <tr><td><strong>Una sola Function</strong></td><td>Toda la aplicación FastAPI se convierte en <strong>una</strong> Vercel Function.</td></tr>
@@ -731,7 +731,7 @@ __pycache__/
   <p>Estos son los nombres exactos; escríbelos tal cual.</p>
   <table class="table">
     <caption>Nombres exactos y dónde se configuran</caption>
-    <thead style="width:46mm"><tr><th style="width:24mm">Variable</th><th style="width:22mm">Necesaria</th><th style="width:78mm">Tipo</th><th>Para qué sirve</th></tr></thead>
+    <thead><tr><th style="width:46mm">Variable</th><th style="width:24mm">Necesaria</th><th style="width:22mm">Tipo</th><th style="width:78mm">Para qué sirve</th></tr></thead>
     <tbody>
       <tr><td><code>OPENROUTER_API_KEY</code></td><td class="ok">Sí</td><td>Secret</td><td>Autentica las llamadas a OpenRouter. Solo backend.</td></tr>
       <tr><td><code>OPENROUTER_MODEL</code></td><td>Opcional</td><td>Config</td><td>ID del modelo; por defecto <code>openrouter/free</code>. Los IDs cambian: verifícalo en el catálogo.</td></tr>
@@ -789,7 +789,7 @@ __pycache__/
     <p><span class="tag actualizacion"></span>En frameworks como Next.js, un nombre con prefijo <code>NEXT_PUBLIC_</code> (o <code>PUBLIC_</code> en Astro) <strong>se incrusta en el JavaScript del navegador</strong>. Por diseño es pública. <code>VITE_</code> es la convención equivalente de Vite <span class="tag pendiente"></span> (no se contrastó con su documentación). <strong>Regla: si el nombre lleva prefijo de cliente, no es un secreto.</strong> La clave de OpenRouter jamás va en variables con esos prefijos, ni en <code>app.js</code>, <code>index.html</code> o <code>config.js</code>.</p>
   </aside>
   <table class="table">
-    <thead style="width:56mm"><tr><th style="width:114mm">Situación</th><th>Qué hacer</th></tr></thead>
+    <thead><tr><th style="width:56mm">Situación</th><th style="width:114mm">Qué hacer</th></tr></thead>
     <tbody>
       <tr><td>Cambiaste la variable y «sigue igual»</td><td>Redespliega: los cambios solo afectan a despliegues nuevos (E-VC-07).</td></tr>
       <tr><td>Funciona en Production pero no en Preview</td><td>Marca también el entorno Preview en la variable y redespliega (E-VC-07).</td></tr>
@@ -840,7 +840,7 @@ __pycache__/
   <p><span class="tag actualizacion"></span><strong>Deployment Protection</strong> controla quién puede abrir las URL de <em>preview</em> y de <em>producción</em>. Se configura por proyecto, en <span class="ui">Settings → Deployment Protection</span>, eligiendo un <strong>método</strong> (cómo se protege) y un <strong>alcance</strong> (qué URLs).</p>
   <table class="table">
     <caption>Métodos y alcances relevantes en el plan Hobby</caption>
-    <thead style="width:42mm"><tr><th style="width:94mm">Opción</th><th style="width:34mm">Qué hace</th><th style="width:34mm">Plan</th></tr></thead>
+    <thead><tr><th style="width:42mm">Opción</th><th style="width:94mm">Qué hace</th><th style="width:34mm">Plan</th></tr></thead>
     <tbody>
       <tr><td><strong>Vercel Authentication</strong></td><td>Solo entran usuarios de Vercel con acceso, quien tenga un <em>Shareable Link</em> o herramientas con bypass. Quien no, ve un inicio de sesión de Vercel y puede solicitar acceso.</td><td>Todos los planes; en Hobby, un usuario externo por cuenta</td></tr>
       <tr><td><strong>Standard Protection</strong></td><td>Protege todos los dominios <em>excepto</em> los de producción.</td><td>Todos los planes</td></tr>
@@ -881,7 +881,7 @@ __pycache__/
   <p>Vercel guarda dos tipos de registros con propósitos distintos.</p>
   <table class="table">
     <caption>Dos tipos de registros</caption>
-    <thead style="width:34mm"><tr><th style="width:86mm">Registro</th><th style="width:50mm">Para qué</th><th style="width:50mm">Dónde y duración</th></tr></thead>
+    <thead><tr><th style="width:34mm">Registro</th><th style="width:86mm">Para qué</th><th style="width:50mm">Dónde y duración</th></tr></thead>
     <tbody>
       <tr><td><strong>Build Logs</strong></td><td>Por qué falló la construcción: dependencias, versión de Python, punto de entrada no encontrado.</td><td>Desde el despliegue en <em>Deployments</em>. Se conservan, truncados a 4 MB.</td></tr>
       <tr><td><strong>Runtime Logs</strong></td><td>Qué pasó en cada petición: ruta, código HTTP, errores de la Function.</td><td>Sección <span class="ui">Logs</span> del proyecto, o <code>vercel logs</code>. En <strong>Hobby, 1 hora</strong>.</td></tr>
@@ -911,7 +911,7 @@ __pycache__/
   <p>Empieza por aquí: el código HTTP te dice quién está fallando.</p>
   <table class="table">
     <caption>Quién responde según el código</caption>
-    <thead style="width:26mm"><tr><th style="width:114mm">Código</th><th style="width:30mm">Suele significar</th><th style="width:30mm">Tarjeta</th></tr></thead>
+    <thead><tr><th style="width:26mm">Código</th><th style="width:114mm">Suele significar</th><th style="width:30mm">Tarjeta</th></tr></thead>
     <tbody>
       <tr><td><strong>404</strong></td><td>La ruta o el archivo no existen en ese despliegue (<code>NOT_FOUND</code>).</td><td>E-VC-01</td></tr>
       <tr><td><strong>405</strong></td><td>La ruta existe, pero con otro método (p. ej. <code>GET</code> a <code>/api/chat</code>).</td><td>E-VC-02</td></tr>
@@ -1073,7 +1073,7 @@ __pycache__/
   <p>Hazlas en orden: las primeras descartan lo más simple.</p>
   <table class="table">
     <caption>Lista de verificación de un despliegue con chat</caption>
-    <thead style="width:8mm"><tr><th class="num" style="width:42mm">#</th><th style="width:84mm">Qué compruebas</th><th style="width:36mm">Cómo</th><th style="width:36mm">Resultado esperado</th></tr></thead>
+    <thead><tr><th class="num" style="width:8mm">#</th><th style="width:42mm">Qué compruebas</th><th style="width:84mm">Cómo</th><th style="width:36mm">Resultado esperado</th></tr></thead>
     <tbody>
       <tr><td class="num">1</td><td><strong>HTTP</strong></td><td><code>curl.exe -I https://TU-PROYECTO.vercel.app/</code></td><td>Código 200 y HTML.</td></tr>
       <tr><td class="num">2</td><td><strong>Frontend</strong></td><td>Abre la URL en ventana privada, sin sesión de Vercel.</td><td>Se ve tu landing.</td></tr>
@@ -1106,7 +1106,7 @@ __pycache__/
   <p><span class="tag complemento"></span>El kit <code>vercel_landing</code> se ejecutó con <code>uvicorn</code> en un contenedor Linux (Python 3.13, FastAPI 0.165.0). Son resultados <strong>reales</strong>, pero del programa en <strong>local</strong>, no de Vercel.</p>
   <table class="table">
     <caption>Resultados reales de <code>evidencias_qa/vercel_pruebas.md</code></caption>
-    <thead style="width:56mm"><tr><th style="width:20mm">Prueba</th><th style="width:94mm">Código</th><th>Respuesta real (resumida)</th></tr></thead>
+    <thead><tr><th style="width:56mm">Prueba</th><th style="width:20mm">Código</th><th style="width:94mm">Respuesta real (resumida)</th></tr></thead>
     <tbody>
       <tr><td>Landing <code>GET /</code> y <code>/app.js</code></td><td class="ok">200</td><td>HTML y JavaScript servidos.</td></tr>
       <tr><td><code>GET /api/health</code> sin clave</td><td class="ok">200</td><td><code>{"ok":true,"chat_configured":false}</code></td></tr>
@@ -1181,7 +1181,7 @@ __pycache__/
   <p>Las tres llevan los datos a un lugar que la nube sí puede ver.</p>
   <table class="table">
     <caption>Cómo llevar datos a la nube</caption>
-    <thead style="width:38mm"><tr><th style="width:88mm">Opción</th><th style="width:44mm">Cómo funciona</th><th style="width:44mm">Cuándo</th></tr></thead>
+    <thead><tr><th style="width:38mm">Opción</th><th style="width:88mm">Cómo funciona</th><th style="width:44mm">Cuándo</th></tr></thead>
     <tbody>
       <tr><td><strong>1. Instantánea</strong></td><td>Exportas el Excel a CSV/JSON, haces <em>commit</em> y <em>push</em>, y el backend lo lee. Cada cambio exige exportar, subir y volver a desplegar.</td><td>Catálogo o menú que cambia poco.</td></tr>
       <tr><td><strong>2. Sincronización</strong></td><td>Un script (o más adelante n8n) sube filas del Excel a una tabla de Supabase; el backend consulta Supabase. Hay que <strong>diseñarla y probarla</strong>: no ocurre sola.</td><td>El Excel sigue siendo tu fuente y necesitas datos al día.</td></tr>
@@ -1234,7 +1234,7 @@ __pycache__/
   <p>Son las cifras publicadas por Vercel el 23/11/2026 y pueden cambiar.</p>
   <table class="table">
     <caption>Límites que importan en estas prácticas (precios y cifras pueden cambiar)</caption>
-    <thead style="width:56mm"><tr><th style="width:80mm">Recurso</th><th style="width:34mm">Cifra documentada</th><th style="width:36mm">Página oficial</th></tr></thead>
+    <thead><tr><th style="width:56mm">Recurso</th><th style="width:80mm">Cifra documentada</th><th style="width:34mm">Página oficial</th></tr></thead>
     <tbody>
       <tr><td>Precio</td><td>Gratis; si excedes un límite, normalmente se espera 30 días.</td><td>/docs/plans/hobby</td></tr>
       <tr><td>Proyectos</td><td>200</td><td>/docs/limits</td></tr>
@@ -1279,7 +1279,7 @@ __pycache__/
   <p>La <strong>CLI</strong> es un programa de terminal para hacer desde la línea de comandos lo que haces en el panel. No es obligatoria, y <strong>desplegar no exige GitHub</strong>: con la CLI puedes publicar una carpeta directamente. Es la ruta alternativa que aclara la frase de clase «no se puede desplegar sin GitHub».</p>
   <table class="table">
     <caption>Comandos principales y su estado de verificación</caption>
-    <thead style="width:52mm"><tr><th style="width:84mm">Comando</th><th style="width:34mm">Para qué</th><th style="width:34mm">Estado</th></tr></thead>
+    <thead><tr><th style="width:52mm">Comando</th><th style="width:84mm">Para qué</th><th style="width:34mm">Estado</th></tr></thead>
     <tbody>
       <tr><td><code>npm i -g vercel</code></td><td>Instalar la CLI (requiere Node.js).</td><td>Instalación local probada (v66.6.0).</td></tr>
       <tr><td><code>vercel --version</code></td><td>Ver la versión.</td><td class="ok">Verificado</td></tr>
@@ -1326,7 +1326,7 @@ __pycache__/
   <p><span class="tag en-clase"></span><span class="tag prompt-mejorado"></span>Los prompts P-VC-01, P-VC-02 y P-VC-04 son la versión mejorada de lo que el profesor dictó en Claude Code (índice de prompts: P21, P22 y P24). Los marcados <span class="tag complemento"></span> son nuevos en esta guía: no se dictaron en clase.</p>
   <table class="table">
     <caption>Orden recomendado y qué hace cada prompt</caption>
-    <thead style="width:24mm"><tr><th style="width:106mm">ID</th><th style="width:40mm">Para qué</th><th style="width:40mm">Origen</th></tr></thead>
+    <thead><tr><th style="width:24mm">ID</th><th style="width:106mm">Para qué</th><th style="width:40mm">Origen</th></tr></thead>
     <tbody>
       <tr><td><strong>P-VC-01</strong></td><td>Conectar Claude Code al repositorio y revisarlo sin tocar nada.</td><td>Índice P21 · EN CLASE ≈02:36</td></tr>
       <tr><td><strong>P-VC-02</strong></td><td>Rediseño costero sin romper el chat ni la seguridad (contexto de clase).</td><td>Índice P22 · EN CLASE ≈02:37</td></tr>
@@ -1338,7 +1338,7 @@ __pycache__/
   <p><strong>Ruta:</strong> P-VC-01 → P-VC-03 → P-VC-04 → P-VC-05. P-VC-02 es opcional.</p>
   <table class="table">
     <caption>Variables que debes sustituir (incluidas las llaves) antes de pegar</caption>
-    <thead style="width:56mm"><tr><th style="width:114mm">Variable</th><th>Qué escribir</th></tr></thead>
+    <thead><tr><th style="width:56mm">Variable</th><th style="width:114mm">Qué escribir</th></tr></thead>
     <tbody>
       <tr><td><code>{{URL_REPO}}</code> · <code>{{CARPETA_DESTINO}}</code></td><td>La URL de <strong>tu</strong> repositorio y la carpeta donde clonarlo.</td></tr>
       <tr><td><code>{{CARPETA_PROYECTO}}</code> · <code>{{ESTILO}}</code></td><td>La carpeta del proyecto y el estilo visual (p. ej. «costero, azul profundo, arena y coral»).</td></tr>
@@ -1665,7 +1665,7 @@ No inventes datos; si algo no se puede verificar, dilo.</pre>
   <p>«Antes» es el cierre de la clase (localhost y GitHub Pages con respuestas predefinidas; proyecto de Vercel conectado pero sin demostrar). «Después» es la meta: una URL <code>*.vercel.app</code> pública cuya API responde con IA, con errores controlados y registro de evidencia.</p>
   <table class="table">
     <caption>Llena la columna «Después» con tus resultados reales</caption>
-    <thead style="width:44mm"><tr><th style="width:52mm">Comprobación</th><th style="width:52mm">Antes: localhost / Pages</th><th style="width:22mm">Después: Vercel (esperado)</th><th style="width:26mm">Tu resultado</th></tr></thead>
+    <thead><tr><th style="width:44mm">Comprobación</th><th style="width:52mm">Antes: localhost / Pages</th><th style="width:52mm">Después: Vercel (esperado)</th><th style="width:22mm">Tu resultado</th></tr></thead>
     <tbody>
       <tr><td>¿Quién abre la página?</td><td>Solo tú (localhost) o cualquiera (Pages).</td><td>Cualquiera, sin sesión de Vercel.</td><td>&nbsp;</td></tr>
       <tr><td><code>GET /api/health</code></td><td>Solo en local: <code>false</code> sin clave.</td><td><code>chat_configured: true</code>.</td><td>&nbsp;</td></tr>
@@ -1812,7 +1812,7 @@ No inventes datos; si algo no se puede verificar, dilo.</pre>
   </header>
   <table class="table">
     <caption>Documentación consultada (Vercel, GitHub Pages y Supabase)</caption>
-    <thead style="width:44mm"><tr><th style="width:126mm">Tema</th><th>Enlace</th></tr></thead>
+    <thead><tr><th style="width:44mm">Tema</th><th style="width:126mm">Enlace</th></tr></thead>
     <tbody>
       <tr><td>Git y GitHub</td><td><a class="src" href="https://vercel.com/docs/git">vercel.com/docs/git</a><br><a class="src" href="https://vercel.com/docs/git/vercel-for-github">vercel.com/docs/git/vercel-for-github</a></td></tr>
       <tr><td>FastAPI y Python</td><td><a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/docs/frameworks/backend/fastapi</a><br><a class="src" href="https://vercel.com/docs/functions/runtimes/python">vercel.com/docs/functions/runtimes/python</a></td></tr>

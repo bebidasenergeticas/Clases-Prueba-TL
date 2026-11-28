@@ -13,7 +13,7 @@
     <img src="../../recursos_visuales/diagramas/flujo_turno_memoria.svg" alt="Seis pasos de un turno de chat con memoria: el navegador envía el ID de sesión y el mensaje; el backend lee los últimos mensajes de esa sesión en Supabase filtrando por usuario; construye el prompt con soul.md, historial y mensaje nuevo; llama a OpenRouter; guarda el turno en Supabase y devuelve la respuesta.">
     <figcaption>Un turno de chat con memoria. El filtrado por usuario ocurre <strong>antes</strong> de llamar al modelo.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
   </figure>
-  <figure class="figure">
+  <figure class="figure narrow">
     <img src="../../recursos_visuales/diagramas/modelo_datos_memoria.svg" alt="Cinco tablas de PostgreSQL: conversations, messages, reservations, orders y order_items, con claves primarias y foráneas y seguridad por filas en todas.">
     <figcaption>Modelo de datos de la memoria (alineado con <code>sql/01_schema_memoria.sql</code>). Datos de Puerto A&amp;M: <span class="sim-badge">Simulación académica</span>.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
   </figure>

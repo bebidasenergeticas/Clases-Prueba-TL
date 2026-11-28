@@ -4,7 +4,6 @@ https://supabase.com/docs/guides/api
 https://supabase.com/docs/guides/api/securing-your-api
 https://supabase.com/docs/guides/auth
 https://supabase.com/docs/guides/auth/auth-anonymous
-https://supabase.com/docs/guides/cron
 https://supabase.com/docs/guides/database/import-data
 https://supabase.com/docs/guides/database/postgres/roles
 https://supabase.com/docs/guides/database/postgres/row-level-security

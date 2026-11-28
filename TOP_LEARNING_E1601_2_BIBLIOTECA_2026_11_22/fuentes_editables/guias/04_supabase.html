@@ -681,8 +681,6 @@ OPENROUTER_API_KEY=</pre>
     <tbody>
       <tr><td><code>estado</code> con tres valores permitidos</td><td>La base rechaza cualquier otro texto. Un <code>check</code> evita estados inventados.</td></tr>
       <tr><td><code>conversation_id … on delete set null</code></td><td>Si el cliente borra su chat, <strong>el pedido sobrevive</strong> con el enlace en vacío. Si exiges borrado total, cámbialo a <code>cascade</code>.</td></tr>
-      <tr><td><code>personas between 1 and 20</code></td><td>Evita reservas absurdas. En el menú DEMO el máximo por solicitud es 10; este tope es más amplio.</td></tr>
-      <tr><td><code>numeric(10,2)</code> para dinero</td><td>Decimales exactos; nunca uses <code>float</code> para importes.</td></tr>
     </tbody>
   </table>
 
