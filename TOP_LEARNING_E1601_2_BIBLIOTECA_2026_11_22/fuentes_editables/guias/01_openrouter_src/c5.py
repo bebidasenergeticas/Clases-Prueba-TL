@@ -102,8 +102,7 @@ $r.choices[0].message.content     # texto de la respuesta''', "ps"))
                         "Antes de pegarlo: no contiene ninguna clave. Sustituye <code>{{CARPETA_PROYECTO}}</code>, <code>{{RUTA_BACKEND}}</code> y, si quieres, <code>{{MODELO_PREFERIDO}}</code>."))
     h.append('''
   <p><span class="tag en-clase"></span> Original literal (chat 01:11:06): «ES UNA API DE prueba , solamente para la demo, añade la api, y prueba que los modelos corran correctamente, quiero un modelo free de openrouter que si pueda copntestar correctamente y no se termine rapido el uso».</p>
-  <p><strong>Prueba de aceptación:</strong> <code>.env</code> ignorado por Git y <code>.env.example</code> sin valores; <code>config/modelo_gratis.json</code> con fecha de hoy; una pregunta con respuesta real; con la clave vacía, «Modo sin IA»; búsqueda de secretos sin resultados. <strong>Si falla:</strong> «todos los modelos probados dieron 429» es un resultado honesto; repite más tarde.</p>
-  <p class="small"><span class="tag pendiente"></span> Este prompt no se ejecutó de punta a punta contra OpenCode o Claude Code en esta producción. Sus criterios de aceptación son verificables por ti.</p>
+  <p><strong>Aceptación:</strong> <code>.env</code> ignorado por Git y <code>.env.example</code> vacío; <code>config/modelo_gratis.json</code> con la fecha de hoy; una pregunta con respuesta real; sin clave, «Modo sin IA»; búsqueda de secretos sin resultados. «Todos los modelos probados dieron 429» es un resultado honesto: repite más tarde. <span class="tag pendiente"></span> Este prompt no se ejecutó de punta a punta contra OpenCode o Claude Code en esta producción.</p>
 
   <h2>Integración en Puerto A&amp;M: el backend</h2>
   <p>El kit <code>vercel_landing</code> contiene un backend mínimo que sirve de ejemplo para la landing. Su lógica cabe en tres ideas: <strong>(1)</strong> lee la clave solo del entorno, <strong>(2)</strong> arma los mensajes con el <code>soul.md</code> como <code>system</code> y <strong>(3)</strong> traduce los errores del proveedor a respuestas claras para el chat. Piezas clave de <code>app.py</code>:</p>
@@ -122,7 +121,7 @@ $r.choices[0].message.content     # texto de la respuesta''', "ps"))
         ["Otro error ≥ 400, JSON raro, red o tiempo agotado", "502 / 504", "Mensaje genérico, sin detalles internos."],
     ]))
     h.append('''  <p><span class="tag actualizacion"></span> Evidencia del 23/11/2026: con una clave falsa contra OpenRouter real el backend devolvió <code>502 upstream_auth</code> y el registro mostró solo <code>chat: upstream status=401 msg_len=4</code>; <code>grep</code> de la clave en los registros dio 0 coincidencias. Los demás casos se probaron con un servidor simulado. <span class="tag pendiente"></span> La respuesta de un modelo real y el despliegue en Vercel quedan pendientes (guía 03).</p>
-  <h3>Arrancarlo en tu computadora</h3>
+  <h3>Arráncalo en local</h3>
 ''')
     h.append(terminal("Windows PowerShell · backend local", '''
 PS> pip install fastapi uvicorn httpx
