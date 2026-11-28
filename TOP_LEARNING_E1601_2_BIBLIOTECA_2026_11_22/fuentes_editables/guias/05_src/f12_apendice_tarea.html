@@ -1,0 +1,62 @@
+<section class="chapter" id="cap-apendice">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 12 · Balance de la sesión</p>
+    <h1 class="chapter-title">Qué fue éxito, qué fue demo y qué quedó en proceso</h1>
+    <p class="lead">Un balance honesto vale más que uno optimista. Cada pieza se clasifica con la <strong>evidencia que existe</strong>; lo que no se demostró no se declara terminado.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 15 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Capítulos 3 a 7</span></div>
+  </header>
+
+  <h2 id="balance">Apéndice: estado de cada pieza al terminar la clase</h2>
+  <table class="table">
+    <caption>Clasificación de lo realizado el 22/11/2026 (según transcripción y chat)</caption>
+    <thead><tr><th>Pieza</th><th>Clasificación</th><th>Evidencia en las fuentes</th><th>Qué no se puede afirmar</th></tr></thead>
+    <tbody>
+      <tr><td>Dashboard local con Excel DEMO</td><td class="ok">Éxito local</td><td>Excel con ≈ 364 filas y 360 pedidos; KPIs y gráficas mostrados (≈00:43).</td><td>Que las cifras fueran auditadas.</td></tr>
+      <tr><td>Edición del Excel reflejada</td><td class="ok">Éxito local</td><td>Tras cerrar el archivo «ya funcionó»; pedidos 360 → 361.</td><td>Que el bloqueo sea universal.</td></tr>
+      <tr><td>Chat de IA en el dashboard</td><td class="warn">Éxito parcial</td><td>Ventas totales y ticket correctos según el profesor.</td><td>Que supiera «el último pedido» o resistiera datos confidenciales.</td></tr>
+      <tr><td>Clave de OpenRouter</td><td class="warn">Demo insegura</td><td>Clave creada en vivo; pegada en un prompt.</td><td>Que esa práctica sea recomendable.</td></tr>
+      <tr><td>Landing local con menú y <code>soul.md</code></td><td class="ok">Éxito local</td><td>Menú y respuestas; landing de <strong>Alumna H</strong> con IA real.</td><td>Que guardara reservas o pedidos.</td></tr>
+      <tr><td>Dashboard y landing en GitHub Pages</td><td class="warn">Solo estático</td><td>Varios enlaces <code>github.io</code>; el chat usaba respuestas predefinidas.</td><td>Que Pages ejecute IA o Python.</td></tr>
+      <tr><td>Memoria con Supabase</td><td class="no">No lograda</td><td>El agente olvidó el pedido; OpenCode abrió Supabase sin poder operarlo.</td><td>Que hubiera tablas, RLS o historial.</td></tr>
+      <tr><td>Proyecto de Supabase creado con Claude Code</td><td class="warn">Narrado, no mostrado</td><td>El profesor dijo que el agente lo creó.</td><td>Que funcionara la conexión.</td></tr>
+      <tr><td>Backend en Vercel</td><td class="no">En proceso</td><td>«El último link todavía no sirve»; luego «va a pedir iniciar sesión».</td><td>Que el sistema estuviera terminado de punta a punta.</td></tr>
+      <tr><td>n8n y panel administrativo</td><td class="no">No realizado</td><td>Retirado a las 01:44:17; «nivel dos».</td><td>Que alguien lo implementara.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout note"><p class="callout-title">Enlaces históricos del profesor</p><p><span class="tag en-clase"></span>Durante la clase se mostraron una landing en <code>asternodelab.github.io</code> y un proyecto en <code>puerto-am-landing-eduvo1.vercel.app</code>. Son <strong>ejemplos históricos de la clase; pueden no estar disponibles</strong>, y un enlace compartido no prueba que algo funcione de punta a punta. No se reproducen enlaces de alumnos.</p></aside>
+
+  <h3>Evidencia producida para esta biblioteca (23/11/2026)</h3>
+  <table class="table">
+    <caption>Qué se probó de verdad al preparar las guías</caption>
+    <thead><tr><th>Prueba</th><th>Resultado</th><th>No se probó</th></tr></thead>
+    <tbody>
+      <tr><td>Kit del dashboard (Excel, KPIs, API)</td><td>26 pruebas automáticas aprobadas; KPIs recalculados con pandas y a mano.</td><td>Windows; bloqueo real de Excel; llamada real a un modelo.</td></tr>
+      <tr><td>OpenRouter sin cuenta</td><td>Respuesta HTTP 401 real con claves falsas; catálogo público de modelos leído.</td><td>Respuesta 200 con clave válida; 402 y 429 reales.</td></tr>
+      <tr><td>Kit de la landing con backend</td><td>Ejecución local, errores controlados y 401 del proveedor traducido a un 502 sin filtrar la clave.</td><td>Ningún despliegue real en Vercel.</td></tr>
+      <tr><td>SQL de memoria y RLS</td><td>57 de 57 pruebas de aislamiento en PostgreSQL 16 local con emulación de Supabase.</td><td>Un proyecto real de Supabase.</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Fuentes: <code>evidencias_qa/dashboard_kpis_pruebas.md</code>, <code>openrouter_pruebas.md</code>, <code>vercel_pruebas.md</code> y <code>supabase_sql_pruebas.md</code>. Ningún prompt mejorado se ejecutó de punta a punta contra OpenCode o Claude Code: <span class="tag pendiente"></span>.</p>
+
+  <h2 id="tarea-prometida">Tarea prometida al grupo</h2>
+  <p><span class="tag en-clase"></span>Al cierre, el profesor dejó esta tarea. La práctica es <strong>voluntaria</strong>: «quien no, se espera hacia la otra clase».</p>
+  <ol class="steps">
+    <li><p class="step-title">Revisa los PDF</p><p>Las cinco guías están en el muro; «véanlos, váyanlos repasando».</p></li>
+    <li><p class="step-title">Reproduce la práctica desde donde te quedaste</p><p>Usa las rutas de rescate de 15 minutos de esta guía.</p></li>
+    <li><p class="step-title">Abre las cuentas que necesites, si lo deseas</p><p>Mínimo, <strong>tener iniciada la sesión en GitHub y en Supabase</strong> (y OpenRouter y Vercel para las guías 01 y 03).</p></li>
+    <li><p class="step-title">Sube al muro una URL de despliegue o una evidencia sin datos sensibles</p><p>El profesor la revisará y dará retroalimentación. Mira la tabla siguiente.</p></li>
+    <li><p class="step-title">Envía preguntas específicas por el muro</p><p>Con el paso, el error exacto y una captura sin información sensible.</p></li>
+    <li><p class="step-title">Prepárate para la sesión de despliegues desde cero</p><p>La siguiente clase, el domingo siguiente, será de despliegue: iniciar sesión en GitHub y desplegar todo desde cero.</p></li>
+  </ol>
+  <aside class="callout danger"><p class="callout-title">No subas datasets reales a un repositorio público</p><p>Ni Excel reales, ni <code>.env</code>, ni claves, ni capturas con correos, códigos de verificación o datos de otras personas. Con datos reales, trabaja solo en tu computadora.</p></aside>
+  <table class="table">
+    <caption>Qué evidencia sí y cuál no subir al muro</caption>
+    <thead><tr><th>Sí es adecuada</th><th>No la subas</th></tr></thead>
+    <tbody>
+      <tr><td>URL pública de tu página en GitHub Pages (datos DEMO).</td><td>Cualquier clave, token, contraseña o código 2FA.</td></tr>
+      <tr><td>Captura del dashboard local con el aviso «Simulación académica».</td><td>Capturas con tu correo, sesión iniciada o datos de clientes.</td></tr>
+      <tr><td>Captura de las pruebas aprobadas o del resultado de <code>/api/health</code>.</td><td>Un enlace <code>localhost</code> presentado como «despliegue».</td></tr>
+      <tr><td>La respuesta del chat a una pregunta del menú DEMO.</td><td>Un Excel con información real de tu negocio.</td></tr>
+    </tbody>
+  </table>
+</section>

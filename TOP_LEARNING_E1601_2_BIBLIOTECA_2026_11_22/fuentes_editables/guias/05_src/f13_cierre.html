@@ -1,0 +1,224 @@
+<section class="chapter unnumbered" id="indices">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Referencia rápida</p>
+    <h1 class="chapter-title">Mapa de prompts, índices de la guía</h1>
+    <p class="lead">Los 25 prompts en el orden en que se usaron, con su hora y el capítulo donde están completos.</p>
+  </header>
+  <table class="table">
+    <caption>Los prompts P01–P25 por instante de la clase</caption>
+    <thead><tr><th>ID</th><th>Instante / etapa</th><th>Qué es</th><th>Capítulo</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#P01">P01</a></td><td>00:26:16 · metaprompting</td><td>Mejorar un prompt sin inventar</td><td>2</td></tr>
+      <tr><td><a href="#P02">P02</a></td><td>00:26:36 · dashboard</td><td>Prompt largo <strong>truncado, no usar</strong></td><td>3</td></tr>
+      <tr><td><a href="#P03">P03</a></td><td>00:27:22 · dashboard</td><td>Dashboard conectado a Excel (definitivo)</td><td>3</td></tr>
+      <tr><td><a href="#P04">P04</a></td><td>00:45:21 · landing</td><td>Landing + chat de servicio, sin n8n</td><td>5</td></tr>
+      <tr><td><a href="#P05">P05</a></td><td>00:45:21 · landing</td><td>Ampliación futura n8n + panel (no realizada)</td><td>5</td></tr>
+      <tr><td><a href="#P06">P06</a></td><td>≈00:48 · dashboard</td><td>Corregir la conexión del Excel y el bloqueo</td><td>3</td></tr>
+      <tr><td><a href="#P07">P07</a></td><td>≈00:57–01:00</td><td>Varios Excel por área</td><td>3</td></tr>
+      <tr><td><a href="#P08">P08</a></td><td>01:03:28</td><td>Chat de IA anclado a los datos + soul.md</td><td>4</td></tr>
+      <tr><td><a href="#P09">P09</a></td><td>01:11:06 · OpenRouter</td><td>Conexión segura con modelo gratuito</td><td>4</td></tr>
+      <tr><td><a href="#P10">P10</a></td><td>≈01:24–01:26</td><td>Pruebas «irracionales» y confidencialidad</td><td>4</td></tr>
+      <tr><td><a href="#P11">P11</a></td><td>01:29:39 / 01:30:49</td><td>Abrir el dashboard y apurar procesos</td><td>4</td></tr>
+      <tr><td><a href="#P12">P12</a></td><td>01:31:48</td><td>Resincronizar y corregir soul.md</td><td>4</td></tr>
+      <tr><td><a href="#P13">P13</a></td><td>01:32:42</td><td>Repositorio y Pages del dashboard</td><td>4</td></tr>
+      <tr><td><a href="#P14">P14</a></td><td>01:43:02</td><td>Diagnóstico de «pendiente de conexión»</td><td>5</td></tr>
+      <tr><td><a href="#P15">P15</a></td><td>01:44:17</td><td>Solo landing y chat, sin n8n</td><td>5</td></tr>
+      <tr><td><a href="#P16">P16</a></td><td>01:50:03</td><td>Menú costero ficticio</td><td>5</td></tr>
+      <tr><td><a href="#P17">P17</a></td><td>01:53:30 / 01:54:15</td><td>soul.md de ventas, reservas, pedidos y menú</td><td>5</td></tr>
+      <tr><td><a href="#P18">P18</a></td><td>02:09:13 → 02:16:41</td><td>Memoria con Supabase (versión segura)</td><td>6</td></tr>
+      <tr><td><a href="#P19">P19</a></td><td>02:24:33</td><td>Repositorio y Pages de la landing</td><td>6</td></tr>
+      <tr><td><a href="#P20">P20</a></td><td>≈02:30</td><td>Retomar la práctica desde la guía</td><td>6</td></tr>
+      <tr><td><a href="#P21">P21</a></td><td>≈02:36 · Claude Code</td><td>Conectar al repositorio</td><td>7</td></tr>
+      <tr><td><a href="#P22">P22</a></td><td>≈02:37</td><td>Rediseño costero con subagente</td><td>7</td></tr>
+      <tr><td><a href="#P23">P23</a></td><td>≈02:40</td><td>Supabase con subagentes</td><td>7</td></tr>
+      <tr><td><a href="#P24">P24</a></td><td>≈02:50–02:55</td><td>Backend en Vercel y verificación</td><td>7</td></tr>
+      <tr><td><a href="#P25">P25</a></td><td>03:06:18 · soporte</td><td><code>opencode auth list</code> (comando, no prompt)</td><td>8</td></tr>
+    </tbody>
+  </table>
+  <nav class="toc-mini" data-auto="prompts"></nav>
+  <nav class="toc-mini" data-auto="errors"></nav>
+  <nav class="toc-mini" data-auto="exercises"></nav>
+</section>
+
+<section class="chapter unnumbered" id="practicas-graduadas">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Practica lo aprendido</p>
+    <h1 class="chapter-title">Prácticas graduadas y checklist de proyecto funcional</h1>
+    <p class="lead">Ejercicios acumulativos: cada uno parte de un <strong>estado inicial</strong>, pide acciones precisas, define una <strong>salida esperada</strong> y un diagnóstico.</p>
+  </header>
+
+  <div class="exercise" id="X-MA-03">
+    <div class="exercise-head"><span class="exercise-id">X-MA-03</span><span class="exercise-title">Audita un KPI de tu dashboard</span><span class="exercise-level">Nivel 1 · 20 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Dashboard del capítulo 3 corriendo en local con tu Excel DEMO.</dd>
+      <dt>Acciones</dt><dd>Elige «ventas totales». Calcúlalo tú con un filtro de Excel (solo líneas <em>Completada</em>, cantidad × precio) y compáralo con la tarjeta. Haz lo mismo con «pedidos únicos» contando IDs distintos.</dd>
+      <dt>Salida esperada</dt><dd>Los dos números coinciden. Si no, anotas la diferencia y su causa.</dd>
+      <dt>Diagnóstico</dt><dd>Diferencia pequeña: ¿contaste canceladas o devueltas? Pedidos muy altos: ¿contaste filas en vez de IDs?</dd>
+    </dl></div>
+  </div>
+
+  <div class="exercise" id="X-MA-04">
+    <div class="exercise-head"><span class="exercise-id">X-MA-04</span><span class="exercise-title">Conecta el modelo sin exponer la clave</span><span class="exercise-level">Nivel 2 · 30 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Dashboard funcionando; cuenta de OpenRouter; clave creada con vencimiento y límite.</dd>
+      <dt>Acciones</dt><dd>Escribe la clave tú en <code>.env</code>; verifica <code>.gitignore</code> y <code>.env.example</code> vacío; pega P09; pregunta «¿cuántos pedidos únicos hay?».</dd>
+      <dt>Salida esperada</dt><dd>Respuesta que coincide con la tarjeta; sin la clave, el chat dice «IA no configurada». Búsqueda de <code>sk-or-</code> en el proyecto sin resultados.</dd>
+      <dt>Diagnóstico</dt><dd>Respuestas fijas: la clave no llegó al backend. 429: modelo saturado. Revisa el flujo de depuración.</dd>
+    </dl></div>
+  </div>
+
+  <div class="exercise" id="X-MA-05">
+    <div class="exercise-head"><span class="exercise-id">X-MA-05</span><span class="exercise-title">Publica lo estático y explica qué falta</span><span class="exercise-level">Nivel 3 · 45 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Landing local con menú DEMO; cuenta de GitHub con sesión iniciada; sin claves en la carpeta.</dd>
+      <dt>Acciones</dt><dd>Pega P19; abre la URL pública desde el teléfono con datos móviles; escribe tres líneas: qué funciona, qué no y por qué.</dd>
+      <dt>Salida esperada</dt><dd>Landing visible públicamente con chat en modo demo, y tu explicación de que la IA y la memoria necesitan backend y base de datos.</dd>
+      <dt>Diagnóstico</dt><dd>Si ves 404, revisa la fuente de publicación de Pages (Guía 02). Si el chat sí usa IA, comprueba que ninguna clave quedó en el código público.</dd>
+    </dl></div>
+  </div>
+
+  <div class="checklist-box"><h3>Checklist de proyecto funcional (marca con lápiz al imprimir)</h3>
+    <ul class="checklist">
+      <li>El proyecto vive en su <strong>propia carpeta</strong>; el dashboard y la landing no se mezclan.</li>
+      <li>El Excel DEMO tiene las cuatro hojas y al menos 300 ventas ficticias rotuladas «Simulación académica».</li>
+      <li>Cambié una cantidad, guardé, cerré el Excel, pulsé «Actualizar datos» y las cifras cambiaron como esperaba.</li>
+      <li>Probé un pedido nuevo con IDs únicos y vi el aviso ante un ID repetido.</li>
+      <li>Recalculé al menos un KPI por otro camino y coincide.</li>
+      <li>El chat contesta solo con datos del dashboard y dice «no tengo ese dato» cuando falta.</li>
+      <li><code>.env</code> está en <code>.gitignore</code>; <code>.env.example</code> está vacío; no hay claves en el código.</li>
+      <li>Mi clave tiene vencimiento y límite, y sé revocarla.</li>
+      <li>El asistente de la landing usa el menú DEMO y dice «solicitud DEMO», nunca «confirmado» sin folio.</li>
+      <li>Sé decir si mi enlace es <code>localhost</code>, estático o un backend desplegado.</li>
+      <li>No subí datos reales a ningún repositorio público.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter unnumbered" id="evaluacion">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Comprueba lo aprendido</p>
+    <h1 class="chapter-title">Autoevaluación y rúbrica por competencias</h1>
+  </header>
+  <ol class="quiz">
+    <li><p class="q">En el chat de la clase llegaron tres mensajes seguidos del dashboard. ¿Cuál debías pegar?</p>
+      <ul class="options"><li>El primero, el más largo.</li><li>Los tres, en orden.</li><li>El último, la versión compacta (P03).</li></ul></li>
+    <li><p class="q">¿Dónde debe guardarse <code>OPENROUTER_API_KEY</code>?</p>
+      <ul class="options"><li>En el prompt, para que el agente la configure.</li><li>En una variable de entorno del backend; el repositorio solo lleva <code>.env.example</code> vacío.</li><li>En <code>script.js</code>, para que el chat funcione en Pages.</li></ul></li>
+    <li><p class="q">Publicaste tu landing en GitHub Pages y el chat solo responde frases fijas. ¿Por qué?</p>
+      <ul class="options"><li>Pages solo sirve archivos estáticos: no ejecuta Python ni guarda la clave.</li><li>El modelo gratuito está caído.</li><li>El repositorio es privado.</li></ul></li>
+    <li><p class="q">El asistente responde «anotado tu pedido de 10 tostadas». ¿Hay un pedido guardado?</p>
+      <ul class="options"><li>Sí, si el asistente lo dice.</li><li>No: solo hay pedido guardado si el backend escribió el registro y devolvió un folio.</li></ul></li>
+    <li><p class="q">Editaste el Excel y el dashboard no cambia; aparece «permiso denegado». ¿Qué haces primero?</p>
+      <ul class="options"><li>Guardar y cerrar el Excel, y pulsar «Actualizar datos».</li><li>Reinstalar Python.</li><li>Publicar el dashboard en Pages.</li></ul></li>
+    <li><p class="q">¿Qué es <code>soul.md</code>?</p>
+      <ul class="options"><li>Un estándar de OpenRouter para proteger datos.</li><li>Una convención del proyecto: un Markdown con el system prompt que tu backend carga; no reemplaza autenticación ni RLS.</li></ul></li>
+  </ol>
+  <div class="answers">
+    <h3>Soluciones</h3>
+    <ol>
+      <li><strong>C.</strong> El primero se truncó en el chat; solo el último (P03) está completo y autorizado.</li>
+      <li><strong>B.</strong> Solo el backend debe conocerla; pegarla en un prompt o en el frontend la expone.</li>
+      <li><strong>A.</strong> Pages es hosting estático; la IA necesita un backend aparte.</li>
+      <li><strong>B.</strong> Una respuesta generativa no es un registro; hace falta escritura real validada.</li>
+      <li><strong>A.</strong> La causa observada en clase fue el archivo abierto; cerrar y guardar es la práctica segura.</li>
+      <li><strong>B.</strong> Es una convención del proyecto; lo confidencial se filtra antes de armar el prompt.</li>
+    </ol>
+  </div>
+
+  <h2 class="no-toc">Rúbrica básica por competencias</h2>
+  <table class="table">
+    <caption>Rúbrica de autoevaluación (marca tu nivel por competencia)</caption>
+    <thead><tr><th>Competencia</th><th>En desarrollo</th><th>Logrado</th><th>Destacado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Formular prompts</strong></td><td>Pega prompts ajenos sin leerlos.</td><td>Usa metaprompting y pide criterios de aceptación.</td><td>Adapta prompts a su contexto y detecta huecos.</td></tr>
+      <tr><td><strong>Verificar datos</strong></td><td>Confía en lo que muestra el dashboard.</td><td>Recalcula un KPI y compara.</td><td>Audita varios KPIs y prueba casos límite.</td></tr>
+      <tr><td><strong>Gestión de secretos</strong></td><td>Pega claves en prompts o código.</td><td>Usa <code>.env</code>, <code>.gitignore</code> y límites.</td><td>Revoca, rota y revisa el historial de Git.</td></tr>
+      <tr><td><strong>Arquitectura</strong></td><td>Confunde local, Pages y backend.</td><td>Explica qué vive en cada lugar.</td><td>Diseña los cuatro niveles con riesgos.</td></tr>
+      <tr><td><strong>Diagnóstico</strong></td><td>Cambia cosas al azar.</td><td>Sigue el flujo y confirma la causa.</td><td>Documenta evidencia y prueba de regresión.</td></tr>
+      <tr><td><strong>Honestidad de la evidencia</strong></td><td>Comparte un enlace como «funciona».</td><td>Distingue demo, estático y operativo.</td><td>Entrega evidencia sin datos sensibles y con límites claros.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter unnumbered" id="referencias">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Fuentes</p>
+    <h1 class="chapter-title">Referencias oficiales</h1>
+    <p class="lead">Todas consultadas el 23/11/2026. Precios, límites e interfaces cambian: confirma siempre en la fuente.</p>
+  </header>
+  <h2 class="no-toc">OpenRouter</h2>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://openrouter.ai/docs/quickstart">openrouter.ai/docs/quickstart</a>
+    <a class="src" href="https://openrouter.ai/docs/api_reference/limits">openrouter.ai/docs/api_reference/limits</a>
+    <a class="src" href="https://openrouter.ai/docs/api_reference/errors-and-debugging">openrouter.ai/docs/api_reference/errors-and-debugging</a>
+    <a class="src" href="https://openrouter.ai/docs/api_reference/authentication">openrouter.ai/docs/api_reference/authentication</a>
+    <a class="src" href="https://openrouter.ai/collections/free-models">openrouter.ai/collections/free-models</a>
+    <a class="src" href="https://openrouter.ai/docs/guides/privacy/data-collection">openrouter.ai/docs/guides/privacy/data-collection</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <h2 class="no-toc">GitHub, GitHub CLI y GitHub Pages</h2>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://cli.github.com/manual/gh_repo_create">cli.github.com/manual/gh_repo_create</a>
+    <a class="src" href="https://docs.github.com/en/github-cli/github-cli/quickstart">docs.github.com/en/github-cli/github-cli/quickstart</a>
+    <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">docs.github.com/en/pages/…/creating-a-github-pages-site</a>
+    <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages">docs.github.com/en/pages/…/about-github-pages</a>
+    <a class="src" href="https://docs.github.com/en/rest/authentication/keeping-your-api-credentials-secure">docs.github.com/en/rest/authentication/keeping-your-api-credentials-secure</a>
+    <a class="src" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">docs.github.com/en/authentication/…/removing-sensitive-data-from-a-repository</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <h2 class="no-toc">Vercel</h2>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/docs/frameworks/backend/fastapi</a>
+    <a class="src" href="https://vercel.com/docs/environment-variables">vercel.com/docs/environment-variables</a>
+    <a class="src" href="https://vercel.com/docs/deployment-protection">vercel.com/docs/deployment-protection</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <h2 class="no-toc">Supabase</h2>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/docs/guides/getting-started/api-keys</a>
+    <a class="src" href="https://supabase.com/docs/guides/database/postgres/row-level-security">supabase.com/docs/guides/database/postgres/row-level-security</a>
+    <a class="src" href="https://supabase.com/docs/guides/auth/auth-anonymous">supabase.com/docs/guides/auth/auth-anonymous</a>
+    <a class="src" href="https://supabase.com/docs/guides/database/secure-data">supabase.com/docs/guides/database/secure-data</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <h2 class="no-toc">OpenCode y Claude Code</h2>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://opencode.ai/docs/providers/">opencode.ai/docs/providers</a>
+    <a class="src" href="https://opencode.ai/docs/permissions/">opencode.ai/docs/permissions</a>
+    <a class="src" href="https://code.claude.com/docs/en/settings">code.claude.com/docs/en/settings</a>
+    <a class="src" href="https://code.claude.com/docs/en/sub-agents">code.claude.com/docs/en/sub-agents</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <h2 class="no-toc">Hitos históricos (no verificados desde este entorno)</h2>
+  <div class="sources"><span class="label">Fuente primaria</span>
+    <a class="src" href="https://x.com/karpathy">x.com/karpathy</a>
+    <a class="src" href="https://karpathy.medium.com/software-2-0-a64152b37c35">karpathy.medium.com/software-2-0-a64152b37c35</a>
+    <span class="tag pendiente"></span></div>
+</section>
+
+<section class="chapter unnumbered" id="glosario">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Referencia</p>
+    <h1 class="chapter-title">Glosario</h1>
+  </header>
+  <dl class="glossary">
+    <div><dt>API <span class="en">(Application Programming Interface)</span></dt><dd>Puerta por la que un programa le pide cosas a otro.</dd></div>
+    <div><dt>API key</dt><dd>Contraseña de un programa. Identifica quién hace la petición y a quién se cobra. Es secreta.</dd></div>
+    <div><dt>Backend</dt><dd>Parte del sistema que corre en un servidor y guarda secretos y lógica.</dd></div>
+    <div><dt>Endpoint</dt><dd>Dirección concreta del backend, por ejemplo <code>/api/chat</code>.</dd></div>
+    <div><dt>FastAPI</dt><dd>Librería de Python para crear backends con pocas líneas.</dd></div>
+    <div><dt>Frontend</dt><dd>Lo que ve y usa la persona en su navegador.</dd></div>
+    <div><dt>GitHub Pages</dt><dd>Servicio que publica archivos estáticos de un repositorio. No ejecuta Python.</dd></div>
+    <div><dt>KPI</dt><dd>Indicador clave: una cifra que resume cómo va algo (ventas, ticket promedio).</dd></div>
+    <div><dt>localhost</dt><dd>Tu computadora vista como servidor; nadie más puede abrir ese enlace.</dd></div>
+    <div><dt>Metaprompting</dt><dd>Usar un chatbot para escribir y mejorar el prompt que ejecutará otra herramienta.</dd></div>
+    <div><dt>Modelo</dt><dd>El «cerebro» de IA que genera la respuesta, identificado por un ID.</dd></div>
+    <div><dt>MVP</dt><dd>Versión mínima que ya funciona y se puede probar.</dd></div>
+    <div><dt>n8n</dt><dd>Plataforma de automatización por flujos; en este curso, ampliación futura.</dd></div>
+    <div><dt>OpenRouter</dt><dd>Sitio y API que dan acceso a muchos modelos con una sola clave.</dd></div>
+    <div><dt>Prompt</dt><dd>Instrucción escrita para un modelo de lenguaje.</dd></div>
+    <div><dt>RLS <span class="en">(Row Level Security)</span></dt><dd>Reglas de PostgreSQL que limitan qué filas puede ver cada usuario.</dd></div>
+    <div><dt>soul.md</dt><dd>Convención del proyecto: Markdown con el system prompt que el backend inyecta. No es estándar ni seguridad.</dd></div>
+    <div><dt>Subagente</dt><dd>Instancia auxiliar de un agente a la que se delega una tarea acotada.</dd></div>
+    <div><dt>Supabase</dt><dd>Plataforma con PostgreSQL, autenticación y almacenamiento.</dd></div>
+    <div><dt>System prompt</dt><dd>Instrucciones de fondo que definen cómo se comporta el modelo.</dd></div>
+    <div><dt>Variable de entorno</dt><dd>Valor guardado fuera del código; ideal para secretos.</dd></div>
+    <div><dt>Vercel</dt><dd>Plataforma de despliegue que puede ejecutar funciones de servidor.</dd></div>
+    <div><dt>Vibe coding</dt><dd>Programar describiendo en lenguaje natural lo que quieres y dejando que un modelo escriba el código; tú pruebas y supervisas.</dd></div>
+  </dl>
+</section>

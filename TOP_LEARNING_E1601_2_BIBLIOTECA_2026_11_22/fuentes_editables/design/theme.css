@@ -1229,3 +1229,11 @@ blockquote cite::before { content: "\2014  "; }
 .pill.teal { background: var(--teal-soft); color: var(--teal); }
 .pill.orange { background: var(--orange-soft); color: #7A3200; }
 .pill.red { background: var(--red-soft); color: var(--red-dark); }
+
+/* ---------- Texto copiable: sin ligaduras en monoespaciada ----------
+   JetBrains Mono fusiona "}}" y "//" en un glifo de ligadura que el PDF extrae como "{}" y "{/"
+   (rompe copiar y pegar de prompts con {{VARIABLES}} y URL). Se desactivan liga/calt solo en mono. (fix 23/11/2026, guía 05) */
+code, kbd, samp, pre, pre *, .mono, .prompt-id, .error-id, .exercise-id, nav.toc-mini .id,
+.screenshot .browser-bar .url, ol.timeline .t-time, pre.code[data-file]::before, .term-bar {
+  font-feature-settings: "liga" 0, "calt" 0;
+}

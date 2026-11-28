@@ -1,0 +1,16 @@
+https://openrouter.ai/api/v1/models
+https://openrouter.ai/collections/free-models
+https://openrouter.ai/docs/api_reference/authentication
+https://openrouter.ai/docs/api_reference/errors-and-debugging
+https://openrouter.ai/docs/api_reference/limits
+https://openrouter.ai/docs/api_reference/models
+https://openrouter.ai/docs/faq
+https://openrouter.ai/docs/guides/features/zdr
+https://openrouter.ai/docs/guides/overview/auth/management-api-keys
+https://openrouter.ai/docs/guides/overview/auth/security-settings
+https://openrouter.ai/docs/guides/privacy/data-collection
+https://openrouter.ai/docs/guides/privacy/provider-logging
+https://openrouter.ai/docs/guides/routing/model-fallbacks
+https://openrouter.ai/docs/guides/routing/model-variants/free
+https://openrouter.ai/docs/guides/routing/routers/free-router
+https://openrouter.ai/docs/quickstart

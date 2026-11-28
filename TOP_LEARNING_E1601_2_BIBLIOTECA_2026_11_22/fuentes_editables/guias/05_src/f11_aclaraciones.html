@@ -1,0 +1,82 @@
+<section class="chapter" id="cap-aclaraciones">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 11 · Precisiones posteriores a la clase</p>
+    <h1 class="chapter-title">Aclaraciones técnicas posteriores</h1>
+    <p class="lead">En una sesión de tres horas es normal simplificar o hablar de memoria. Este capítulo reúne, <strong>con respeto y con fuente</strong>, las afirmaciones que conviene matizar. Muchas son opiniones o simplificaciones razonables para principiantes; el objetivo es que no se conviertan en reglas falsas.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 20 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Etiqueta</b> Aclaración técnica posterior</span></div>
+  </header>
+
+  <h2 id="acl-opiniones">Opiniones y cifras que no se pueden generalizar</h2>
+  <table class="table">
+    <thead><tr><th>Lo que se dijo en clase</th><th>La aclaración</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>«Los modelos ya programan mejor que la mayoría de programadores.»</td><td>Opinión general. Depende de la tarea, de la supervisión y de las pruebas; no se midió.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«La mayoría se está quedando sin trabajo.»</td><td>Afirmación sin fuente, dicha con duda por el propio profesor. No es generalizable.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«En inglés se ahorra un 20 % de tokens.»</td><td>El consumo depende del tokenizador y del modelo; mídelo con el tuyo. Puedes escribir las instrucciones en inglés y pedir la salida en español.</td><td><span class="tag aclaracion"></span> <span class="tag pendiente"></span></td></tr>
+      <tr><td>«Hacer un dashboard es lo más fácil del mundo.»</td><td>Un prototipo sí; un dashboard confiable (datos reales, permisos, pruebas) no. Por eso se audita.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«Con una base en la nube el dashboard jamás deja de estar alimentado.»</td><td>Hay latencia, límites de plan y pausas. Mejora la disponibilidad; no la garantiza.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>Cifras de planes (usuarios, MB, «70 mensuales») y «más de 600 modelos».</td><td>Dichas de memoria y sin moneda. Precios, límites y catálogo cambian: consulta la página oficial el día que decidas.</td><td><span class="tag actualizacion"></span> <span class="tag pendiente"></span></td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://openrouter.ai/pricing">openrouter.ai/pricing</a>
+    <a class="src" href="https://supabase.com/pricing">supabase.com/pricing</a>
+    <span class="verified">consultar en la fecha de uso</span></div>
+
+  <h2 id="acl-excel">Excel, sincronización y publicación</h2>
+  <table class="table">
+    <thead><tr><th>Lo que se dijo en clase</th><th>La aclaración</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>«Windows bloquea la lectura si el Excel está abierto.»</td><td>Fue la causa observada en ese código. Depende del modo de lectura y del programa; no es universal.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«Si lo despliego, todos verán el dashboard con los datos que cambien en mi computadora.»</td><td>Solo si el backend sigue corriendo en esa computadora (local o túnel). GitHub Pages no ve tu Excel; para datos en vivo hace falta base de datos en la nube. El profesor lo matizó después.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>Copiar una fila subió los pedidos a 361.</td><td>Duplicar filas altera las ventas. Usa IDs únicos y pruebas contables; el kit detecta duplicados.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«Con varios Excel no hay límite técnico; nada más le dices que sincronice.»</td><td>Requiere diseño, pruebas y esquemas homogéneos. «No dañará tus Excel» solo si el acceso es de lectura.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«Cualquiera ya puede ocupar mi dashboard y mi inteligencia artificial» (enlace público).</td><td>Un dashboard público sin autenticación expone datos y consume tu cuota. Cómo se protegió la clave no se mostró.</td><td><span class="tag pendiente"></span></td></tr>
+      <tr><td>«Si alguien encuentra el link… elimina el repositorio y lo deja local.»</td><td>«Difícil de encontrar» no es seguridad; borrar el repositorio no deshace una exposición. Revoca claves y evalúa la fuga.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>Enlace de túnel de Cloudflare como «muy buen despliegue».</td><td>Probablemente un túnel temporal a un equipo; no es alojamiento permanente (inferido: la URL se omite).</td><td><span class="tag aclaracion"></span></td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages">docs.github.com/…/about-github-pages</a>
+    <a class="src" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">docs.github.com/…/removing-sensitive-data-from-a-repository</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2 id="acl-claves">Claves, privacidad y seguridad</h2>
+  <table class="table">
+    <thead><tr><th>Lo que se dijo en clase</th><th>La aclaración</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Pegar la clave en el prompt de OpenCode (01:11) y de Claude Code (≈02:50).</td><td>El profesor lo llamó «mala práctica». La clave va en variables de entorno del backend; nunca en un chat, prompt, frontend o repositorio.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«Sin expiración, sin límite, no hay riesgo de nada» (cuenta sin fondos).</td><td>Incluso una clave de demostración merece vencimiento y límite; sin fondos no es riesgo cero.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«Con API, la IA corre en un servidor local y no entrena con tus datos.»</td><td>Una API en la nube no es procesamiento local ni garantiza por sí sola no retención ni uso. Revisa políticas del router y del proveedor del modelo concreto.</td><td><span class="tag aclaracion"></span> <span class="tag pendiente"></span></td></tr>
+      <tr><td>«La API es una llave segura encriptada.»</td><td>Una API key es una credencial secreta, no un cifrado: quien la tenga puede usar tu cuenta.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«soul.md restringirá el acceso a datos confidenciales.»</td><td>Es texto de instrucciones. No sustituye autenticación, autorización por usuario ni RLS; lo confidencial no debe llegar al prompt.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«Markdown es el lenguaje de los modelos»; «soul.md es un system prompt».</td><td>Markdown es un formato de texto. soul.md es una convención de este proyecto que el backend debe cargar.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«La key solo se ve una vez.»</td><td>Se muestra al crearla; si la pierdes, creas otra y revocas la anterior. Verifica la interfaz vigente.</td><td><span class="tag actualizacion"></span></td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://openrouter.ai/docs/api_reference/authentication">openrouter.ai/docs/api_reference/authentication</a>
+    <a class="src" href="https://openrouter.ai/docs/guides/privacy/data-collection">openrouter.ai/docs/guides/privacy/data-collection</a>
+    <a class="src" href="https://supabase.com/docs/guides/database/postgres/row-level-security">supabase.com/…/row-level-security</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2 id="acl-herramientas">Herramientas y plataformas</h2>
+  <table class="table">
+    <thead><tr><th>Lo que se dijo en clase</th><th>La aclaración</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>«OpenRouter te da los modelos de ChatGPT gratis»; «una key de ChatGPT o Claude sirve exactamente igual».</td><td>Los gratuitos son modelos específicos y limitados. Cada proveedor tiene su API; OpenRouter es un enrutador con su propia clave.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«No puedes desplegar con ChatGPT o Claude»; «es imposible con una sola herramienta».</td><td>Absolutos: hay otras bases de datos y routers y plataformas integradas; el propio Claude Code ejecutó pasos de despliegue en clase. Lo esencial (alojamiento, datos y credenciales tuyas) sí es válido.</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«La interfaz de OpenCode y Claude Code es exactamente la misma.»</td><td>Simplificación: difieren en capacidades, planes y herramientas (por ejemplo, subagentes).</td><td><span class="tag aclaracion"></span></td></tr>
+      <tr><td>«Si GitHub te restringe, crea una cuenta nueva.»</td><td>La causa no se verificó. Documenta el aviso y consulta el soporte; evita cuentas nuevas para saltar restricciones.</td><td><span class="tag pendiente"></span></td></tr>
+      <tr><td>«Claude desde el celular puede usar GitHub; OpenCode necesita computadora.»</td><td>Depende de plan y versión; no se verificó.</td><td><span class="tag pendiente"></span></td></tr>
+      <tr><td><code>opencode auth list</code> como diagnóstico.</td><td>No aparece en la documentación vigente consultada; comprueba <code>opencode --help</code> en tu versión.</td><td><span class="tag pendiente"></span></td></tr>
+      <tr><td>«Si abro Supabase ya hay memoria»; «la API request de Supabase es lo mismo que la de OpenRouter».</td><td>Abrir el panel no crea tablas ni reglas. Son dos usos distintos de «API»: llamar a datos frente a llamar a un modelo.</td><td><span class="tag aclaracion"></span></td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://openrouter.ai/docs/faq">openrouter.ai/docs/faq</a>
+    <a class="src" href="https://opencode.ai/docs/providers/">opencode.ai/docs/providers</a>
+    <a class="src" href="https://code.claude.com/docs/en/sub-agents">code.claude.com/docs/en/sub-agents</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <p class="small muted">Dos afirmaciones de la línea de tiempo del inicio («Bem Mats», «ingeniería agéntica en 2026») no se pudieron identificar con certeza y no se presentan como hechos: <span class="tag pendiente"></span>.</p>
+</section>

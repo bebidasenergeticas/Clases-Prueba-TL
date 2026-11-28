@@ -115,3 +115,21 @@ Cada SVG incluye `<title>` y `<desc>` equivalentes. Úsalo como `alt` en `<img>`
 **Título:** Vercel: despliegue de vista previa frente a producción
 
 **Descripción:** Flujo de un repositorio de GitHub conectado a Vercel. Un push a una rama de trabajo genera un despliegue de vista previa con una URL propia para probar. Un push o fusión a la rama de producción, normalmente main, genera el despliegue de producción en el dominio del proyecto. Las variables de entorno se configuran por entorno: Production, Preview y Development.
+
+## ciclo_vida_api_key.svg
+
+**Título:** Ciclo de vida de una API key
+
+**Descripción:** Cinco pasos en fila: 1 crear la clave con nombre, límite de crédito y caducidad; 2 copiarla una sola vez a tu archivo .env o a las variables de entorno del servidor; 3 usarla solo desde el backend; 4 revisar su uso y su estado; 5 rotarla antes de que caduque creando una nueva, moviendo la aplicación y deshabilitando la anterior. Debajo, una rama roja: si la clave se expone en un chat, en el frontend o en GitHub, se revoca de inmediato, se crea otra y se revisa el uso.
+
+## fallback_modelos_free.svg
+
+**Título:** Fallback seguro entre modelos gratuitos
+
+**Descripción:** Flujo vertical. Una petición del backend va al modelo principal gratuito. Si responde 200 con texto, se entrega. Si devuelve 429 o 5xx, se espera con retroceso exponencial y se reintenta; si sigue fallando se pasa al siguiente modelo de respaldo, que también debe terminar en :free. Si todos fallan, la aplicación responde en modo sin IA y lo rotula. A la derecha, una advertencia roja: un modelo de respaldo de pago se cobra aunque el primero fuera gratuito. Los errores 401, 402 y 403 no se reintentan.
+
+## vercel_excel_local_vs_function.svg
+
+**Título:** Por qué una Vercel Function no lee el Excel de tu laptop
+
+**Descripción:** Diagrama de tres zonas de izquierda a derecha. A la izquierda, tu laptop con el archivo Puerto_AM_Base_Datos_DEMO.xlsx, que solo existe en ese equipo. En el centro, una Vercel Function en la nube de Vercel, con sistema de archivos de solo lectura y una carpeta temporal /tmp que es efímera y propia de cada instancia. Una flecha punteada roja del Excel hacia la Function indica que no hay lectura en vivo. A la derecha, una base de datos externa como Supabase, donde sí persisten los datos. Una flecha verde lleva los datos del Excel a la base mediante exportación o sincronización, y otra flecha lleva las lecturas y escrituras de la Function a la base.

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470" role="img" aria-labelledby="t d">
+<title id="t">Flujo de gh auth login con código de dispositivo</title>
+<desc id="d">Cinco pasos en orden. 1) En PowerShell escribes gh auth login y eliges GitHub.com y HTTPS. 2) La terminal muestra un código de un solo uso con formato XXXX-XXXX (en el dibujo es un ejemplo falso). 3) Pulsas Enter y se abre el navegador en github.com/login/device. 4) En el navegador inicias sesión, completas tu 2FA si la tienes, escribes el código y autorizas. 5) Vuelves a la terminal y ejecutas gh auth status para comprobar que la sesión quedó iniciada.</desc>
+<rect x="0" y="0" width="800" height="470" fill="#FFFFFF"/>
+<text x="16" y="30" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#0B1230" text-anchor="start">gh auth login: la terminal y el navegador se pasan un código</text>
+<text x="16" y="50" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#454D6B" text-anchor="start">Tú haces cada paso; nadie más necesita tus códigos</text>
+<rect x="12" y="70" width="372" height="300" rx="14" fill="#0B1230"/>
+<rect x="12" y="70" width="372" height="28" rx="14" fill="#1E2540"/>
+<rect x="12" y="84" width="372" height="14" rx="0" fill="#1E2540"/>
+<text x="26" y="90" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#C9CCE0" text-anchor="start">Windows PowerShell</text>
+<text x="26" y="124" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.8" font-weight="500" fill="#3DD9CF" text-anchor="start">PS&gt; gh auth login</text>
+<text x="26" y="150" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.8" font-weight="500" fill="#D9D6EE" text-anchor="start">? Where do you use GitHub?  GitHub.com</text>
+<text x="26" y="176" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.8" font-weight="500" fill="#D9D6EE" text-anchor="start">? Preferred protocol: HTTPS</text>
+<text x="26" y="202" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.8" font-weight="500" fill="#D9D6EE" text-anchor="start">! First copy your one-time code: </text>
+<text x="26" y="228" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.8" font-weight="500" fill="#FF9A3C" text-anchor="start">     ABCD-1234   (ejemplo falso)</text>
+<text x="26" y="254" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.8" font-weight="500" fill="#D9D6EE" text-anchor="start">Press Enter to open github.com in your browser</text>
+<text x="26" y="280" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.8" font-weight="500" fill="#D9D6EE" text-anchor="start">... (autorizas en el navegador) ...</text>
+<text x="26" y="306" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.8" font-weight="500" fill="#3DD9CF" text-anchor="start">[confirmación de sesión iniciada]</text>
+<rect x="416" y="70" width="372" height="300" rx="14" fill="#FFFFFF" stroke="#5B3FD9" stroke-width="2"/>
+<rect x="416" y="70" width="372" height="34" rx="14" fill="#ECE8FB" stroke="#5B3FD9" stroke-width="2"/>
+<rect x="416" y="90" width="372" height="14" rx="0" fill="#ECE8FB"/>
+<rect x="436" y="78" width="250" height="18" rx="9" fill="#FFFFFF" stroke="#B9B09A" stroke-width="1.2"/>
+<text x="446" y="91" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="600" fill="#0B1230" text-anchor="start">github.com/login/device</text>
+<text x="436" y="140" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#0B1230" text-anchor="start">Device Activation</text>
+<text x="436" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#454D6B" text-anchor="start">Escribe el código que mostró tu terminal</text>
+<rect x="436" y="186" width="30" height="38" rx="6" fill="#FBF8F1" stroke="#B9B09A" stroke-width="1.5"/>
+<text x="451" y="213" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#0B1230" text-anchor="middle">A</text>
+<rect x="470" y="186" width="30" height="38" rx="6" fill="#FBF8F1" stroke="#B9B09A" stroke-width="1.5"/>
+<text x="485" y="213" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#0B1230" text-anchor="middle">B</text>
+<rect x="504" y="186" width="30" height="38" rx="6" fill="#FBF8F1" stroke="#B9B09A" stroke-width="1.5"/>
+<text x="519" y="213" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#0B1230" text-anchor="middle">C</text>
+<rect x="538" y="186" width="30" height="38" rx="6" fill="#FBF8F1" stroke="#B9B09A" stroke-width="1.5"/>
+<text x="553" y="213" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#0B1230" text-anchor="middle">D</text>
+<text x="586" y="212" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#454D6B" text-anchor="middle">-</text>
+<rect x="606" y="186" width="30" height="38" rx="6" fill="#FBF8F1" stroke="#B9B09A" stroke-width="1.5"/>
+<text x="621" y="213" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#0B1230" text-anchor="middle">1</text>
+<rect x="640" y="186" width="30" height="38" rx="6" fill="#FBF8F1" stroke="#B9B09A" stroke-width="1.5"/>
+<text x="655" y="213" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#0B1230" text-anchor="middle">2</text>
+<rect x="674" y="186" width="30" height="38" rx="6" fill="#FBF8F1" stroke="#B9B09A" stroke-width="1.5"/>
+<text x="689" y="213" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#0B1230" text-anchor="middle">3</text>
+<rect x="708" y="186" width="30" height="38" rx="6" fill="#FBF8F1" stroke="#B9B09A" stroke-width="1.5"/>
+<text x="723" y="213" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" fill="#0B1230" text-anchor="middle">4</text>
+<rect x="436" y="244" width="120" height="34" rx="8" fill="#5B3FD9"/>
+<text x="496" y="266" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Continue</text>
+<text x="436" y="306" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#454D6B" text-anchor="start">Si tienes 2FA, GitHub pide antes</text>
+<text x="436" y="324" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#454D6B" text-anchor="start">tu código de la app (código 1).</text>
+<text x="436" y="350" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0A7C78" text-anchor="start">Después: Authorize (Autorizar)</text>
+<path d="M384.0 190.0 L416.0 190.0" fill="none" stroke="#B8500A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="416.0,190.0 405.0,183.9 405.0,196.1" fill="#B8500A"/>
+<rect x="12" y="392" width="144" height="62" rx="10" fill="#DDF3F1" stroke="#0A7C78" stroke-width="1.6"/>
+<text x="22" y="414.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0B1230" text-anchor="start">1 Escribe gh auth</text>
+<text x="22" y="429.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0B1230" text-anchor="start">login</text>
+<rect x="170" y="392" width="144" height="62" rx="10" fill="#DDF3F1" stroke="#0A7C78" stroke-width="1.6"/>
+<text x="180" y="414.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0B1230" text-anchor="start">2 Copia el código</text>
+<text x="180" y="429.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0B1230" text-anchor="start">XXXX-XXXX</text>
+<rect x="328" y="392" width="144" height="62" rx="10" fill="#DDF3F1" stroke="#0A7C78" stroke-width="1.6"/>
+<text x="338" y="414.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0B1230" text-anchor="start">3 Abre /login/device</text>
+<text x="338" y="429.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0B1230" text-anchor="start">y pégalo</text>
+<rect x="486" y="392" width="144" height="62" rx="10" fill="#DDF3F1" stroke="#0A7C78" stroke-width="1.6"/>
+<text x="496" y="414.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0B1230" text-anchor="start">4 Autoriza (con tu</text>
+<text x="496" y="429.5" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0B1230" text-anchor="start">2FA)</text>
+<rect x="644" y="392" width="144" height="62" rx="10" fill="#DDF3F1" stroke="#0A7C78" stroke-width="1.6"/>
+<text x="654" y="414.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0B1230" text-anchor="start">5 gh auth status</text>
+<path d="M156.0 423.0 L170.0 423.0" fill="none" stroke="#0A7C78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="170.0,423.0 162.0,418.6 162.0,427.4" fill="#0A7C78"/>
+<path d="M314.0 423.0 L328.0 423.0" fill="none" stroke="#0A7C78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="328.0,423.0 320.0,418.6 320.0,427.4" fill="#0A7C78"/>
+<path d="M472.0 423.0 L486.0 423.0" fill="none" stroke="#0A7C78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="486.0,423.0 478.0,418.6 478.0,427.4" fill="#0A7C78"/>
+<path d="M630.0 423.0 L644.0 423.0" fill="none" stroke="#0A7C78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="644.0,423.0 636.0,418.6 636.0,427.4" fill="#0A7C78"/>
+</svg>

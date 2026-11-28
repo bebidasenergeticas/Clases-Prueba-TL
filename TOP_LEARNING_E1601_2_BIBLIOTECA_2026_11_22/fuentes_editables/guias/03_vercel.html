@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía 03 · Vercel: despliegue desde cero · Top Learning E1601.2</title>
+<meta name="description" content="Cómo llevar un repositorio de GitHub a una URL pública en Vercel: landing estática, API segura POST /api/chat con FastAPI, variables secretas, redeploy, protección de despliegues, errores y comprobaciones reales.">
+<meta name="keywords" content="Vercel, despliegue, deploy, FastAPI, variables de entorno, Deployment Protection, CORS, GitHub, Supabase, OpenRouter, E1601.2, Puerto A&amp;M">
+</head>
+<body data-guide-title="Vercel: despliegue desde cero">
+
+<!-- ============================ PORTADA ============================ -->
+<section class="cover" data-guide-number="03">
+  <div class="cover-top">
+    <span class="brand">Top Learning</span>
+    <span>Biblioteca de clase · E1601.2</span>
+  </div>
+  <div class="cover-main">
+    <p class="kicker">Guía 03 de 05 · Vercel</p>
+    <h1 class="cover-title">Guía 03 · Vercel: despliegue desde cero</h1>
+    <p class="cover-subtitle">De un repositorio de GitHub a una URL pública con API segura, variables secretas y comprobaciones reales de que todo funciona.</p>
+  </div>
+  <dl class="cover-meta">
+    <div><dt>Grupo</dt><dd>E1601.2 — Inteligencia Artificial</dd></div>
+    <div><dt>Módulo</dt><dd>Vibe Coding y Análisis de Datos · Semana 13/28, Nivel 1</dd></div>
+    <div><dt>Profesor</dt><dd>Kevin Daniel Martínez Orozco —<br>Profesor de IA Aplicada y Automatización</dd></div>
+    <div><dt>Número de guía</dt><dd>Guía 03 de 05</dd></div>
+    <div><dt>Fecha de la clase</dt><dd>Fecha de la clase: 22/11/2026</dd></div>
+    <div><dt>Verificación técnica</dt><dd>Verificación técnica: 23/11/2026</dd></div>
+  </dl>
+</section>
+
+<!-- ============================ CONTENIDO ============================ -->
+<section class="toc-page">
+  <h1 class="toc-title">Contenido</h1>
+  <nav class="toc" data-auto aria-label="Tabla de contenido"></nav>
+</section>
+
+<!-- ============================ CÓMO USAR ============================ -->
+<section class="chapter unnumbered" id="como-usar">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Antes de empezar</p>
+    <h1 class="chapter-title">Cómo usar esta guía</h1>
+    <p class="lead">En clase llegamos hasta un proyecto de Vercel conectado a GitHub, pero <strong>sin una prueba que demostrara que la aplicación funcionaba</strong>. Esta guía recorre el camino completo, desde cero, y te enseña a comprobar cada pieza.</p>
+  </header>
+
+  <h2 class="no-toc">Qué vas a lograr</h2>
+  <p>Al terminar podrás conectar un repositorio de GitHub con Vercel, distinguir un despliegue de <em>vista previa</em> de uno de <em>producción</em>, publicar una landing estática y una API segura <code>POST /api/chat</code>, guardar la clave de OpenRouter como variable <strong>secreta</strong>, y demostrar con comandos y registros que tu URL pública hace algo más que mostrar una pantalla bonita.</p>
+
+  <table class="table">
+    <caption>Dos prácticas completas y un ejercicio integrador</caption>
+    <thead style="width:34mm"><tr><th style="width:100mm">Práctica</th><th style="width:36mm">Qué publicas</th><th style="width:36mm">Dónde está</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Práctica 1</strong> · Caso A</td><td>La landing estática de Puerto A&amp;M, sin claves ni backend.</td><td>Capítulo 5 · X-VC-01</td></tr>
+      <tr><td><strong>Práctica 2</strong> · Caso C</td><td>Landing + API segura <code>POST /api/chat</code> (FastAPI) que llama a OpenRouter desde el servidor.</td><td>Capítulos 6 y 7 · X-VC-02</td></tr>
+      <tr><td><strong>Integrador</strong></td><td>Prueba antes/después de la landing y registro de evidencias.</td><td>Capítulo 14 · X-VC-03 a X-VC-05</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Etiquetas de contenido</h2>
+  <p>Cada fragmento lleva una etiqueta que dice <em>de dónde viene</em>. Nunca dependen solo del color.</p>
+  <table class="table">
+    <thead style="width:52mm"><tr><th style="width:118mm">Etiqueta</th><th>Qué significa en esta guía</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag en-clase"></span></td><td>Ocurrió realmente en la sesión del 22/11/2026.</td></tr>
+      <tr><td><span class="tag prompt-mejorado"></span></td><td>Prompt recuperado de la clase y mejorado después.</td></tr>
+      <tr><td><span class="tag complemento"></span></td><td>Material adicional del profesor; no es documentación oficial de Vercel.</td></tr>
+      <tr><td><span class="tag actualizacion"></span></td><td>Dato de documentación oficial, con URL y fecha de verificación.</td></tr>
+      <tr><td><span class="tag demo"></span></td><td>Dato o resultado ficticio (<span class="sim-badge">Simulación académica</span>).</td></tr>
+      <tr><td><span class="tag pendiente"></span></td><td>No se pudo comprobar; verifícalo en tu cuenta antes de depender de ello.</td></tr>
+      <tr><td><span class="tag aclaracion"></span></td><td>Precisión técnica posterior a la clase, con fuente primaria.</td></tr>
+      <tr><td><span class="tag reconstruccion"></span></td><td>Reconstruido para enseñar mejor; no ocurrió literalmente así.</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key en un chat, en el frontend ni en GitHub.</p>
+    <p>Solo vive en el backend, en una variable de entorno (en Vercel, de tipo <strong>Secret</strong>). Si la expones, <strong>revócala de inmediato</strong> en OpenRouter y crea otra.</p>
+  </aside>
+
+  <aside class="callout warning">
+    <p class="callout-title">Qué se probó y qué no (honestidad de esta guía)</p>
+    <p><span class="tag pendiente"></span>El código del kit se probó <strong>en local</strong> el 23/11/2026 (ver capítulo 10). <strong>No se hizo ningún despliegue real en Vercel</strong> ni se capturó el panel con sesión iniciada: las pantallas internas son <strong>esquemas rotulados</strong>. Todo lo que dependa de tu cuenta aparece como PENDIENTE DE COMPROBAR hasta que lo verifiques tú.</p>
+  </aside>
+</section>
+
+<!-- ============================ CAP 1: CLASE ============================ -->
+<section class="chapter" id="cap-clase">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 1 · Punto de partida</p>
+    <h1 class="chapter-title">Lo que se vio en clase y lo que quedó incompleto</h1>
+    <p class="lead">Entre las ≈02:30 y las ≈03:15 el profesor llevó la landing de Puerto A&amp;M a Claude Code y empezó el despliegue en Vercel. <strong>La sesión terminó con el backend en construcción</strong>; por eso esta guía existe.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 10 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Solo leer</span></div>
+  </header>
+
+  <h2>Qué ocurrió, minuto a minuto</h2>
+  <p><span class="tag en-clase"></span>Los minutos son aproximados y salen de la transcripción y del chat de la sesión.</p>
+  <ol class="timeline approx">
+    <li><span class="t-time">02:25</span><span class="t-title">El marco: por qué hace falta Vercel</span><p>El profesor explica que GitHub no puede ejecutar Python ni guardar la clave de OpenRouter, así que para una aplicación con IA hace falta «dónde desplegar el backend». Menciona cuatro herramientas mínimas: base de datos (Supabase), repositorio (GitHub), desplegador (Vercel) y la herramienta que crea el código.</p></li>
+    <li><span class="t-time">02:36</span><span class="t-title">Claude Code toma el repositorio</span><p>Pega la URL del repositorio en Claude Code y pide hacer cambios; el agente lista las carpetas <code>frontend</code>, <code>backend</code>, <code>supabase</code>, <code>data</code> y <code>knowledge</code>. Ver prompts P-VC-01 y P-VC-02.</p></li>
+    <li><span class="t-time">02:40</span><span class="t-title">Subagentes en paralelo</span><p>Pide rediseñar la landing, desplegar la memoria en Supabase y preparar el backend de IA en Vercel. Comenta que el proyecto de Vercel «ya existe y está conectado a GitHub, pero todavía no se puede usar el sitio».</p></li>
+    <li><span class="t-time">02:50</span><span class="t-title">«Pon la API funcionando… y dame el link de Vercel»</span><p>Se ve el rediseño costero con animaciones. El profesor vuelve a pegar su API key en Claude Code: <strong>práctica que esta guía corrige</strong> (ver abajo). Comparte en el chat un enlace de Vercel (ejemplo histórico de la clase; puede no estar disponible).</p></li>
+    <li><span class="t-time">02:56</span><span class="t-title">«Les va a pedir iniciar sesión»</span><p>El enlace aún no abre o pide iniciar sesión. El profesor aclara que falta que el backend termine. La grabación no muestra una prueba que lo confirme.</p></li>
+    <li><span class="t-time">03:13</span><span class="t-title">La última pregunta</span><p>La Alumna D pregunta si Vercel es como GitHub y si con cualquiera de los dos ya no necesita contratar hosting. La grabación termina (≈03:14:59) a media respuesta. <strong>La respondemos completa en el capítulo 3.</strong></p></li>
+  </ol>
+
+  <h2>Estado real de cada pieza al terminar la clase</h2>
+  <p>La tabla separa lo que se mostró en pantalla de lo que se comprobó.</p>
+  <table class="table">
+    <caption>Lo mostrado en pantalla frente a lo comprobado</caption>
+    <thead style="width:50mm"><tr><th style="width:36mm">Pieza</th><th style="width:84mm">Estado al cierre</th><th>Observación</th></tr></thead>
+    <tbody>
+      <tr><td>Landing rediseñada en GitHub Pages</td><td class="ok">Publicada</td><td>El chat solo tenía respuestas predefinidas: Pages no ejecuta Python.</td></tr>
+      <tr><td>Proyecto en Vercel conectado a GitHub</td><td class="ok">Existe</td><td>Un proyecto conectado no implica un sitio operativo.</td></tr>
+      <tr><td>Sitio de Vercel accesible</td><td class="warn">No confirmado</td><td>«El último link todavía no sirve»; después, «les va a pedir iniciar sesión».</td></tr>
+      <tr><td>Backend de IA <code>/api/chat</code> en Vercel</td><td class="warn">En construcción</td><td>No hay prueba de respuesta real del modelo.</td></tr>
+      <tr><td>Memoria con Supabase</td><td class="warn">Sin verificar</td><td>Abrir Supabase no demuestra tablas, RLS ni memoria funcionando.</td></tr>
+      <tr><td>Aplicación de punta a punta</td><td class="no">No demostrada</td><td>Se completa en esta guía y en la siguiente clase.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="break-before">Aclaraciones técnicas posteriores</h2>
+  <p>Estas precisiones no restan mérito a la clase: son los matices que la documentación oficial permite añadir con calma.</p>
+  <div class="two-col">
+    <div class="callout note"><p class="callout-title">1. La clave no va en el prompt</p><p><span class="tag aclaracion"></span>En clase la key se pegó dentro de la herramienta de IA para que el despliegue la tuviera. Lo correcto: la clave vive solo como variable de entorno del servidor (en Vercel, tipo Secret). Si se pegó en un chat, <strong>se revoca</strong> y se crea otra.</p></div>
+    <div class="callout note"><p class="callout-title">2. Vercel no exige GitHub</p><p><span class="tag aclaracion"></span>Se dijo «no se puede desplegar sin GitHub». En Vercel también se puede con la CLI, con Vercel Drop o con Deploy Hooks (capítulo 12). Lo que sí es cierto: un chat de ChatGPT o Claude no aloja tu app.</p></div>
+  </div>
+  <div class="callout note">
+    <p class="callout-title">3. «Me pide iniciar sesión» tiene al menos dos causas</p>
+    <p><span class="tag aclaracion"></span>Puede ser que el despliegue todavía no esté listo, o que <strong>Deployment Protection / Vercel Authentication</strong> proteja la URL (capítulo 8). Cuál fue la causa real en clase queda <span class="tag pendiente"></span> porque no hay evidencia en la grabación.</p>
+  </div>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/deployments">vercel.com/docs/deployments</a>
+    <a class="src" href="https://vercel.com/docs/deployment-protection">vercel.com/docs/deployment-protection</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<!-- ============================ CAP 2: CONCEPTOS ============================ -->
+<section class="chapter cont" id="cap-conceptos">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 2 · Conceptos</p>
+    <h1 class="chapter-title">Qué es Vercel y qué problema resuelve</h1>
+    <p class="lead">Una página que se ve bien en tu computadora todavía no está «en Internet». Vercel es la <strong>plataforma que publica tu proyecto</strong> y ejecuta la parte de servidor sin que tengas que administrar un servidor.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Nada previo</span></div>
+  </header>
+
+  <h2 class="no-toc">El problema: una pantalla bonita no es una aplicación</h2>
+  <p><span class="tag en-clase"></span>La landing de Puerto A&amp;M se veía bien en <code>localhost</code> y en GitHub Pages, pero en Pages el chat solo daba respuestas predefinidas. La razón no era de diseño: <strong>faltaba un backend</strong> en un lugar accesible desde Internet, con la clave de OpenRouter guardada de forma segura.</p>
+  <p>Vercel resuelve justo eso: publica el frontend, ejecuta el backend bajo demanda y guarda variables secretas. Antes de usarlo, conviene entender diez palabras.</p>
+
+  <h2>Diez conceptos, con una analogía de restaurante</h2>
+  <p>Cada concepto lleva una analogía con el restaurante ficticio.</p>
+  <table class="table">
+    <caption>Vocabulario mínimo de despliegue</caption>
+    <thead style="width:34mm"><tr><th style="width:88mm">Concepto</th><th style="width:48mm">Qué es</th><th style="width:48mm">En Puerto A&amp;M</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Hosting</strong> (alojamiento)</td><td>Una computadora de otra empresa, siempre encendida, que entrega tu sitio a quien lo pida.</td><td>El local donde abre el restaurante.</td></tr>
+      <tr><td><strong>Frontend</strong></td><td>Lo que ve y toca la persona en su navegador: HTML, CSS y JavaScript. En Vercel se reparte desde una <strong>CDN</strong> (red de servidores cercanos al visitante).</td><td>El salón y la carta.</td></tr>
+      <tr><td><strong>Backend</strong></td><td>Código que corre en un servidor, guarda secretos y llama a otros servicios.</td><td>La cocina; el cliente no entra.</td></tr>
+      <tr><td><strong>Serverless / Functions</strong></td><td>Tu código backend se ejecuta <em>bajo demanda</em> como una <em>Function</em>; no administras el servidor y escala con el tráfico.</td><td>Un cocinero que aparece solo cuando hay una orden.</td></tr>
+      <tr><td><strong>Build</strong></td><td>Paso previo al despliegue: Vercel instala dependencias y, si hace falta, compila. Una landing estática pura puede no necesitar build.</td><td>Preparar los ingredientes.</td></tr>
+      <tr><td><strong>Runtime</strong></td><td>El «motor» que ejecuta el código (Node.js, Python…). Para Python, Vercel admite ASGI y WSGI, como FastAPI.</td><td>La estufa donde se cocina.</td></tr>
+      <tr><td><strong>Deploy</strong></td><td>Una versión publicada e inmutable de tu proyecto con su propia URL.</td><td>Una edición de la carta impresa.</td></tr>
+      <tr><td><strong>DNS</strong></td><td>La «agenda telefónica» de Internet: traduce un dominio (<code>midominio.com</code>) a la dirección del servidor. Solo lo tocas si usas dominio propio.</td><td>La dirección postal del local.</td></tr>
+      <tr><td><strong><code>vercel.app</code></strong></td><td>Dominio gratuito que Vercel genera para cada despliegue. Es público por defecto, salvo que actives Deployment Protection.</td><td>Una dirección temporal gratuita.</td></tr>
+      <tr><td><strong>Variable de entorno</strong></td><td>Pareja <code>NOMBRE=valor</code> guardada fuera del código; puede cambiar según el entorno.</td><td>La llave de la bodega, que no se cuelga en la puerta.</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/functions">vercel.com/docs/functions</a>
+    <a class="src" href="https://vercel.com/docs/functions/runtimes/python">vercel.com/docs/functions/runtimes/python</a>
+    <a class="src" href="https://vercel.com/docs/domains">vercel.com/docs/domains</a>
+    <a class="src" href="https://vercel.com/docs/functions/limitations">vercel.com/docs/functions/limitations</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <p><span class="tag actualizacion"></span><strong>Serverless no significa «sin servidores»</strong>: tú no los administras, y por eso cada ejecución es efímera. Nada de lo que la Function escriba en disco se conserva (capítulo 11).</p>
+
+  <h2 class="no-toc">Cómo se conectan las piezas</h2>
+  <p>Todo lo que viaja al navegador puede leerse; por eso la clave se queda en el backend. En la arquitectura de la biblioteca, Vercel hospeda el <strong>frontend estático</strong> y el <strong>backend seguro</strong> (FastAPI); OpenRouter responde con el modelo y Supabase guarda la memoria.</p>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/arquitectura_general.svg" alt="Diagrama de arquitectura: navegador, frontend, backend seguro con candado, OpenRouter y Supabase, con la API key guardada en variables de entorno del backend.">
+    <figcaption>Arquitectura general. En esta guía, Vercel aloja el frontend y el backend seguro.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h2>Vista previa y producción</h2>
+  <p><span class="tag actualizacion"></span>Cuando conectas un repositorio, <strong>cada <code>git push</code> crea un despliegue</strong>. Si el push va a la rama de producción (normalmente <code>main</code>), el despliegue es de <strong>producción</strong>. Si va a otra rama o a un <em>pull request</em>, es de <strong>vista previa</strong> (<em>preview</em>): una copia con URL propia para probar sin tocar lo público.</p>
+  <aside class="callout info">
+    <p class="callout-title">Dato que sorprende</p>
+    <p>El <strong>primer despliegue de un proyecto nuevo siempre es de producción</strong>, aunque no lo hayas pedido. Las variables de entorno se asignan <em>por entorno</em>: Production, Preview y Development.</p>
+  </aside>
+  <p>La figura del capítulo 4 muestra el flujo con las dos rutas.</p>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/deployments/environments">vercel.com/docs/deployments/environments</a>
+    <a class="src" href="https://vercel.com/docs/deployments/generated-urls">vercel.com/docs/deployments/generated-urls</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<!-- ============================ CAP 3: QUIÉN HACE QUÉ ============================ -->
+<section class="chapter cont" id="cap-quien">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 2 · Conceptos</p>
+    <h1 class="chapter-title">GitHub, Pages, Vercel, Supabase y OpenRouter: quién hace qué</h1>
+    <p class="lead">Cinco servicios, cinco trabajos distintos. La confusión más común de la clase fue creer que <strong>uno solo basta</strong>. Este capítulo responde las dudas que quedaron abiertas.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 20 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Capítulo 2</span></div>
+  </header>
+
+  <h2>Cuadro comparativo</h2>
+  <p>Lee la tabla por columnas: cada plataforma resuelve una pieza distinta.</p>
+  <table class="table">
+    <caption>Qué hace cada plataforma en el proyecto Puerto A&amp;M</caption>
+    <thead style="width:30mm"><tr><th style="width:30mm">Pregunta</th><th style="width:32mm">GitHub</th><th style="width:40mm">GitHub Pages</th><th style="width:38mm">Vercel</th><th>Supabase</th></tr></thead>
+    <tbody>
+      <tr><td><strong>¿Qué es?</strong></td><td>Guarda código y versiones.</td><td>Hosting de sitios estáticos desde un repo.</td><td>Plataforma de despliegue: frontend, Functions, CDN y previews.</td><td>Base de datos Postgres, Auth y Storage.</td></tr>
+      <tr><td><strong>¿Ejecuta Python / FastAPI?</strong></td><td class="no">No</td><td class="no">No</td><td class="ok">Sí, como Function</td><td class="warn">No FastAPI (Edge Functions en TypeScript)</td></tr>
+      <tr><td><strong>¿Guarda secretos para un backend?</strong></td><td class="warn">Solo para Actions</td><td class="no">No: todo es público</td><td class="ok">Sí: variables Secret</td><td class="warn">Claves de proyecto; la secret solo en backend</td></tr>
+      <tr><td><strong>¿Guarda datos que cambian?</strong></td><td class="no">No</td><td class="no">No</td><td class="no">No en disco; usa una base externa</td><td class="ok">Sí</td></tr>
+      <tr><td><strong>URL gratuita</strong></td><td>github.com/usuario/repo</td><td>*.github.io</td><td>*.vercel.app</td><td>URL del proyecto API</td></tr>
+      <tr><td><strong>En la demo del chatbot</strong></td><td>Código y control de versiones.</td><td>Solo la landing sin IA.</td><td class="ok">Landing + <code>/api/chat</code></td><td>Memoria, pedidos y reservas.</td></tr>
+      <tr><td><strong>Riesgo principal</strong></td><td>Exponer claves o datos.</td><td>Publicar contenido con claves.</td><td>Variables mal puestas, protección activa, límites Hobby.</td><td>RLS mal configurado o secret key expuesta.</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">docs.github.com/…/what-is-github-pages</a>
+    <a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/docs/frameworks/backend/fastapi</a>
+    <a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/docs/guides/getting-started/api-keys</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <aside class="callout info">
+    <p class="callout-title">Y OpenRouter, ¿dónde queda?</p>
+    <p>OpenRouter no hospeda nada tuyo: es el <strong>servicio que da acceso a modelos de IA</strong> mediante una API. Es la quinta pieza: sin ella, el backend no tiene a quién preguntarle. Se explica en la Guía 01.</p>
+  </aside>
+
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/localhost_vs_pages_vs_vercel.svg" alt="Tabla visual de tres columnas que compara localhost, GitHub Pages y Vercel según quién puede abrirlo, si ejecuta Python, dónde va la API key y para qué sirve.">
+    <figcaption>Tres lugares donde puede «vivir» el proyecto, con capacidades distintas.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h2>Las preguntas de la clase, respondidas</h2>
+  <div class="callout note">
+    <p class="callout-title">Alumna D (chat, 03:13): ¿Vercel es como GitHub? ¿Con cualquiera de los dos ya no necesito contratar hosting? ¿La liga se ve poco profesional?</p>
+    <p><span class="tag en-clase"></span><span class="tag aclaracion"></span>No son lo mismo. GitHub guarda el código (y Pages publica archivos estáticos); Vercel <em>despliega</em> la aplicación, incluido el backend. Con cualquiera de los dos obtienes una URL gratuita (<code>*.github.io</code> o <code>*.vercel.app</code>), así que <strong>para una demo no necesitas contratar hosting</strong>. Si quieres una liga «profesional», se usa un <strong>dominio propio</strong> (capítulo 12). El plan gratuito de Vercel es para uso personal o no comercial.</p>
+  </div>
+  <div class="callout note">
+    <p class="callout-title">Participante G: ¿se puede hacer todo solo con ChatGPT o Claude?</p>
+    <p><span class="tag aclaracion"></span>Un chat te ayuda a <em>escribir</em> el código y los comandos, pero no aloja tu aplicación: necesitas una plataforma de despliegue. Además, las credenciales y los permisos los decide y revisa una persona.</p>
+  </div>
+  <div class="callout note">
+    <p class="callout-title">Alumna E: se perdió al intentar «instalar» OpenRouter y vio descargas de Vercel y Supabase</p>
+    <p><span class="tag complemento"></span>OpenRouter, Vercel y Supabase son <strong>servicios web</strong>: se usan desde el navegador con una cuenta, no se instalan. Lo único que se instala es la <strong>CLI de Vercel</strong>, y es opcional (capítulo 12).</p>
+  </div>
+  <div class="callout note">
+    <p class="callout-title">Alumna H: comentó que ya funcionaba el diseño</p>
+    <p><span class="tag aclaracion"></span>Que el diseño cargue no demuestra que la IA responda ni que algo se guarde. Esa diferencia ocupa el capítulo 10.</p>
+  </div>
+
+  <h2 class="no-toc">¿Qué ruta me toca?</h2>
+  <p>Elige según lo que necesites lograr.</p>
+  <table class="table">
+    <thead style="width:100mm"><tr><th style="width:70mm">Si quieres…</th><th style="width:60mm">Usa…</th></tr></thead>
+    <tbody>
+      <tr><td>Solo mostrar una página bonita</td><td>Caso A: landing estática (Pages o Vercel).</td></tr>
+      <tr><td>Un chatbot con IA y la clave protegida</td><td>Caso C: Vercel con FastAPI + <code>public/</code>.</td></tr>
+      <tr><td>Que recuerde conversaciones, pedidos o reservas</td><td>Lo anterior + Supabase con escritura validada.</td></tr>
+      <tr><td>Que tu Excel diario llegue a la nube</td><td>Exportar o sincronizar a una base (capítulo 11).</td></tr>
+      <tr><td>Un negocio real que cobra</td><td>Revisar plan y términos de Vercel (capítulo 12).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ CAP 4: CUENTA E IMPORTACIÓN ============================ -->
+<section class="chapter cont" id="cap-importar">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 3 · Primer despliegue</p>
+    <h1 class="chapter-title">Cuenta, repositorio correcto e importación en Vercel</h1>
+    <p class="lead">El 80 % de los fallos del primer despliegue nace <strong>antes de pulsar Deploy</strong>: un repositorio mal organizado, una cuenta de GitHub equivocada o un Root Directory que apunta a otra carpeta.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 40 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Cuenta de GitHub y un repositorio</span></div>
+  </header>
+
+  <h2>Paso 0: qué debe tener tu repositorio antes de importarlo</h2>
+  <p><span class="tag reconstruccion"></span>Esta estructura es la del kit probado <code>kit_referencia/vercel_landing/</code>. Es la mínima para una landing con API segura.</p>
+  <pre class="code" data-file="Estructura del repositorio">mi-proyecto/
+├── app.py              <span class="c"># define app = FastAPI()  (Vercel lo reconoce)</span>
+├── requirements.txt    <span class="c"># fastapi y httpx</span>
+├── soul.md             <span class="c"># prompt de sistema (convención del proyecto)</span>
+├── .gitignore          <span class="c"># excluye .env*, .vercel/, .venv/</span>
+├── .env.example        <span class="c"># NOMBRES de variables, sin valores</span>
+└── public/
+    ├── index.html      <span class="c"># frontend estático (lo sirve la CDN)</span>
+    ├── style.css
+    └── app.js          <span class="c"># solo llama a /api/chat; sin claves</span></pre>
+  <aside class="callout warning">
+    <p class="callout-title">Antes de importar, detente si…</p>
+    <p>hay un <code>.env</code> con valores en el repositorio, una clave aparece en <code>app.js</code> o en un commit, o planeas «borrar el repo para quitar la clave»: <strong>borrarlo no revoca la exposición</strong>; hay que revocar la clave. Comprueba también que <code>.gitignore</code> excluya <code>.env*</code>, que <code>.env.example</code> esté vacío y que el código viva en la raíz (o sepas su carpeta).</p>
+  </aside>
+
+  <h2>Paso 1: crea tu cuenta de Vercel</h2>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Abre la página de registro</p>
+      <p>Entra a <code>vercel.com/signup</code> desde tu navegador.</p>
+      <p class="expect">una tarjeta con botones para continuar con Google, GitHub, ChatGPT, Apple o correo.</p>
+    </li>
+    <li>
+      <p class="step-title">Elige «Continue with GitHub» y el plan Hobby</p>
+      <p>Vincula tu cuenta de GitHub desde el inicio (si tienes otra cuenta de GitHub abierta y quieres usar una distinta, cierra sesión en GitHub y reinicia el registro). Hobby es gratuito y <strong>solo para uso personal o no comercial</strong> (capítulo 12).</p>
+    </li>
+  </ol>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://vercel.com/signup</span></div>
+      <img src="../../recursos_visuales/capturas/vercel_signup_recorte.png" alt="Recorte de la página pública de registro de Vercel con la frase Your first deploy is just a sign-up away y botones para continuar con Google, GitHub, ChatGPT, Apple, otras opciones o correo electrónico.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>Recorte de la pantalla pública de registro. Pulsa <em>Continue with GitHub</em>.<span class="credit">Fuente: vercel.com/signup · capturada el 23/11/2026, sin sesión iniciada</span></figcaption>
+  </figure>
+  <aside class="callout warning">
+    <p class="callout-title">Códigos de verificación</p>
+    <p>Si GitHub o Vercel piden un código 2FA, escríbelo tú en la pantalla. <strong>No lo compartas</strong> en el chat de clase, en capturas ni con un asistente de IA.</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/git/vercel-for-github">vercel.com/docs/git/vercel-for-github</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Paso 2: importa el repositorio</h2>
+  <p><span class="tag actualizacion"></span>El flujo oficial es: <strong>New Project</strong> → elegir repositorio → <strong>Configure Project</strong> → <strong>Deploy</strong>. El esquema siguiente numera los puntos de atención; los nombres de los botones son los de la documentación, pero la interfaz puede cambiar.</p>
+  <figure class="figure schematic inline-label">
+    <img src="../../recursos_visuales/diagramas/esquema_vercel_import_project.svg" alt="Esquema de dos paneles: arriba el menú Add New con la opción Project y una lista de repositorios con botón Import; abajo la pantalla de configuración con nombre del proyecto, framework preset, directorio raíz, variables de entorno y botón Deploy.">
+    <figcaption>Importar un repositorio y configurar el proyecto (esquema genérico).<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+  </figure>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Pulsa «New Project»</p>
+      <p>En el panel principal (<em>dashboard</em>) usa el botón <span class="ui">New Project</span> o el menú <span class="ui">Add New → Project</span>.</p>
+      <p class="expect">una lista de tus repositorios de GitHub.</p>
+    </li>
+    <li>
+      <p class="step-title">Revisa la cuenta de Git</p>
+      <p>El menú arriba a la izquierda cambia la cuenta u organización desde la que se listan repositorios.</p>
+    </li>
+    <li>
+      <p class="step-title">Elige el repositorio y pulsa «Import»</p>
+      <p>Si el repositorio <strong>no aparece</strong>, es porque la aplicación <em>Vercel</em> de GitHub aún no tiene acceso a él: pulsa <span class="ui">Adjust GitHub App Permissions</span>, en <em>Repository access</em> añade el repositorio y guarda (error E-VC-10).</p>
+    </li>
+    <li>
+      <p class="step-title">Configura el proyecto</p>
+      <p>Revisa <span class="ui">Project Name</span>, <span class="ui">Framework Preset</span>, <span class="ui">Root Directory</span> y <span class="ui">Environment Variables</span>. La tabla siguiente explica qué poner.</p>
+    </li>
+    <li>
+      <p class="step-title">Pulsa «Deploy» y espera</p>
+      <p>Vercel construye y publica. Al terminar muestra una URL <code>*.vercel.app</code>.</p>
+      <p class="expect">la URL del despliegue y la vista del proyecto.</p>
+    </li>
+  </ol>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/git">vercel.com/docs/git</a>
+    <a class="src" href="https://vercel.com/docs/builds/configure-a-build">vercel.com/docs/builds/configure-a-build</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2 class="no-toc">Framework, Root Directory y variables: qué elegir</h2>
+  <p>Estos son los campos de la pantalla de configuración y qué poner en cada caso.</p>
+  <table class="table">
+    <caption>Campos de «Configure Project» en nuestros dos casos</caption>
+    <thead style="width:34mm"><tr><th style="width:64mm">Campo</th><th style="width:72mm">Caso A: landing estática</th><th>Caso C: landing + API FastAPI</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Framework Preset</strong></td><td>Se queda en <em>Other</em> (no hay framework que detectar).</td><td>Vercel detecta Python/FastAPI si ve la dependencia en <code>requirements.txt</code>, <code>pyproject.toml</code> o <code>Pipfile</code>.</td></tr>
+      <tr><td><strong>Root Directory</strong></td><td>La raíz del repo, salvo que tu <code>index.html</code> viva en una subcarpeta.</td><td>La carpeta donde está <code>app.py</code>. Si estaba en <code>backend/</code> y dejas la raíz, el build no encuentra el punto de entrada.</td></tr>
+      <tr><td><strong>Salida del sitio</strong></td><td>Con <em>Other</em>, el directorio de salida es <code>public/</code> si existe; si no, la raíz.</td><td><code>public/</code> lo sirve la CDN sin configuración.</td></tr>
+      <tr><td><strong>Environment Variables</strong></td><td>Ninguna.</td><td><code>OPENROUTER_API_KEY</code> como Secret (capítulo 7). Puedes añadirla aquí o después.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout warning">
+    <p class="callout-title">Límite del plan Hobby con organizaciones</p>
+    <p><span class="tag actualizacion"></span>Un proyecto Hobby <strong>no puede conectarse a repositorios que pertenecen a organizaciones de Git</strong>. Usa un repositorio de tu cuenta personal o crea/usa un equipo de Vercel (error E-VC-10). Fuente: <a class="src" href="https://vercel.com/docs/limits">vercel.com/docs/limits</a> <span class="verified">verificado 23/11/2026</span></p>
+  </aside>
+
+  <h2>Producción, vista previa y actualizaciones</h2>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/vercel_preview_vs_production.svg" alt="Flujo de un repositorio de GitHub conectado a Vercel: un push a una rama de trabajo genera un despliegue de vista previa con URL propia; un push o fusión a main genera el despliegue de producción; las variables se configuran por entorno.">
+    <figcaption>Cada push crea un despliegue; la rama define si es preview o producción.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <p>Las URL siguen un patrón: producción <code>&lt;proyecto&gt;-&lt;scope&gt;.vercel.app</code>; rama <code>&lt;proyecto&gt;-git-&lt;rama&gt;-&lt;scope&gt;.vercel.app</code>; commit <code>&lt;proyecto&gt;-&lt;hash&gt;-&lt;scope&gt;.vercel.app</code>.</p>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/deployments/generated-urls">  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/deployments/generated-urls">vercel.com/docs/deployments/generated-urls</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h3>Prueba observable y resultado esperado</h3>
+  <p>Haz esta comprobación antes de seguir.</p>
+  <div class="two-col">
+    <div class="callout tip"><p class="callout-title">Prueba</p><p>Abre la URL <code>*.vercel.app</code> en una <strong>ventana privada</strong> del navegador, sin sesión de Vercel.</p></div>
+    <div class="callout note"><p class="callout-title">Resultado esperado</p><p>Se ve tu página. Si te pide iniciar sesión en Vercel, revisa el capítulo 8: puede ser Deployment Protection.</p></div>
+  </div>
+</section>
+
+<!-- ============================ CAP 5: CASO A ============================ -->
+<section class="chapter cont" id="cap-casoa">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 3 · Primer despliegue</p>
+    <h1 class="chapter-title">Caso A · Publica una landing estática (Práctica 1)</h1>
+    <p class="lead">La opción más simple: solo HTML, CSS y JavaScript. <strong>Sin claves, sin backend, sin base de datos.</strong> Es el mejor primer despliegue porque casi nada puede salir mal.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 30 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Capítulo 4</span></div>
+  </header>
+
+  <h2 class="no-toc">Cuándo elegir el Caso A</h2>
+  <p>Cuando tu proyecto solo <em>muestra</em> información (carta, horario, ubicación) y no necesita que algo «piense» o «recuerde»; si lo necesita, pasa al Caso C (capítulo 6). Frente a GitHub Pages, que también publica estáticos, Vercel añade <strong>previews por rama</strong>, Functions y dominios propios.</p>
+  <aside class="callout danger">
+    <p class="callout-title">Los archivos estáticos no son secretos</p>
+    <p>Todo lo que esté en <code>public/</code> (o en la raíz de un sitio estático) puede descargarlo cualquier persona. Ahí nunca van claves ni datos privados.</p>
+  </aside>
+
+  <h2>Práctica 1 paso a paso</h2>
+  <p><span class="tag demo"></span>Se usa la landing del restaurante ficticio <strong>Puerto A&amp;M</strong>. <span class="sim-badge">Simulación académica</span></p>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Verifica que el repositorio tiene <code>index.html</code></p>
+      <p>En la raíz o dentro de <code>public/</code>. Tu página debe abrir con doble clic en tu computadora.</p>
+      <p class="expect">que no haya claves ni archivos <code>.env</code> en el repositorio.</p>
+    </li>
+    <li>
+      <p class="step-title">Importa el repositorio</p>
+      <p>Sigue el capítulo 4: <span class="ui">New Project</span> → tu repositorio → <span class="ui">Import</span>.</p>
+    </li>
+    <li>
+      <p class="step-title">Deja el framework en «Other»</p>
+      <p>No añadas variables de entorno. Si tu <code>index.html</code> está en una subcarpeta, cámbiala en <span class="ui">Root Directory</span>.</p>
+    </li>
+    <li>
+      <p class="step-title">Pulsa «Deploy»</p>
+      <p>El primer despliegue será de <strong>producción</strong>.</p>
+      <p class="expect">una URL <code>*.vercel.app</code> que abre tu landing en una ventana privada.</p>
+    </li>
+    <li>
+      <p class="step-title">Haz un cambio y súbelo</p>
+      <p>Cambia el título de la página, haz <em>commit</em> y <em>push</em> a <code>main</code>. Vercel crea un despliegue nuevo por sí solo.</p>
+      <p class="expect">que la URL muestre el cambio en unos minutos.</p>
+    </li>
+  </ol>
+  <h3>Prueba con un comando</h3>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS&gt;</span> <span class="k">curl.exe -I https://TU-PROYECTO.vercel.app/</span>
+<span class="o">HTTP/2 200</span>
+<span class="o">… (más cabeceras)</span></pre>
+  </div>
+  <p class="small muted"><span class="tag pendiente"></span>El resultado se muestra como referencia de lo que debe verse; no se ejecutó contra un despliegue real. Usa <code>curl.exe</code> (no el alias <code>curl</code> de PowerShell 5). Si ves una página de inicio de sesión de Vercel en lugar de HTML de tu sitio, mira el capítulo 8.</p>
+
+  <div class="exercise" id="X-VC-01">
+    <div class="exercise-head"><span class="exercise-id">X-VC-01</span><span class="exercise-title">Publica la landing estática desde GitHub</span><span class="exercise-level">Nivel 1 · 30 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Un repositorio de GitHub con tu landing (<code>index.html</code>) y sin secretos.</dd>
+      <dt>Acciones</dt><dd>Importa el repositorio en Vercel con el preset <em>Other</em>, despliega y abre la URL en ventana privada. Cambia un texto, haz push y comprueba el despliegue nuevo.</dd>
+      <dt>Salida esperada</dt><dd>Una URL <code>*.vercel.app</code> pública con tu página y una entrada nueva en <em>Deployments</em> tras el push.</dd>
+      <dt>Diagnóstico</dt><dd>404: revisa Root Directory y la ubicación de <code>index.html</code>. Login de Vercel: Deployment Protection (capítulo 8). El repo no aparece: permisos de la aplicación de GitHub (E-VC-10).</dd>
+    </dl></div>
+  </div>
+
+  <h2 class="no-toc">Alternativas sin Git (opcionales)</h2>
+  <p><span class="tag actualizacion"></span><span class="tag pendiente"></span>La documentación describe dos caminos que no requieren GitHub: <strong>Vercel Drop</strong> (arrastrar una carpeta o <code>.zip</code> al navegador; sin cuenta, solo sitios estáticos y de forma temporal hasta reclamarlos) y los <strong>despliegues estáticos rápidos</strong> de la CLI (hasta 100 archivos y 25 MB, sin paso de build). No se probaron en esta producción; consulta la documentación antes de usarlos y no los uses con datos o claves.</p>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/drop">vercel.com/docs/drop</a>
+    <a class="src" href="https://vercel.com/docs/cli/deploy">vercel.com/docs/cli/deploy</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<!-- ============================ CAP 6: CASO B/C ============================ -->
+<section class="chapter" id="cap-casobc">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 4 · Backend seguro</p>
+    <h1 class="chapter-title">Casos B y C · Una API segura <code>POST /api/chat</code> en Vercel (Práctica 2)</h1>
+    <p class="lead">Aquí se resuelve lo que no pudo Pages: un <strong>backend FastAPI</strong> que recibe el mensaje del visitante, agrega las instrucciones de <code>soul.md</code> y llama a OpenRouter con una clave que <strong>nunca llega al navegador</strong>.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 75 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Capítulos 4 y 5, cuenta de OpenRouter</span></div>
+  </header>
+
+  <h2>Qué dice la documentación oficial hoy</h2>
+  <p><span class="tag actualizacion"></span>Antes de escribir código, estas son las reglas vigentes. Sirven también para detectar instrucciones obsoletas que a veces genera un asistente de IA.</p>
+  <table class="table">
+    <caption>FastAPI en Vercel: lo que sí está documentado</caption>
+    <thead style="width:38mm"><tr><th style="width:132mm">Tema</th><th>Regla vigente (23/11/2026)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Detección del punto de entrada</strong></td><td>Vercel busca una instancia <code>FastAPI</code> llamada <code>app</code> en <code>app.py</code>, <code>index.py</code>, <code>server.py</code>, <code>main.py</code>, <code>wsgi.py</code> o <code>asgi.py</code> (o esos nombres dentro de <code>src/</code> o <code>app/</code>). Para otro módulo se declara <code>[tool.vercel] entrypoint = "paquete.modulo:app"</code> en <code>pyproject.toml</code>.</td></tr>
+      <tr><td><strong>Una sola Function</strong></td><td>Toda la aplicación FastAPI se convierte en <strong>una</strong> Vercel Function.</td></tr>
+      <tr><td><strong>Frontend estático</strong></td><td>La carpeta <code>public/</code> en la raíz la sirve la <strong>CDN</strong> (<code>public/index.html</code> responde en <code>/</code>). <strong>No se monta <code>public/</code> con <code>app.mount()</code></strong> en Vercel.</td></tr>
+      <tr><td><strong><code>vercel.json</code></strong></td><td><strong>No es obligatorio</strong> para lo básico. Se usa solo para ajustes como <code>maxDuration</code>, con la clave igual al archivo de entrada.</td></tr>
+      <tr><td><strong>Carpeta <code>/api/*.py</code></strong></td><td>Estructura <strong>heredada</strong>, vigente para proyectos existentes. Para aplicaciones nuevas se usa el preset de framework; con él, los archivos de <code>/api</code> <strong>ya no se convierten en Functions separadas</strong>. No mezclar ambas.</td></tr>
+      <tr><td><strong>Python y dependencias</strong></td><td>Versión por defecto 3.12 (también 3.13 y 3.14). Dependencias en <code>requirements.txt</code>, <code>pyproject.toml</code> o <code>Pipfile</code>.</td></tr>
+      <tr><td><strong>Vercel Services</strong></td><td>Función en <em>Beta</em> para varios servicios por proyecto; no se recomienda para el primer despliegue.</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/docs/frameworks/backend/fastapi</a>
+    <a class="src" href="https://vercel.com/docs/functions/runtimes/python">vercel.com/docs/functions/runtimes/python</a>
+    <a class="src" href="https://vercel.com/docs/functions/runtimes/python/api-directory">…/python/api-directory</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <h2>Caso B o Caso C: cuál elegir</h2>
+  <p>Son dos formas de organizar el mismo proyecto.</p>
+  <div class="comparison">
+    <div class="compare-col neutral"><h4>Caso B · Solo la API</h4><div class="compare-body"><ul>
+      <li>Vercel aloja solo <code>/api/chat</code> y <code>/api/health</code>.</li>
+      <li>El frontend vive en otro lugar (p. ej. GitHub Pages).</li>
+      <li>El navegador usa la URL <strong>absoluta</strong> del backend.</li>
+      <li>Hace falta <strong>CORS</strong> con lista de orígenes (capítulo 8).</li>
+    </ul></div></div>
+    <div class="compare-col good"><h4>Caso C · Proyecto mixto (recomendado)</h4><div class="compare-body"><ul>
+      <li>FastAPI + <code>public/</code> en el mismo proyecto.</li>
+      <li>El navegador llama a <code>/api/chat</code> <strong>relativo</strong>.</li>
+      <li>Mismo dominio: no hay CORS que configurar.</li>
+      <li>Es lo implementado y probado en el kit.</li>
+    </ul></div></div>
+  </div>
+
+  <p><span class="tag complemento"></span>El kit probado <code>vercel_landing</code> (árbol del capítulo 4) tiene tres piezas con funciones distintas: <code>app.py</code> (valida, lee la clave del entorno y traduce errores), <code>public/</code> (frontend sin claves) y <code>soul.md</code>, el prompt de sistema que el backend inyecta. <code>soul.md</code> es una <strong>convención de este proyecto</strong>, no un estándar de Vercel ni de OpenRouter, y no sustituye autenticación ni RLS.</p>
+
+  <h2>El código esencial de <code>app.py</code></h2>
+  <p><span class="tag complemento"></span>Se muestran extractos del archivo real del kit, simplificados, con líneas ajustadas al ancho de la página y comentarios con tildes (por ejemplo, se omite la variable <code>OPENROUTER_BASE_URL</code>, que solo se usó para probar contra un servidor simulado); el archivo completo (incluidos los <code>try/except</code> hacia el proveedor) está en <code>fuentes_editables/kit_referencia/vercel_landing/app.py</code>.</p>
+  <h3>Parte 1: límites, CORS y validación de la entrada</h3>
+  <pre class="code" data-file="app.py (1/2)"><span class="k">import</span> logging, os
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> typing <span class="k">import</span> Literal
+<span class="k">import</span> httpx
+<span class="k">from</span> fastapi <span class="k">import</span> FastAPI, Request
+<span class="k">from</span> fastapi.middleware.cors <span class="k">import</span> CORSMiddleware
+<span class="k">from</span> pydantic <span class="k">import</span> BaseModel, Field, field_validator
+
+MAX_MESSAGE_CHARS = <span class="n">500</span>     <span class="c"># límite de longitud por mensaje</span>
+MAX_HISTORY_ITEMS = <span class="n">6</span>       <span class="c"># turnos previos que acepta el backend</span>
+MAX_OUTPUT_TOKENS = <span class="n">300</span>     <span class="c"># tope de respuesta del modelo</span>
+UPSTREAM_TIMEOUT_S = <span class="n">25</span>     <span class="c"># tiempo máximo hacia OpenRouter</span>
+
+DEFAULT_ORIGINS = <span class="s">"http://localhost:8000,http://127.0.0.1:8000"</span>
+ALLOWED_ORIGINS = [o.strip() <span class="k">for</span> o <span class="k">in</span>
+    os.getenv(<span class="s">"ALLOWED_ORIGINS"</span>, DEFAULT_ORIGINS).split(<span class="s">","</span>) <span class="k">if</span> o.strip()]
+
+app = FastAPI(title=<span class="s">"Puerto A&amp;M DEMO"</span>, docs_url=<span class="k">None</span>, redoc_url=<span class="k">None</span>,
+              openapi_url=<span class="k">None</span>)
+app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS,
+    allow_methods=[<span class="s">"POST"</span>, <span class="s">"GET"</span>, <span class="s">"OPTIONS"</span>], allow_headers=[<span class="s">"Content-Type"</span>],
+    allow_credentials=<span class="k">False</span>, max_age=<span class="n">600</span>)
+
+<span class="k">class</span> Turn(BaseModel):
+    role: Literal[<span class="s">"user"</span>, <span class="s">"assistant"</span>]   <span class="c"># el navegador nunca envía "system"</span>
+    content: str = Field(min_length=<span class="n">1</span>, max_length=MAX_MESSAGE_CHARS)
+
+<span class="k">class</span> ChatIn(BaseModel):
+    message: str = Field(min_length=<span class="n">1</span>, max_length=MAX_MESSAGE_CHARS)
+    history: list[Turn] = Field(default_factory=list,
+                                max_length=MAX_HISTORY_ITEMS)
+
+    <span class="k">@field_validator</span>(<span class="s">"message"</span>)
+    <span class="k">@classmethod</span>
+    <span class="k">def</span> not_blank(cls, v: str) -&gt; str:
+        v = v.strip()
+        <span class="k">if not</span> v:
+            <span class="k">raise</span> ValueError(<span class="s">"el mensaje no puede estar vacio"</span>)
+        <span class="k">return</span> v</pre>
+  <ul>
+    <li>La variable <code>app</code> es el nombre que Vercel busca.</li>
+    <li><code>ALLOWED_ORIGINS</code> es una lista explícita: <strong>nunca <code>"*"</code> con datos privados</strong>.</li>
+    <li>Aquí nace el <strong>422</strong> de las pruebas: mensaje vacío, más de 500 caracteres, más de 6 turnos o un rol <code>system</code> falso se rechazan antes de gastar una llamada al modelo.</li>
+  </ul>
+
+  <h3>Parte 2: salud, chat, errores controlados y el cuidado con <code>public/</code></h3>
+  <pre class="code" data-file="app.py (2/2)"><span class="k">@app.get</span>(<span class="s">"/api/health"</span>)
+<span class="k">def</span> health():
+    <span class="c"># No revela la clave; solo si existe.</span>
+    <span class="k">return</span> {<span class="s">"ok"</span>: <span class="k">True</span>, <span class="s">"chat_configured"</span>: bool(os.getenv(<span class="s">"OPENROUTER_API_KEY"</span>))}
+
+<span class="k">@app.post</span>(<span class="s">"/api/chat"</span>)
+<span class="k">async def</span> chat(body: ChatIn):
+    api_key = os.getenv(<span class="s">"OPENROUTER_API_KEY"</span>, <span class="s">""</span>).strip()
+    <span class="k">if not</span> api_key:
+        <span class="k">return</span> err(<span class="n">503</span>, <span class="s">"chat_not_configured"</span>,
+                   <span class="s">"El asistente no esta configurado en este despliegue "</span>
+                   <span class="s">"(falta la variable OPENROUTER_API_KEY)."</span>)
+    model = os.getenv(<span class="s">"OPENROUTER_MODEL"</span>, <span class="s">"openrouter/free"</span>)
+    messages = [{<span class="s">"role"</span>: <span class="s">"system"</span>, <span class="s">"content"</span>: load_system_prompt()}]
+    messages += [t.model_dump() <span class="k">for</span> t <span class="k">in</span> body.history]
+    messages.append({<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: body.message})
+    <span class="k">async with</span> httpx.AsyncClient(timeout=UPSTREAM_TIMEOUT_S) <span class="k">as</span> client:
+        r = <span class="k">await</span> client.post(
+            <span class="s">"https://openrouter.ai/api/v1/chat/completions"</span>,
+            headers={<span class="s">"Authorization"</span>: <span class="s">f"Bearer {api_key}"</span>},
+            json={<span class="s">"model"</span>: model, <span class="s">"messages"</span>: messages,
+                  <span class="s">"max_tokens"</span>: MAX_OUTPUT_TOKENS})
+
+    <span class="c"># Solo se registra el código de estado: nunca la clave ni el mensaje.</span>
+    log.info(<span class="s">"chat: upstream status=%s msg_len=%s"</span>, r.status_code, len(body.message))
+    <span class="k">if</span> r.status_code == <span class="n">429</span>: <span class="k">return</span> err(<span class="n">429</span>, <span class="s">"rate_limited"</span>, ...)
+    <span class="k">if</span> r.status_code <span class="k">in</span> (<span class="n">401</span>, <span class="n">403</span>): <span class="k">return</span> err(<span class="n">502</span>, <span class="s">"upstream_auth"</span>, ...)
+    <span class="k">if</span> r.status_code == <span class="n">402</span>: <span class="k">return</span> err(<span class="n">502</span>, <span class="s">"upstream_credits"</span>, ...)
+    <span class="k">if</span> r.status_code &gt;= <span class="n">400</span>: <span class="k">return</span> err(<span class="n">502</span>, <span class="s">"upstream_error"</span>, ...)
+    reply = r.json()[<span class="s">"choices"</span>][<span class="n">0</span>][<span class="s">"message"</span>][<span class="s">"content"</span>]
+    <span class="k">return</span> {<span class="s">"ok"</span>: <span class="k">True</span>, <span class="s">"reply"</span>: reply}
+
+<span class="c"># Solo para desarrollo local: Vercel define VERCEL=1 y sirve public/ por sí mismo.</span>
+<span class="k">if not</span> os.getenv(<span class="s">"VERCEL"</span>):
+    <span class="k">from</span> fastapi.staticfiles <span class="k">import</span> StaticFiles
+    app.mount(<span class="s">"/"</span>, StaticFiles(directory=str(BASE_DIR / <span class="s">"public"</span>), html=<span class="k">True</span>),
+              name=<span class="s">"public-local"</span>)</pre>
+  <ul>
+    <li><code>/api/health</code> diagnostica sin revelar nada: <code>chat_configured</code> dice si la variable existe <em>en ese despliegue</em>.</li>
+    <li>El modelo por defecto es <code>openrouter/free</code>; <strong>los identificadores de modelos cambian</strong>, por eso se configura con <code>OPENROUTER_MODEL</code> y se confirma en el catálogo (Guía 01).</li>
+    <li>Los <code>...</code> sustituyen los mensajes de texto del archivo, y se omiten <code>err()</code>, <code>log</code>, <code>BASE_DIR</code> y los <code>try/except</code> (están en el archivo completo).</li>
+    <li>El <code>if not os.getenv("VERCEL")</code> final respeta la regla de la documentación: en Vercel <strong>no se monta <code>public/</code></strong>; en tu computadora, <code>uvicorn</code> sí lo necesita para mostrar la landing.</li>
+  </ul>
+
+  <h3>Y el frontend: una sola llamada, sin claves</h3>
+  <pre class="code" data-file="public/app.js (extracto)"><span class="c">// El navegador SOLO llama a /api/chat (mismo dominio). No hay claves aquí.</span>
+<span class="k">const</span> res = <span class="k">await</span> fetch(<span class="s">"/api/chat"</span>, {
+  method: <span class="s">"POST"</span>,
+  headers: { <span class="s">"Content-Type"</span>: <span class="s">"application/json"</span> },
+  body: JSON.stringify({ message, history: history.slice(<span class="n">-6</span>) }),
+});
+<span class="k">const</span> data = <span class="k">await</span> res.json().catch(() =&gt; ({}));
+<span class="k">if</span> (!res.ok || !data.ok) {
+  statusEl.textContent = <span class="s">"Error "</span> + res.status + <span class="s">": "</span> + (data.detail || <span class="s">"respuesta no valida"</span>);
+  <span class="k">return</span>;
+}</pre>
+
+  <h3>Los tres archivos pequeños</h3>
+  <p>Completan el proyecto y los tres son cortos.</p>
+  <div class="two-col">
+    <div><pre class="code" data-file="requirements.txt">fastapi
+httpx</pre>
+    <pre class="code" data-file=".env.example"><span class="c"># Cópialo a .env.local (no se sube).</span>
+<span class="c"># En Vercel: Settings → Environment Variables.</span>
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=
+ALLOWED_ORIGINS=</pre></div>
+    <div><pre class="code" data-file=".gitignore">.env
+.env.*
+!.env.example
+.vercel/
+.venv/
+venv/
+__pycache__/
+*.pyc</pre></div>
+  </div>
+
+  <h2 class="no-toc">Pruébalo en tu computadora antes de desplegar</h2>
+  <p><span class="tag complemento"></span>Probar en local ahorra despliegues fallidos. Sin clave, el resultado esperado es un <strong>error controlado</strong>, no una pantalla rota.</p>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell · terminal 1 (carpeta del proyecto)</div>
+<pre><span class="p">PS&gt;</span> <span class="k">python -m venv .venv</span>
+<span class="p">PS&gt;</span> <span class="k">.\.venv\Scripts\Activate.ps1</span>
+<span class="p">(.venv) PS&gt;</span> <span class="k">pip install -r requirements.txt uvicorn</span>
+<span class="p">(.venv) PS&gt;</span> <span class="k">uvicorn app:app --port 8000</span>
+<span class="o">INFO:     Uvicorn running on http://127.0.0.1:8000</span></pre>
+  </div>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell · terminal 2</div>
+<pre><span class="p">PS&gt;</span> <span class="k">curl.exe -s http://127.0.0.1:8000/api/health</span>
+<span class="o">{"ok":true,"chat_configured":false}</span>
+<span class="p">PS&gt;</span> <span class="k">curl.exe -s -X POST http://127.0.0.1:8000/api/chat `</span>
+<span class="p">&gt;&gt;</span> <span class="k">  -H "Content-Type: application/json" -d "{\"message\":\"Hola\"}"</span>
+<span class="err">{"ok":false,"error":"chat_not_configured","detail":"El asistente no esta configurado ...</span></pre>
+  </div>
+  <p class="small muted">Las respuestas coinciden con las pruebas reales del capítulo 10 (ejecutadas en Linux). La sintaxis de comillas de <code>curl.exe</code> en tu versión de Windows queda <span class="tag pendiente"></span>.</p>
+
+  <aside class="callout danger">
+    <p class="callout-title">Una API pública es una puerta abierta</p>
+    <p>Cualquier persona con la URL puede llamar a <code>/api/chat</code> y gastar tu cuota de IA. El kit limita el tamaño de los mensajes y del historial, pero <strong>no tiene límite de frecuencia por visitante</strong> (<span class="tag pendiente"></span> diseñarlo). Mitiga: clave con <strong>límite de crédito y caducidad</strong> en OpenRouter, modelo gratuito y, si la demo es privada, Deployment Protection (capítulo 8).</p>
+  </aside>
+
+  <h2>Práctica 2 paso a paso</h2>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Prepara el repositorio con la estructura del capítulo 4</p>
+      <p>Copia el kit <code>vercel_landing</code> o prepárala con tu asistente (si usas Claude Code, empieza por P-VC-01 y audita con P-VC-03). Comprueba que <code>.gitignore</code> excluye <code>.env*</code>.</p>
+      <p class="expect">en local, <code>/api/health</code> responde <code>chat_configured: false</code>.</p>
+    </li>
+    <li>
+      <p class="step-title">Súbelo a GitHub</p>
+      <p>Haz <em>commit</em> y <em>push</em> (Guía 02). Revisa que <code>git status</code> no liste <code>.env</code>.</p>
+    </li>
+    <li>
+      <p class="step-title">Impórtalo en Vercel y despliega <em>sin</em> la clave</p>
+      <p>Sigue el capítulo 4. Verifica que el preset detectado sea FastAPI y el Root Directory sea el correcto.</p>
+      <p class="expect">una URL <code>*.vercel.app</code>; <code>/api/health</code> devuelve <code>chat_configured: false</code> y <code>/api/chat</code>, un 503 con mensaje claro.</p>
+    </li>
+    <li>
+      <p class="step-title">Añade <code>OPENROUTER_API_KEY</code> como Secret</p>
+      <p>En <span class="ui">Settings → Environment Variables</span>, entornos Production y Preview (capítulo 7). Escribe el valor <strong>tú</strong>, directo en el campo.</p>
+    </li>
+    <li>
+      <p class="step-title">Vuelve a desplegar</p>
+      <p>Las variables nuevas solo aplican a despliegues nuevos. Usa <span class="ui">Redeploy</span> o haz un push.</p>
+    </li>
+    <li>
+      <p class="step-title">Prueba la API pública</p>
+      <p>Usa los tres comandos del capítulo 10. <code>chat_configured</code> debe ser <code>true</code> y <code>/api/chat</code> debe devolver un JSON con <code>"ok":true</code>.</p>
+      <p class="expect">un campo <code>reply</code> con texto generado por el modelo.</p>
+    </li>
+    <li>
+      <p class="step-title">Revisa los registros</p>
+      <p>En <span class="ui">Logs</span> debe verse tu petición, sin claves ni mensajes completos (capítulo 8).</p>
+    </li>
+  </ol>
+
+  <div class="exercise" id="X-VC-02">
+    <div class="exercise-head"><span class="exercise-id">X-VC-02</span><span class="exercise-title">Publica la API segura y provoca los dos estados</span><span class="exercise-level">Nivel 2 · 60 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Repositorio con el kit, sin ninguna clave. Cuenta de OpenRouter con una clave de demostración con límite de crédito y caducidad.</dd>
+      <dt>Acciones</dt><dd>Despliega sin variable y registra el 503. Añade la variable como Secret, redespliega y registra el nuevo resultado.</dd>
+      <dt>Salida esperada</dt><dd>Antes: <code>chat_configured: false</code> y 503. Después: <code>true</code> y un JSON <code>ok: true</code> con <code>reply</code>. <span class="tag pendiente"></span> hasta que lo compruebes en tu cuenta.</dd>
+      <dt>Diagnóstico</dt><dd>Sigue <code>false</code>: falta redeploy o el entorno equivocado (E-VC-07). 502 <code>upstream_auth</code>: clave inválida o revocada (E-VC-09). 429: modelo gratuito saturado; espera o cambia de modelo.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ============================ CAP 7: VARIABLES ============================ -->
+<section class="chapter cont" id="cap-variables">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 4 · Backend seguro</p>
+    <h1 class="chapter-title">Variables de entorno, secretos y redeploy</h1>
+    <p class="lead">La clave de OpenRouter no va en el código: va en una <strong>variable de entorno tipo Secret</strong> del proyecto de Vercel. Y cambiarla <strong>no tiene efecto hasta que vuelves a desplegar</strong>.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Proyecto importado y clave de OpenRouter</span></div>
+  </header>
+
+  <h2 class="no-toc">Concepto: configurar sin tocar el código</h2>
+  <p>Una variable de entorno es una pareja <code>NOMBRE=valor</code> guardada <em>fuera</em> del código. Tu <code>app.py</code> la lee con <code>os.getenv("OPENROUTER_API_KEY")</code>; el valor vive en Vercel, cifrado en reposo. Así el repositorio puede ser público sin exponer nada.</p>
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key en un chat, en el frontend ni en GitHub.</p>
+    <p><span class="tag aclaracion"></span>En clase se pegó la clave dentro de la herramienta de IA para que el despliegue la tuviera. Eso expone la clave a una conversación que puede guardarse. La regla es otra: <strong>solo tú, solo en el campo de Vercel</strong>. Si una clave ya se pegó en un chat, <strong>revócala en OpenRouter</strong> y crea otra con caducidad y límite.</p>
+  </aside>
+
+  <h2 class="no-toc">Config o Secret: elige Secret</h2>
+  <p><span class="tag actualizacion"></span>Al añadir una variable, Vercel pide elegir el tipo. La diferencia es qué pasa <em>después de guardar</em>:</p>
+  <div class="comparison">
+    <div class="compare-col neutral"><h4>Config</h4><div class="compare-body"><p>Los miembros del equipo con acceso pueden <strong>volver a leer</strong> el valor. Para opciones no sensibles, como <code>OPENROUTER_MODEL</code>.</p></div></div>
+    <div class="compare-col good"><h4>Secret</h4><div class="compare-body"><p>El valor es <strong>solo de escritura</strong>: no se puede leer de nuevo. Para contraseñas, API keys y tokens. <strong>La clave de OpenRouter debe ser Secret.</strong></p></div></div>
+  </div>
+
+  <h2>Las variables de este proyecto</h2>
+  <p>Estos son los nombres exactos; escríbelos tal cual.</p>
+  <table class="table">
+    <caption>Nombres exactos y dónde se configuran</caption>
+    <thead style="width:46mm"><tr><th style="width:24mm">Variable</th><th style="width:22mm">Necesaria</th><th style="width:78mm">Tipo</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td><code>OPENROUTER_API_KEY</code></td><td class="ok">Sí</td><td>Secret</td><td>Autentica las llamadas a OpenRouter. Solo backend.</td></tr>
+      <tr><td><code>OPENROUTER_MODEL</code></td><td>Opcional</td><td>Config</td><td>ID del modelo; por defecto <code>openrouter/free</code>. Los IDs cambian: verifícalo en el catálogo.</td></tr>
+      <tr><td><code>ALLOWED_ORIGINS</code></td><td>Solo caso B</td><td>Config</td><td>Orígenes permitidos por CORS, separados por comas.</td></tr>
+      <tr><td><code>SUPABASE_URL</code></td><td>Con memoria</td><td>Config</td><td>URL del proyecto de Supabase (Guía 04).</td></tr>
+      <tr><td><code>SUPABASE_PUBLISHABLE_KEY</code></td><td>Con memoria</td><td>Config</td><td>Clave pública; solo alcanza lo que permitan las políticas RLS.</td></tr>
+      <tr><td><code>SUPABASE_SECRET_KEY</code></td><td>Casi nunca</td><td>Secret</td><td>Solo servidor; nunca en <code>public/</code> ni para leer conversaciones de usuarios.</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">El kit de esta guía implementa solo las tres primeras. Las de Supabase se usan en la Guía 04.</p>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/environment-variables">vercel.com/docs/environment-variables</a>
+    <a class="src" href="https://vercel.com/docs/environment-variables/sensitive-environment-variables">…/sensitive-environment-variables</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Paso a paso: añadir <code>OPENROUTER_API_KEY</code></h2>
+  <figure class="figure schematic inline-label">
+    <img src="../../recursos_visuales/diagramas/esquema_vercel_environment_variables.svg" alt="Esquema de la pantalla de ajustes de un proyecto de Vercel con la pestaña Settings resaltada, el menú lateral Environment Variables, un formulario con Key, Value, entornos Production, Preview y Development, botón Save y un aviso de volver a desplegar.">
+    <figcaption>Dónde se añade la variable (esquema genérico).<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+  </figure>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Abre los ajustes del proyecto</p>
+      <p>Entra al proyecto y pulsa <span class="ui">Settings</span> → <span class="ui">Environment Variables</span>.</p>
+    </li>
+    <li>
+      <p class="step-title">Escribe el nombre exacto</p>
+      <p>En <span class="ui">Key</span> pon <code>OPENROUTER_API_KEY</code>, con mayúsculas y guiones bajos, sin espacios.</p>
+    </li>
+    <li>
+      <p class="step-title">Escribe el valor y elige «Secret»</p>
+      <p>Pega la clave <strong>solo en el campo Value</strong>. No la copies a ningún otro lugar.</p>
+    </li>
+    <li>
+      <p class="step-title">Elige los entornos y guarda</p>
+      <p>Marca <span class="ui">Production</span> y <span class="ui">Preview</span> (los despliegues de vista previa también la necesitan). Pulsa <span class="ui">Save</span>.</p>
+    </li>
+    <li>
+      <p class="step-title">Vuelve a desplegar</p>
+      <p>Abre <span class="ui">Deployments</span> y redespliega el último despliegue (la documentación oficial «Redeploy a project» describe el menú exacto), o haz un push nuevo.</p>
+      <p class="expect"><code>/api/health</code> con <code>chat_configured: true</code>.</p>
+    </li>
+  </ol>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://vercel.com/docs/environment-variables</span></div>
+      <img src="../../recursos_visuales/capturas/vercel_docs_env_vars_recorte.png" alt="Recorte de la documentación pública de Vercel sobre variables de entorno: explica que son pares clave-valor fuera del código, que los valores Config siguen legibles y los Secret son de solo escritura, y que los cambios no se aplican a despliegues anteriores.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>Recorte de la documentación: lo dice con todas sus letras: los cambios «no se aplican a despliegues previos, solo a nuevos».<span class="credit">Fuente: vercel.com/docs/environment-variables · capturada el 23/11/2026</span></figcaption>
+  </figure>
+
+  <h2>Reglas que evitan los accidentes más comunes</h2>
+  <aside class="callout danger">
+    <p class="callout-title">Prefijos que publican la variable</p>
+    <p><span class="tag actualizacion"></span>En frameworks como Next.js, un nombre con prefijo <code>NEXT_PUBLIC_</code> (o <code>PUBLIC_</code> en Astro) <strong>se incrusta en el JavaScript del navegador</strong>. Por diseño es pública. <code>VITE_</code> es la convención equivalente de Vite <span class="tag pendiente"></span> (no se contrastó con su documentación). <strong>Regla: si el nombre lleva prefijo de cliente, no es un secreto.</strong> La clave de OpenRouter jamás va en variables con esos prefijos, ni en <code>app.js</code>, <code>index.html</code> o <code>config.js</code>.</p>
+  </aside>
+  <table class="table">
+    <thead style="width:56mm"><tr><th style="width:114mm">Situación</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Cambiaste la variable y «sigue igual»</td><td>Redespliega: los cambios solo afectan a despliegues nuevos (E-VC-07).</td></tr>
+      <tr><td>Funciona en Production pero no en Preview</td><td>Marca también el entorno Preview en la variable y redespliega (E-VC-07).</td></tr>
+      <tr><td>Necesitas la variable en tu computadora</td><td>Crea <code>.env.local</code> (ignorado por Git) con los nombres de <code>.env.example</code>. <code>vercel env pull</code> no puede traer valores Secret.</td></tr>
+      <tr><td>La clave se expuso (chat, repo, captura)</td><td>Revócala en OpenRouter, crea otra, actualiza la variable y redespliega. Borrar el repositorio no deshace la exposición.</td></tr>
+      <tr><td>Registros de la aplicación</td><td>No imprimas claves ni mensajes completos: en el build Vercel oculta Secrets largos, pero <strong>no garantiza lo mismo en los registros de ejecución</strong>.</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/environment-variables/framework-environment-variables">…/framework-environment-variables</a>
+    <a class="src" href="https://vercel.com/docs/environment-variables/rotating-secrets">…/rotating-secrets</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<!-- ============================ CAP 8: CORS, PROTECCIÓN, LOGS ============================ -->
+<section class="chapter cont" id="cap-acceso">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 4 · Backend seguro</p>
+    <h1 class="chapter-title">CORS, acceso protegido y registros (logs)</h1>
+    <p class="lead">Tres causas de «publiqué y no funciona» que <strong>no son errores de tu código</strong>: el navegador bloquea la llamada, Vercel protege la URL o simplemente no has mirado los registros.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 40 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Capítulo 6</span></div>
+  </header>
+
+  <h2>CORS: cuándo importa y cuándo no</h2>
+  <p>El navegador solo deja que una página llame a otro <strong>origen</strong> (otro dominio) si ese servidor lo autoriza. A esa autorización se le llama <strong>CORS</strong>. En el Caso C, página y API comparten dominio: <code>fetch("/api/chat")</code> es relativo y <strong>no hay nada que configurar</strong>. En el Caso B (frontend en GitHub Pages, backend en Vercel) sí.</p>
+  <div class="two-col">
+    <div class="callout tip"><p class="callout-title">Caso C: mismo dominio</p><p>La página en <code>https://mi-app.vercel.app</code> llama a <code>/api/chat</code>. Sin CORS. Es la opción más simple y la recomendada.</p></div>
+    <div class="callout note"><p class="callout-title">Caso B: otro origen</p><p>La página en <code>https://&lt;tu-usuario&gt;.github.io</code> llama a <code>https://mi-app.vercel.app/api/chat</code>. El backend debe listar ese origen.</p></div>
+  </div>
+  <p>En el kit, la lista se pasa con la variable <code>ALLOWED_ORIGINS</code>, separada por comas y <strong>sin comodines</strong>:</p>
+  <pre class="code" data-file="Variable en Vercel (Config)">ALLOWED_ORIGINS=https://&lt;tu-usuario&gt;.github.io,https://mi-app.vercel.app</pre>
+  <p><span class="tag demo"></span>En las pruebas locales del 23/11/2026, un <em>preflight</em> desde un origen de la lista recibió 200 con <code>access-control-allow-origin</code>, y desde <code>https://sitio-malicioso.example</code>, 400 «Disallowed CORS origin» (tabla del capítulo 10).</p>
+  <aside class="callout warning">
+    <p class="callout-title">La trampa clásica: protección + CORS</p>
+    <p><span class="tag actualizacion"></span>Un <code>POST</code> con <code>Content-Type: application/json</code> provoca primero una petición <code>OPTIONS</code> (<em>preflight</em>). Si Deployment Protection está activa, esa petición sin sesión recibe <strong>401 antes de llegar a tu código</strong>, y el navegador nunca ve tus cabeceras CORS. La guía oficial propone la <em>OPTIONS Allowlist</em> o desactivar la protección en ese entorno. Fuente: <a class="src" href="https://vercel.com/kb/guide/how-to-enable-cors">vercel.com/kb/guide/how-to-enable-cors</a> <span class="verified">verificado 23/11/2026</span></p>
+  </aside>
+
+  <h2>«Me pide iniciar sesión al abrir la URL»</h2>
+  <p><span class="tag en-clase"></span>Al compartir el enlace de Vercel, el profesor anticipó: «les va a pedir iniciar sesión». La documentación explica la causa más probable.</p>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://vercel.com/docs/deployment-protection</span></div>
+      <img src="../../recursos_visuales/capturas/vercel_docs_deployment_protection_recorte.png" alt="Recorte de la documentación pública titulada Deployment Protection on Vercel: explica que permite controlar quién accede a las URL de vista previa y producción, y que se configura por proyecto eligiendo un método de protección y un alcance.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>Recorte de la documentación oficial de Deployment Protection (no es la pantalla de inicio de sesión de tu proyecto: esa requiere cuenta y no se capturó).<span class="credit">Fuente: vercel.com/docs/deployment-protection · capturada el 23/11/2026</span></figcaption>
+  </figure>
+  <h3>Qué es y cómo se decide</h3>
+  <p><span class="tag actualizacion"></span><strong>Deployment Protection</strong> controla quién puede abrir las URL de <em>preview</em> y de <em>producción</em>. Se configura por proyecto, en <span class="ui">Settings → Deployment Protection</span>, eligiendo un <strong>método</strong> (cómo se protege) y un <strong>alcance</strong> (qué URLs).</p>
+  <table class="table">
+    <caption>Métodos y alcances relevantes en el plan Hobby</caption>
+    <thead style="width:42mm"><tr><th style="width:94mm">Opción</th><th style="width:34mm">Qué hace</th><th style="width:34mm">Plan</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Vercel Authentication</strong></td><td>Solo entran usuarios de Vercel con acceso, quien tenga un <em>Shareable Link</em> o herramientas con bypass. Quien no, ve un inicio de sesión de Vercel y puede solicitar acceso.</td><td>Todos los planes; en Hobby, un usuario externo por cuenta</td></tr>
+      <tr><td><strong>Standard Protection</strong></td><td>Protege todos los dominios <em>excepto</em> los de producción.</td><td>Todos los planes</td></tr>
+      <tr><td><strong>All Deployments</strong></td><td>Protege también el dominio de producción y las URL <code>*.vercel.app</code> generadas.</td><td>Todos los planes</td></tr>
+      <tr><td><strong>Password Protection</strong></td><td>Contraseña compartida.</td><td class="no">No disponible en Hobby</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication">vercel.com/docs/deployment-protection/…/vercel-authentication</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h3>Diagnóstico en cuatro pasos</h3>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Abre la URL en ventana privada</p>
+      <p>Sin sesión de Vercel. Si ves una página de inicio de sesión de Vercel, no es tu aplicación.</p>
+    </li>
+    <li>
+      <p class="step-title">Distingue la URL</p>
+      <p>¿Es una URL de <em>preview</em> (con el nombre de la rama o un hash) o la de producción? Con Standard Protection, las previews están protegidas y producción, no.</p>
+    </li>
+    <li>
+      <p class="step-title">Revisa los ajustes</p>
+      <p><span class="ui">Settings → Deployment Protection</span>: método y alcance. Si el proyecto debe ser público, elige Standard o desactiva Vercel Authentication, guarda y reabre en ventana privada.</p>
+    </li>
+    <li>
+      <p class="step-title">Si la demo gasta cuota de IA, no la abras sin pensar</p>
+      <p>Para una demo privada deja la protección y comparte un <em>Shareable Link</em> o da acceso a la persona.</p>
+    </li>
+  </ol>
+  <aside class="callout info">
+    <p class="callout-title">Cómo distinguir un 401 de Vercel de uno de tu API</p>
+    <p>Tus errores siempre devuelven JSON con <code>{"ok":false,"error":...}</code>. Un <strong>HTML de inicio de sesión</strong> o un 401 sin ese formato viene de Vercel, antes de tu código. Los clientes automáticos (<code>curl</code>, pruebas) necesitan <em>Protection Bypass for Automation</em> para pasar.</p>
+  </aside>
+  <p><span class="tag pendiente"></span>No hay evidencia de cuál fue la configuración real del proyecto del profesor en clase ni del valor por defecto de un proyecto nuevo (puede venir de un ajuste por defecto del equipo). Compruébalo en <em>tu</em> proyecto.</p>
+
+  <h2>Registros: dónde mirar y cuánto duran</h2>
+  <p>Vercel guarda dos tipos de registros con propósitos distintos.</p>
+  <table class="table">
+    <caption>Dos tipos de registros</caption>
+    <thead style="width:34mm"><tr><th style="width:86mm">Registro</th><th style="width:50mm">Para qué</th><th style="width:50mm">Dónde y duración</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Build Logs</strong></td><td>Por qué falló la construcción: dependencias, versión de Python, punto de entrada no encontrado.</td><td>Desde el despliegue en <em>Deployments</em>. Se conservan, truncados a 4 MB.</td></tr>
+      <tr><td><strong>Runtime Logs</strong></td><td>Qué pasó en cada petición: ruta, código HTTP, errores de la Function.</td><td>Sección <span class="ui">Logs</span> del proyecto, o <code>vercel logs</code>. En <strong>Hobby, 1 hora</strong>.</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout warning">
+    <p class="callout-title">Si los registros ya «no están»</p>
+    <p>En Hobby duran solo <strong>una hora</strong>. Repite la petición y míralos enseguida. Y recuerda: <strong>los registros nunca deben contener claves ni mensajes completos de clientes</strong>; el kit solo escribe códigos de estado y longitudes.</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/deployments/logs">vercel.com/docs/deployments/logs</a>
+    <a class="src" href="https://vercel.com/docs/runtime-logs">vercel.com/docs/runtime-logs</a>
+    <a class="src" href="https://vercel.com/docs/plans/hobby">vercel.com/docs/plans/hobby</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<!-- ============================ CAP 9: ERRORES ============================ -->
+<section class="chapter" id="cap-errores">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 5 · Diagnóstico</p>
+    <h1 class="chapter-title">Errores frecuentes: del síntoma a la reparación</h1>
+    <p class="lead">Cada error se lee igual: <strong>qué ves → causa probable → prueba → reparación</strong>. Empieza por el código HTTP: te dice <em>quién</em> está fallando, si el navegador, Vercel, tu código o el proveedor de IA.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> Consulta</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Un despliegue que falla</span></div>
+  </header>
+
+  <h2>Mapa rápido por código</h2>
+  <p>Empieza por aquí: el código HTTP te dice quién está fallando.</p>
+  <table class="table">
+    <caption>Quién responde según el código</caption>
+    <thead style="width:26mm"><tr><th style="width:114mm">Código</th><th style="width:30mm">Suele significar</th><th style="width:30mm">Tarjeta</th></tr></thead>
+    <tbody>
+      <tr><td><strong>404</strong></td><td>La ruta o el archivo no existen en ese despliegue (<code>NOT_FOUND</code>).</td><td>E-VC-01</td></tr>
+      <tr><td><strong>405</strong></td><td>La ruta existe, pero con otro método (p. ej. <code>GET</code> a <code>/api/chat</code>).</td><td>E-VC-02</td></tr>
+      <tr><td><strong>500 / 504</strong></td><td>La Function cayó o tardó demasiado (<code>FUNCTION_INVOCATION_FAILED</code> / <code>…_TIMEOUT</code>).</td><td>E-VC-03, E-VC-06</td></tr>
+      <tr><td><strong>401 / login</strong></td><td>Deployment Protection, antes de tu código.</td><td>E-VC-04</td></tr>
+      <tr><td><strong>503 <code>chat_not_configured</code></strong></td><td>Tu API funciona, pero falta la clave en ese entorno.</td><td>E-VC-08</td></tr>
+      <tr><td><strong>502 <code>upstream_*</code></strong></td><td>Tu API funciona; el proveedor de IA rechazó o falló.</td><td>E-VC-09</td></tr>
+      <tr><td><strong>Build fallido</strong></td><td>No llegó a existir el despliegue.</td><td>E-VC-05</td></tr>
+    </tbody>
+  </table>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/flujo_depuracion_chat.svg" alt="Diagrama de decisión con cinco preguntas para depurar un chat que no responde: si responde la interfaz, si la petición llega al backend, si el backend tiene la API key, qué código HTTP devuelve el proveedor y si la interfaz muestra el campo reply.">
+    <figcaption>Cuando el chat no responde, avanza por las cinco preguntas en orden.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h2 class="no-toc">Tarjetas de error</h2>
+
+  <div class="error-card" id="E-VC-01">
+    <div class="error-head"><span class="error-id">E-VC-01</span><span class="error-title">404 NOT_FOUND al abrir la página o una ruta</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>La URL responde «404: NOT_FOUND» o una página de error de Vercel.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Ruta mal escrita; <code>index.html</code> fuera de <code>public/</code> o de la raíz; <strong>Root Directory</strong> apunta a otra carpeta.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Abre <code>/</code> y <code>/api/health</code>. Compara el árbol del repositorio con el del capítulo 4 y revisa <em>Settings → Root Directory</em>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Mueve el HTML a <code>public/</code> o ajusta Root Directory, y redespliega.</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-02">
+    <div class="error-head"><span class="error-id">E-VC-02</span><span class="error-title">405 Method Not Allowed en <code>/api/chat</code></span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Al abrir <code>/api/chat</code> en el navegador aparece 405 (o 404).</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El navegador envía <code>GET</code>; la ruta solo acepta <code>POST</code>. <span class="tag pendiente"></span> En local, el montaje de <code>public/</code> responde 404 en lugar de 405; en Vercel se espera 405, sin comprobar.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Llama con <code>curl.exe -X POST</code> y cuerpo JSON, no con la barra de direcciones.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Si el <code>POST</code> funciona, no hay error: es el método. Verifica que <code>app.js</code> use <code>method: "POST"</code>.</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-03">
+    <div class="error-head"><span class="error-id">E-VC-03</span><span class="error-title">500 FUNCTION_INVOCATION_FAILED</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>«A server error has occurred … FUNCTION_INVOCATION_FAILED» al llamar a la API.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El runtime de Python <strong>cayó</strong> o hubo una excepción sin capturar: dependencia ausente en <code>requirements.txt</code>, importación inválida, variable obligatoria usada al arrancar.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Abre <em>Logs</em> (Runtime Logs) y busca la traza justo después de repetir la petición. Prueba <code>/api/health</code>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Añade la dependencia, corrige el import o captura la excepción con <code>try/except</code> y devuelve un error controlado; redespliega. Si el log no muestra nada, repite la petición: en Hobby dura 1 hora.</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-04">
+    <div class="error-head"><span class="error-id">E-VC-04</span><span class="error-title">401 o pantalla de inicio de sesión de Vercel</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Al abrir la URL se pide iniciar sesión en Vercel; <code>curl</code> devuelve 401 con HTML.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd><strong>Deployment Protection / Vercel Authentication</strong> activa (alcance Standard en una preview, o All Deployments).</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Ventana privada y <code>curl.exe -i URL</code>: ¿HTML de inicio de sesión en vez de tu JSON o tu página?</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Ajusta alcance o método en <em>Settings → Deployment Protection</em> (capítulo 8); usa un Shareable Link para demos privadas.</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-05">
+    <div class="error-head"><span class="error-id">E-VC-05</span><span class="error-title">El build falla y no se publica</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>El despliegue queda en estado de error; no hay URL funcional.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Dependencias que no se instalan, versión de Python incompatible, <strong>sin punto de entrada reconocido</strong> (no hay <code>app</code> en un archivo admitido, o Root Directory incorrecto), paquete mayor al límite (500 MB en Python).</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Abre el despliegue y lee los <strong>Build Logs</strong> hasta la primera línea de error.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Corrige exactamente lo que dice el log; deja <code>requirements.txt</code> mínimo; verifica <code>app = FastAPI()</code> en <code>app.py</code>.</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-06">
+    <div class="error-head"><span class="error-id">E-VC-06</span><span class="error-title">504 FUNCTION_INVOCATION_TIMEOUT</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>La API tarda y responde 504 o se corta.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Un modelo gratuito saturado o lento supera la duración máxima de la Function (en Hobby, tope de 300 s).</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Revisa los Runtime Logs y repite con un mensaje corto.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>El kit corta a los 25 s con <code>upstream_timeout</code>. Cambia de modelo con <code>OPENROUTER_MODEL</code>; solo si hace falta, sube <code>maxDuration</code> en <code>vercel.json</code>.</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-07">
+    <div class="error-head"><span class="error-id">E-VC-07</span><span class="error-title">«Cambié la variable y no cambió nada»</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd><code>/api/health</code> sigue con <code>chat_configured: false</code> aunque ya guardaste la variable.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Los cambios de variables solo aplican a <strong>despliegues nuevos</strong>; o la variable no está asignada a ese <strong>entorno</strong> (funciona en Production pero no en Preview, o al revés).</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Compara la hora de la variable con la del último despliegue y revisa la columna de entornos en <em>Settings → Environment Variables</em>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Marca el entorno faltante y redespliega (menú del despliegue o push nuevo).</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-08">
+    <div class="error-head"><span class="error-id">E-VC-08</span><span class="error-title">503 chat_not_configured</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd><code>{"ok":false,"error":"chat_not_configured",…}</code> con código 503.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El despliegue no tiene <code>OPENROUTER_API_KEY</code>: nunca se creó, está en otro entorno (Preview vs Production) o falta redespliegue.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd><code>GET /api/health</code> → <code>chat_configured</code>. Revisa la columna de entornos de la variable.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Crea la variable como Secret en el entorno correcto y redespliega. Es un error <em>controlado</em>: tu API funciona.</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-09">
+    <div class="error-head"><span class="error-id">E-VC-09</span><span class="error-title">502 upstream_auth (el proveedor rechaza la clave)</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd><code>{"ok":false,"error":"upstream_auth","detail":"El proveedor rechazo la credencial…"}</code>.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>OpenRouter respondió 401/403: clave mal copiada, caducada o revocada. (<code>upstream_credits</code>: crédito o límite agotado; <code>rate_limited</code>: 429.)</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Revisa la clave en el panel de OpenRouter (estado, caducidad, límite). En los logs solo debe verse <code>upstream status=401</code>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Crea una clave nueva, guárdala como Secret, redespliega. Si la anterior se expuso, <strong>revócala</strong>.</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-10">
+    <div class="error-head"><span class="error-id">E-VC-10</span><span class="error-title">Mi repositorio no aparece o no se puede conectar</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>La lista de <em>New Project</em> no muestra el repositorio.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>La aplicación de Vercel en GitHub no tiene acceso a ese repositorio, o estás en la cuenta equivocada.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Revisa el selector de cuenta de Git y, en GitHub, <em>Settings → Applications</em>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd><span class="ui">Adjust GitHub App Permissions</span> → en <em>Repository access</em> añade el repositorio → Save. Si es de una organización: el app debe estar instalado ahí y, <strong>en el plan Hobby, no se admiten repositorios de organizaciones</strong>; usa un repositorio personal o un equipo de Vercel.</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-11">
+    <div class="error-head"><span class="error-id">E-VC-11</span><span class="error-title">El navegador bloquea la llamada (CORS)</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>En la consola: «blocked by CORS policy» o «Failed to fetch», aunque <code>curl</code> funciona.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El frontend está en otro origen que no figura en <code>ALLOWED_ORIGINS</code>; o la protección responde 401 al preflight.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Compara el origen exacto (esquema, dominio, sin barra final) con la variable; prueba un preflight con <code>curl.exe -i -X OPTIONS</code>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Añade el origen a <code>ALLOWED_ORIGINS</code> y redespliega; o usa el Caso C (mismo dominio); revisa la OPTIONS Allowlist.</dd></div>
+    </dl>
+  </div>
+
+  <div class="error-card" id="E-VC-12">
+    <div class="error-head"><span class="error-id">E-VC-12</span><span class="error-title">«Se guardó el pedido» pero desaparece</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>La respuesta dice que algo quedó guardado, pero al recargar o en la siguiente petición ya no existe.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Se escribió en el disco de la Function (solo lectura + <code>/tmp</code> efímero), o solo lo «dijo» el modelo.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Busca en el código escrituras a <code>.xlsx</code>, <code>.csv</code>, <code>.json</code> o SQLite. Revisa la tabla en la base.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Guarda en una base externa (Supabase, Guía 04) y no digas «confirmado» sin la escritura validada (capítulo 11).</dd></div>
+    </dl>
+  </div>
+
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/errors/FUNCTION_INVOCATION_FAILED">…/errors/FUNCTION_INVOCATION_FAILED</a>
+    <a class="src" href="https://vercel.com/docs/errors/FUNCTION_INVOCATION_TIMEOUT">…/errors/FUNCTION_INVOCATION_TIMEOUT</a>
+    <a class="src" href="https://vercel.com/docs/errors/NOT_FOUND">…/errors/NOT_FOUND</a>
+    <a class="src" href="https://vercel.com/docs/deployments/troubleshoot-a-build">…/troubleshoot-a-build</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<!-- ============================ CAP 10: COMPROBACIONES ============================ -->
+<section class="chapter cont" id="cap-comprobar">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 5 · Diagnóstico</p>
+    <h1 class="chapter-title">Pantalla publicada no es aplicación operativa</h1>
+    <p class="lead">Un enlace que abre demuestra una sola cosa: que <strong>algo</strong> se publicó. Para decir «funciona» hacen falta pruebas de la API, de los registros y, si hay memoria, de la base de datos.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 40 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Un despliegue con tu URL</span></div>
+  </header>
+
+  <h2 class="no-toc">El problema, tal como pasó en clase</h2>
+  <p><span class="tag en-clase"></span>La landing rediseñada se veía publicada en GitHub Pages y se compartió un enlace de Vercel, pero la IA y la persistencia <strong>no estaban demostradas</strong>. Un enlace compartido no es una prueba. Esta lista es la prueba.</p>
+
+  <h2>Las ocho comprobaciones</h2>
+  <p>Hazlas en orden: las primeras descartan lo más simple.</p>
+  <table class="table">
+    <caption>Lista de verificación de un despliegue con chat</caption>
+    <thead style="width:8mm"><tr><th class="num" style="width:42mm">#</th><th style="width:84mm">Qué compruebas</th><th style="width:36mm">Cómo</th><th style="width:36mm">Resultado esperado</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><strong>HTTP</strong></td><td><code>curl.exe -I https://TU-PROYECTO.vercel.app/</code></td><td>Código 200 y HTML.</td></tr>
+      <tr><td class="num">2</td><td><strong>Frontend</strong></td><td>Abre la URL en ventana privada, sin sesión de Vercel.</td><td>Se ve tu landing.</td></tr>
+      <tr><td class="num">3</td><td><strong>Salud del backend</strong></td><td><code>GET /api/health</code></td><td><code>chat_configured: true</code>.</td></tr>
+      <tr><td class="num">4</td><td><strong>API con clave privada</strong></td><td><code>POST /api/chat</code> con <code>{"message":"Hola"}</code></td><td>JSON con <code>ok: true</code> y <code>reply</code>, no HTML.</td></tr>
+      <tr><td class="num">5</td><td><strong>Errores controlados</strong></td><td>Mensaje vacío o de 501 caracteres.</td><td>422 con detalle, no 500.</td></tr>
+      <tr><td class="num">6</td><td><strong>Registros</strong></td><td>Sección <em>Logs</em> justo tras las pruebas.</td><td>Tu petición visible, sin claves ni datos personales.</td></tr>
+      <tr><td class="num">7</td><td><strong>Persistencia</strong> (con Supabase)</td><td>Escribe una frase, recarga y mira la <em>fila</em> en la tabla.</td><td>La fila existe; no basta lo que diga el chat.</td></tr>
+      <tr><td class="num">8</td><td><strong>Pedidos y reservas</strong></td><td>Registro real en la base.</td><td>En la demo, solo «solicitud DEMO».</td></tr>
+    </tbody>
+  </table>
+  <p>Los puntos 1 y 2 son «pantalla publicada»; <strong>3 a 8</strong> son «aplicación operativa». Una respuesta generativa no es una transacción guardada.</p>
+
+  <h2 class="no-toc">Guion de pruebas tras desplegar</h2>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell · sustituye TU-PROYECTO por tu URL</div>
+<pre><span class="c"># 1) ¿Responde HTTP?</span>
+<span class="p">PS&gt;</span> <span class="k">curl.exe -I https://TU-PROYECTO.vercel.app/</span>
+<span class="c"># 3) ¿La API ve su variable?</span>
+<span class="p">PS&gt;</span> <span class="k">curl.exe -s https://TU-PROYECTO.vercel.app/api/health</span>
+<span class="o">{"ok":true,"chat_configured":true}</span>
+<span class="c"># 4) ¿Responde el chat con la clave privada?</span>
+<span class="p">PS&gt;</span> <span class="k">curl.exe -s -X POST https://TU-PROYECTO.vercel.app/api/chat `</span>
+<span class="p">&gt;&gt;</span> <span class="k">  -H "Content-Type: application/json" -d "{\"message\":\"Hola\"}"</span>
+<span class="o">{"ok":true,"reply":"..."}</span></pre>
+  </div>
+  <p class="small muted"><span class="tag pendiente"></span>Estas salidas son el resultado <em>esperado</em>; no se obtuvieron de un despliegue real. Si un comando devuelve una página de inicio de sesión de Vercel, vuelve al capítulo 8.</p>
+
+  <h2>Lo que sí se probó el 23/11/2026 (en local)</h2>
+  <p><span class="tag complemento"></span>El kit <code>vercel_landing</code> se ejecutó con <code>uvicorn</code> en un contenedor Linux (Python 3.13, FastAPI 0.165.0). Son resultados <strong>reales</strong>, pero del programa en <strong>local</strong>, no de Vercel.</p>
+  <table class="table">
+    <caption>Resultados reales de <code>evidencias_qa/vercel_pruebas.md</code></caption>
+    <thead style="width:56mm"><tr><th style="width:20mm">Prueba</th><th style="width:94mm">Código</th><th>Respuesta real (resumida)</th></tr></thead>
+    <tbody>
+      <tr><td>Landing <code>GET /</code> y <code>/app.js</code></td><td class="ok">200</td><td>HTML y JavaScript servidos.</td></tr>
+      <tr><td><code>GET /api/health</code> sin clave</td><td class="ok">200</td><td><code>{"ok":true,"chat_configured":false}</code></td></tr>
+      <tr><td><code>POST /api/chat</code> válido, sin clave</td><td class="warn">503</td><td><code>chat_not_configured</code>: «El asistente no esta configurado…».</td></tr>
+      <tr><td>Mensaje vacío, solo espacios, sin campo, JSON inválido, 501 caracteres, rol <code>system</code> en el historial, 7 turnos</td><td class="warn">422</td><td><code>invalid_input</code> con campo y motivo; no devuelve el texto enviado.</td></tr>
+      <tr><td>Preflight CORS, origen permitido</td><td class="ok">200</td><td><code>access-control-allow-origin</code> igual al origen.</td></tr>
+      <tr><td>Preflight CORS, origen no permitido</td><td class="warn">400</td><td>«Disallowed CORS origin».</td></tr>
+      <tr><td>Clave <strong>falsa</strong> contra OpenRouter <strong>real</strong></td><td class="warn">502</td><td>OpenRouter respondió 401; el backend devolvió <code>upstream_auth</code> sin filtrar la clave.</td></tr>
+    </tbody>
+  </table>
+  <div class="terminal">
+    <div class="term-bar">Salida real · clave falsa contra OpenRouter real (23/11/2026)</div>
+<pre><span class="p">$</span> <span class="k">POST /api/chat válido</span>
+<span class="err">{"ok":false,"error":"upstream_auth","detail":"El proveedor rechazo la credencial</span>
+<span class="err">del servidor. Revisa la variable de entorno."} [502]</span>
+<span class="c"># log del servidor (solo líneas de la app)</span>
+<span class="o">INFO:puerto-am:chat: upstream status=401 msg_len=4</span></pre>
+  </div>
+  <p>La comprobación <code>grep -c "XXXX" log</code> dio <strong>0</strong>: la clave no aparece en los registros de la aplicación. Además, con un servidor <em>simulado</em> de OpenRouter se verificaron el camino feliz y los errores 429, 402, 500 y respuesta inesperada; <strong>no son llamadas reales</strong>.</p>
+
+  <h2>Lo que NO se pudo comprobar</h2>
+  <aside class="callout warning">
+    <p class="callout-title"><span class="tag pendiente"></span>Pendiente en tu cuenta</p>
+    <ul>
+      <li><strong>Ningún despliegue real</strong> en Vercel (no hubo cuenta ni sesión): tiempos de build, <code>/api/chat</code> real, registros del panel, <code>GET /api/chat</code> (¿405 o 404?).</li>
+      <li><strong>Respuesta real de un modelo</strong> de OpenRouter con una clave válida: solo se vio el 401 con clave falsa.</li>
+      <li><strong>Persistencia con Supabase</strong> desde Vercel (Guía 04): no se probó en el despliegue.</li>
+    </ul>
+  </aside>
+  <div class="sources"><span class="label">Fuente</span>
+    <span class="src">evidencias_qa/vercel_pruebas.md (ejecutado el 23/11/2026)</span>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <p>Registra cada prueba con <strong>fecha, commit y entorno</strong> (Production o Preview): sin eso no se puede repetir. La tabla del capítulo 14 es tu plantilla.</p>
+</section>
+
+<!-- ============================ CAP 11: EXCEL / SUPABASE ============================ -->
+<section class="chapter cont" id="cap-excel">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 6 · Datos</p>
+    <h1 class="chapter-title">Tu Excel no existe para Vercel: cuándo usar Supabase</h1>
+    <p class="lead">El dashboard de clase lee un Excel de <strong>tu laptop</strong>. Esa pieza no se «despliega»: una Function remota no puede abrir un archivo de una computadora, ni escribir en disco de forma duradera.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 20 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Capítulo 2</span></div>
+  </header>
+
+  <h2 class="no-toc">El problema</h2>
+  <p>En local todo funcionaba: FastAPI leía <code>Puerto_AM_Base_Datos_DEMO.xlsx</code> y el dashboard cambiaba al editar el archivo. Al publicar, tu código corre en servidores de Vercel. <strong>No existe una ruta <code>C:\Users\…\datos.xlsx</code></strong> para ellos, y menos con la laptop apagada.</p>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/vercel_excel_local_vs_function.svg" alt="Diagrama de tres zonas: tu laptop con el archivo Excel, la nube de Vercel con una Function de disco de solo lectura y carpeta temporal efímera, y una base de datos externa como Supabase donde persisten los datos; una flecha roja indica que no hay lectura en vivo del Excel y una verde indica exportar o sincronizar a la base.">
+    <figcaption>La Function no ve tu Excel; lo que debe persistir va a una base externa.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h2>Lo que dice la documentación sobre el disco</h2>
+  <p><span class="tag actualizacion"></span>Una Vercel Function solo ve lo que se incluyó al desplegar (una copia de <strong>solo lectura</strong> de archivos del proyecto). Existe <code>/tmp</code> escribible, hasta 500 MB, pero es <strong>de una sola instancia</strong>: otras instancias no lo ven y <strong>no persiste</strong> cuando la instancia se detiene. Por eso la documentación advierte que una base basada en archivos, como SQLite, <strong>no puede persistir datos</strong> en una Function y recomienda una base alojada.</p>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/functions/runtimes">vercel.com/docs/functions/runtimes</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <div class="comparison">
+    <div class="compare-col bad"><h4>No funciona</h4><div class="compare-body"><ul>
+      <li>Leer en vivo el Excel de la laptop desde la Function.</li>
+      <li>Guardar pedidos en <code>.xlsx</code>, <code>.csv</code> o <code>.json</code> dentro de la Function.</li>
+      <li>Usar SQLite como base «del despliegue».</li>
+    </ul></div></div>
+    <div class="compare-col good"><h4>Sí funciona</h4><div class="compare-body"><ul>
+      <li>Una instantánea de solo lectura (CSV o JSON en el repo) para datos que casi no cambian.</li>
+      <li>Una sincronización diseñada y probada hacia Supabase.</li>
+      <li>Supabase como origen de verdad de lo que cambia.</li>
+    </ul></div></div>
+  </div>
+
+  <h2>Tres opciones, de la más simple a la más completa</h2>
+  <p>Las tres llevan los datos a un lugar que la nube sí puede ver.</p>
+  <table class="table">
+    <caption>Cómo llevar datos a la nube</caption>
+    <thead style="width:38mm"><tr><th style="width:88mm">Opción</th><th style="width:44mm">Cómo funciona</th><th style="width:44mm">Cuándo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Instantánea</strong></td><td>Exportas el Excel a CSV/JSON, haces <em>commit</em> y <em>push</em>, y el backend lo lee. Cada cambio exige exportar, subir y volver a desplegar.</td><td>Catálogo o menú que cambia poco.</td></tr>
+      <tr><td><strong>2. Sincronización</strong></td><td>Un script (o más adelante n8n) sube filas del Excel a una tabla de Supabase; el backend consulta Supabase. Hay que <strong>diseñarla y probarla</strong>: no ocurre sola.</td><td>El Excel sigue siendo tu fuente y necesitas datos al día.</td></tr>
+      <tr><td><strong>3. Migrar</strong></td><td>El origen de verdad pasa a Supabase; el Excel solo exporta.</td><td>Varios usuarios y datos que cambian en tiempo real.</td></tr>
+    </tbody>
+  </table>
+  <p>Cualquier dato de clientes reales exige además autenticación y RLS; el dashboard con datos reales <strong>no debe publicarse sin autenticación</strong>. Para Puerto A&amp;M <span class="sim-badge">Simulación académica</span> los datos son ficticios.</p>
+
+  <h2 class="no-toc">Cuándo necesitas Supabase</h2>
+  <ul>
+    <li>Memoria por sesión o por usuario: que el asistente recuerde entre mensajes y recargas.</li>
+    <li>Pedidos, reservas y cualquier dato que cambie durante la ejecución.</li>
+    <li>Varias personas usando la aplicación a la vez.</li>
+    <li>Todo lo que deba <strong>sobrevivir</strong> a un reinicio o a un redespliegue.</li>
+  </ul>
+  <aside class="callout warning">
+    <p class="callout-title">«Anotado tu pedido» no es un pedido guardado</p>
+    <p>Un chatbot <strong>no debe decir «confirmado»</strong> sin una escritura real validada en la base. En la demo, el estado correcto es «solicitud DEMO». En clase se vio justo eso: el agente aceptó «10 tostadas de atún» y olvidó el pedido en el siguiente mensaje.</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/docs/guides/getting-started/api-keys</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  <p>La memoria con Supabase, el esquema de tablas y las políticas RLS se explican paso a paso en la <strong>Guía 04</strong>. Aquí solo importa la regla: <strong>no desactives RLS</strong> para «arreglar» algo y mantén la clave secret fuera del navegador.</p>
+</section>
+
+<!-- ============================ CAP 12: HOBBY, DOMINIO, CLI ============================ -->
+<section class="chapter cont" id="cap-plan">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 6 · Plan, dominio y herramientas</p>
+    <h1 class="chapter-title">Plan Hobby, dominio propio y la CLI de Vercel</h1>
+    <p class="lead">No tienes que pagar nada para esta guía. Pero conviene saber <strong>qué permite el plan gratuito, qué no y cómo conseguir una dirección «más profesional»</strong>.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 30 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Cuenta de Vercel</span></div>
+  </header>
+
+  <h2>Plan Hobby: gratis, pero con condiciones</h2>
+  <aside class="callout warning">
+    <p class="callout-title">Uso personal o no comercial</p>
+    <p><span class="tag actualizacion"></span>Los Términos de Servicio (última actualización 19/10/2026) establecen que el plan Hobby se usa <strong>solo para uso personal o no comercial</strong>, y que Vercel puede deshabilitar o eliminar proyectos Hobby con o sin aviso. Para el restaurante <strong>ficticio</strong> de clase es adecuado; para un negocio real que cobra, revisa el plan Pro o los términos. <span class="tag pendiente"></span> La interpretación legal corresponde a quien decida; esta guía solo cita el texto.</p>
+  </aside>
+  <aside class="callout danger">
+    <p class="callout-title">Privacidad: «Your Content»</p>
+    <p><span class="tag actualizacion"></span>Los mismos Términos indican que, en Hobby o en la prueba de Pro, Vercel puede usar «Your Content» para entrenar sus modelos de IA y compartirlo con terceros para ese fin; en Pro de pago está desactivado por defecto. <strong>No subas datos reales de clientes ni información confidencial a un proyecto Hobby.</strong> El alcance exacto de «Your Content» queda <span class="tag pendiente"></span>: léelo completo en los Términos.</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/legal/terms">vercel.com/legal/terms</a>
+    <a class="src" href="https://vercel.com/docs/plans/hobby">vercel.com/docs/plans/hobby</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h3>Cifras documentadas del plan Hobby</h3>
+  <p>Son las cifras publicadas por Vercel el 23/11/2026 y pueden cambiar.</p>
+  <table class="table">
+    <caption>Límites que importan en estas prácticas (precios y cifras pueden cambiar)</caption>
+    <thead style="width:56mm"><tr><th style="width:80mm">Recurso</th><th style="width:34mm">Cifra documentada</th><th style="width:36mm">Página oficial</th></tr></thead>
+    <tbody>
+      <tr><td>Precio</td><td>Gratis; si excedes un límite, normalmente se espera 30 días.</td><td>/docs/plans/hobby</td></tr>
+      <tr><td>Proyectos</td><td>200</td><td>/docs/limits</td></tr>
+      <tr><td>Despliegues por día</td><td>100 (y 100 builds por hora)</td><td>/docs/limits</td></tr>
+      <tr><td>Duración máxima de una Function</td><td>300 s (predeterminada y máxima)</td><td>/docs/functions/limitations</td></tr>
+      <tr><td>Memoria de una Function</td><td>Hasta 2 GB y 1 vCPU</td><td>/docs/functions/limitations</td></tr>
+      <tr><td>Invocaciones de Function</td><td>Primeras 1 000 000 al mes</td><td>/docs/plans/hobby</td></tr>
+      <tr><td>Cuerpo de una petición</td><td>4.5 MB por defecto</td><td>/docs/functions/limitations</td></tr>
+      <tr><td>Tamaño del paquete de una Function</td><td>250 MB; 500 MB en Python</td><td>/docs/functions/limitations</td></tr>
+      <tr><td>Tiempo de build</td><td>45 min</td><td>/docs/limits</td></tr>
+      <tr><td>Registros de ejecución (Runtime Logs)</td><td>1 hora</td><td>/docs/plans/hobby</td></tr>
+      <tr><td>Deployment Protection</td><td>Vercel Authentication, excepciones y Shareable Links; sin Password Protection</td><td>/docs/plans/hobby</td></tr>
+      <tr><td>Repositorios de organizaciones de Git</td><td class="no">No se pueden conectar</td><td>/docs/limits</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Las páginas completas están en <code>vercel.com/docs/…</code>, verificadas el 23/11/2026. <span class="tag pendiente"></span> Los ejemplos de «uso justo» (<code>/docs/limits/fair-use-guidelines</code>) no se pudieron leer en la versión consultada, y las condiciones exactas de la prueba Pro tampoco; no se recomienda comprar ningún plan para esta guía.</p>
+
+  <h2>Dominio propio: respuesta a «el link no se ve profesional»</h2>
+  <p><span class="tag en-clase"></span>La Alumna D comentó que la liga no se veía profesional. Tiene razón: <code>mi-landing-abc123.vercel.app</code> es una dirección gratuita y funcional, pero no es tu marca. La solución es un <strong>dominio propio</strong> (por ejemplo, <code>puertoam.example</code>, ficticio).</p>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Consigue el dominio</p>
+      <p>Cómpralo en un registrador de tu elección o con Vercel (<code>vercel.com/domains</code>). <span class="tag pendiente"></span> Los precios no se verificaron; compara antes de pagar.</p>
+    </li>
+    <li>
+      <p class="step-title">Agrégalo al proyecto</p>
+      <p>En <span class="ui">Settings → Domains</span> añade el dominio existente. Para un dominio raíz (<code>ejemplo.com</code>) Vercel sugiere agregar también <code>www</code>. Por CLI: <code>vercel domains add ejemplo.com</code>.</p>
+    </li>
+    <li>
+      <p class="step-title">Configura el DNS</p>
+      <p>Vercel te indica los <strong>registros DNS</strong> que debes crear en el proveedor de tu dominio (según el caso, de tipo A, CNAME o NS). El <strong>DNS</strong> es la agenda que traduce el dominio a la dirección del servidor.</p>
+      <p class="expect">que, tras la propagación, tu dominio abra el mismo sitio que la URL <code>vercel.app</code>.</p>
+    </li>
+  </ol>
+  <p><span class="tag pendiente"></span>La configuración DNS concreta depende de tu proveedor y no se probó. Un dominio propio no cambia la condición de uso personal o no comercial del plan Hobby.</p>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/domains/working-with-domains/add-a-domain">vercel.com/docs/domains/working-with-domains/add-a-domain</a>
+    <a class="src" href="https://vercel.com/docs/domains">vercel.com/docs/domains</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2 class="no-toc">La CLI de Vercel (opcional)</h2>
+  <p>La <strong>CLI</strong> es un programa de terminal para hacer desde la línea de comandos lo que haces en el panel. No es obligatoria, y <strong>desplegar no exige GitHub</strong>: con la CLI puedes publicar una carpeta directamente. Es la ruta alternativa que aclara la frase de clase «no se puede desplegar sin GitHub».</p>
+  <table class="table">
+    <caption>Comandos principales y su estado de verificación</caption>
+    <thead style="width:52mm"><tr><th style="width:84mm">Comando</th><th style="width:34mm">Para qué</th><th style="width:34mm">Estado</th></tr></thead>
+    <tbody>
+      <tr><td><code>npm i -g vercel</code></td><td>Instalar la CLI (requiere Node.js).</td><td>Instalación local probada (v66.6.0).</td></tr>
+      <tr><td><code>vercel --version</code></td><td>Ver la versión.</td><td class="ok">Verificado</td></tr>
+      <tr><td><code>vercel login</code></td><td>Iniciar sesión (interactivo; lo haces tú).</td><td class="warn">No probado</td></tr>
+      <tr><td><code>vercel link</code></td><td>Vincular la carpeta con un proyecto.</td><td class="warn">No probado</td></tr>
+      <tr><td><code>vercel</code> / <code>vercel deploy</code></td><td>Despliegue de vista previa.</td><td class="warn">No probado</td></tr>
+      <tr><td><code>vercel --prod</code></td><td>Despliegue de producción.</td><td class="warn">No probado</td></tr>
+      <tr><td><code>vercel env add NOMBRE</code></td><td>Añadir una variable (el valor se escribe en el aviso interactivo, nunca como argumento).</td><td>Ayuda verificada</td></tr>
+      <tr><td><code>vercel env pull</code></td><td>Traer variables a <code>.env.local</code>; los Secret no se pueden leer.</td><td class="warn">No probado</td></tr>
+      <tr><td><code>vercel logs</code></td><td>Consultar registros (conjunto acotado, sin streaming).</td><td class="warn">No probado</td></tr>
+      <tr><td><code>vercel dev</code></td><td>Desarrollo local de FastAPI (CLI 48.1.8 o superior).</td><td class="warn">No probado</td></tr>
+    </tbody>
+  </table>
+  <div class="terminal">
+    <div class="term-bar">Salida real sin iniciar sesión (23/11/2026, Linux)</div>
+<pre><span class="p">$</span> <span class="k">vercel --version</span>
+<span class="o">Vercel CLI 66.6.0 (native)</span>
+<span class="p">$</span> <span class="k">vercel whoami</span>
+<span class="o">&gt; Logged out.</span>
+<span class="p">$</span> <span class="k">vercel deploy --dry</span>
+<span class="err">Error: No existing credentials found. Run `vercel login` ...</span></pre>
+  </div>
+  <aside class="callout warning">
+    <p class="callout-title">No ejecutes <code>vercel deploy --temporary</code> a la ligera</p>
+    <p><span class="tag actualizacion"></span>Despliega <strong>sin iniciar sesión</strong>, directo a producción, y entrega un enlace de reclamación que <strong>no debe compartirse</strong> (quien lo tenga puede reclamar el proyecto). Expira si no se reclama. Nunca con datos o claves. No se ejecutó en esta producción.</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://vercel.com/docs/cli">vercel.com/docs/cli</a>
+    <a class="src" href="https://vercel.com/docs/cli/env">vercel.com/docs/cli/env</a>
+    <a class="src" href="https://vercel.com/docs/deployments/deploy-without-logging-in">…/deploy-without-logging-in</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<!-- ============================ CAP 13: PROMPTS ============================ -->
+<section class="chapter" id="cap-prompts">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 7 · Claude Code</p>
+    <h1 class="chapter-title">Prompts para pedir el despliegue a Claude Code</h1>
+    <p class="lead">En clase el profesor delegó el despliegue en Claude Code con instrucciones habladas. Aquí están <strong>recuperadas y mejoradas</strong>, con reglas de seguridad dentro del propio prompt y criterios de aceptación que obligan al agente a demostrar lo que afirma.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 20 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Claude Code y un repositorio</span></div>
+  </header>
+
+  <h2 class="no-toc">Cómo usar estos prompts</h2>
+  <p><span class="tag en-clase"></span><span class="tag prompt-mejorado"></span>Los prompts P-VC-01, P-VC-02 y P-VC-04 son la versión mejorada de lo que el profesor dictó en Claude Code (índice de prompts: P21, P22 y P24). Los marcados <span class="tag complemento"></span> son nuevos en esta guía: no se dictaron en clase.</p>
+  <table class="table">
+    <caption>Orden recomendado y qué hace cada prompt</caption>
+    <thead style="width:24mm"><tr><th style="width:106mm">ID</th><th style="width:40mm">Para qué</th><th style="width:40mm">Origen</th></tr></thead>
+    <tbody>
+      <tr><td><strong>P-VC-01</strong></td><td>Conectar Claude Code al repositorio y revisarlo sin tocar nada.</td><td>Índice P21 · EN CLASE ≈02:36</td></tr>
+      <tr><td><strong>P-VC-02</strong></td><td>Rediseño costero sin romper el chat ni la seguridad (contexto de clase).</td><td>Índice P22 · EN CLASE ≈02:37</td></tr>
+      <tr><td><strong>P-VC-03</strong></td><td>Auditar credenciales y exposición <em>antes</em> de desplegar.</td><td>Nuevo · COMPLEMENTO</td></tr>
+      <tr><td><strong>P-VC-04</strong></td><td>Desplegar en Vercel y verificar de punta a punta.</td><td>Índice P24 · EN CLASE ≈02:50</td></tr>
+      <tr><td><strong>P-VC-05</strong></td><td>Auditar un despliegue ya publicado (solo lectura).</td><td>Nuevo · COMPLEMENTO</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Ruta:</strong> P-VC-01 → P-VC-03 → P-VC-04 → P-VC-05. P-VC-02 es opcional.</p>
+  <table class="table">
+    <caption>Variables que debes sustituir (incluidas las llaves) antes de pegar</caption>
+    <thead style="width:56mm"><tr><th style="width:114mm">Variable</th><th>Qué escribir</th></tr></thead>
+    <tbody>
+      <tr><td><code>{{URL_REPO}}</code> · <code>{{CARPETA_DESTINO}}</code></td><td>La URL de <strong>tu</strong> repositorio y la carpeta donde clonarlo.</td></tr>
+      <tr><td><code>{{CARPETA_PROYECTO}}</code> · <code>{{ESTILO}}</code></td><td>La carpeta del proyecto y el estilo visual (p. ej. «costero, azul profundo, arena y coral»).</td></tr>
+      <tr><td><code>{{MODELO_SUBAGENTE}}</code></td><td>Un modelo disponible en tu plan; no fijes uno como permanente.</td></tr>
+      <tr><td><code>{{NOMBRE_PROYECTO_VERCEL}}</code> · <code>{{URL_DESPLIEGUE}}</code></td><td>El nombre de tu proyecto en Vercel y la URL que te dé Vercel (sin barra final).</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key en un chat, en el frontend ni en GitHub.</p>
+    <p>Ningún prompt de esta guía te pide una clave. Si el agente te la pide, <strong>no la pegues</strong>: escribe el valor tú, en el campo de Vercel o en tu <code>.env</code> local.</p>
+  </aside>
+
+  <h2>P-VC-01 · Conectar el repositorio e inspeccionarlo</h2>
+  <p><span class="tag en-clase"></span><span class="tag prompt-mejorado"></span>En clase: «conéctate a este repositorio y vamos a hacer cambios en él»; cuando no lo reconoció, «usa la terminal y usa el repositorio». <span class="tag reconstruccion"></span> (dictado oral; no es una cita literal). El repositorio del profesor es un ejemplo histórico; usa el tuyo.</p>
+  <div class="prompt-box" id="P-VC-01">
+    <div class="prompt-head">
+      <span class="prompt-id">P-VC-01</span>
+      <span class="prompt-title">Conectar Claude Code a tu repositorio y revisarlo sin tocar nada</span>
+      <span class="prompt-meta"><b>Herramienta:</b> Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 15 min</span>
+    </div>
+<pre>Conéctate al repositorio {{URL_REPO}} y vamos a hacer cambios en él. Por ahora SOLO
+inspecciona; no modifiques nada.
+
+REGLAS DE SEGURIDAD Y HONESTIDAD (obligatorias)
+1. NUNCA me pidas pegar una API key, token, contraseña ni código 2FA en este chat. Si
+   hace falta una clave, créame un archivo `.env` con la variable vacía y dime su
+   ruta: la escribiré yo mismo directamente en ese archivo.
+2. Las claves viven solo en el backend (variables de entorno). Prohibido ponerlas en
+   HTML/JS/CSS del frontend, commits, README, logs, capturas o mensajes tuyos.
+3. No leas, imprimas ni copies el contenido de `.env`. Crea `.env.example` con los
+   NOMBRES de las variables y los valores vacíos, y verifica que `.gitignore` incluya
+   `.env` y `.env.*` (excepto `.env.example`) ANTES de ejecutar cualquier `git add`.
+4. Todo dato de negocio es ficticio (SIMULACIÓN ACADÉMICA) y debe rotularse así. No
+   uses datos personales reales.
+5. No inventes datos, endpoints, comandos ni resultados. Si algo no se puede
+   verificar, dilo explícitamente en tu reporte final.
+
+1. Clona el repositorio en `{{CARPETA_DESTINO}}` usando `git`/`gh` (yo ya inicié
+   sesión con `gh auth login`). Si la carpeta ya existe con contenido, NO la
+   sobrescribas: pregúntame. Si falla la autenticación, no me pidas el token: dime
+   cómo ejecutar `gh auth login` yo mismo.
+2. Describe la estructura del proyecto (carpetas como frontend, backend, supabase,
+   data, knowledge, etc.), cómo se ejecuta, qué tecnologías usa y qué está terminado,
+   a medias o pendiente. No lo supongas: abre los archivos.
+3. Revisa seguridad: ¿hay `.gitignore` correcto?, ¿hay `.env` o claves en el
+   repositorio o en su historial?, ¿hay datos reales? (búsqueda de patrones `sk-or-`,
+   `eyJ`, `sb_secret_`, `service_role`, `Bearer `). Si encuentras un secreto, no lo
+   muestres completo: dime en qué archivo está y que debo REVOCARLO.
+4. Ejecuta las pruebas si existen e infórmame del resultado.
+5. Propón un plan de cambios en máximo 8 viñetas ordenadas por prioridad y espera mi
+   aprobación.
+No inventes datos; si algo no se puede verificar, dilo.</pre>
+    <p class="prompt-foot">Comprueba que {{URL_REPO}} apunta a TU repositorio y que no pegaste ninguna clave.</p>
+  </div>
+  <p><strong>Criterios de aceptación:</strong> el agente lista la estructura real sin modificar nada, informa de hallazgos de seguridad sin mostrar valores y deja el plan pendiente de tu aprobación. <strong>Si falla:</strong> verifica <code>gh auth status</code> (lo inicias tú con <code>gh auth login</code>) y que el repositorio, si es privado, sea accesible.</p>
+
+  <h2>P-VC-02 · Rediseño sin romper el despliegue</h2>
+  <p><span class="tag en-clase"></span><span class="tag prompt-mejorado"></span>En clase se pidió un diseño costero con animaciones y subagentes («Sonnet 5.5 medio» en la transcripción, dato dudoso). <span class="tag reconstruccion"></span> Es contexto: no es necesario para desplegar.</p>
+  <div class="prompt-box" id="P-VC-02">
+    <div class="prompt-head">
+      <span class="prompt-id">P-VC-02</span>
+      <span class="prompt-title">Rediseñar la landing sin romper el chat ni la seguridad</span>
+      <span class="prompt-meta"><b>Herramienta:</b> Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 30 min</span>
+    </div>
+<pre>Primer cambio: rediseña la landing de `{{CARPETA_PROYECTO}}` con un diseño de
+restaurante costero ({{ESTILO}}) y animaciones suaves, sin romper nada de lo
+existente.
+
+REGLAS DE SEGURIDAD Y HONESTIDAD (obligatorias)
+1. NUNCA me pidas pegar una API key, token, contraseña ni código 2FA en este chat. Si
+   hace falta una clave, créame un archivo `.env` con la variable vacía y dime su
+   ruta: la escribiré yo mismo directamente en ese archivo.
+2. Las claves viven solo en el backend (variables de entorno). Prohibido ponerlas en
+   HTML/JS/CSS del frontend, commits, README, logs, capturas o mensajes tuyos.
+3. No leas, imprimas ni copies el contenido de `.env`. Crea `.env.example` con los
+   NOMBRES de las variables y los valores vacíos, y verifica que `.gitignore` incluya
+   `.env` y `.env.*` (excepto `.env.example`) ANTES de ejecutar cualquier `git add`.
+4. Todo dato de negocio es ficticio (SIMULACIÓN ACADÉMICA) y debe rotularse así. No
+   uses datos personales reales.
+5. No inventes datos, endpoints, comandos ni resultados. Si algo no se puede
+   verificar, dilo explícitamente en tu reporte final.
+
+QUÉ HACER
+- Si tu entorno permite subagentes, lanza UN subagente (modelo: {{MODELO_SUBAGENTE}},
+  esfuerzo medio) dedicado SOLO al rediseño visual (archivos en `public/` o
+  `frontend/`), y otro revisor de accesibilidad que no escriba código. Que no se
+  pisen: cada uno trabaja en archivos distintos y tú integras y verificas. Si no hay
+  subagentes, hazlo en secuencia y dímelo.
+- Diseño: tipografías legibles, paleta costera coherente, jerarquía visual clara,
+  animaciones sutiles (olas, burbujas, peces o similares) con CSS/SVG; respeta
+  `prefers-reduced-motion` (sin animaciones si el usuario lo pide); contraste AA;
+  responsive; rendimiento razonable (sin imágenes enormes).
+- Imágenes: NO uses fotografías con derechos ni imágenes «realistas» que no tengas
+  permiso de usar. Usa ilustraciones propias en SVG/CSS o espacios claramente marcados
+  «imagen DEMO». No inventes premios, reseñas ni fotos de personas.
+- Conserva intactos: el chat con `POST /api/chat`, el `soul.md`, el menú DEMO, el
+  rótulo «SIMULACIÓN ACADÉMICA» y las advertencias de «solicitud DEMO».
+- No toques `.env` ni claves; no agregues scripts de terceros sin decírmelo (si usas
+  fuentes o librerías externas, indícalo y fija versión).
+
+VERIFICACIÓN (obligatoria)
+1. Las pruebas existentes siguen pasando (pytest) y no hay errores en la consola del
+   navegador.
+2. Arranca el servidor local, abre la página y comprueba en pantalla de computadora y
+   de celular (reducción de tamaño) que no hay desbordes.
+3. Revisa contraste, navegación con teclado y texto alternativo de imágenes.
+4. Muéstrame lista de archivos cambiados y capturas o descripción de lo que se ve.
+   Marca lo que no pudiste comprobar. No inventes datos; si algo no se puede
+   verificar, dilo.
+Cuando esté aprobado por mí, haz commit con un mensaje claro (NO hagas push sin
+avisarme).</pre>
+    <p class="prompt-foot">Revisa que el prompt pida conservar POST /api/chat, soul.md y el rótulo de simulación.</p>
+  </div>
+  <p><strong>Criterios de aceptación:</strong> pruebas existentes en verde, sin errores en la consola del navegador, chat intacto y ningún secreto. <strong>Si falla:</strong> revierte el último <em>commit</em> local con <code>git</code> y pide los ajustes por separado. <span class="tag pendiente"></span> La elección de modelo y esfuerzo para subagentes depende de tu versión de Claude Code.</p>
+
+  <h2>P-VC-03 · Auditar credenciales antes de desplegar</h2>
+  <p><span class="tag complemento"></span>Nuevo en esta guía. Convierte la regla «la clave no va en el repositorio» en una revisión que el agente debe demostrar, sin mostrar valores.</p>
+  <div class="prompt-box" id="P-VC-03">
+    <div class="prompt-head">
+      <span class="prompt-id">P-VC-03</span>
+      <span class="prompt-title">Auditar credenciales y exposición antes de desplegar</span>
+      <span class="prompt-meta"><b>Herramienta:</b> Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 15 min</span>
+    </div>
+<pre>Audita este proyecto ANTES de desplegarlo en Vercel. Es una revisión de SOLO LECTURA:
+no modifiques archivos y no ejecutes git add, commit ni push.
+
+REGLAS DE SEGURIDAD Y HONESTIDAD (obligatorias)
+1. NUNCA me pidas pegar una API key, token, contraseña ni código 2FA en este chat.
+2. No leas, imprimas ni copies el contenido de `.env` ni de `.env.local`. Si
+   encuentras un valor que parezca un secreto, dime SOLO el archivo, la línea y el
+   tipo de secreto; jamás el valor completo.
+3. No inventes resultados. Si algo no se puede verificar, dilo.
+
+QUÉ REVISAR
+1. `.gitignore` excluye `.env`, `.env.*` (excepto `.env.example`) y `.vercel/`.
+2. `.env.example` existe y contiene solo los NOMBRES de las variables, con valores
+   vacíos.
+3. Búsqueda de secretos en los archivos y en el historial de git: `sk-or-`,
+   `sb_secret_`, `service_role`, `eyJ`, `Bearer ` y asignaciones como `API_KEY=`
+   seguidas de un valor.
+4. El frontend (`public/` o `frontend/`) no contiene claves ni variables con prefijo
+   de cliente (`NEXT_PUBLIC_`, `PUBLIC_`, `VITE_`) que guarden secretos.
+5. El backend lee las claves solo con `os.getenv` y no las imprime en logs ni en
+   respuestas.
+6. CORS: `allow_origins` no es `*` cuando hay datos privados y la lista sale de
+   `ALLOWED_ORIGINS`.
+7. El endpoint valida la entrada (longitud, roles permitidos) y devuelve errores
+   controlados, no trazas.
+8. No hay escrituras a archivos locales (`.xlsx`, `.csv`, `.json`, SQLite) de las que
+   se espere persistencia en el despliegue.
+
+ENTREGA
+Una tabla con: punto revisado · estado (OK / RIESGO / NO VERIFICADO) · evidencia
+(archivo y línea, sin valores secretos) · acción recomendada. Si hay un secreto
+expuesto, dime que debo REVOCARLO y crear otro: borrar el commit o el repositorio no
+basta.
+
+CRITERIOS DE ACEPTACIÓN
+- Los 8 puntos aparecen en la tabla.
+- Ninguna fila muestra un valor secreto.
+- El informe separa lo que verificaste de lo que no.
+No inventes datos; si algo no se puede verificar, dilo.</pre>
+    <p class="prompt-foot">Es de solo lectura: si el agente intenta editar archivos o hacer commit, detenlo.</p>
+  </div>
+  <p><strong>Criterios de aceptación:</strong> una tabla con los ocho puntos, ninguna fila con un valor secreto y la distinción entre lo verificado y lo no verificado. <strong>Si hay un hallazgo:</strong> revoca la clave y crea otra; limpiar el historial no sustituye la revocación.</p>
+
+  <h2>P-VC-04 · Desplegar en Vercel y verificar de punta a punta</h2>
+  <p><span class="tag en-clase"></span><span class="tag prompt-mejorado"></span>En clase: «pon la API funcionando… termina el despliegue y dame el link de Vercel para probarlo» y «acelera el despliegue en Vercel». <span class="tag reconstruccion"></span> En ese momento la clave se pegó en la herramienta: aquí se sustituye por variables de entorno que escribes tú.</p>
+  <div class="prompt-box" id="P-VC-04">
+    <div class="prompt-head">
+      <span class="prompt-id">P-VC-04</span>
+      <span class="prompt-title">Desplegar en Vercel y verificar de punta a punta</span>
+      <span class="prompt-meta"><b>Herramienta:</b> Claude Code + Vercel &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d3"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 60 min</span>
+    </div>
+<pre>Despliega en Vercel el proyecto `{{CARPETA_PROYECTO}}` (frontend + `POST /api/chat`) y
+VERIFÍCALO de punta a punta. No declares que está terminado sin evidencia. Si algo no
+se puede verificar, dilo.
+
+REGLAS DE SEGURIDAD Y HONESTIDAD (obligatorias)
+1. NUNCA me pidas pegar una API key, token, contraseña ni código 2FA en este chat. Si
+   hace falta una clave, créame un archivo `.env` con la variable vacía y dime su
+   ruta: la escribiré yo mismo directamente en ese archivo.
+2. Las claves viven solo en el backend (variables de entorno). Prohibido ponerlas en
+   HTML/JS/CSS del frontend, commits, README, logs, capturas o mensajes tuyos.
+3. No leas, imprimas ni copies el contenido de `.env`. Crea `.env.example` con los
+   NOMBRES de las variables y los valores vacíos, y verifica que `.gitignore` incluya
+   `.env` y `.env.*` (excepto `.env.example`) ANTES de ejecutar cualquier `git add`.
+4. Todo dato de negocio es ficticio (SIMULACIÓN ACADÉMICA) y debe rotularse así. No
+   uses datos personales reales.
+5. No inventes datos, endpoints, comandos ni resultados. Si algo no se puede
+   verificar, dilo explícitamente en tu reporte final.
+6. Los secretos del servidor (`OPENROUTER_API_KEY`, `SUPABASE_URL`,
+   `SUPABASE_PUBLISHABLE_KEY`, y cualquier otro) se configuran como VARIABLES DE
+   ENTORNO del proyecto en Vercel. Yo los escribo: en el panel (Project Settings →
+   Environment Variables) o con `vercel env add NOMBRE` en MI terminal (el valor se
+   escribe en el prompt interactivo; nunca como argumento visible ni en este chat). Si
+   la interfaz ofrece marcarlas como sensibles/secretas, dime que lo haga. Prohibido
+   usar prefijos de variables expuestas al navegador (por ejemplo `NEXT_PUBLIC_`) para
+   secretos.
+
+PASO 1 — PREPARAR
+- Lee la documentación vigente de Vercel para FastAPI/Python
+  (`https://vercel.com/docs/frameworks/backend/fastapi`) y úsala: instancia `app` en
+  un punto de entrada admitido, dependencias en `requirements.txt` o `pyproject.toml`,
+  archivos estáticos como indica la documentación. No asumas estructuras obsoletas.
+- Confirma: `.gitignore` (excluye `.env`), `.env.example` vacío, búsqueda de secretos
+  en el repositorio y en los archivos a desplegar, CORS restringido al origen real
+  (`ALLOWED_ORIGINS`), validación y límites del endpoint.
+- Prueba local primero (si tienes `vercel dev`, úsalo; si no, el servidor local) y
+  repórtame el resultado.
+
+PASO 2 — DESPLEGAR
+- Conecta/usa el proyecto de Vercel `{{NOMBRE_PROYECTO_VERCEL}}` enlazado al
+  repositorio de GitHub y despliega (por git push a la rama de producción o con la
+  CLI). Dime qué comandos ejecutarás ANTES de ejecutarlos.
+- Dime exactamente qué variables de entorno debo crear yo y en qué entornos
+  (Production y Preview). Tras cambiar variables, hay que REDESPLEGAR (los cambios
+  solo aplican a despliegues nuevos).
+- Si usas subagentes ({{MODELO_SUBAGENTE}}, esfuerzo medio), asígnales archivos
+  distintos y revisa su trabajo antes de integrarlo.
+
+PASO 3 — VERIFICACIÓN REAL (guarda la evidencia en `docs/verificacion_despliegue.md`,
+sin secretos)
+1. `GET {{URL_DESPLIEGUE}}/` responde 200 y la página carga (código HTTP real). Si
+   pide iniciar sesión de Vercel o devuelve 401, repórtalo: puede ser Deployment
+   Protection (`https://vercel.com/docs/deployment-protection`); NO la desactives sin
+   decírmelo y explicarme el riesgo.
+2. `POST {{URL_DESPLIEGUE}}/api/chat` con un mensaje de prueba responde con JSON
+   válido y la respuesta viene de la IA (no de respuestas predefinidas). Muestra
+   código HTTP, modo («IA conectada») y latencia.
+3. Una pregunta NO respaldada por datos («¿tienen salmón?», «¿cuánto vendimos en abril
+   de 2026?») produce un reconocimiento explícito de ausencia de datos.
+4. Una petición sin mensaje o con más de 500 caracteres devuelve error controlado
+   (4xx), no 500.
+5. Memoria (solo si P18 está hecho): escribo una frase, recargo la página y el
+   asistente la recuerda; otra sesión (incógnito) NO la ve.
+6. Logs del despliegue (panel de Vercel o `vercel logs`): sin errores no explicados y
+   SIN secretos ni contenido sensible.
+7. Búsqueda en el repositorio y en la salida de la compilación: ninguna clave
+   expuesta. Si una clave llegó a aparecer en cualquier lugar público, dímelo para que
+   la REVOQUE y cree otra.
+8. Distingue en tu reporte: «pantalla publicada» (1) vs. «aplicación operativa» (2–6).
+
+LIMITACIONES QUE DEBES RESPETAR
+- Un Excel en mi computadora NO es la base de datos del despliegue: la función remota
+  no puede leerlo ni escribir de forma duradera en el sistema de archivos de
+  ejecución. Si el chat necesita datos del dashboard, propón exportarlos a una base de
+  datos en la nube (Supabase), no simularlos.
+- Los modelos gratuitos pueden dar 429 o tardar; maneja reintentos y respaldo (modo
+  sin IA, rotulado).
+
+REPORTE FINAL: enlace, qué pasó cada prueba (1–8), qué NO se verificó y qué sigue. No
+inventes datos.</pre>
+    <p class="prompt-foot">Comprueba que NO contiene ninguna clave y que ya hiciste vercel login o importaste el repositorio tú.</p>
+  </div>
+  <p><strong>Criterios de aceptación:</strong> las ocho verificaciones con evidencia en <code>docs/verificacion_despliegue.md</code>, sin secretos, y un reporte que separe «pantalla publicada» de «aplicación operativa». <strong>Problemas frecuentes:</strong> enlace que pide iniciar sesión (capítulo 8), variables sin redespliegue (E-VC-07), 404 o 500 en <code>/api/chat</code> (capítulo 9) y una clave pegada en una conversación (revócala).</p>
+
+  <h2>P-VC-05 · Auditar un despliegue ya publicado</h2>
+  <p><span class="tag complemento"></span>Nuevo en esta guía. Sirve para revisar el despliegue de otra persona o el tuyo una semana después, sin modificar nada.</p>
+  <div class="prompt-box" id="P-VC-05">
+    <div class="prompt-head">
+      <span class="prompt-id">P-VC-05</span>
+      <span class="prompt-title">Auditar de punta a punta un despliegue publicado (solo lectura)</span>
+      <span class="prompt-meta"><b>Herramienta:</b> Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 20 min</span>
+    </div>
+<pre>Audita de punta a punta el despliegue publicado en {{URL_DESPLIEGUE}}. Es una revisión
+de SOLO LECTURA: no cambies código, variables ni ajustes de Vercel, y no desactives
+Deployment Protection.
+
+REGLAS DE SEGURIDAD Y HONESTIDAD (obligatorias)
+1. NUNCA me pidas pegar una API key, token, contraseña ni código 2FA en este chat. Si
+   necesitas iniciar sesión en Vercel (`vercel login`), lo hago yo en mi terminal.
+2. No imprimas valores de variables de entorno: solo di si existen.
+3. No inventes resultados. Para cada prueba muestra el comando y el código HTTP
+   reales.
+
+PRUEBAS (con `curl.exe`; marca cada una PASA / FALLA / NO VERIFICADO)
+1. `GET {{URL_DESPLIEGUE}}/` responde 200 con el HTML de mi página. Si devuelve un
+   inicio de sesión de Vercel, repórtalo como posible Deployment Protection.
+2. `GET {{URL_DESPLIEGUE}}/api/health` devuelve JSON con `chat_configured`.
+3. `POST {{URL_DESPLIEGUE}}/api/chat` con {"message":"Hola"} devuelve JSON con `ok:
+   true` y `reply` (no HTML).
+4. Un mensaje vacío y uno de 501 caracteres devuelven 422 (no 500).
+5. Una pregunta que los datos no respaldan («¿tienen salmón?») produce un
+   reconocimiento explícito de que no hay ese dato.
+6. Registros de ejecución del despliegue (panel o `vercel logs`, solo si yo ya inicié
+   sesión): sin errores sin explicar y SIN secretos ni mensajes completos.
+7. Persistencia (solo si hay Supabase): escribo una frase, recargo y la fila existe en
+   la tabla; una sesión en incógnito NO la ve.
+8. Código del repositorio: sin claves ni variables con prefijo de cliente que guarden
+   secretos.
+
+REPORTE
+Guarda `docs/verificacion_despliegue.md` con fecha, commit, entorno (Production o
+Preview), el comando y el código HTTP de cada prueba. Distingue «pantalla publicada»
+(prueba 1) de «aplicación operativa» (pruebas 2 a 7).
+
+CRITERIOS DE ACEPTACIÓN
+- Ocho filas con evidencia real y ninguna con secretos.
+- Una conclusión que NO diga «funciona» si alguna prueba clave falló o no se verificó.
+No inventes datos; si algo no se puede verificar, dilo.</pre>
+    <p class="prompt-foot">Sustituye {{URL_DESPLIEGUE}} y confirma que el agente no recibe ninguna credencial tuya.</p>
+  </div>
+  <p><strong>Criterios de aceptación:</strong> ocho filas con comando y código HTTP reales, un informe guardado con fecha, commit y entorno, y una conclusión que no diga «funciona» si algo falló o no se verificó.</p>
+</section>
+
+<!-- ============================ CAP 14: INTEGRADOR ============================ -->
+<section class="chapter cont" id="cap-integrador">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 8 · Práctica integradora</p>
+    <h1 class="chapter-title">Antes y después de la landing de Puerto A&amp;M</h1>
+    <p class="lead">El ejercicio final junta todo: partes de una landing que <strong>solo funciona en tu computadora</strong> y terminas con una URL pública cuya <strong>operación demuestras con evidencia</strong>.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 90 min</span><span><b>Dificultad</b> Avanzada</span><span><b>Necesitas</b> Capítulos 4 a 10</span></div>
+  </header>
+
+  <h2 class="no-toc">El diagrama que vas a hacer realidad</h2>
+  <p><span class="tag demo"></span>Proyecto ficticio <span class="sim-badge">Simulación académica</span>. Imprime el diagrama y marca con lápiz <strong>qué piezas viven en tu equipo y cuáles en Vercel</strong> antes y después.</p>
+  <figure class="figure narrow">
+    <img src="../../recursos_visuales/diagramas/arquitectura_general.svg" alt="Diagrama de arquitectura: navegador, frontend, backend seguro con candado, OpenRouter y Supabase, con la API key guardada en variables de entorno del backend.">
+    <figcaption>El objetivo: frontend y backend seguro en Vercel, clave solo en variables de entorno.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h2>Tabla de prueba antes/después</h2>
+  <p>«Antes» es el cierre de la clase (localhost y GitHub Pages con respuestas predefinidas; proyecto de Vercel conectado pero sin demostrar). «Después» es la meta: una URL <code>*.vercel.app</code> pública cuya API responde con IA, con errores controlados y registro de evidencia.</p>
+  <table class="table">
+    <caption>Llena la columna «Después» con tus resultados reales</caption>
+    <thead style="width:44mm"><tr><th style="width:52mm">Comprobación</th><th style="width:52mm">Antes: localhost / Pages</th><th style="width:22mm">Después: Vercel (esperado)</th><th style="width:26mm">Tu resultado</th></tr></thead>
+    <tbody>
+      <tr><td>¿Quién abre la página?</td><td>Solo tú (localhost) o cualquiera (Pages).</td><td>Cualquiera, sin sesión de Vercel.</td><td>&nbsp;</td></tr>
+      <tr><td><code>GET /api/health</code></td><td>Solo en local: <code>false</code> sin clave.</td><td><code>chat_configured: true</code>.</td><td>&nbsp;</td></tr>
+      <tr><td><code>POST /api/chat</code></td><td>En Pages: no existe el backend.</td><td><code>ok: true</code> con <code>reply</code>.</td><td>&nbsp;</td></tr>
+      <tr><td>Mensaje vacío</td><td>—</td><td>422, no 500.</td><td>&nbsp;</td></tr>
+      <tr><td>Dónde está la clave</td><td><code>.env</code> local</td><td>Variable Secret de Vercel.</td><td>&nbsp;</td></tr>
+      <tr><td>Registros</td><td>Terminal local</td><td>Logs de Vercel sin secretos.</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted"><span class="tag pendiente"></span>La columna «Después» es el resultado <em>esperado</em>, no un resultado ya obtenido: ningún despliegue real se hizo al producir esta guía.</p>
+
+  <h2>Prácticas graduadas</h2>
+  <div class="exercise" id="X-VC-03">
+    <div class="exercise-head"><span class="exercise-id">X-VC-03</span><span class="exercise-title">Prueba antes/después de la landing completa</span><span class="exercise-level">Nivel 2 · 60 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>X-VC-01 y X-VC-02 hechos, con la variable Secret y un despliegue funcionando.</dd>
+      <dt>Acciones</dt><dd>Ejecuta las ocho comprobaciones del capítulo 10 y llena la tabla de arriba y anota fecha, commit y entorno (Production o Preview) de cada prueba.</dd>
+      <dt>Salida esperada</dt><dd>Una tabla con resultados reales y una conclusión honesta: «aplicación operativa» solo si los puntos 3 a 6 pasaron.</dd>
+      <dt>Diagnóstico</dt><dd>Un punto falla: ubica el código en el mapa del capítulo 9 y repite solo esa prueba.</dd>
+    </dl></div>
+  </div>
+  <div class="exercise" id="X-VC-04">
+    <div class="exercise-head"><span class="exercise-id">X-VC-04</span><span class="exercise-title">Diagnostica un acceso protegido</span><span class="exercise-level">Nivel 2 · 30 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Un despliegue accesible. Abre su URL de <em>preview</em> y la de producción en ventana privada.</dd>
+      <dt>Acciones</dt><dd>Anota cuál pide inicio de sesión. Revisa <em>Settings → Deployment Protection</em> y registra método y alcance. Prueba <code>curl.exe -i</code> sobre ambas.</dd>
+      <dt>Salida esperada</dt><dd>Una nota de tres líneas: qué URL estaba protegida, por qué (método y alcance) y qué decidiste (dejar, abrir o compartir un Shareable Link).</dd>
+      <dt>Diagnóstico</dt><dd>Si ninguna pide sesión, la causa del login de clase no era la protección de tu cuenta: queda <span class="tag pendiente"></span> para la de él.</dd>
+    </dl></div>
+  </div>
+  <div class="exercise" id="X-VC-05">
+    <div class="exercise-head"><span class="exercise-id">X-VC-05</span><span class="exercise-title">Auditoría con Claude Code (opcional)</span><span class="exercise-level">Nivel 3 · 45 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Repositorio y despliegue de X-VC-02. Claude Code instalado y con sesión iniciada por ti.</dd>
+      <dt>Acciones</dt><dd>Ejecuta P-VC-03 antes de un cambio y P-VC-05 después. Compara sus informes con tu propio registro.</dd>
+      <dt>Salida esperada</dt><dd><code>docs/verificacion_despliegue.md</code> con ocho filas, comandos y códigos reales, sin secretos.</dd>
+      <dt>Diagnóstico</dt><dd>Si el agente declara «funciona» sin evidencia, devuélvelo con el criterio de aceptación del prompt.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ============================ ÍNDICES ============================ -->
+<section class="chapter unnumbered" id="indices">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Referencia rápida</p>
+    <h1 class="chapter-title">Índices de prompts, errores y ejercicios</h1>
+  </header>
+  <nav class="toc-mini" data-auto="prompts"></nav>
+  <nav class="toc-mini" data-auto="errors"></nav>
+  <nav class="toc-mini" data-auto="exercises"></nav>
+
+  <h2 class="no-toc">Checklist de dominio</h2>
+  <div class="checklist-box">
+    <h3>Puedo… (marca con lápiz al imprimir)</h3>
+    <ul class="checklist">
+      <li>Explicar con mis palabras frontend, backend, Function, build, DNS y <code>vercel.app</code>.</li>
+      <li>Decir qué hace GitHub, GitHub Pages, Vercel, Supabase y OpenRouter, y qué no hace cada uno.</li>
+      <li>Importar un repositorio, elegir Root Directory y reconocer producción frente a vista previa.</li>
+      <li>Guardar <code>OPENROUTER_API_KEY</code> como Secret y volver a desplegar después.</li>
+      <li>Diagnosticar «me pide iniciar sesión» con Deployment Protection.</li>
+      <li>Probar <code>/api/health</code> y <code>/api/chat</code> y leer los códigos 404, 405, 422, 500, 502 y 503.</li>
+      <li>Explicar por qué una Function no lee el Excel de mi laptop y cuándo usar Supabase.</li>
+      <li>Distinguir «pantalla publicada» de «aplicación operativa» con evidencia.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ MINI EVALUACIÓN ============================ -->
+<section class="chapter unnumbered cont" id="evaluacion">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Comprueba lo aprendido</p>
+    <h1 class="chapter-title">Mini evaluación</h1>
+  </header>
+  <ol class="quiz">
+    <li><p class="q">¿Qué tipo de despliegue es el primero de un proyecto nuevo?</p>
+      <ul class="options"><li>De vista previa (preview).</li><li>De producción.</li><li>Ninguno hasta que lo apruebas.</li></ul></li>
+    <li><p class="q">Guardaste <code>OPENROUTER_API_KEY</code> en Vercel, pero <code>/api/health</code> sigue mostrando <code>chat_configured: false</code>. ¿Qué haces?</p>
+      <ul class="options"><li>Reinicias tu laptop.</li><li>Vuelves a desplegar.</li><li>Subes un archivo <code>.env</code> a GitHub.</li></ul></li>
+    <li><p class="q">¿Dónde debe vivir la clave de OpenRouter?</p>
+      <ul class="options"><li>En <code>app.js</code>, para que el chat funcione.</li><li>En una variable Secret del proyecto en Vercel.</li><li>En una variable <code>NEXT_PUBLIC_…</code>.</li></ul></li>
+    <li><p class="q">Compartes tu URL de Vercel y a otra persona le pide iniciar sesión en Vercel. ¿Cuál es la primera causa a revisar?</p>
+      <ul class="options"><li>Falta una librería de Python.</li><li>Deployment Protection / Vercel Authentication.</li><li>OpenRouter está caído.</li></ul></li>
+    <li><p class="q">¿Puede una Vercel Function leer en vivo el Excel de tu laptop apagada?</p>
+      <ul class="options"><li>Sí, si el archivo está abierto.</li><li>No: hay que exportarlo o sincronizarlo a una base externa.</li></ul></li>
+    <li><p class="q">El asistente responde «tu reserva está confirmada». ¿Qué compruebas?</p>
+      <ul class="options"><li>Nada: el asistente lo dijo.</li><li>Que exista la fila en la base de datos.</li><li>Que la página cargue sin errores.</li></ul></li>
+  </ol>
+  <div class="answers">
+    <h3>Soluciones</h3>
+    <ol>
+      <li><strong>B.</strong> El primer despliegue de un proyecto nuevo siempre es de producción.</li>
+      <li><strong>B.</strong> Los cambios de variables solo aplican a despliegues nuevos.</li>
+      <li><strong>B.</strong> Solo el backend la conoce, como Secret; los prefijos de cliente la publicarían.</li>
+      <li><strong>B.</strong> Es la causa documentada más probable; confírmala en Settings → Deployment Protection.</li>
+      <li><strong>B.</strong> La Function corre en la nube y su disco es de solo lectura o efímero.</li>
+      <li><strong>B.</strong> Una respuesta generativa no es un dato guardado; hay que ver la escritura real.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ GLOSARIO ============================ -->
+<section class="chapter unnumbered cont" id="glosario">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Referencia</p>
+    <h1 class="chapter-title">Glosario</h1>
+  </header>
+  <dl class="glossary">
+    <div><dt>API <span class="en">(Application Programming Interface)</span></dt><dd>Puerta por la que un programa le pide cosas a otro.</dd></div>
+    <div><dt>API key</dt><dd>Contraseña de un programa. Identifica quién llama y quién paga. Es secreta.</dd></div>
+    <div><dt>Backend</dt><dd>Parte del sistema que corre en un servidor y guarda secretos y lógica.</dd></div>
+    <div><dt>Build</dt><dd>Paso previo al despliegue donde se instalan dependencias y se prepara el proyecto.</dd></div>
+    <div><dt>CDN</dt><dd>Red de servidores repartidos que entrega archivos estáticos desde el más cercano al visitante.</dd></div>
+    <div><dt>CLI</dt><dd>Programa que se usa escribiendo comandos en la terminal, como <code>vercel</code>.</dd></div>
+    <div><dt>CORS</dt><dd>Regla del navegador: una página solo llama a otro origen si ese servidor lo autoriza.</dd></div>
+    <div><dt>Deploy / despliegue</dt><dd>Versión publicada e inmutable de tu proyecto, con su propia URL.</dd></div>
+    <div><dt>Deployment Protection</dt><dd>Ajuste de Vercel que controla quién puede abrir las URL de preview y producción.</dd></div>
+    <div><dt>DNS</dt><dd>«Agenda» de Internet que traduce un dominio a la dirección de un servidor.</dd></div>
+    <div><dt>Endpoint</dt><dd>Dirección concreta del backend, por ejemplo <code>/api/chat</code>.</dd></div>
+    <div><dt>Entorno</dt><dd>Production, Preview o Development: dónde aplica una variable.</dd></div>
+    <div><dt>FastAPI</dt><dd>Librería de Python para crear backends con pocas líneas.</dd></div>
+    <div><dt>Frontend</dt><dd>Lo que ve y usa la persona en su navegador.</dd></div>
+    <div><dt>Function <span class="en">(Vercel Function)</span></dt><dd>Código de servidor que Vercel ejecuta bajo demanda, sin que administres el servidor.</dd></div>
+    <div><dt>Hosting</dt><dd>Computadora ajena, siempre encendida, que entrega tu sitio.</dd></div>
+    <div><dt>localhost</dt><dd>Tu propia computadora vista como servidor; nadie más puede abrir ese enlace.</dd></div>
+    <div><dt>Preview</dt><dd>Despliegue de prueba de una rama o pull request, con URL propia.</dd></div>
+    <div><dt>Production</dt><dd>Despliegue que sirve el dominio principal del proyecto.</dd></div>
+    <div><dt>Redeploy</dt><dd>Volver a desplegar para que los cambios de variables surtan efecto.</dd></div>
+    <div><dt>Root Directory</dt><dd>Carpeta del repositorio donde Vercel busca tu proyecto.</dd></div>
+    <div><dt>Runtime</dt><dd>Motor que ejecuta el código (Node.js, Python…).</dd></div>
+    <div><dt>Secret</dt><dd>Tipo de variable de Vercel de solo escritura tras guardar; para claves.</dd></div>
+    <div><dt>Serverless</dt><dd>No administras el servidor: Vercel lo enciende cuando hay peticiones.</dd></div>
+    <div><dt>soul.md</dt><dd>Convención del proyecto: Markdown con el system prompt que el backend inyecta. No es un estándar ni reemplaza la autenticación.</dd></div>
+    <div><dt>Variable de entorno</dt><dd>Valor guardado fuera del código, ideal para secretos.</dd></div>
+    <div><dt><code>vercel.app</code></dt><dd>Dominio gratuito que Vercel asigna a cada despliegue.</dd></div>
+  </dl>
+</section>
+
+<!-- ============================ REFERENCIAS ============================ -->
+<section class="chapter unnumbered cont" id="referencias">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Fuentes</p>
+    <h1 class="chapter-title">Referencias oficiales</h1>
+    <p class="lead">Todas las páginas fueron consultadas por el equipo el 23/11/2026. Cifras, planes y pantallas cambian: confirma siempre en la fuente.</p>
+  </header>
+  <table class="table">
+    <caption>Documentación consultada (Vercel, GitHub Pages y Supabase)</caption>
+    <thead style="width:44mm"><tr><th style="width:126mm">Tema</th><th>Enlace</th></tr></thead>
+    <tbody>
+      <tr><td>Git y GitHub</td><td><a class="src" href="https://vercel.com/docs/git">vercel.com/docs/git</a><br><a class="src" href="https://vercel.com/docs/git/vercel-for-github">vercel.com/docs/git/vercel-for-github</a></td></tr>
+      <tr><td>FastAPI y Python</td><td><a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/docs/frameworks/backend/fastapi</a><br><a class="src" href="https://vercel.com/docs/functions/runtimes/python">vercel.com/docs/functions/runtimes/python</a></td></tr>
+      <tr><td>Functions y límites</td><td><a class="src" href="https://vercel.com/docs/functions/runtimes">vercel.com/docs/functions/runtimes</a><br><a class="src" href="https://vercel.com/docs/functions/limitations">vercel.com/docs/functions/limitations</a></td></tr>
+      <tr><td>Variables de entorno</td><td><a class="src" href="https://vercel.com/docs/environment-variables">vercel.com/docs/environment-variables</a></td></tr>
+      <tr><td>Despliegues</td><td><a class="src" href="https://vercel.com/docs/deployments/environments">vercel.com/docs/deployments/environments</a><br><a class="src" href="https://vercel.com/docs/deployments/generated-urls">vercel.com/docs/deployments/generated-urls</a></td></tr>
+      <tr><td>Protección</td><td><a class="src" href="https://vercel.com/docs/deployment-protection">vercel.com/docs/deployment-protection</a><br><a class="src" href="https://vercel.com/kb/guide/how-to-enable-cors">vercel.com/kb/guide/how-to-enable-cors</a></td></tr>
+      <tr><td>Registros</td><td><a class="src" href="https://vercel.com/docs/deployments/logs">vercel.com/docs/deployments/logs</a><br><a class="src" href="https://vercel.com/docs/runtime-logs">vercel.com/docs/runtime-logs</a></td></tr>
+      <tr><td>CLI</td><td><a class="src" href="https://vercel.com/docs/cli">vercel.com/docs/cli</a><br><a class="src" href="https://vercel.com/docs/cli/env">vercel.com/docs/cli/env</a></td></tr>
+      <tr><td>Plan, límites y términos</td><td><a class="src" href="https://vercel.com/docs/plans/hobby">vercel.com/docs/plans/hobby</a><br><a class="src" href="https://vercel.com/docs/limits">vercel.com/docs/limits</a><br><a class="src" href="https://vercel.com/legal/terms">vercel.com/legal/terms</a></td></tr>
+      <tr><td>GitHub Pages y Supabase</td><td><a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">docs.github.com/…/what-is-github-pages</a><br><a class="src" href="https://supabase.com/docs/guides/getting-started/api-keys">supabase.com/docs/guides/getting-started/api-keys</a></td></tr>
+      <tr><td>Dominios</td><td><a class="src" href="https://vercel.com/docs/domains">vercel.com/docs/domains</a><br><a class="src" href="https://vercel.com/docs/domains/working-with-domains/add-a-domain">vercel.com/docs/domains/working-with-domains/add-a-domain</a></td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Evidencias propias: <code>evidencias_qa/vercel_pruebas.md</code> y <code>fuentes_editables/research/vercel.md</code> (biblioteca E1601.2).</p>
+</section>
+
+<!-- ============================ SI TE ATORAS ============================ -->
+<section class="rescue">
+  <div class="rescue-head">
+    <p class="rescue-kicker">Página de rescate</p>
+    <h2 id="si-te-atoras">Si te atoras, haz esto</h2>
+    <p>Casi siempre el problema es uno de cuatro. Sigue el orden: cada paso descarta una causa.</p>
+  </div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 2 minutos</span><h3>¿Abre tu URL en ventana privada?</h3>
+    <ol><li>Inicio de sesión de Vercel: protección de despliegues (capítulo 8).</li><li>404: revisa Root Directory y que el HTML esté en <code>public/</code> o en la raíz (E-VC-01).</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 2 · 3 minutos</span><h3>¿Se construyó el despliegue?</h3>
+    <p>Abre el despliegue y lee los <strong>Build Logs</strong> hasta la primera línea de error (E-VC-05).</p></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · 3 minutos</span><h3>¿Ve el backend su variable?</h3>
+    <p>Abre <code>/api/health</code>. Si <code>chat_configured</code> es <code>false</code>: crea la variable Secret en el entorno correcto y <strong>vuelve a desplegar</strong> (E-VC-07).</p></div>
+  <div class="rescue-block"><span class="meta">Paso 4 · 3 minutos</span><h3>¿Qué dice el JSON de <code>/api/chat</code>?</h3>
+    <p>Lee el campo <code>error</code>: <code>chat_not_configured</code> (falta la clave), <code>upstream_auth</code> (clave inválida), <code>rate_limited</code> (espera), <code>invalid_input</code> (tu mensaje).</p></div>
+  <div class="rescue-block"><span class="meta">Plan B</span><h3>Pide ayuda con un mensaje útil</h3>
+    <ul><li>Qué intentabas hacer y en qué paso estás.</li><li>El código HTTP y el texto <strong>exacto</strong> del error, sin claves ni datos personales.</li><li>Una captura sin información sensible. Mientras tanto, la landing estática en GitHub Pages sigue siendo un respaldo (sin IA).</li></ul></div>
+</section>
+
+<!-- ============================ CRÉDITOS ============================ -->
+<section class="credits">
+  <h2 id="creditos">Créditos y aviso</h2>
+  <p><strong>Autoría:</strong> Kevin Daniel Martínez Orozco — Profesor de Inteligencia Artificial Aplicada y Automatización. Grupo E1601.2 — Inteligencia Artificial, Top Learning.</p>
+  <p><strong>Fechas:</strong> clase del 22/11/2026; verificación técnica del 23/11/2026.</p>
+  <h3>Aviso</h3>
+  <p>Esta guía es una guía complementaria del profesor basada en la clase; no sustituye materiales institucionales autorizados de Top Learning. Restaurante, menú, ventas, clientes y reservas de <strong>Puerto A&amp;M</strong> son una <strong>simulación académica</strong>. Los precios, límites y pantallas de las plataformas cambian; consulta siempre la documentación oficial citada. Los esquemas ilustrativos están rotulados y pueden diferir de la interfaz real. Las capturas reales son de páginas públicas, sin sesión iniciada.</p>
+  <p>Las plataformas mencionadas pertenecen a sus respectivos titulares; no hay patrocinio ni respaldo de su parte.</p>
+  <div class="brand-foot"><span>Top Learning</span><span>E1601.2 · Inteligencia Artificial</span><span>23/11/2026</span></div>
+</section>
+
+</body>
+</html>

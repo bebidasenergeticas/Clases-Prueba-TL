@@ -1,0 +1,118 @@
+<section class="chapter" id="cap-fallos">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 10 · Diagnóstico</p>
+    <h1 class="chapter-title">Matriz de fallos y soluciones</h1>
+    <p class="lead">Los 16 problemas que más aparecieron en la clase (o que más daño hacen), <strong>ordenados por impacto y frecuencia</strong>. Cada fila te da una prueba para confirmar la causa antes de tocar nada.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 20 min de lectura</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Un síntoma que diagnosticar</span></div>
+  </header>
+
+  <h2 id="flujo-depuracion">Primero, el flujo general: «el chat no responde»</h2>
+  <p>Casi todos los fallos del chat se resuelven recorriendo estas cinco preguntas <strong>en orden</strong>: cada una descarta una causa.</p>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/flujo_depuracion_chat.svg" alt="Diagrama de decisión vertical con cinco preguntas: ¿responde la interfaz?; ¿la petición llega al backend?; ¿el backend tiene la API key?; ¿qué código HTTP devuelve el proveedor? (401 o 403 clave inválida, 402 o 429 saldo o límite, 404 modelo o URL equivocados, 5xx falla del proveedor); ¿la interfaz muestra el campo reply?">
+    <figcaption>Flujo de depuración cuando el chat no responde.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://openrouter.ai/docs/api_reference/errors-and-debugging">openrouter.ai/docs/api_reference/errors-and-debugging</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2 id="matriz-p1">Prioridad 1 · Seguridad (impacto máximo)</h2>
+  <table class="table">
+    <caption>Fallos que pueden costar dinero, cuentas o datos</caption>
+    <thead><tr><th>Problema</th><th>Causa probable</th><th>Prueba</th><th>Solución</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1.</strong> API key en el frontend, en un chat o en un prompt</td><td>Se pegó «para ir más rápido» (pasó en clase a las 01:11 y a las 02:50).</td><td>Busca <code>sk-or-</code> en tu código y en tus mensajes; mira <code>.env</code> en <code>git status</code>.</td><td><strong>Revoca</strong> la clave en OpenRouter, crea otra con vencimiento y límite, guárdala solo en el backend.</td></tr>
+      <tr><td><strong>2.</strong> Repo público con información confidencial</td><td>Se publicó un dashboard o un Excel con datos reales.</td><td>Revisa el repositorio como visitante, en ventana de incógnito.</td><td>Hazlo privado, <strong>revoca claves</strong>, evalúa la fuga; borrar el repo no la deshace.</td></tr>
+      <tr><td><strong>3.</strong> «Sincronización» inventada con datos simulados en JavaScript</td><td>Se muestran cifras escritas en el frontend como si vinieran del Excel.</td><td>Cambia el Excel y actualiza: si nada cambia, está inventada.</td><td>El frontend solo pinta lo que entrega el backend; sin base en la nube no hay sincronización pública.</td></tr>
+      <tr><td><strong>4.</strong> Supabase: RLS apagado «para que funcione»</td><td>Error 42501 mal resuelto.</td><td>Revisa que RLS esté activo en cada tabla.</td><td>Reactiva RLS y corrige políticas y permisos.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="matriz-p2">Prioridad 2 · Los más frecuentes en la clase</h2>
+  <table class="table">
+    <caption>Fallos que más tiempo hicieron perder</caption>
+    <thead><tr><th>Problema</th><th>Causa probable</th><th>Prueba</th><th>Solución</th></tr></thead>
+    <tbody>
+      <tr><td><strong>5.</strong> La pantalla o el agente no responde</td><td>OpenCode «piensa» y se detiene al cambiar de ventana; modelo saturado.</td><td>¿Avanza el texto? ¿Hay otro proceso pendiente?</td><td>Ventana visible; <code>Acelera los procesos</code> (P11); otro modelo; sesión nueva (P20).</td></tr>
+      <tr><td><strong>6.</strong> Modelo no listado (<code>/models</code> vacío)</td><td>OpenCode no recupera el catálogo; proveedor sin conectar.</td><td><code>opencode --help</code>; <code>/connect</code>.</td><td>Reconecta un proveedor, actualiza o reinstala (P25).</td></tr>
+      <tr><td><strong>7.</strong> CLI no autenticada (<code>gh</code>)</td><td>No hiciste <code>gh auth login</code> o el código caducó.</td><td><code>gh auth status</code> (es de GitHub, no de OpenCode).</td><td>Repite el inicio de sesión; ver Guía 02.</td></tr>
+      <tr><td><strong>8.</strong> Códigos de GitHub y 2FA</td><td>El código llega a otro dispositivo o app de autenticación.</td><td>Busca el código en tu app de autenticación; revisa dispositivos.</td><td>Usa tus métodos de recuperación; nunca compartas el código (Guía 02).</td></tr>
+      <tr><td><strong>9.</strong> Cuenta de OpenRouter sin configurar</td><td>No hay clave creada o el backend no la lee.</td><td><code>/api/health</code>; respuesta 401 o «IA no configurada».</td><td>Crea la clave tú, escríbela en <code>.env</code>, reinicia (Guía 01).</td></tr>
+      <tr><td><strong>10.</strong> API agotada o modelo saturado</td><td>Tope de modelos gratuitos o proveedor lleno (429, 502, 503).</td><td>Código HTTP real en los registros.</td><td>Espera, cambia de modelo, usa <code>openrouter/free</code>; más cuentas no aumentan el límite.</td></tr>
+      <tr><td><strong>11.</strong> Excel abierto o valores obsoletos</td><td>«Permiso denegado» o no guardaste el cambio.</td><td>¿Guardaste? ¿Excel está cerrado? Pulsa «Actualizar datos».</td><td>Guarda, cierra, actualiza; usa IDs únicos (P06).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="matriz-p3">Prioridad 3 · Conceptuales y de despliegue</h2>
+  <table class="table">
+    <caption>Fallos que casi siempre son un malentendido de dónde vive cada cosa</caption>
+    <thead><tr><th>Problema</th><th>Causa probable</th><th>Prueba</th><th>Solución</th></tr></thead>
+    <tbody>
+      <tr><td><strong>12.</strong> «localhost» compartido como enlace</td><td><code>127.0.0.1</code> es tu propia computadora.</td><td>Abre el enlace desde el teléfono con datos móviles.</td><td>Publica de verdad (Pages o Vercel) y comparte esa URL.</td></tr>
+      <tr><td><strong>13.</strong> Pages muestra la página pero el chat no usa IA</td><td>Pages solo sirve estáticos; no hay backend ni clave.</td><td>El chat responde frases fijas.</td><td>Backend aparte (Vercel) con variables de entorno.</td></tr>
+      <tr><td><strong>14.</strong> Vercel pide iniciar sesión o no abre</td><td>Deployment Protection, despliegue en curso o variables sin redesplegar.</td><td>Ventana de incógnito; estado y registros del despliegue.</td><td>Ajusta la protección; vuelve a desplegar (Guía 03).</td></tr>
+      <tr><td><strong>15.</strong> Supabase: login, organización o RLS</td><td>Método de acceso distinto; organización pendiente; falta de políticas.</td><td>¿Mismo método de registro? ¿Existe la organización?</td><td>Inicia con el mismo método; crea la organización tú; corrige políticas (Guía 04).</td></tr>
+      <tr><td><strong>16.</strong> El chat olvida los mensajes · webhook de n8n vacío</td><td>El modelo no tiene memoria; el prompt pidió n8n.</td><td>¿Hay tablas y un ID de sesión? ¿Existe «webhook» en el código?</td><td>Añade memoria con Supabase (P18); quita n8n del MVP (P15).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="tarjetas-error">Tarjetas de error: del síntoma a la reparación</h2>
+  <div class="error-card" id="E-MA-01">
+    <div class="error-head"><span class="error-id">E-MA-01</span><span class="error-title">El chat muestra «fail to fetch»</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Al enviar un mensaje aparece «fail to fetch» o «Failed to fetch» (se vio a las ≈01:22).</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El servidor se reinició con la pestaña abierta, está apagado o escucha en otro puerto.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Abre en otra pestaña <code>http://127.0.0.1:8000/api/health</code> (o el puerto que uses).</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Enciende el backend, recarga con <kbd>Ctrl</kbd> + <kbd>F5</kbd> y repite. Si carga pero el chat falla, revisa CORS y la URL del endpoint.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-MA-02">
+    <div class="error-head"><span class="error-id">E-MA-02</span><span class="error-title">El chat responde siempre con frases fijas</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>«Motor local de respuestas exactas», «pendiente de conexión» o frases iguales ante cualquier pregunta.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>La clave no llegó al backend, el modelo no está definido o solo se publicó la parte estática.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Consulta <code>/api/health</code>: debe indicar que el chat está configurado. Sin clave, el kit responde 503.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Escribe tú la clave y el modelo en el entorno del backend y reinicia (P09, P14). En Pages no hay IA: necesitas backend (P24).</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-MA-03">
+    <div class="error-head"><span class="error-id">E-MA-03</span><span class="error-title">Respuesta 429 o «modelo saturado»</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>El proveedor devuelve 429 (también 502 o 503) o el chat dice que el modelo está ocupado.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Tope de peticiones de los modelos gratuitos o saturación del proveedor.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Lee el código real en los registros del backend; no supongas que es la clave.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Espera un minuto, elige otro modelo gratuito de la lista del día o usa el enrutador <code>openrouter/free</code>. Crear más cuentas no sube el límite.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-MA-04">
+    <div class="error-head"><span class="error-id">E-MA-04</span><span class="error-title">Mi enlace funciona, pero otra persona no lo ve</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Compartiste <code>127.0.0.1</code>, <code>localhost</code>, un túnel que se cerró o un enlace de Vercel con protección.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El enlace apunta a tu computadora o a un despliegue restringido.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Ábrelo en el teléfono con datos móviles.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Comparte la URL de Pages o de Vercel (producción), no la de tu máquina; revisa la protección del despliegue.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-MA-05">
+    <div class="error-head"><span class="error-id">E-MA-05</span><span class="error-title">Supabase dice «credencial no válida»</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Te registraste con Google y al entrar con correo y contraseña falla (le pasó a <strong>Alumna E</strong>).</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Estás usando un método de acceso distinto al del registro.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Entra con el mismo botón que usaste al crear la cuenta.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Usa el mismo método; si la pantalla pide una organización, créala tú con un nombre libre. Guía 04.</dd></div>
+    </dl>
+  </div>
+  <div class="error-card" id="E-MA-06">
+    <div class="error-head"><span class="error-id">E-MA-06</span><span class="error-title">Subí por error un archivo con datos o claves</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd><code>.env</code>, un Excel real o una clave aparecen en un repositorio público.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Falta de <code>.gitignore</code> antes del primer <code>git add</code>.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Busca el archivo en la página del repositorio y en su historial.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Revoca la clave primero; después limpia el historial según la documentación de GitHub. Borrar el repositorio no es suficiente.</dd></div>
+    </dl>
+  </div>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">docs.github.com/…/removing-sensitive-data-from-a-repository</a>
+    <a class="src" href="https://docs.github.com/en/rest/authentication/keeping-your-api-credentials-secure">docs.github.com/en/rest/authentication/keeping-your-api-credentials-secure</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+</section>

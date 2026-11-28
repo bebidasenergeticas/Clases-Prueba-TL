@@ -1,0 +1,121 @@
+<section class="chapter" id="cap-fundamentos">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 2 · Teoría (≈ 00:00–00:35)</p>
+    <h1 class="chapter-title">Fundamentos: vibe coding y metaprompting</h1>
+    <p class="lead">Antes de abrir cualquier herramienta, conviene entender <strong>qué estás haciendo</strong> cuando «programas con prompts»: describes en lenguaje natural lo que quieres, un modelo escribe el código y <strong>tú compruebas</strong> que de verdad hace lo que pediste.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Un chat de ChatGPT (o similar)</span></div>
+  </header>
+
+  <h2 id="que-es-vibe-coding">Qué es el vibe coding</h2>
+  <p><span class="tag en-clase"></span>El profesor abrió la sesión con una línea del tiempo publicada en el muro y leyó el mensaje con el que se popularizó el término. Su definición de trabajo fue sencilla: <strong>describir en lenguaje natural lo que quieres construir</strong> y dejar que un modelo de lenguaje produzca el software, mientras tú diriges, pruebas y corriges.</p>
+  <p><span class="tag actualizacion"></span>El término <strong>«vibe coding»</strong> lo acuñó <strong>Andrej Karpathy</strong> en una publicación en la red social X a comienzos de <strong>febrero de 2025</strong>. Describía un modo de trabajar en que la persona se concentra en la idea y en el resultado visible, y casi no lee el código que genera el asistente. Karpathy lo planteaba para <em>proyectos desechables de fin de semana</em>, no como método para sistemas críticos; esa precisión importa para esta clase.</p>
+  <aside class="callout note"><p class="callout-title">Sobre la verificación de estos hitos</p><p>El entorno donde se produjo esta guía no pudo abrir x.com ni medium.com, así que las fechas de la tabla siguiente se dan con la mejor información disponible y quedan <strong>PENDIENTE DE COMPROBAR</strong> contra la fuente primaria. Compruébalas antes de citarlas en un trabajo.</p></aside>
+
+  <table class="table">
+    <caption>Hitos mencionados en clase y su estado de verificación</caption>
+    <thead><tr><th>Hito</th><th>Qué se dijo en clase</th><th>Qué se sabe</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>2017 · «Software 2.0»</td><td>Karpathy planteó las redes neuronales como una nueva forma de «programar».</td><td>Ensayo de Karpathy titulado «Software 2.0», publicado en Medium (2017). No es de 2025.</td><td class="warn"><span class="tag pendiente"></span></td></tr>
+      <tr><td>2023–2024 · copilotos</td><td>Aparecen asistentes que completan código dentro del editor.</td><td>Descripción general dicha de memoria; sin fuente concreta.</td><td class="warn"><span class="tag pendiente"></span></td></tr>
+      <tr><td>Feb. 2025 · «vibe coding»</td><td>El profesor leyó el mensaje original.</td><td>Publicación de Karpathy en X, inicios de febrero de 2025.</td><td class="warn"><span class="tag pendiente"></span></td></tr>
+      <tr><td>Jun. 2025 · «Software 3.0»</td><td>«Programamos en inglés» (resumen libre).</td><td>Se refiere a una charla de Karpathy sobre cómo cambia el software; contenido exacto sin verificar aquí.</td><td class="warn"><span class="tag pendiente"></span></td></tr>
+      <tr><td>2026 · «ingeniería agéntica»</td><td>Término emergente, «todavía no oficial».</td><td>No identificado con certeza; no se presenta como hecho.</td><td class="warn"><span class="tag pendiente"></span></td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuentes primarias a consultar</span>
+    <a class="src" href="https://x.com/karpathy">x.com/karpathy</a> <a class="src" href="https://karpathy.medium.com/software-2-0-a64152b37c35">karpathy.medium.com/software-2-0-a64152b37c35</a> <span class="verified">no abiertas el 23/11/2026 (red restringida)</span></div>
+
+  <h2 id="supervision">Supervisión, pensamiento crítico y límites</h2>
+  <p><span class="tag en-clase"></span>El profesor insistió en tres ideas que sostienen el resto de la guía:</p>
+  <ul>
+    <li><strong>No es magia.</strong> El modelo produce código plausible; que sea <em>correcto</em> se demuestra con pruebas, no con confianza.</li>
+    <li><strong>Los prompts efectivos tienen contexto, ejemplos e iteración.</strong> Cuanto más claro es lo que quieres y cómo sabrás que quedó bien, mejor resultado.</li>
+    <li><strong>Revisa siempre las cifras.</strong> En dashboards, compara lo que muestra la pantalla con la fuente original antes de decidir algo.</li>
+  </ul>
+
+  <h3>Prototipo frente a software listo para producción</h3>
+  <p><span class="tag complemento"></span>En la sesión no se separó explícitamente; esta tabla lo hace para que sepas dónde estás parado.</p>
+  <table class="table">
+    <thead><tr><th>Aspecto</th><th>Prototipo (esta clase)</th><th>Producción</th></tr></thead>
+    <tbody>
+      <tr><td>Datos</td><td>Ficticios, en un Excel local</td><td>Reales, en una base de datos en la nube con respaldo</td></tr>
+      <tr><td>Acceso</td><td>Solo tu computadora</td><td>Autenticación, permisos y reglas por usuario (RLS)</td></tr>
+      <tr><td>Pruebas</td><td>Las que tú ejecutas a mano</td><td>Pruebas automáticas, revisión y monitoreo</td></tr>
+      <tr><td>Secretos</td><td>Archivo <code>.env</code> local</td><td>Variables de entorno de la plataforma, con rotación</td></tr>
+      <tr><td>Errores</td><td>Los ves en tu terminal</td><td>Registros, alertas y plan de recuperación</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Tres afirmaciones de la clase que conviene leer con cuidado</h3>
+  <div class="callout warning">
+    <p class="callout-title"><span class="tag aclaracion"></span> «La IA reemplazó a la mayoría de los programadores»</p>
+    <p>Fue una opinión dicha con duda («es difícil saber si es verdad»). <strong>No es un hecho generalizable</strong>: no se mostró evidencia y la propia diapositiva que se citó hablaba de más demanda que oferta. Trátala como opinión.</p>
+  </div>
+  <div class="callout warning">
+    <p class="callout-title"><span class="tag aclaracion"></span> «Escribir en inglés ahorra 20 % de tokens»</p>
+    <p>Respuesta a la pregunta de <strong>Alumna B</strong>. <strong>No es una cifra generalizable</strong>: el consumo de tokens depende del tokenizador y del modelo, y la calidad en español suele ser muy buena. Si quieres, escribe las instrucciones en inglés y pide el resultado en español; mide tú el consumo con tu modelo. <span class="tag pendiente"></span></p>
+  </div>
+  <div class="callout warning">
+    <p class="callout-title"><span class="tag aclaracion"></span> «Un dashboard es lo más fácil del mundo»</p>
+    <p>Un <em>prototipo</em> de dashboard sí es rápido. Un dashboard <em>confiable</em> (datos reales, permisos, pruebas) no lo es. De ahí el énfasis en auditar los KPIs en el capítulo 3.</p>
+  </div>
+
+  <h2 id="metaprompting">Metaprompting: pedirle a un chatbot que escriba tu prompt</h2>
+  <p><strong>Problema.</strong> Un prompt largo y bien armado cuesta trabajo; escribirlo desde cero cada vez es lento y se te olvidan datos. <strong>Concepto.</strong> En el <em>metaprompting</em> usas un chatbot (en clase, ChatGPT) para escribir y mejorar el prompt que luego ejecutará <em>otra</em> herramienta (OpenCode o Claude Code). <strong>Por qué importa.</strong> Convierte una idea suelta en un encargo con objetivo, alcance, datos y criterios de aceptación, y obliga a decir qué falta en vez de inventarlo.</p>
+  <p><span class="tag en-clase"></span><strong>Alumna A</strong> preguntó en el chat, a las 00:24:22: «¿cómo haces el metaprompting en ChatGPT?». El profesor respondió con una receta de pocas líneas que aquí se amplía.</p>
+
+  <h3>Receta reutilizable en 6 pasos</h3>
+  <ol class="steps">
+    <li><p class="step-title">Abre un chat nuevo</p><p>Así no se mezcla con otras conversaciones.</p></li>
+    <li><p class="step-title">Escribe la instrucción raíz con dos puntos al final</p><p>«Mejora este prompt, optimízalo, no inventes información y dame un buen prompt:». Los dos puntos marcan dónde empieza tu texto.</p></li>
+    <li><p class="step-title">Da todo el contexto</p><p>Quién eres, qué negocio, qué quieres lograr, qué herramienta y modelo lo ejecutarán, qué ya existe, qué límites tienes y cómo sabrás que quedó bien.</p></li>
+    <li><p class="step-title">Pide preguntas, no suposiciones</p><p>«Si falta algo, pregúntame o márcalo como [FALTA]».</p></li>
+    <li><p class="step-title">Revisa el resultado con una lista</p><p>¿Inventó datos o funciones? ¿Te pide pegar claves? ¿Define qué SÍ y qué NO? ¿Trae criterios de aceptación y pruebas? ¿Cabe en el chat de tu herramienta?</p></li>
+    <li><p class="step-title">Itera una o dos veces y guarda la versión final</p><p>Pega <strong>solo la última</strong> en una conversación nueva de OpenCode o Claude Code.</p><p class="expect">un prompt con objetivo, alcance, datos, requisitos y criterios de aceptación que puedes pegar sin editar (salvo los huecos [FALTA]).</p></li>
+  </ol>
+
+  <div class="prompt-box" id="P-MA-01">
+    <div class="prompt-head">
+      <span class="prompt-id">P-MA-01</span>
+      <span class="prompt-title">Plantilla de metaprompting (copiar y completar)</span>
+      <span class="prompt-meta"><b>Herramienta:</b> ChatGPT o cualquier chatbot &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d1"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 5 min</span>
+    </div>
+<pre>Mejora este prompt, optimízalo, no inventes información y dame un buen prompt:
+Contexto: {{QUIÉN_SOY_Y_QUÉ_NEGOCIO_TENGO}}.
+Objetivo: {{QUÉ_QUIERO_LOGRAR}}.
+Herramienta y modelo que lo ejecutarán: {{HERRAMIENTA}} / {{MODELO}} (investiga primero cómo recomienda ese proveedor estructurar prompts y cita la fuente; si no puedes verificarlo, dilo).
+Qué ya existe: {{ESTADO_ACTUAL}}.
+Restricciones: {{LÍMITES}}. Referencia de diseño: {{ESTILO_O_EJEMPLO}}.
+Cómo sabré que está bien: {{CRITERIOS_OBSERVABLES}}.
+Si falta información, hazme preguntas o márcala como [FALTA]; no la inventes.
+Idea inicial: {{MI_IDEA_SUELTA}}</pre>
+    <p class="prompt-foot">Sustituye cada variable entre dobles llaves. Si tu idea trabaja con datos reales, describe solo la estructura (columnas y tipos), nunca los datos.</p>
+  </div>
+
+  <h3>Metaprompting con datos DEMO frente a datos reales</h3>
+  <table class="table">
+    <thead><tr><th></th><th>DEMO (ficticios)</th><th>Reales (de tu negocio)</th></tr></thead>
+    <tbody>
+      <tr><td>Qué pegas al chatbot</td><td>La idea, el contexto ficticio y ejemplos inventados.</td><td><strong>La estructura</strong>: nombres de columnas, tipos y reglas, más 2 o 3 ejemplos inventados. Nada de clientes, facturas, bancos, nómina, teléfonos o correos.</td></tr>
+      <tr><td>Dónde viven los datos</td><td>En la carpeta del proyecto, rotulados «Simulación académica».</td><td>Solo en tu computadora; nada se sube a repositorios ni se pega en chats.</td></tr>
+      <tr><td>Qué dice el prompt final</td><td>«Todos los datos son ficticios».</td><td>«Trabaja con los archivos locales en solo lectura; no copies ni envíes su contenido; pregunta antes de cambiar datos».</td></tr>
+      <tr><td>Cuidado con la nube</td><td>Riesgo bajo.</td><td>Lo que envías a un modelo por API o suscripción <strong>sale de tu equipo</strong>. Revisa las políticas vigentes del servicio y del proveedor del modelo. <span class="tag pendiente"></span></td></tr>
+      <tr><td>Verificación</td><td>Compara con el Excel DEMO.</td><td>Compara siempre con la fuente original: la IA puede equivocarse en cálculos.</td></tr>
+    </tbody>
+  </table>
+
+  <p><span class="tag complemento"></span>El profesor dijo que no le interesan los «paquetes de prompts» genéricos: prefiere construir el prompt con su propio contexto cada vez. Si encuentras uno excelente, hazle metaprompting para adaptarlo a ti.</p>
+
+  <p><span class="tag en-clase"></span>A las 00:26:16 el profesor escribió en el chat la instrucción raíz. A continuación, la ficha completa y su versión mejorada.</p>
+  @@P01@@
+
+  <div class="exercise" id="X-MA-01">
+    <div class="exercise-head"><span class="exercise-id">X-MA-01</span><span class="exercise-title">Convierte tu idea en un prompt verificable</span><span class="exercise-level">Nivel 1 · 15 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Un chat nuevo en ChatGPT o similar y una idea de una línea («un dashboard para una cafetería»).</dd>
+      <dt>Acciones</dt><dd>Pega P01 con tu idea; responde las preguntas; revisa con la lista del paso 5 de la receta.</dd>
+      <dt>Salida esperada</dt><dd>Un prompt final en un bloque de código, con criterios de aceptación y sin claves ni datos inventados.</dd>
+      <dt>Diagnóstico</dt><dd>Si inventó columnas o cifras, repite la regla 1 («marca [FALTA] en lugar de inventar»); si se cortó al pegarlo, pide una versión compacta (en clase el prompt largo se truncó en el chat).</dd>
+    </dl></div>
+  </div>
+</section>

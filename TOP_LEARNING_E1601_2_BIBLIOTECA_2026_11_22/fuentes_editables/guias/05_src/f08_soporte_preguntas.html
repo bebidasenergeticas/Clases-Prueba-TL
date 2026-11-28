@@ -1,0 +1,65 @@
+<section class="chapter" id="cap-soporte-preguntas">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 8 · Dudas y soporte (≈ 03:00–03:15)</p>
+    <h1 class="chapter-title">Preguntas de alumnos y soporte final</h1>
+    <p class="lead">Las dudas de la clase son el mejor mapa de dónde se atora la gente. Aquí aparecen <strong>anonimizadas</strong> (Alumna A a Alumno J) y cada una con su respuesta, la que se dio en clase y la que conviene añadir hoy.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 20 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Haber leído los capítulos 2 a 7</span></div>
+  </header>
+
+  <h2 id="soporte-final">03:06 · Soporte: OpenCode sin lista de modelos</h2>
+  <p><span class="tag en-clase"></span>Con <strong>Alumna C</strong> (compartiendo pantalla) se vio que OpenCode no avanzaba si ella cambiaba de ventana y que <span class="ui">/models</span> devolvía «sin resultado de modelos». A las 03:06:18 el profesor escribió en el chat el comando <code>opencode auth list</code> para ejecutarlo en la terminal; sospechó que no se estaba conectando con el proveedor y que quizá habría que actualizar o reinstalar. <strong>No se narró la salida del comando.</strong></p>
+  <aside class="callout warning"><p class="callout-title"><span class="tag pendiente"></span> Qué se pudo y qué no verificar</p><p>En la documentación vigente de OpenCode los proveedores se conectan <em>dentro</em> del programa con <code>/connect</code> y el modelo se elige con <code>/models</code>; la página de la línea de comandos actual <strong>no documenta <code>opencode auth list</code></strong>. Compruébalo en tu versión con <code>opencode --help</code>. No es lo mismo que <code>gh auth status</code>, que pertenece a GitHub CLI y muestra tu sesión de GitHub.</p></aside>
+  <div class="sources"><span class="label">Fuente oficial</span>
+    <a class="src" href="https://opencode.ai/docs/providers/">opencode.ai/docs/providers</a>
+    <span class="verified">verificado 23/11/2026</span></div>
+  @@P25@@
+
+  <h2 id="preguntas">Preguntas de la clase, de la A a la J</h2>
+  <p class="small muted">«Voz» = dicho en la sesión; «chat» = escrito con su hora. Se resumen con fidelidad; no se reproducen nombres, usuarios ni enlaces personales.</p>
+
+  <h3>Alumna A · Metaprompting y enlaces locales</h3>
+  <p><strong>Pregunta</strong> (chat 00:24:22): «¿Cómo haces el metaprompting en ChatGPT?»</p>
+  <p><strong>En clase:</strong> abrir un chat nuevo, escribir «Mejora este prompt, optimízalo, no inventes información y dame un buen prompt:» y pegar el contexto. <strong>Ahora:</strong> receta de 6 pasos y prompt P01 (capítulo 2). Más tarde compartió enlaces <code>127.0.0.1</code> y de un entorno en la nube: son <strong>locales o temporales</strong> y no prueban un despliegue público.</p>
+
+  <h3>Alumna B · Qué prompt copiar e idioma de las instrucciones</h3>
+  <p><strong>Preguntas</strong> (chat 00:27:12, 00:42:22 y 01:05:32): «me perdí, ¿qué vamos a poner de estas opciones?»; «¿la instrucción en inglés es mejor?»; «desde cero porfa» (OpenRouter).</p>
+  <p><strong>En clase:</strong> pega solo el último prompt; el inglés ahorraría ≈ 20 % de tokens. <strong>Ahora:</strong> el último es P03 (P02 es el truncado); la cifra del 20 % es una opinión no generalizable (capítulo 2); OpenRouter desde cero está en la Guía 01.</p>
+
+  <h3>Alumna C · Excel de varias áreas y OpenCode trabado</h3>
+  <p><strong>Preguntas</strong> (voz): con Excel reales de cuatro áreas, ¿cómo saco el dashboard?; ¿se descarga el dashboard o se modifica sobre el enlace?; OpenCode «no hace nada» y no lista modelos.</p>
+  <p><strong>En clase:</strong> conectar varios Excel o unificar; selector de dataset; un enlace se modifica «sobre el mismo link»; cambiar de modelo y revisar <code>opencode auth list</code>. <strong>Ahora:</strong> P07 (con datos reales, solo en tu computadora); un enlace público no es una descarga; P11, P20 y P25 para el atasco. El seguimiento fue por mensaje privado.</p>
+
+  <h3>Alumna D · soul.md, privacidad y «¿Vercel es como GitHub?»</h3>
+  <p><strong>Preguntas:</strong> «¿qué es un soulmd?» (chat 01:04:04); «mi agente dice que está pendiente de conexión» (01:41:48); si publicar un dashboard sensible en GitHub lo deja desprotegido (voz); «¿Vercel es como GitHub?» (chat 03:13:26, <strong>sin respuesta completa: la grabación termina a mitad de frase</strong>).</p>
+  <p><strong>En clase:</strong> soul.md = system prompt; sí queda desprotegido; el remedio dicho fue eliminar el repositorio. <strong>Ahora:</strong></p>
+  <ul>
+    <li><strong>soul.md</strong>: convención del proyecto, no estándar ni seguridad (capítulo 4).</li>
+    <li><strong>Privacidad:</strong> «difícil de encontrar» no es «protegido», y <strong>borrar el repositorio no deshace una exposición</strong>: revoca claves y evalúa la fuga. Nunca publiques datos reales sin autenticación.</li>
+    <li><strong>GitHub frente a Vercel:</strong> GitHub guarda tu código y, con Pages, publica archivos estáticos; Vercel despliega el sitio y puede ejecutar funciones de servidor (tu <code>/api/chat</code> con la clave segura). Ambos dan una dirección gratuita; un dominio propio es opcional y suele tener costo (<span class="tag pendiente"></span> precios). Ver tabla del capítulo 9 y Guía 03.</li>
+  </ul>
+
+  <h3>Alumna E · API, Supabase y 2FA de GitHub</h3>
+  <p><strong>Situaciones</strong> (chat 01:28:54 y voz): «me quedé desde la API, no tengo dada de alta esa aplicación»; se registró en Supabase y salió «credencial no válida»; no vio el código de verificación de GitHub; creyó que debía «instalar» OpenRouter.</p>
+  <p><strong>Ahora:</strong> OpenRouter es un sitio y una API, no se instala (Guía 01); en Supabase inicia sesión con el <strong>mismo método</strong> con que te registraste (Guía 04); el código de GitHub llega a tu aplicación de autenticación o a un método de respaldo, y <strong>tú</strong> lo escribes; nunca lo compartas (Guía 02).</p>
+
+  <h3>Alumno F · Webhook de n8n y localhost</h3>
+  <p><strong>Situaciones:</strong> «el webhook está vacío…» (chat 01:43:28); compartió un enlace <code>localhost</code>; Supabase «solo de forma local» pidiendo dos claves; aviso de restricción temporal de GitHub.</p>
+  <p><strong>Ahora:</strong> el webhook solo existía porque el prompt pidió n8n: usa P15. <code>localhost</code> es tu computadora, no Internet. Las claves de proyecto de Supabase son una pública (publishable) y una secreta (secret, solo backend): Guía 04. Documenta el aviso de GitHub con una captura sin datos y consulta la Guía 02 (<span class="tag pendiente"></span> causa no verificada).</p>
+
+  <h3>Participante G · ¿Puedo hacerlo solo con ChatGPT o Claude?</h3>
+  <p><strong>Pregunta</strong> (chat 02:17:25): si puede centrarse en ChatGPT (o Claude) y hacer todo.</p>
+  <p><strong>En clase:</strong> el código se puede crear con cualquiera, pero API, despliegue y base de datos requieren servicios y cuentas (mínimo cuatro herramientas). <span class="tag aclaracion"></span> Lo esencial es válido: necesitas <strong>alojamiento, almacenamiento de datos y credenciales que tú controlas</strong>. Los absolutos («ninguna IA te añade una base de datos», «es imposible con una sola herramienta») no se sostienen: existen otras bases de datos y routers, y hay plataformas integradas; qué conectores ofrece cada plan cambia rápido (<span class="tag pendiente"></span>). La IA puede <em>escribir</em> el código y guiarte; las cuentas, claves y permisos son tuyos.</p>
+
+  <h3>Alumna H · Respuestas erróneas del chat</h3>
+  <p><strong>Situación</strong> (chat 01:30:21): el asistente del dashboard respondió «No puedo consultar pedidos individuales en línea… indícame tu nombre, teléfono y número de pedido».</p>
+  <p><strong>En clase:</strong> reenviar «sincroniza los datos… y corrige el soulmd» con una captura. <strong>Ahora:</strong> P12 y la arquitectura de P08: el backend calcula, el modelo redacta, y el asistente <strong>no debe pedir datos personales</strong> que no necesita. Su landing sí respondía con IA real y rechazaba «véndeme cemento»: el comportamiento esperado.</p>
+
+  <h3>Alumna I · ¿Qué hace OpenRouter? Y un enlace de túnel</h3>
+  <p><strong>Preguntas</strong> (voz): qué hace OpenRouter y si una clave de ChatGPT o Claude serviría igual.</p>
+  <p><strong>En clase:</strong> es un puente a muchos modelos; cambiar de modelo es fácil; serviría «exactamente lo mismo». <span class="tag aclaracion"></span> OpenRouter es un enrutador con <strong>su propia</strong> clave; cada proveedor tiene su API y su endpoint, y una suscripción de chat no es una API. Su enlace de túnel (temporal) se comentó en el capítulo 5.</p>
+
+  <h3>Alumno J · Conversación posterior</h3>
+  <p>Pidió en el chat (03:14:14) hablar con el profesor después de la grabación. El profesor aceptó; <strong>no se detalla el motivo</strong>.</p>
+
+  <div class="callout tip"><p class="callout-title">¿Tu duda no está aquí?</p><p>El profesor pidió enviar las dudas específicas por el muro. Incluye: en qué paso estás, el texto exacto del error (sin claves ni datos personales) y una captura sin información sensible.</p></div>
+</section>

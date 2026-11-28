@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Web y CLI desde cero · Top Learning E1601.2</title>
+<meta name="description" content="Dos rutas completas, por navegador y por la terminal de Windows, para crear un repositorio, publicarlo con GitHub Pages y entender qué puede y qué no puede hacer una página estática.">
+<meta name="keywords" content="GitHub, GitHub CLI, gh, Git, GitHub Pages, 2FA, Windows, PowerShell, Puerto A&amp;M, E1601.2, Top Learning">
+</head>
+<body data-guide-title="GitHub Web y CLI desde cero">
+
+<section class="cover" data-guide-number="02">
+  <div class="cover-top"><span class="brand">Top Learning</span><span>Biblioteca de clase · E1601.2</span></div>
+  <div class="cover-main">
+    <p class="kicker">Guía 02 de 05 · GitHub Web y GitHub CLI</p>
+    <h1 class="cover-title">Guía 02 · GitHub Web y CLI desde cero</h1>
+    <p class="cover-subtitle">Dos rutas independientes, el navegador y la terminal de Windows, que terminan en el mismo repositorio y en un sitio estático publicado.</p>
+  </div>
+  <dl class="cover-meta">
+    <div><dt>Grupo</dt><dd>E1601.2 — Inteligencia Artificial</dd></div>
+    <div><dt>Módulo</dt><dd>Vibe Coding y Análisis de Datos · Semana 13/28, Nivel 1</dd></div>
+    <div><dt>Profesor</dt><dd>Kevin Daniel Martínez Orozco —<br>Profesor de IA Aplicada y Automatización</dd></div>
+    <div><dt>Número de guía</dt><dd>Guía 02 de 05</dd></div>
+    <div><dt>Fecha de la clase</dt><dd>Fecha de la clase: 22/11/2026</dd></div>
+    <div><dt>Verificación técnica</dt><dd>Verificación técnica: 23/11/2026</dd></div>
+  </dl>
+</section>
+
+<section class="toc-page">
+  <h1 class="toc-title">Contenido</h1>
+  <nav class="toc" data-auto aria-label="Tabla de contenido"></nav>
+</section>
+
+<section class="chapter unnumbered" id="como-usar">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Antes de empezar</p>
+    <h1 class="chapter-title">Cómo usar esta guía</h1>
+    <p class="lead">Esta guía tiene <strong>dos recorridos completos y autónomos</strong>. Elige uno, termínalo y comprueba tu resultado. No necesitas leer el otro para tener un repositorio y un sitio publicado.</p>
+  </header>
+
+  <h2 class="no-toc">Elige tu ruta</h2>
+  <div class="comparison">
+    <div class="compare-col neutral">
+      <h4>Ruta A · GitHub Web</h4>
+      <div class="compare-body"><ul>
+        <li>Todo ocurre en el navegador.</li>
+        <li>No instalas nada y no usas terminal.</li>
+        <li>Ideal si tu herramienta de IA no abre terminal o tu equipo es restringido.</li>
+        <li>Capítulos 2, 3 y 4.</li>
+      </ul></div>
+    </div>
+    <div class="compare-col neutral">
+      <h4>Ruta B · GitHub CLI en Windows</h4>
+      <div class="compare-body"><ul>
+        <li>Instalas Git y <code>gh</code> y escribes comandos en PowerShell.</li>
+        <li>Es lo que usan OpenCode y Claude Code por debajo.</li>
+        <li>Ideal si vas a repetir el proceso con cada proyecto.</li>
+        <li>Capítulos 5, 6 y 7.</li>
+      </ul></div>
+    </div>
+  </div>
+  <p>Las dos rutas convergen en el <strong>capítulo 8</strong> (tutorial «proyecto local → repositorio → Pages») y en el <strong>capítulo 9</strong> (qué puede y qué no puede hacer GitHub Pages). El capítulo 10 reúne los errores y el 11 los prompts para pedirle el trabajo a OpenCode o Claude Code.</p>
+
+  <h2 class="no-toc">Etiquetas de contenido</h2>
+  <p>Cada fragmento lleva una etiqueta que dice <em>de dónde viene</em>. Siempre incluyen texto, no solo color.</p>
+  <table class="table">
+    <thead><tr><th style="width:52mm">Etiqueta</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag en-clase"></span></td><td>Ocurrió o se dijo en la sesión del 22/11/2026.</td></tr>
+      <tr><td><span class="tag prompt-mejorado"></span></td><td>Prompt de la clase, rescatado y mejorado después.</td></tr>
+      <tr><td><span class="tag complemento"></span></td><td>Material adicional del profesor; no es documentación oficial de GitHub.</td></tr>
+      <tr><td><span class="tag actualizacion"></span></td><td>Dato de documentación oficial, con URL y fecha de verificación.</td></tr>
+      <tr><td><span class="tag demo"></span></td><td>Dato ficticio de práctica (<span class="sim-badge">Simulación académica</span>).</td></tr>
+      <tr><td><span class="tag pendiente"></span></td><td>No se pudo comprobar; verifícalo en tu equipo antes de depender de ello.</td></tr>
+      <tr><td><span class="tag aclaracion"></span></td><td>Precisión técnica posterior a la clase, con fuente primaria.</td></tr>
+      <tr><td><span class="tag reconstruccion"></span></td><td>Reconstruido para enseñar mejor; no sucedió literalmente así.</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key, un token o un código 2FA en un chat, en el frontend ni en GitHub.</p>
+    <p>Las claves solo viven en el backend, en una variable de entorno. Un repositorio público lo lee cualquiera, y <strong>borrar el repositorio no deshace la exposición</strong>: si una clave se escapó, <strong>revócala de inmediato</strong> y crea otra. Los códigos de recuperación de 2FA tampoco se comparten con nadie.</p>
+  </aside>
+
+  <h2 class="no-toc">Qué verificamos y qué no</h2>
+  <p>Los comandos, menús y límites de esta guía se contrastaron con la documentación oficial de GitHub el <strong>23/11/2026</strong> (cada sección lleva su fuente). Además se <em>ejecutaron de verdad</em> las pruebas de Git local (<code>.gitignore</code>, remoto duplicado, push rechazado, identidad faltante) y el comportamiento de <code>gh</code> sin sesión; esas salidas aparecen como «salida real». <span class="tag pendiente"></span>No se pudo iniciar sesión en una cuenta, crear un repositorio real, activar Pages ni instalar en un Windows real: esas pantallas se muestran como <strong>esquemas rotulados</strong> y los textos exactos de confirmación quedan marcados para comprobar en tu equipo.</p>
+</section>
+
+<section class="chapter" id="cap-panorama">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 1 · Concepto</p>
+    <h1 class="chapter-title">Qué es qué: Git, GitHub, <code>gh</code> y GitHub Pages</h1>
+    <p class="lead">Mucha confusión de la clase nació de mezclar nombres parecidos. Antes de hacer clic o escribir comandos, ponemos <strong>cada pieza en su lugar</strong>.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 20 min de lectura</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Nada instalado</span></div>
+  </header>
+
+  <h2>El problema: «lo publiqué, pero no funciona como en mi compu»</h2>
+  <p><span class="tag en-clase"></span>En la clase del 22/11/2026 varios alumnos compartieron enlaces <code>github.io</code> de su dashboard y de su landing; otros solo tenían una dirección <code>localhost</code>, que nadie más puede abrir. El profesor mostró su landing publicada: se veía bonita, pero el chat solo contestaba frases predefinidas. Explicó que <em>GitHub no puede ejecutar Python ni guardar la clave de OpenRouter</em>, y que para la IA hacía falta otro lugar donde alojar el backend.</p>
+  <p>Además hubo tres tropiezos que esta guía resuelve:</p>
+  <ul>
+    <li>La <strong>Alumna E</strong> recibió «un código en su dispositivo» al entrar a GitHub desde otra herramienta y no lo encontró en la pantalla de despliegue (capítulo 2 y 6: <em>hay cuatro códigos distintos</em>).</li>
+    <li>El <strong>Alumno F</strong> vio un aviso de restricción temporal de su cuenta de GitHub (capítulo 10, error E12).</li>
+    <li>La <strong>Alumna D</strong> preguntó si publicar un dashboard en GitHub lo deja desprotegido, y si Vercel y GitHub son lo mismo (capítulo 9).</li>
+  </ul>
+
+  <h2>Concepto: tres cosas con nombre parecido</h2>
+  <h4>Git, GitHub y GitHub CLI no son lo mismo</h4>
+  <table class="table">
+    <thead><tr><th style="width:34mm">Nombre</th><th>Qué es</th><th style="width:44mm">Dónde vive</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Git</strong></td><td>Programa que guarda el <em>historial de cambios</em> de los archivos de una carpeta. Funciona sin Internet.</td><td>Tu computadora</td></tr>
+      <tr><td><strong>GitHub</strong></td><td>Sitio web que guarda <em>repositorios</em> en Internet, con cuentas, permisos y servicios como Pages.</td><td>github.com</td></tr>
+      <tr><td><strong>GitHub CLI (<code>gh</code>)</strong></td><td>Programa de línea de comandos para hacer desde la terminal cosas de GitHub: iniciar sesión, crear repositorios.</td><td>Tu computadora</td></tr>
+      <tr><td><strong>GitHub Pages</strong></td><td>Servicio de GitHub que toma archivos HTML, CSS y JavaScript de un repositorio y los publica como sitio web.</td><td>Servidores de GitHub</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/get-started/git-basics/set-up-git">docs.github.com/en/get-started/git-basics/set-up-git</a> <a class="src" href="https://docs.github.com/en/github-cli/github-cli/quickstart">docs.github.com/en/github-cli/github-cli/quickstart</a> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Vocabulario de repositorio, sin tecnicismos</h2>
+  <table class="table">
+    <thead><tr><th style="width:36mm">Término</th><th>En palabras sencillas</th><th style="width:46mm">Analogía</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cuenta</strong></td><td>Tu identidad en github.com, con usuario, correo verificado y, idealmente, 2FA.</td><td>Tu credencial</td></tr>
+      <tr><td><strong>Repositorio</strong> (repo)</td><td>Carpeta de proyecto con todos sus archivos y el historial de cada uno. Puede ser público o privado.</td><td>Un archivero</td></tr>
+      <tr><td><strong>Branch</strong> (rama)</td><td>Versión paralela del proyecto dentro del mismo repo. <code>main</code> es la principal.</td><td>Un borrador</td></tr>
+      <tr><td><strong>Commit</strong></td><td>«Fotografía» guardada de los cambios, con un mensaje corto que los describe.</td><td>Un punto de guardado</td></tr>
+      <tr><td><strong>Remoto / <code>origin</code></strong></td><td>El repositorio que está en GitHub, no en tu compu. <code>origin</code> es el nombre habitual.</td><td>La copia en la nube</td></tr>
+      <tr><td><strong>Pages</strong></td><td>Publica el contenido estático de una rama como sitio web.</td><td>Un mostrador de exhibición</td></tr>
+      <tr><td><strong>Público / privado</strong></td><td>Público: lo ve cualquiera en Internet. Privado: solo tú y quien invites.</td><td>Vitrina o bodega</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories">docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p><span class="tag reconstruccion"></span>Las analogías son una ayuda pedagógica; no son definiciones oficiales.</p>
+
+  <h2>Por qué importa: dos rutas, un solo destino</h2>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/github_web_vs_cli.svg" alt="Dos rutas hacia el mismo resultado, un repositorio en GitHub. Ruta A, web sin terminal: New repository, nombrar y crear, subir archivos con Upload files y confirmar con Commit changes. Ruta B, GitHub CLI en Windows: gh auth login, git init, git add, git commit y gh repo create o git push.">
+    <figcaption>La ruta web y la ruta de terminal producen el mismo repositorio. Puedes cambiar de una a otra en cualquier momento.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h2>Dónde encaja GitHub en tu aplicación</h2>
+  <figure class="figure narrow">
+    <img src="../../recursos_visuales/diagramas/arquitectura_general.svg" alt="Diagrama de arquitectura: navegador, frontend, backend seguro con candado, OpenRouter y Supabase, con la API key guardada en variables de entorno del backend.">
+    <figcaption>GitHub Pages puede alojar la parte «frontend» (archivos estáticos). El backend seguro y la API key viven en otro lugar.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <aside class="callout warning">
+    <p class="callout-title">Lo que GitHub Pages no hace</p>
+    <p>Aloja archivos estáticos. <strong>No ejecuta Python ni FastAPI, no protege claves, no vuelve público el Excel de tu computadora y no convierte en IA un chat de reglas fijas.</strong> El capítulo 9 lo demuestra con fuentes.</p>
+  </aside>
+</section>
+
+<section class="chapter" id="cap-cuenta">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Ruta A · GitHub Web · Parte 1</p>
+    <h1 class="chapter-title">Cuenta, correo y verificación en dos pasos</h1>
+    <p class="lead">Una cuenta gratuita basta para todo lo de esta guía. Lo que <strong>sí exige cuidado</strong> es el correo, el 2FA y distinguir los cuatro códigos que GitHub puede pedirte.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Navegador, correo y un celular</span></div>
+  </header>
+
+  <h2>Crear la cuenta</h2>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Escribe la dirección a mano</p>
+      <p>En la barra del navegador escribe <code>github.com/signup</code>. No entres desde anuncios, correos ni mensajes con enlaces: así evitas páginas falsas que imitan a GitHub.</p>
+      <p class="expect">un formulario de registro de GitHub.</p>
+    </li>
+    <li>
+      <p class="step-title">Elige cómo registrarte</p>
+      <p>Puedes usar tu correo y una contraseña, o el botón <span class="ui">Continue with Google</span> (la documentación menciona Google y Apple como proveedores compatibles).</p>
+    </li>
+    <li>
+      <p class="step-title">Elige un nombre de usuario que puedas compartir</p>
+      <p>Ese nombre aparecerá en tus enlaces (<code>USUARIO.github.io/...</code>). Evita datos personales sensibles.</p>
+    </li>
+    <li>
+      <p class="step-title">Verifica tu correo</p>
+      <p>GitHub te pedirá confirmar el correo durante el registro. Abre el mensaje que llega y usa el enlace o el código.</p>
+      <p class="expect">tu panel de GitHub con tu usuario arriba a la derecha.</p>
+    </li>
+  </ol>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github">docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p><span class="tag reconstruccion"></span>La regla «escribe la dirección a mano» es una buena práctica del profesor; no proviene de una página concreta de GitHub. <span class="tag pendiente"></span>No se capturó la pantalla de registro (el entorno de producción no pudo abrir github.com).</p>
+
+  <aside class="callout info">
+    <p class="callout-title">Si el registro falla</p>
+    <p>Si ves <em>This email can't be used</em> o <em>We couldn't create your account</em>, prueba otro navegador, desactiva extensiones, cambia de red o espera un rato. La documentación advierte que GitHub Support <strong>no puede investigar fallos individuales de verificación</strong> en el registro: no insistas en bucle y usa otro correo si hace falta.</p>
+  </aside>
+
+  <h2>Si no llegó el correo de verificación</h2>
+  <ol class="steps">
+    <li><p class="step-title">Abre el menú de tu perfil</p><p>Pulsa tu foto arriba a la derecha y elige <span class="ui">Settings</span>.</p></li>
+    <li><p class="step-title">Ve a Emails</p><p>En la barra lateral, sección <em>Access</em>, abre <span class="ui">Emails</span>.</p></li>
+    <li><p class="step-title">Reenvía el mensaje</p><p>Bajo tu correo pulsa <span class="ui">Resend verification email</span> y revisa también la carpeta de spam.</p>
+      <p class="expect">un aviso de confirmación al abrir el enlace del correo.</p></li>
+  </ol>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/verifying-your-email-address">docs.github.com/en/account-and-profile/how-tos/email-preferences/verifying-your-email-address</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p>Un detalle que importa más adelante: si publicas con Pages desde una rama, el sitio <strong>puede no construirse si quien hizo el push no verificó su correo</strong>.</p>
+
+  <h2>Activar 2FA (verificación en dos pasos)</h2>
+  <p><strong>2FA</strong> significa que, además de tu contraseña, GitHub pide un segundo dato que solo tú tienes (normalmente un código de una app en tu celular). Protege tu cuenta si alguien descubre tu contraseña.</p>
+  <ol class="steps">
+    <li><p class="step-title">Abre Password and authentication</p><p>Foto de perfil → <span class="ui">Settings</span> → <span class="ui">Password and authentication</span> (sección <em>Access</em>).</p></li>
+    <li><p class="step-title">Empieza la activación</p><p>En <em>Two-factor authentication</em> pulsa <span class="ui">Enable two-factor authentication</span>.</p></li>
+    <li><p class="step-title">Escanea el QR con una app autenticadora</p><p>Instala una app TOTP en tu celular y escanea el código QR (o usa la <em>setup key</em> si no puedes escanear). Escribe el código de 6 dígitos en <em>Verify the code from the app</em>.</p></li>
+    <li><p class="step-title">Guarda los códigos de recuperación</p><p>En <em>Save your recovery codes</em> pulsa <span class="ui">Download</span>, guarda el archivo fuera de tu navegador (un gestor de contraseñas o un lugar impreso y seguro) y pulsa <span class="ui">I have saved my recovery codes</span>.</p>
+      <p class="expect">2FA activado; GitHub muestra que la verificación está habilitada.</p></li>
+  </ol>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication</span></div>
+      <img src="../../recursos_visuales/capturas/github_docs_2fa_configurar_recorte.png" alt="Página de la documentación oficial de GitHub titulada Configuring two-factor authentication, con el menú lateral de autenticación en dos pasos.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>Documentación oficial que describe cada método de 2FA. Es una página pública, no tu cuenta.<span class="credit">Fuente: docs.github.com · capturada el 23/11/2026 · recorte superior</span></figcaption>
+  </figure>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication">docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication</a> <a class="src" href="https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods">docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods</a> <span class="verified">verificado 23/11/2026</span></div>
+  <ul>
+    <li>La documentación <strong>recomienda una app TOTP</strong>. El SMS existe, pero GitHub lo desaconseja (se puede interceptar y no funciona en todos los países). Llave de seguridad, passkey y GitHub Mobile son métodos adicionales.</li>
+    <li>Son <strong>16 códigos de recuperación de un solo uso</strong>; al agotarlos puedes generar nuevos (los anteriores dejan de valer). Se ven de nuevo en <em>Password and authentication → Recovery codes → View</em>.</li>
+    <li>Tras activar 2FA hay un periodo de revisión de 28 días; se sale de él completando 2FA con éxito en ese plazo.</li>
+  </ul>
+  <aside class="callout danger">
+    <p class="callout-title">Sin segundo factor ni recuperación, nadie te devuelve la cuenta</p>
+    <p>Con 2FA activado, si pierdes tus credenciales 2FA <em>y</em> tus métodos de recuperación, <strong>GitHub Support no puede restaurar el acceso</strong>. Configura dos o más métodos y guarda los códigos de recuperación sin conexión. Nunca los compartas ni los pegues en un chat.</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/recovering-your-account-if-you-lose-your-2fa-credentials">docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/recovering-your-account-if-you-lose-your-2fa-credentials</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<section class="chapter cont" id="cap-codigos">
+  <h2>Los cuatro códigos que GitHub puede pedirte</h2>
+  <p><span class="tag reconstruccion"></span>En clase, la <strong>Alumna E</strong> contó que, al iniciar sesión en GitHub desde otra herramienta, le apareció un código «enviado a su dispositivo» y no lo vio en la herramienta de código. Sin ver el mensaje no se puede saber cuál fue, pero <strong>existen cuatro códigos distintos</strong>, con lugares y caducidades diferentes. Mezclar dos flujos a la vez es la forma más fácil de perderse.</p>
+  <h4>Cuál es cuál</h4>
+  <table class="table">
+    <thead><tr><th>Código</th><th>Cuándo aparece</th><th>Dónde se escribe</th><th>Vigencia</th></tr></thead>
+    <tbody>
+      <tr><td><strong>App TOTP</strong> (6 dígitos)</td><td>Después de la contraseña, si tienes 2FA</td><td>Navegador, en github.com</td><td>Cambia cada pocos segundos</td></tr>
+      <tr><td><strong>Recuperación 2FA</strong></td><td>Solo si perdiste el segundo factor</td><td>Navegador, «More options»</td><td>Un solo uso</td></tr>
+      <tr><td><strong>Verificación de dispositivo</strong></td><td>Dispositivo nuevo y sin 2FA; llega por correo</td><td>Navegador</td><td>Una hora</td></tr>
+      <tr><td><strong>Código de <code>gh</code></strong> (<code>XXXX-XXXX</code>)</td><td>Al ejecutar <code>gh auth login</code></td><td><code>github.com/login/device</code></td><td>Unos 15 minutos</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/verifying-new-devices-when-signing-in">docs.github.com/en/authentication/keeping-your-account-and-data-secure/verifying-new-devices-when-signing-in</a> <a class="src" href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps">docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps</a> <span class="verified">verificado 23/11/2026</span></div>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/github_cuatro_codigos.svg" alt="Cuatro tarjetas: código de app TOTP de 6 dígitos, código de recuperación de 2FA, verificación de dispositivo por correo con vigencia de una hora, y código de gh con formato XXXX-XXXX que se escribe en github.com/login/device y caduca en unos 15 minutos.">
+    <figcaption>Antes de escribir un código, identifica cuál de las cuatro situaciones es la tuya.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+</section>
+
+<section class="chapter" id="cap-repo-web">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Ruta A · GitHub Web · Parte 2</p>
+    <h1 class="chapter-title">Crear un repositorio y subir archivos desde el navegador</h1>
+    <p class="lead">Un repositorio es la carpeta de tu proyecto en GitHub. En esta parte lo creas, subes la versión <strong>estática y sin claves</strong> de Puerto A&amp;M y haces tu primer <em>commit</em> sin abrir una terminal.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 30 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Cuenta verificada y una carpeta con <code>index.html</code></span></div>
+  </header>
+
+  <h2>Problema y concepto</h2>
+  <p>Tu proyecto vive en una carpeta de tu computadora. Para publicarlo hay que copiarlo a GitHub. Cada vez que guardas cambios en GitHub se crea un <strong>commit</strong>: un punto de guardado con un mensaje. Todo commit se hace sobre una <strong>branch</strong> (rama); la rama principal se llama <code>main</code>.</p>
+  <p>Para la práctica, usa los archivos del kit <code>github_pages_demo</code> (capítulo 8): <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>, <code>config.js</code>, <code>README.md</code>, <code>.gitignore</code> y <code>.env.example</code>. <span class="sim-badge">Simulación académica</span> Todo es ficticio y no contiene claves.</p>
+
+  <h2>Crear el repositorio (botón New repository)</h2>
+  <figure class="figure schematic inline-label">
+    <img src="../../recursos_visuales/diagramas/esquema_github_new_repository.svg" alt="Formulario genérico con propietario y nombre del repositorio, descripción opcional, opciones público o privado, casilla para añadir un README, listas desplegables de plantilla .gitignore y licencia, y el botón Create repository. Ilustración esquemática; la interfaz puede variar.">
+    <figcaption>Los números del esquema corresponden a los pasos de abajo. Los campos reales son los que define la documentación oficial.<span class="credit">Esquema original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Abre el formulario</p>
+      <p>Arriba a la derecha pulsa <span class="ui">+</span> y elige <span class="ui">New repository</span> (también sirve <code>github.com/new</code>).</p>
+    </li>
+    <li>
+      <p class="step-title">Nombra el repositorio</p>
+      <p>En <span class="ui">Repository name</span> escribe <code>puerto-am-demo</code>. Solo se permiten letras ASCII (sin acentos ni ñ), dígitos, punto, guion y guion bajo, con máximo 100 caracteres. Si ya tienes uno con ese nombre, elige otro, por ejemplo <code>puerto-am-demo-2</code>.</p>
+    </li>
+    <li>
+      <p class="step-title">Elige la visibilidad</p>
+      <p>Para publicar con Pages en una cuenta gratuita elige <span class="ui">Public</span>. Un repositorio público <strong>lo ve cualquiera</strong>, incluido su contenido.</p>
+    </li>
+    <li>
+      <p class="step-title">Activa el README</p>
+      <p>Enciende <span class="ui">Add README</span>. Es el archivo de presentación del repositorio.</p>
+    </li>
+    <li>
+      <p class="step-title">Crea</p>
+      <p>Pulsa <span class="ui">Create repository</span>.</p>
+      <p class="expect">la página del repositorio con la pestaña <em>Code</em> y tu <code>README.md</code>.</p>
+    </li>
+  </ol>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository</a> <span class="verified">verificado 23/11/2026</span></div>
+  <aside class="callout info">
+    <p class="callout-title">Importante para la Ruta B</p>
+    <p>Si luego vas a subir una carpeta local desde la terminal, crea el repositorio <strong>vacío</strong>, sin README, licencia ni <code>.gitignore</code>. Si no, el remoto tendrá commits que tu carpeta no tiene y el <code>push</code> será rechazado (error E6).</p>
+  </aside>
+</section>
+
+<section class="chapter cont" id="cap-subir">
+  <h2>Subir archivos con Upload files</h2>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Abre el menú Add file</p>
+      <p>En la página principal del repositorio pulsa <span class="ui">Add file</span> y elige <span class="ui">Upload files</span>.</p>
+    </li>
+    <li>
+      <p class="step-title">Arrastra los archivos</p>
+      <p>Arrastra <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>, <code>config.js</code> y <code>.gitignore</code> al recuadro (también puedes elegirlos con <span class="ui">choose your files</span>). El límite desde el navegador es de <strong>25 MiB por archivo</strong> y <strong>100 archivos a la vez</strong>.</p>
+    </li>
+    <li>
+      <p class="step-title">Escribe el mensaje del commit</p>
+      <p>En <span class="ui">Commit message</span> escribe algo corto y claro, por ejemplo <code>Sube la landing estática de Puerto A&amp;M</code>.</p>
+    </li>
+    <li>
+      <p class="step-title">Confirma</p>
+      <p>Elige confirmar directamente en la rama <code>main</code> y pulsa <span class="ui">Commit changes</span>.</p>
+      <p class="expect">tus archivos en la lista del repositorio, con tu mensaje junto a cada uno.</p>
+    </li>
+  </ol>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p><span class="tag complemento"></span>La documentación recomienda, cuando la rama es la predeterminada, usar una <strong>rama nueva y un pull request</strong> para proponer cambios. En un repositorio personal de práctica es válido confirmar directo en <code>main</code>; así lo simplifica esta guía. En un proyecto con más personas, usa ramas.</p>
+
+  <h2>Crear una carpeta de assets, editar el README y confirmar cambios</h2>
+  <ul>
+    <li><strong>Crear archivo o carpeta.</strong> <span class="ui">Add file → Create new file</span>. Si escribes <code>assets/logo.svg</code> en el nombre, la barra diagonal crea la carpeta <code>assets</code>. Escribe el contenido y pulsa <span class="ui">Commit changes…</span>.</li>
+    <li><strong>Editar el README.</strong> Abre <code>README.md</code>, pulsa el ícono de lápiz, cambia el texto, revisa con <span class="ui">Preview</span> y confirma con <span class="ui">Commit changes…</span>.</li>
+  </ul>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files">docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files</a> <a class="src" href="https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files">docs.github.com/en/repositories/working-with-files/managing-files/editing-files</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p>El <code>README.md</code> es lo primero que ve quien visita el repositorio. En el repositorio de práctica debe decir con claridad que es una <strong>demo estática ficticia</strong> y que no contiene datos reales. Pages también puede usar <code>index.html</code>, <code>index.md</code> o <code>README.md</code> como página de entrada, siempre en la raíz de la carpeta que publiques.</p>
+
+  <h2>Qué NO subir nunca</h2>
+  <div class="comparison">
+    <div class="compare-col good">
+      <h4>Sí se sube</h4>
+      <div class="compare-body"><ul>
+        <li><code>index.html</code>, <code>styles.css</code>, <code>script.js</code></li>
+        <li><code>README.md</code> y <code>.gitignore</code></li>
+        <li><code>.env.example</code> (solo nombres, sin valores)</li>
+        <li>Menú y textos ficticios</li>
+      </ul></div>
+    </div>
+    <div class="compare-col bad">
+      <h4>No se sube</h4>
+      <div class="compare-body"><ul>
+        <li><code>.env</code> ni ninguna clave o token</li>
+        <li>Códigos de recuperación 2FA</li>
+        <li>Excel con datos reales de un negocio</li>
+        <li>El backend de FastAPI y sus secretos</li>
+      </ul></div>
+    </div>
+  </div>
+  <p>GitHub puede bloquear la carga de un archivo que contenga un token reconocible (<em>push protection</em>, función de vista previa pública para cargas web). Es una red de seguridad, <strong>no sustituye tu cuidado</strong>.</p>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection">docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <aside class="callout danger">
+    <p class="callout-title">Demos empresariales: no publiques datos reales sin autenticación</p>
+    <p>Un dashboard con ventas, costos, facturas o clientes reales <strong>no debe</strong> ir a un repositorio ni a una página pública. En un repositorio público el código y los datos son legibles aunque nadie conozca tu enlace: no existe «seguridad por oscuridad». <span class="tag en-clase"></span>El profesor lo dijo así: «si alguien encuentra el link, queda desprotegido». Para práctica, usa solo datos ficticios.</p>
+  </aside>
+
+  <h3>Prueba observable</h3>
+  <p>Abre la pestaña <em>Code</em> de tu repositorio y confirma tres cosas: (1) aparecen tus archivos, (2) <strong>no</strong> aparece <code>.env</code> y (3) cada archivo muestra un mensaje de commit. Pulsa el nombre de <code>index.html</code> y comprueba que no contiene ninguna clave.</p>
+</section>
+
+<section class="chapter" id="cap-pages">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Ruta A · GitHub Web · Parte 3</p>
+    <h1 class="chapter-title">Publicar con GitHub Pages y verificar el resultado</h1>
+    <p class="lead">GitHub Pages convierte los archivos de tu repositorio en un sitio web. Aquí activas la publicación, esperas, verificas la URL y aprendes a leer la pestaña <em>Actions</em> cuando algo sale mal.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min (más hasta 10 min de espera)</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Repositorio <strong>público</strong> con <code>index.html</code> en la raíz</span></div>
+  </header>
+
+  <h2>Concepto: qué publica Pages y para quién</h2>
+  <p>Pages toma archivos <strong>estáticos</strong> (HTML, CSS, JavaScript, imágenes) de una rama y una carpeta de tu repositorio y los sirve en una dirección pública. Con una cuenta <strong>GitHub Free</strong>, Pages está disponible en repositorios <strong>públicos</strong>; en repositorios privados hace falta un plan de pago. Y un punto que casi nadie espera: <strong>el sitio publicado es público en Internet</strong> aunque el plan permita que el repositorio sea privado; la publicación privada es una función de GitHub Enterprise Cloud.</p>
+  <p>Si conviertes a privado un repositorio de una cuenta Free, el sitio de Pages se <strong>despublica</strong>.</p>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site</a> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site">docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site</a> <a class="src" href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility">docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Activar Pages: Settings → Pages</h2>
+  <figure class="figure schematic inline-label">
+    <img src="../../recursos_visuales/diagramas/esquema_github_settings_pages.svg" alt="Pantalla genérica de ajustes de un repositorio con menú lateral y la opción Pages resaltada. En el área principal, la sección Build and deployment con la fuente Deploy from a branch, selectores de rama y carpeta, botón Save y un aviso con la dirección donde queda publicado el sitio estático. Ilustración esquemática; la interfaz puede variar.">
+    <figcaption>Ruta verificada en la documentación vigente: Settings → Pages → Build and deployment → Source.<span class="credit">Esquema original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Entra a Settings del repositorio</p>
+      <p>Abre la pestaña <span class="ui">Settings</span> de tu repositorio. Si no la ves, abre el menú desplegable <span class="ui">…</span> de las pestañas. Solo la ve quien tiene permisos de administración.</p>
+    </li>
+    <li>
+      <p class="step-title">Abre Pages</p>
+      <p>En la barra lateral, sección <em>Code, planning, and automation</em>, pulsa <span class="ui">Pages</span>.</p>
+    </li>
+    <li>
+      <p class="step-title">Elige la fuente</p>
+      <p>Bajo <em>Build and deployment</em> → <span class="ui">Source</span> elige <span class="ui">Deploy from a branch</span>.</p>
+    </li>
+    <li>
+      <p class="step-title">Elige rama y carpeta</p>
+      <p>Selecciona la rama <code>main</code> y la carpeta <code>/ (root)</code> (o <code>/docs</code> si publicas desde ahí) y pulsa <span class="ui">Save</span>.</p>
+    </li>
+    <li>
+      <p class="step-title">Espera y visita el sitio</p>
+      <p>La publicación puede tardar <strong>hasta 10 minutos</strong>. Vuelve a <em>Settings → Pages</em> y pulsa <span class="ui">Visit site</span>.</p>
+      <p class="expect">tu landing en una dirección <code>https://USUARIO.github.io/puerto-am-demo</code>.</p>
+    </li>
+  </ol>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site</a> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site</a> <span class="verified">verificado 23/11/2026</span></div>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site</span></div>
+      <img src="../../recursos_visuales/capturas/github_docs_pages_publishing_source_recorte.png" alt="Página de la documentación oficial de GitHub Pages sobre cómo configurar una fuente de publicación, con el menú lateral de GitHub Pages.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>La documentación oficial que respalda estos pasos. La interfaz de tu cuenta puede variar ligeramente.<span class="credit">Fuente: docs.github.com · capturada el 23/11/2026 · recorte superior</span></figcaption>
+  </figure>
+  <p><span class="tag complemento"></span>Con «Deploy from a branch» GitHub usa Jekyll por defecto. Para HTML plano funciona sin problema; si quieres evitar el proceso de Jekyll, crea un archivo vacío llamado <code>.nojekyll</code> en la raíz. La alternativa <em>GitHub Actions</em> como fuente es para generadores de sitios distintos de Jekyll; no la necesitas en esta guía.</p>
+  <p><span class="tag pendiente"></span>El orden exacto de textos y botones puede variar según tu plan y la versión de la interfaz; si algo no coincide, guíate por la documentación enlazada.</p>
+</section>
+
+<section class="chapter cont" id="cap-verificar">
+  <h2>Prueba observable: ¿realmente quedó publicado?</h2>
+  <ol class="steps">
+    <li><p class="step-title">Abre la URL en una ventana privada</p><p>Una ventana de incógnito no usa tus cookies: ves lo que ve cualquier visitante.</p></li>
+    <li><p class="step-title">Pruébala en otra red</p><p>Abre el enlace en tu celular con datos móviles (no con el Wi-Fi de casa). Si carga ahí, es pública.</p></li>
+    <li><p class="step-title">Comprueba el contenido, no solo que cargue</p><p>Verás la landing y su banner «SIMULACIÓN ACADÉMICA». Escribe «hola» en el chat: contestará con una <em>respuesta predefinida</em>. Eso es lo correcto: no hay IA.</p></li>
+  </ol>
+
+  <h2>Si no aparece: Actions y la lista de causas</h2>
+  <p>Cada publicación se ejecuta como un flujo de <strong>GitHub Actions</strong>. Para verlo abre la pestaña <span class="ui">Actions</span> de tu repositorio, entra a la ejecución más reciente y revisa el resumen: un punto verde es éxito, uno rojo es un error de construcción. Si falla, GitHub envía un correo al correo principal de tu cuenta.</p>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history">docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history</a> <a class="src" href="https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-jekyll-build-errors-for-github-pages-sites">docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-jekyll-build-errors-for-github-pages-sites</a> <span class="verified">verificado 23/11/2026</span></div>
+  <h4>404 o «no se ve el cambio»: revisa en este orden</h4>
+  <table class="table">
+    <thead><tr><th style="width:8mm">#</th><th>Qué revisar</th><th style="width:60mm">Por qué</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Que exista <code>index.html</code> <strong>exacto</strong> en la raíz de la fuente</td><td><code>Index.html</code> o <code>index.HTML</code> no funcionan</td></tr>
+      <tr><td class="num">2</td><td>Settings → Pages: ¿rama y carpeta correctas?</td><td>Podrías publicar <code>/docs</code> y tener todo en la raíz</td></tr>
+      <tr><td class="num">3</td><td>Pestaña Actions: ¿hay una ejecución terminada?</td><td>Puede estar en curso o haber fallado</td></tr>
+      <tr><td class="num">4</td><td>¿El repositorio es público? (cuenta Free)</td><td>En privado no hay Pages en plan gratuito</td></tr>
+      <tr><td class="num">5</td><td>¿Hace menos de 10 minutos del último push?</td><td>El tiempo normal puede llegar a 10 min</td></tr>
+      <tr><td class="num">6</td><td>¿Verificaste tu correo?</td><td>Sin correo verificado el sitio puede no construirse</td></tr>
+      <tr><td class="num">7</td><td>Recarga sin caché (<kbd>Ctrl</kbd> + <kbd>F5</kbd>)</td><td>El navegador puede mostrar la versión vieja</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites">docs.github.com/en/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p>Si pasó una hora y sigue sin verse, revisa los errores de construcción. Cambiar la visibilidad (público ↔ privado) cambia la URL y rompe los enlaces hasta que se vuelva a publicar.</p>
+
+  <h2><code>github.io/usuario/repositorio</code> frente a <code>localhost</code></h2>
+  <p><span class="tag en-clase"></span>El profesor insistió en que <code>localhost</code> no es Internet. Esta tabla resume quién puede abrir cada dirección:</p>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/localhost_vs_pages_vs_vercel.svg" alt="Tabla visual de tres columnas. Localhost: solo tu computadora, ejecuta el backend mientras el servidor esté encendido, las claves viven en un archivo .env local. GitHub Pages: sitio estático público, no ejecuta Python ni FastAPI y no protege claves. Vercel: URL pública con despliegues de vista previa y producción, permite variables de entorno y funciones de servidor según la configuración del proyecto.">
+    <figcaption>Tres lugares distintos donde puede «vivir» tu proyecto.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <table class="table">
+    <thead><tr><th>Dirección</th><th>Quién la abre</th><th>Dónde corre</th></tr></thead>
+    <tbody>
+      <tr><td><code>http://localhost:8000</code> o <code>127.0.0.1</code></td><td>Solo tu computadora, mientras el programa esté encendido</td><td>Tu PC</td></tr>
+      <tr><td><code>https://USUARIO.github.io/REPO</code></td><td>Cualquier persona con el enlace</td><td>Servidores de GitHub Pages (estático)</td></tr>
+      <tr><td><code>https://NOMBRE.vercel.app</code></td><td>Quien tenga el enlace, según la protección configurada</td><td>Vercel (ver guía 03)</td></tr>
+    </tbody>
+  </table>
+  <p>Los sitios <code>github.io</code> se sirven por HTTPS automáticamente. <span class="tag aclaracion"></span>Un enlace <code>localhost</code> compartido por error en el muro no sirve a nadie más: si lo ves, la persona debe <em>publicar</em> y compartir la URL pública. Y una URL pública que carga <strong>no demuestra</strong> que la aplicación funcione de punta a punta.</p>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https">docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https</a> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<section class="chapter cont" id="cap-actualizar-web">
+  <h2>Actualizar el sitio desde la web</h2>
+  <p>Abre el archivo (por ejemplo <code>index.html</code>), pulsa el lápiz, cambia el texto y confirma con <span class="ui">Commit changes…</span>. GitHub reconstruye el sitio; puede tardar hasta 10 minutos. Recarga con <kbd>Ctrl</kbd> + <kbd>F5</kbd> para saltarte la caché del navegador. Para subir un archivo nuevo, repite <span class="ui">Add file → Upload files</span>.</p>
+
+  <h2>Dejar de publicar y qué cuesta eliminar</h2>
+  <ul>
+    <li><strong>Despublicar el sitio</strong> (el repositorio sigue): en la tarjeta de Pages, junto a «Your site is live at», el menú <span class="ui">…</span> → <span class="ui">Unpublish site</span>.</li>
+    <li><strong>Volver el repositorio privado</strong> (cuenta Free) también despublica Pages.</li>
+    <li><strong>Eliminar el repositorio</strong>: <em>Settings → General → Danger Zone → Delete this repository</em>, y confirmar escribiendo el nombre. Esto <strong>no</strong> deshace una exposición ya ocurrida (capítulo 9).</li>
+  </ul>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site">docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site</a> <a class="src" href="https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository">docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Límites documentados de GitHub Pages</h2>
+  <p>Solo se citan los límites que aparecen en la documentación oficial al 23/11/2026; pueden cambiar.</p>
+  <ul>
+    <li>Sitios publicados de <strong>máximo 1 GB</strong>; repositorio fuente con <strong>límite recomendado de 1 GB</strong>.</li>
+    <li>Implementaciones que tardan <strong>más de 10 minutos</strong> expiran.</li>
+    <li>Límite <em>blando</em> de ancho de banda: <strong>100 GB al mes</strong>; límite blando de <strong>10 construcciones por hora</strong> (no aplica con un flujo personalizado de Actions).</li>
+    <li>Pueden aplicarse límites de tasa (respuesta HTTP 429).</li>
+        <li><strong>Uso permitido:</strong> no es hosting gratuito para un negocio en línea, comercio electrónico o sitios cuyo fin principal sea facilitar transacciones. Para práctica educativa hay que escribir el código uno mismo, no recoger datos de usuarios y mostrar un aviso visible de ejercicio educativo.</li>
+  </ul>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits</a> <span class="verified">verificado 23/11/2026</span></div>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits</span></div>
+      <img src="../../recursos_visuales/capturas/github_docs_pages_limits_recorte.png" alt="Página de la documentación oficial de GitHub titulada GitHub Pages limits, con el menú lateral de GitHub Pages.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>Página oficial de límites de GitHub Pages; revísala antes de depender de una cifra.<span class="credit">Fuente: docs.github.com · capturada el 23/11/2026 · recorte superior</span></figcaption>
+  </figure>
+</section>
+
+<section class="chapter" id="cap-cli-instalar">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Ruta B · GitHub CLI en Windows · Parte 1</p>
+    <h1 class="chapter-title">Terminal, PowerShell y la instalación de Git y <code>gh</code></h1>
+    <p class="lead">En la ruta B escribes instrucciones en lugar de hacer clic. Aquí entiendes qué es una terminal, instalas los dos programas necesarios y compruebas que Windows los encuentra.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 30 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Windows 10 u 11 y permiso para instalar programas</span></div>
+  </header>
+
+  <aside class="callout note">
+    <p class="callout-title">Estado de la verificación</p>
+    <p><span class="tag pendiente"></span>Los comandos se contrastaron con la documentación oficial, pero <strong>no se pudo probar la instalación en un Windows real</strong> (el entorno de producción es Linux). Los textos exactos de los instaladores pueden variar; lo que importa es el resultado observable de cada paso.</p>
+  </aside>
+
+  <h2>Problema y concepto</h2>
+  <p>Una <strong>terminal</strong> es una ventana donde escribes un comando y la computadora responde con texto. <strong>PowerShell</strong> es la terminal moderna de Windows. Cuando OpenCode o Claude Code «crean un repositorio», en realidad escriben comandos de <code>git</code> y <code>gh</code> en una terminal por ti: <span class="tag en-clase"></span>en clase, el agente «estaba revisando si GitHub CLI estaba disponible». Si esos programas no están instalados o Windows no los encuentra, el agente se queda atorado.</p>
+  <p>El <strong>PATH</strong> es la lista de carpetas donde Windows busca un programa cuando escribes su nombre. Si <code>gh</code> o <code>git</code> no están en esa lista, PowerShell responde que «no se reconoce el término» (error E1).</p>
+  <h4>Los dos programas de la ruta B</h4>
+  <table class="table">
+    <thead><tr><th style="width:36mm">Programa</th><th>Para qué sirve</th><th style="width:52mm">Instalación recomendada</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Git</strong></td><td>Control de versiones local: <code>git init</code>, <code>git add</code>, <code>git commit</code>, <code>git push</code></td><td>Instalador oficial de Git for Windows, o <code>winget</code></td></tr>
+      <tr><td><strong>GitHub CLI</strong> (<code>gh</code>)</td><td>Iniciar sesión en GitHub y crear repositorios desde la terminal</td><td><code>winget</code> (recomendado oficialmente) o instalador MSI</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/get-started/git-basics/set-up-git">docs.github.com/en/get-started/git-basics/set-up-git</a> <a class="src" href="https://raw.githubusercontent.com/cli/cli/trunk/docs/install_windows.md">raw.githubusercontent.com/cli/cli/trunk/docs/install_windows.md</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Abrir PowerShell</h2>
+  <ol class="steps">
+    <li><p class="step-title">Busca PowerShell</p><p>Abre el menú Inicio, escribe <code>PowerShell</code> y abre <span class="ui">Windows PowerShell</span> (o <span class="ui">Terminal</span>).</p>
+      <p class="expect">una ventana con una línea que termina en <code>&gt;</code>, por ejemplo <code>PS C:\Users\TU_USUARIO&gt;</code>.</p></li>
+    <li><p class="step-title">Entiende esa línea</p><p>La parte antes de <code>&gt;</code> es la carpeta donde estás. Lo que escribes va después y se ejecuta con <kbd>Enter</kbd>. En esta guía <code>TU_USUARIO</code> es un marcador: sustitúyelo por tu nombre de usuario de Windows.</p></li>
+  </ol>
+  <p><span class="tag reconstruccion"></span>Los pasos de interfaz de Windows son una explicación pedagógica del profesor, no una cita de la documentación de GitHub.</p>
+
+  <h2>Instalar Git</h2>
+  <h3>Opción A: instalador oficial de Git for Windows</h3>
+  <p>Descarga <strong>Git for Windows</strong> desde el sitio oficial <code>git-scm.com</code> (<em>Download for Windows</em>) y ejecuta el instalador. Casi todas las pantallas se aceptan con <span class="ui">Next</span>, <strong>salvo una</strong>: la de ajustar el PATH.</p>
+  <h4>Pantalla «Adjusting your PATH environment» del instalador</h4>
+  <table class="table">
+    <thead><tr><th>Opción</th><th>Qué hace</th><th style="width:34mm">¿La eliges?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Git from the command line and also from 3rd-party software</strong> <em>(Recommended)</em></td><td>Añade solo unos mínimos envoltorios al PATH: <code>git</code> funciona en Git Bash, Símbolo del sistema, <strong>PowerShell</strong> y programas de terceros</td><td class="ok">Sí, esta</td></tr>
+      <tr><td>Use Git from Git Bash only</td><td>No modifica el PATH; <code>git</code> solo funciona dentro de Git Bash</td><td class="no">No (provoca E1)</td></tr>
+      <tr><td>Use Git and optional Unix tools from the Command Prompt</td><td>Añade Git <em>y</em> herramientas Unix al PATH; el propio instalador advierte que sustituye comandos de Windows como <code>find</code> y <code>sort</code></td><td class="warn">No para empezar</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://raw.githubusercontent.com/git-for-windows/build-extra/main/installer/install.iss">raw.githubusercontent.com/git-for-windows/build-extra/main/installer/install.iss</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p><span class="tag pendiente"></span>Los nombres de las opciones salen del código fuente del instalador oficial (<code>install.iss</code>); no se pudo abrir la página de descarga de <code>git-scm.com</code> desde el entorno de producción. Si tu pantalla difiere, elige la opción que permite usar Git «desde la línea de comandos y también desde software de terceros». Otra pantalla permite elegir el nombre de la rama inicial; <code>main</code> es una buena elección.</p>
+
+  <h3>Opción B: con <code>winget</code></h3>
+  <p><code>winget</code> es el instalador de programas de Windows. El identificador del paquete de Git es <code>Git.Git</code>:</p>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS C:\Users\TU_USUARIO&gt;</span> <span class="k">winget install --id Git.Git -e --source winget</span></pre>
+  </div>
+  <p><span class="tag pendiente"></span>El identificador <code>Git.Git</code> existe en el repositorio oficial de paquetes de Microsoft; el formato exacto de las banderas no se contrastó con la documentación de Microsoft (sitio bloqueado en el entorno). Si <code>winget</code> responde con un error, usa la opción A.</p>
+</section>
+
+<section class="chapter cont" id="cap-cli-gh">
+  <h2>Instalar GitHub CLI</h2>
+  <p>La documentación oficial de <code>gh</code> recomienda <strong>WinGet</strong>:</p>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS C:\Users\TU_USUARIO&gt;</span> <span class="k">winget install --id GitHub.cli --source winget</span>
+<span class="c"># Para actualizar más adelante:</span>
+<span class="p">PS C:\Users\TU_USUARIO&gt;</span> <span class="k">winget upgrade --id GitHub.cli --source winget</span></pre>
+  </div>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://raw.githubusercontent.com/cli/cli/trunk/docs/install_windows.md">raw.githubusercontent.com/cli/cli/trunk/docs/install_windows.md</a> <a class="src" href="https://cli.github.com/">cli.github.com/</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p>Alternativa: el instalador <strong>MSI</strong> de la página oficial <code>cli.github.com</code>. Existen paquetes de terceros (Chocolatey, Scoop, Conda), pero <strong>no los mantiene el equipo de <code>gh</code></strong> y esta guía no los recomienda.</p>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://cli.github.com/</span></div>
+      <img src="../../recursos_visuales/capturas/github_cli_home_recorte.png" alt="Página principal oficial de GitHub CLI en cli.github.com, con el botón para descargar e instrucciones de instalación.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>Página oficial de GitHub CLI: ahí se descarga el instalador y se leen las instrucciones vigentes.<span class="credit">Fuente: cli.github.com · capturada el 23/11/2026 · recorte superior</span></figcaption>
+  </figure>
+  <aside class="callout warning">
+    <p class="callout-title">Después de instalar, abre una ventana NUEVA</p>
+    <p>El instalador de Windows modifica el PATH. La documentación oficial dice que en Windows Terminal hay que <strong>abrir una ventana nueva</strong>: abrir una pestaña nueva <em>no basta</em>. Cierra PowerShell, ábrelo otra vez y recién entonces prueba los comandos. Lo mismo aplica a la terminal integrada de OpenCode o VS Code.</p>
+  </aside>
+
+  <h2>Comprobar la instalación</h2>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS C:\Users\TU_USUARIO&gt;</span> <span class="k">git --version</span>
+<span class="o">git version 2.xx.x.windows.x</span>
+<span class="p">PS C:\Users\TU_USUARIO&gt;</span> <span class="k">gh --version</span>
+<span class="o">gh version 2.xx.x (aaaa-mm-dd)</span>
+<span class="o">https://github.com/cli/cli/releases/tag/v2.xx.x</span></pre>
+  </div>
+  <p>Las versiones se escriben como <code>2.xx.x</code> a propósito: dependen del día en que instales y <strong>no deben copiarse</strong>. Lo que importa es que cada comando imprima <em>una línea de versión</em>. Para una versión de Git reciente, la documentación de GitHub pide mínimo 2.29 para iniciar sesión con OAuth desde el Credential Manager.</p>
+  <p>Si PowerShell dice que no reconoce <code>git</code> o <code>gh</code>, pasa a la tabla de errores (E1). Dos comprobaciones útiles de PowerShell son <code>Get-Command git</code> y <code>Get-Command gh</code>, que muestran dónde está cada programa; <span class="tag pendiente"></span>no se ejecutaron en un Windows real.</p>
+
+  <h2>Configurar tu identidad en Git (una sola vez)</h2>
+  <p>Git firma cada commit con un nombre y un correo. Sin ellos, el primer <code>git commit</code> falla con <code>Author identity unknown</code> (error E7, salida real en el capítulo 10).</p>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS&gt;</span> <span class="k">git config --global user.name "Nombre Apellido"</span>
+<span class="p">PS&gt;</span> <span class="k">git config --global user.email "correo@ejemplo.com"</span>
+<span class="c"># Comprueba lo guardado:</span>
+<span class="p">PS&gt;</span> <span class="k">git config --global user.name</span>
+<span class="o">Nombre Apellido</span>
+<span class="p">PS&gt;</span> <span class="k">git config --global user.email</span>
+<span class="o">correo@ejemplo.com</span></pre>
+  </div>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/get-started/git-basics/setting-your-username-in-git">docs.github.com/en/get-started/git-basics/setting-your-username-in-git</a> <a class="src" href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p>El nombre de Git <strong>no es lo mismo</strong> que tu usuario de GitHub; puede ser cualquier texto. Para el correo puedes usar el correo <em>noreply</em> que GitHub ofrece si activas <em>Keep my email addresses private</em> en <em>Settings → Emails</em>, así no expones tu correo personal en los commits.</p>
+</section>
+
+<section class="chapter" id="cap-cli-login">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Ruta B · GitHub CLI en Windows · Parte 2</p>
+    <h1 class="chapter-title">Iniciar sesión con <code>gh auth login</code></h1>
+    <p class="lead"><code>gh</code> necesita saber quién eres. El inicio de sesión lo haces <strong>tú</strong>, en tu navegador, con un código de un solo uso; nadie debe pedirte tu token.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 15 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> <code>gh</code> instalado y tu cuenta con 2FA lista</span></div>
+  </header>
+
+  <h2>Problema y concepto</h2>
+  <p><span class="tag en-clase"></span>En clase se habló de «códigos de autenticación» y bloqueos con GitHub. Aquí el único código que genera la terminal es el de <code>gh</code> (<code>XXXX-XXXX</code>): de <strong>un solo uso</strong>, se escribe en <code>github.com/login/device</code> y caduca (en el flujo de dispositivo, por defecto, a los 900 segundos).</p>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/flujo_gh_auth_login.svg" alt="Cinco pasos en orden: en PowerShell escribes gh auth login; la terminal muestra un código de un solo uso con formato XXXX-XXXX (ejemplo falso); pulsas Enter y se abre el navegador en github.com/login/device; inicias sesión, completas tu 2FA si la tienes, escribes el código y autorizas; vuelves a la terminal y ejecutas gh auth status.">
+    <figcaption>El flujo de dispositivo de <code>gh</code>: la terminal y el navegador se pasan un código. El de la figura es un ejemplo falso.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h2>Pasos</h2>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Lanza el inicio de sesión</p>
+      <div class="terminal">
+        <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS C:\Users\TU_USUARIO&gt;</span> <span class="k">gh auth login</span></pre>
+      </div>
+    </li>
+    <li>
+      <p class="step-title">Responde las preguntas</p>
+      <p>Las preguntas aparecen en inglés. Elige <strong>GitHub.com</strong> como lugar donde usas GitHub, <strong>HTTPS</strong> como protocolo para Git y responde <strong>Y</strong> a «Authenticate Git with your GitHub credentials». Después elige iniciar sesión <strong>con el navegador</strong> (<em>Login with a web browser</em>).</p>
+      <p class="expect">un mensaje con un código de un solo uso con formato <code>XXXX-XXXX</code>.</p>
+    </li>
+    <li>
+      <p class="step-title">Copia el código y pulsa Enter</p>
+      <p>Anota el código y pulsa <kbd>Enter</kbd>. <code>gh</code> intenta abrir el navegador en <code>https://github.com/login/device</code>. Si no se abre, <code>gh</code> avisa y tú abres esa dirección a mano.</p>
+    </li>
+    <li>
+      <p class="step-title">Autoriza en el navegador</p>
+      <p>Inicia sesión en GitHub si te lo pide. Si tienes 2FA, completa antes tu código de la app (código 1 de la tabla del capítulo 2). Escribe el código de <code>gh</code> y autoriza.</p>
+    </li>
+    <li>
+      <p class="step-title">Vuelve a PowerShell</p>
+      <p>Cuando la autorización termina, <code>gh</code> lo confirma en la terminal.</p>
+      <p class="expect">un mensaje de éxito en la terminal. <span class="tag pendiente"></span>El texto exacto no se pudo comprobar sin iniciar sesión real; lo verificas con el siguiente comando.</p>
+    </li>
+  </ol>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://cli.github.com/manual/gh_auth_login">cli.github.com/manual/gh_auth_login</a> <a class="src" href="https://docs.github.com/en/github-cli/github-cli/quickstart">docs.github.com/en/github-cli/github-cli/quickstart</a> <a class="src" href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps">docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps</a> <span class="verified">verificado 23/11/2026</span></div>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://cli.github.com/manual/gh_auth_login</span></div>
+      <img src="../../recursos_visuales/capturas/github_cli_manual_gh_auth_login_recorte.png" alt="Página del manual oficial de GitHub CLI para el comando gh auth login, con su descripción y banderas.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>Manual oficial de <code>gh auth login</code>. Las banderas que importan: <code>--web</code>, <code>--clipboard</code>, <code>--git-protocol</code>.<span class="credit">Fuente: cli.github.com · capturada el 23/11/2026 · recorte superior</span></figcaption>
+  </figure>
+  <p>El modo predeterminado inicia sesión en el navegador y guarda el token en el almacén seguro del sistema; si no existe, <code>gh</code> recurre a un archivo de texto sin cifrar (el comando <code>gh auth status</code> te dice dónde quedó). La variante <code>gh auth login --web --clipboard</code> copia el código por ti.</p>
+</section>
+
+<section class="chapter cont" id="cap-cli-status">
+  <h2>Prueba observable: <code>gh auth status</code></h2>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS C:\Users\TU_USUARIO&gt;</span> <span class="k">gh auth status</span>
+<span class="c"># Con sesión: muestra el host github.com y tu cuenta activa (texto exacto: PENDIENTE DE COMPROBAR).</span>
+<span class="c"># Sin sesión, salida REAL probada el 23/11/2026 (Linux, gh 2.89.0):</span>
+<span class="err">You are not logged into any GitHub hosts. To log in, run: gh auth login</span></pre>
+  </div>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://cli.github.com/manual/gh_auth_status">cli.github.com/manual/gh_auth_status</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p>Si hay un problema de autenticación, el comando termina con código de salida 1. <strong>No uses <code>--show-token</code></strong> en pantallas compartidas ni en capturas: imprime tu token en claro.</p>
+  <aside class="callout note">
+    <p class="callout-title"><span class="tag aclaracion"></span> <code>gh auth status</code> no es <code>opencode auth list</code></p>
+    <p>En el chat de la clase apareció <code>opencode auth list</code>. Ese comando pertenece a <strong>OpenCode</strong> y comprueba las autenticaciones de OpenCode (por ejemplo, su proveedor de modelos). <code>gh auth status</code> comprueba la sesión de <strong>GitHub CLI</strong>. Son dos sesiones distintas: tener una no implica tener la otra. <span class="tag pendiente"></span>El comando de OpenCode no se verificó en esta guía; consulta su documentación.</p>
+  </aside>
+
+  <h2>Conectar Git con tu sesión: <code>gh auth setup-git</code></h2>
+  <p>Git necesita credenciales para hacer <code>git push</code>. Normalmente, <code>gh auth login</code> con HTTPS y respuesta «Y» ya lo deja listo. Si más adelante <code>git push</code> te pide usuario y contraseña, ejecuta:</p>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS&gt;</span> <span class="k">gh auth setup-git</span>
+<span class="c"># Solo para github.com:</span>
+<span class="p">PS&gt;</span> <span class="k">gh auth setup-git --hostname github.com</span></pre>
+  </div>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://cli.github.com/manual/gh_auth_setup-git">cli.github.com/manual/gh_auth_setup-git</a> <a class="src" href="https://docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli">docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p>Configura a Git para usar GitHub CLI como asistente de credenciales en los hosts autenticados; si no hay ninguno, <strong>falla con un error</strong>: primero <code>gh auth login</code>. Git for Windows trae además el <em>Git Credential Manager</em>, que guarda credenciales en el Administrador de credenciales de Windows.</p>
+
+  <h2>Lo que NO debes hacer</h2>
+  <p>No pegues el código, un token ni un código 2FA en el chat de tu herramienta de IA, no uses <code>--show-token</code> en una captura y no crees un token «para que la IA lo use». Existe una vía para scripts, <code>gh auth login --with-token</code>, que lee un <em>personal access token</em> desde la entrada estándar. GitHub recomienda tokens <em>fine-grained</em> y con caducidad. <strong>Esta guía no la recomienda a principiantes</strong>; si algún día la usas, el token se escribe en tu terminal local, jamás en un chat.</p>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens</a> <a class="src" href="https://docs.github.com/en/rest/authentication/keeping-your-api-credentials-secure">docs.github.com/en/rest/authentication/keeping-your-api-credentials-secure</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<section class="chapter" id="cap-cli-repo">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Ruta B · GitHub CLI en Windows · Parte 3</p>
+    <h1 class="chapter-title">De carpeta local a repositorio: <code>git</code> y <code>gh repo create</code></h1>
+    <p class="lead">La secuencia completa: preparar la carpeta, protegerla con <code>.gitignore</code>, guardar la primera versión, crear el repositorio remoto y subirla, todo en un puñado de comandos.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 30 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> <code>git</code> y <code>gh</code> instalados, <code>gh auth status</code> correcto y la carpeta del kit</span></div>
+  </header>
+
+  <h2>Problema y concepto</h2>
+  <p>Tu carpeta local no está conectada a GitHub. Hay que (1) convertirla en repositorio Git, (2) guardar una versión (<em>commit</em>) y (3) crear el repositorio remoto y subir esa versión. El comando <code>gh repo create</code> hace los pasos 3 de una sola vez, <strong>siempre que ya exista al menos un commit y una sesión de <code>gh</code></strong>.</p>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/flujo_local_a_pages.svg" alt="Seis estaciones de izquierda a derecha: tu carpeta local, git add y commit, gh repo create con push, el repositorio en GitHub, Settings Pages con Deploy from a branch, y la URL pública. El archivo .env queda fuera por el .gitignore. Pages solo sirve archivos estáticos.">
+    <figcaption>El camino completo. Las estaciones 1 y 2 ocurren en tu computadora; de la 3 en adelante, en GitHub.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+
+  <h2>Pasos</h2>
+  <ol class="steps">
+    <li>
+      <p class="step-title">Entra a la carpeta del proyecto</p>
+      <div class="terminal">
+        <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS C:\Users\TU_USUARIO&gt;</span> <span class="k">cd C:\Users\TU_USUARIO\Documents\puerto-am-demo</span>
+<span class="p">PS C:\Users\TU_USUARIO\Documents\puerto-am-demo&gt;</span> <span class="k">dir</span></pre>
+      </div>
+      <p class="expect">tus archivos: <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>, <code>.gitignore</code>… Sustituye la ruta por la tuya.</p>
+    </li>
+    <li>
+      <p class="step-title">Convierte la carpeta en repositorio Git</p>
+      <div class="terminal">
+        <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS ...\puerto-am-demo&gt;</span> <span class="k">git init -b main</span>
+<span class="o">Initialized empty Git repository in .../puerto-am-demo/.git/</span></pre>
+      </div>
+      <p><code>-b main</code> fija el nombre de la rama principal (requiere Git 2.28 o posterior).</p>
+    </li>
+    <li>
+      <p class="step-title">Comprueba que <code>.gitignore</code> protege tu <code>.env</code> <em>antes</em> del primer <code>git add</code></p>
+      <p>El archivo debe contener, como mínimo, estas líneas (el kit ya lo trae):</p>
+      <pre class="code" data-file=".gitignore">.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+node_modules/</pre>
+    </li>
+    <li>
+      <p class="step-title">Revisa el estado y prepara los archivos</p>
+      <div class="terminal">
+        <div class="term-bar">Windows PowerShell · salida real recortada (Linux, Git 2.43.0)</div>
+<pre><span class="p">PS ...&gt;</span> <span class="k">git status</span>
+<span class="o">On branch main
+
+No commits yet
+
+Untracked files:
+	.env.example
+	.gitignore
+	README.md
+	index.html</span>
+<span class="p">PS ...&gt;</span> <span class="k">git add .</span>
+<span class="p">PS ...&gt;</span> <span class="k">git status --short</span>
+<span class="o">A  .env.example
+A  .gitignore
+A  README.md
+A  index.html</span></pre>
+      </div>
+      <p class="expect">una lista <strong>sin</strong> <code>.env</code>: Git lo ignora. Si un <code>.env</code> aparece aquí, detente (error E17).</p>
+    </li>
+    <li>
+      <p class="step-title">Guarda la primera versión</p>
+      <div class="terminal">
+        <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS ...&gt;</span> <span class="k">git commit -m "Primer commit: sitio estatico de demostracion"</span>
+<span class="p">PS ...&gt;</span> <span class="k">git log --oneline</span>
+<span class="o">7624242 Primer commit: sitio estatico de demostracion</span></pre>
+      </div>
+      <p class="expect">una línea con un código corto (el tuyo será distinto) y tu mensaje. Si falla con <code>Author identity unknown</code>, configura tu identidad (capítulo 5).</p>
+    </li>
+  </ol>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github">docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github</a> <a class="src" href="https://docs.github.com/en/get-started/git-basics/ignoring-files">docs.github.com/en/get-started/git-basics/ignoring-files</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<section class="chapter cont" id="cap-cli-create">
+  <h2>Crear el repositorio remoto y subir: <code>gh repo create</code></h2>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS&gt;</span> <span class="k">gh repo create puerto-am-demo --public --source=. --remote=origin --push</span>
+<span class="p">PS&gt;</span> <span class="k">gh repo view --web</span></pre>
+  </div>
+  <h4>Qué hace cada pieza (contrastado con el manual oficial)</h4>
+  <table class="table">
+    <thead><tr><th style="width:44mm">Pieza</th><th>Significado</th></tr></thead>
+    <tbody>
+      <tr><td><code>puerto-am-demo</code></td><td>Nombre del repositorio nuevo. Si omites <code>OWNER/</code>, se crea en tu cuenta.</td></tr>
+      <tr><td><code>--public</code> / <code>--private</code></td><td>Visibilidad. Con nombre y una bandera de visibilidad, el repositorio se crea <strong>sin preguntas</strong>. Para Pages Free, usa <code>--public</code>.</td></tr>
+      <tr><td><code>--source=.</code></td><td>La carpeta actual es el repositorio local de origen.</td></tr>
+      <tr><td><code>--remote=origin</code></td><td>Nombre que recibe el remoto en tu repositorio local.</td></tr>
+      <tr><td><code>--push</code></td><td>Sube los <strong>commits locales</strong> al repositorio nuevo.</td></tr>
+      <tr><td><code>gh repo view --web</code></td><td>Abre el repositorio en tu navegador. Sin <code>--web</code> imprime la descripción y el README.</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://cli.github.com/manual/gh_repo_create">cli.github.com/manual/gh_repo_create</a> <a class="src" href="https://cli.github.com/manual/gh_repo_view">cli.github.com/manual/gh_repo_view</a> <span class="verified">verificado 23/11/2026</span></div>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">https://cli.github.com/manual/gh_repo_create</span></div>
+      <img src="../../recursos_visuales/capturas/github_cli_manual_gh_repo_create_recorte.png" alt="Página del manual oficial de GitHub CLI para el comando gh repo create, con su sinopsis, descripción y banderas como --public, --source, --remote y --push.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>Manual oficial de <code>gh repo create</code>: ahí se confirman <code>--public</code>, <code>--source</code>, <code>--remote</code> y <code>--push</code>.<span class="credit">Fuente: cli.github.com · capturada el 23/11/2026 · recorte superior</span></figcaption>
+  </figure>
+  <p><span class="tag actualizacion"></span>Verificado: las banderas de <code>gh repo create</code>, <code>gh auth login</code>, <code>gh auth status</code>, <code>gh auth setup-git</code> y <code>gh repo view</code> coinciden entre el <code>--help</code> de <code>gh 2.89.0</code> y el manual en línea del 23/11/2026. El manual documenta además <code>--expiring</code> y <code>--no-refresh</code>, que no existen en 2.89.0; esta guía no los usa.</p>
+  <aside class="callout warning">
+    <p class="callout-title">Prerrequisitos y qué pasa si no se cumplen</p>
+    <p>1) Sesión iniciada. Probado: sin sesión, <code>gh repo create ... --push</code> responde <em>To get started with GitHub CLI, please run: gh auth login</em> (salida 4). 2) Al menos un commit. <span class="tag pendiente"></span>El mensaje exacto de <code>--push</code> sin commits no se pudo probar. 3) Una cuenta Free con repositorio <code>--private</code> <strong>no publica Pages</strong>.</p>
+  </aside>
+
+  <h2>Activar Pages y actualizar el sitio</h2>
+  <p>Lo más sencillo para principiantes es hacerlo en la web: <em>Settings → Pages → Deploy from a branch → <code>main</code> → <code>/ (root)</code> → Save</em> (capítulo 4). Para actualizar el sitio después, el ciclo de siempre es:</p>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS ...&gt;</span> <span class="k">git add .</span>
+<span class="p">PS ...&gt;</span> <span class="k">git commit -m "Actualiza el menu"</span>
+<span class="p">PS ...&gt;</span> <span class="k">git push</span></pre>
+  </div>
+  <p><code>git push</code> sin argumentos funciona cuando la rama ya tiene seguimiento, lo que deja listo <code>gh repo create --push</code> o un primer <code>git push -u origin main</code>.</p>
+  <p><span class="tag pendiente"></span>Existe una vía solo por terminal para activar Pages con la API: <code>gh api --method POST repos/USUARIO/puerto-am-demo/pages -f "source[branch]=main" -f "source[path]=/"</code>. El endpoint existe y exige permisos de administrador del repositorio, pero <strong>esta combinación exacta no se ejecutó</strong> (no hay sesión en el entorno de producción). Si dudas, usa Settings → Pages.</p>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/rest/pages/pages">docs.github.com/en/rest/pages/pages</a> <a class="src" href="https://cli.github.com/manual/gh_api">cli.github.com/manual/gh_api</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Alternativa solo con Git (sin <code>gh repo create</code>)</h2>
+  <ol class="steps">
+    <li><p class="step-title">Crea el repositorio vacío en la web</p><p>Sin README, licencia ni <code>.gitignore</code> (capítulo 3). Copia su URL.</p></li>
+    <li><p class="step-title">Conéctalo y sube</p>
+      <div class="terminal"><div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS ...&gt;</span> <span class="k">git remote add origin https://github.com/USUARIO/puerto-am-demo.git</span>
+<span class="p">PS ...&gt;</span> <span class="k">git push -u origin main</span></pre></div></li>
+  </ol>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/get-started/git-basics/managing-remote-repositories">docs.github.com/en/get-started/git-basics/managing-remote-repositories</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Repositorio nuevo o repositorio que ya existe</h2>
+  <ul>
+    <li><strong>Nuevo:</strong> carpeta sin <code>.git</code> → <code>git init</code> y <code>gh repo create</code> (arriba).</li>
+    <li><strong>Ya existe en GitHub y quieres traerlo:</strong> <code>gh repo clone USUARIO/REPO</code> copia el repositorio a tu carpeta.</li>
+    <li><strong>Ya tienes <code>.git</code> y <code>origin</code>:</strong> <code>gh repo create</code> puede chocar con el remoto existente; usa <code>git remote -v</code> para verlo y <code>git remote set-url origin URL</code> para cambiarlo (error E3).</li>
+  </ul>
+</section>
+
+<section class="chapter cont" id="cap-sin-cli">
+  <h2>Si no tienes CLI o tu OpenCode no abre una terminal</h2>
+  <p>No todos los equipos permiten instalar programas, y la herramienta de IA a veces no puede lanzar una terminal. No te quedas sin publicar: tienes tres rutas.</p>
+  <table class="table">
+    <thead><tr><th style="width:24%">Ruta</th><th style="width:48%">Qué haces</th><th style="width:28%">Requisito</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1 · Ruta A completa</strong></td><td>Crear el repositorio, <span class="ui">Upload files</span> y Settings → Pages, todo en el navegador (capítulos 3 y 4).</td><td>Solo navegador y cuenta</td></tr>
+      <tr><td><strong>2 · GitHub Desktop</strong></td><td>Aplicación gráfica que sustituye la línea de comandos para añadir un repositorio local a GitHub.</td><td>Instalación en tu equipo <span class="tag pendiente"></span></td></tr>
+      <tr><td><strong>3 · Que la IA ejecute los comandos</strong></td><td>OpenCode o Claude Code escriben los comandos; <strong>tú</strong> haces el login en tu navegador (capítulo 11).</td><td><code>git</code> y <code>gh</code> instalados</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/get-started/git-basics/set-up-git">docs.github.com/en/get-started/git-basics/set-up-git</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p><span class="tag pendiente"></span>No se investigó la instalación ni las pantallas de GitHub Desktop; consulta su documentación oficial. Si usas la ruta 3, <strong>el login siempre lo haces tú</strong>: la herramienta nunca debe pedirte tu token ni tus códigos.</p>
+</section>
+
+<section class="chapter" id="cap-tutorial">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Donde convergen las dos rutas</p>
+    <h1 class="chapter-title">Tutorial: de proyecto local a repositorio y a Pages</h1>
+    <p class="lead">Practica todo lo anterior con una <strong>versión estática y segura</strong> del restaurante ficticio. No tiene claves, no tiene datos reales y no necesita backend: es exactamente lo que GitHub Pages sabe publicar.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 45 min</span><span><b>Dificultad</b> Básica–Intermedia</span><span><b>Necesitas</b> Cuenta verificada y la ruta A <em>o</em> la ruta B lista</span></div>
+  </header>
+
+  <h2>Estado inicial: la carpeta <code>puerto-am-demo</code></h2>
+  <p><span class="sim-badge">Simulación académica</span> El kit de esta guía (<code>fuentes_editables/kit_referencia/github_pages_demo/</code>) contiene siete archivos. Cópialo a una carpeta tuya, por ejemplo <code>Documents\puerto-am-demo</code>, y comprueba que <strong>no existe</strong> ningún <code>.env</code> ni ningún Excel real.</p>
+  <table class="table">
+    <thead><tr><th style="width:38mm">Archivo</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td><code>index.html</code></td><td>Página principal: banner de simulación, carta de seis platillos y un chat.</td></tr>
+      <tr><td><code>styles.css</code></td><td>Estilos básicos (colores de la marca).</td></tr>
+      <tr><td><code>script.js</code></td><td>Chat de <strong>respuestas predefinidas</strong>: reglas fijas, sin IA.</td></tr>
+      <tr><td><code>config.js</code></td><td>Configuración pública: <code>API_BASE_URL</code> vacía. No es un secreto.</td></tr>
+      <tr><td><code>.gitignore</code></td><td>Evita que <code>.env</code> y archivos de apoyo se suban.</td></tr>
+      <tr><td><code>.env.example</code></td><td>Plantilla: <strong>solo el nombre</strong> <code>OPENROUTER_API_KEY=</code>, sin valor.</td></tr>
+      <tr><td><code>README.md</code></td><td>Dice que es una demo estática ficticia.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Los archivos clave</h2>
+  <pre class="code" data-file="config.js">// Configuración PÚBLICA (no es un secreto). Déjala vacía hasta tener un backend.
+// Nunca pegues aquí una API key: cualquier visitante puede leer este archivo.
+const API_BASE_URL = &quot;&quot;;</pre>
+</section>
+
+<section class="chapter cont" id="cap-tutorial-codigo">
+  <pre class="code" data-file="script.js">// Chat de demostración: respuestas predefinidas, sin IA y sin claves.
+const log = document.getElementById(&quot;log&quot;);
+const reglas = [
+  { palabras: [&quot;menu&quot;, &quot;carta&quot;, &quot;platillo&quot;],
+    texto: &quot;La carta DEMO está arriba: seis platillos ficticios.&quot; },
+  { palabras: [&quot;horario&quot;, &quot;abren&quot;, &quot;hora&quot;],
+    texto: &quot;Horario DEMO: martes a domingo de 13:00 a 22:00.&quot; },
+  { palabras: [&quot;reserva&quot;, &quot;mesa&quot;],
+    texto: &quot;Esto es una demo estática: no se guarda ninguna reserva.&quot; },
+];
+const SIN_REGLA =
+  &quot;Respuesta predefinida: no entiendo eso. La IA real requiere un backend.&quot;;
+
+function agregar(clase, texto) {
+  const p = document.createElement(&quot;p&quot;);
+  p.className = clase;
+  p.textContent = texto;
+  log.appendChild(p);
+}
+function responder(mensaje) {
+  const m = mensaje.toLowerCase();
+  const regla = reglas.find(function (r) {
+    return r.palabras.some(function (w) { return m.includes(w); });
+  });
+  return regla ? regla.texto : SIN_REGLA;
+}
+document.getElementById(&quot;form&quot;).addEventListener(&quot;submit&quot;, function (e) {
+  e.preventDefault();
+  const input = document.getElementById(&quot;msg&quot;);
+  const mensaje = input.value.trim();
+  if (!mensaje) return;
+  agregar(&quot;u&quot;, &quot;Tú: &quot; + mensaje);
+  // Solo modo demostración: con API_BASE_URL vacía no se llama a ningún servidor.
+  agregar(&quot;a&quot;, &quot;Puerto A&amp;M (demo): &quot; + responder(mensaje));
+  input.value = &quot;&quot;;
+});</pre>
+  <p>Observa tres decisiones de seguridad: (1) <code>config.js</code> solo trae una URL pública vacía; (2) <code>script.js</code> <strong>no llama a ningún servidor</strong> mientras <code>API_BASE_URL</code> esté vacía; (3) ningún archivo contiene una clave. Si en el futuro hubiera un backend, el JavaScript le haría un <code>fetch</code> y el backend guardaría la clave (capítulo 9).</p>
+
+  <h2>Prueba local primero (<code>localhost</code>)</h2>
+  <p>Antes de publicar, comprueba la página en tu equipo. Con Python instalado puedes servirla así:</p>
+  <div class="terminal">
+    <div class="term-bar">Windows PowerShell</div>
+<pre><span class="p">PS ...\puerto-am-demo&gt;</span> <span class="k">python -m http.server 8000</span>
+<span class="o">Serving HTTP on :: port 8000 ...</span>
+<span class="c"># Abre http://localhost:8000 en el navegador. Para detener: Ctrl + C</span></pre>
+  </div>
+  <p><span class="tag demo"></span>Esta prueba se ejecutó el 23/11/2026 en Linux: <code>index.html</code> y <code>script.js</code> respondieron código 200 y el JavaScript pasó la revisión de sintaxis. Si no tienes Python, también puedes abrir <code>index.html</code> con doble clic.</p>
+  <figure class="screenshot">
+    <div class="shot-frame">
+      <div class="browser-bar"><span class="dots"></span><span class="url">http://localhost:8765/index.html</span></div>
+      <img src="../../recursos_visuales/capturas/kit_github_demo_estatica_localhost.png" alt="Página de demostración de Puerto A&amp;M servida en localhost: banner naranja de simulación académica, carta con seis platillos y un chat que responde con frases predefinidas, incluida la aclaración de que no es inteligencia artificial.">
+    </div>
+    <figcaption><span class="shot-badge">Captura real</span>La demo del kit, servida en <code>localhost</code> (solo tu computadora la ve; en la captura el puerto es 8765, en tu equipo será 8000). Tras publicar se verá igual en una dirección <code>github.io</code>.<span class="credit">Fuente: kit github_pages_demo de esta biblioteca · capturada el 23/11/2026</span></figcaption>
+  </figure>
+</section>
+
+<section class="chapter cont" id="cap-tutorial-pasos">
+  <h2>Publicar: los nueve pasos, con su prueba y su diagnóstico</h2>
+  <p>Cada fila funciona con la ruta A (web) <em>o</em> con la ruta B (CLI); cada acción marca A o B. Si un paso falla, ve al error indicado en el capítulo 10.</p>
+  <table class="table">
+    <thead><tr><th style="width:7mm">#</th><th>Acción (A web / B CLI)</th><th style="width:48mm">Salida esperada</th><th style="width:15mm">Si falla</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><strong>B:</strong> <code>git --version</code> y <code>gh --version</code></td><td>Dos líneas de versión</td><td>E1</td></tr>
+      <tr><td class="num">2</td><td><strong>B:</strong> <code>git config --global user.name</code> y <code>user.email</code></td><td>Se guardan sin error</td><td>E7</td></tr>
+      <tr><td class="num">3</td><td><strong>B:</strong> <code>gh auth login</code> y luego <code>gh auth status</code></td><td>Sesión activa en github.com</td><td>E8, E9, E10</td></tr>
+      <tr><td class="num">4</td><td><strong>A/B:</strong> comprobar <code>.gitignore</code> con <code>.env</code></td><td><code>git status</code> no lista <code>.env</code></td><td>E17</td></tr>
+      <tr><td class="num">5</td><td><strong>B:</strong> <code>git init -b main</code>, <code>git add .</code>, <code>git commit -m "..."</code>. <strong>A:</strong> New repository + Upload files</td><td>Commit creado (<code>git log --oneline</code>) o archivos listados</td><td>E7</td></tr>
+      <tr><td class="num">6</td><td><strong>B:</strong> <code>gh repo create puerto-am-demo --public --source=. --remote=origin --push</code></td><td>Repositorio en <code>github.com/USUARIO/puerto-am-demo</code></td><td>E2–E5</td></tr>
+      <tr><td class="num">7</td><td><strong>A/B:</strong> Settings → Pages → Deploy from a branch → <code>main</code> · <code>/ (root)</code> → Save</td><td>Aviso con la URL del sitio, en ≤ 10 min</td><td>E13, E14</td></tr>
+      <tr><td class="num">8</td><td>Abrir <code>https://USUARIO.github.io/puerto-am-demo</code> en el celular con datos móviles</td><td>La página carga con el banner DEMO</td><td>E13</td></tr>
+      <tr><td class="num">9</td><td>Escribir «¿Tienen reservaciones?» en el chat</td><td>Respuesta predefinida; <strong>no</strong> IA</td><td>E15</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site</a> <a class="src" href="https://cli.github.com/manual/gh_repo_create">cli.github.com/manual/gh_repo_create</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Resultado esperado y qué demuestra</h2>
+  <div class="comparison">
+    <div class="compare-col good">
+      <h4>Sí demuestra</h4>
+      <div class="compare-body"><ul>
+        <li>Tu repositorio existe y es tuyo.</li>
+        <li>Pages publica archivos estáticos.</li>
+        <li>Cualquiera con el enlace ve la carta DEMO.</li>
+        <li>No hay claves en el repositorio.</li>
+      </ul></div>
+    </div>
+    <div class="compare-col bad">
+      <h4>No demuestra</h4>
+      <div class="compare-body"><ul>
+        <li>Que haya inteligencia artificial real.</li>
+        <li>Que se guarde un pedido o una reserva.</li>
+        <li>Que el sitio lea tu Excel local.</li>
+        <li>Que la aplicación funcione «de punta a punta».</li>
+      </ul></div>
+    </div>
+  </div>
+  <p><span class="tag aclaracion"></span>«Pantalla publicada» no es «aplicación operativa». La IA con clave y la memoria necesitan un backend (guía 03, Vercel) y una base de datos (guía 04, Supabase).</p>
+</section>
+
+<section class="chapter" id="cap-limites">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 4 · Seguridad y límites</p>
+    <h1 class="chapter-title">Qué puede (y qué no) hacer GitHub Pages</h1>
+    <p class="lead">Publicar la pantalla es el primer paso, no el último. Este capítulo fija lo que <strong>Pages no hace</strong>, compara las plataformas y explica por qué borrar un repositorio no arregla una fuga.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Básica</span><span><b>Necesitas</b> Haber publicado el tutorial</span></div>
+  </header>
+
+  <h2>Cuatro cosas que Pages no hace</h2>
+  <div class="comparison">
+    <div class="compare-col bad">
+      <h4>No ejecuta Python ni FastAPI</h4>
+      <div class="compare-body"><p>La documentación es explícita: Pages <strong>no admite lenguajes de servidor como PHP, Ruby o Python</strong>. Si tu proyecto tiene <code>app.py</code>, publicar el repositorio no lo pone a correr.</p></div>
+    </div>
+    <div class="compare-col bad">
+      <h4>No protege claves</h4>
+      <div class="compare-body"><p>Todo lo que viaja en el JavaScript lo lee cualquier visitante. Una clave de OpenRouter puesta ahí sería pública. <strong>Las claves viven en el backend.</strong></p></div>
+    </div>
+    <div class="compare-col bad">
+      <h4>No hace público tu Excel local</h4>
+      <div class="compare-body"><p>Un Excel en tu laptop no está en GitHub. Pages no lo ve ni se sincroniza con él; y si lo subes, el archivo queda público.</p></div>
+    </div>
+    <div class="compare-col bad">
+      <h4>No convierte un chat de reglas en IA</h4>
+      <div class="compare-body"><p>Un chat con respuestas predefinidas contesta lo mismo en cualquier lado. La IA real requiere llamar a un modelo desde un backend.</p></div>
+    </div>
+  </div>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site</a> <a class="src" href="https://docs.github.com/en/rest/authentication/keeping-your-api-credentials-secure">docs.github.com/en/rest/authentication/keeping-your-api-credentials-secure</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p><span class="tag en-clase"></span>El profesor lo resumió así en clase: «GitHub solo es un repositorio de código que sí permite desplegar las landing page… no puede ejecutar Python; tampoco guardar nuestra clave de OpenRouter». <span class="tag aclaracion"></span>Precisión: quien publica estáticos es <strong>GitHub Pages</strong>, un servicio de GitHub; el repositorio en sí solo guarda código.</p>
+
+  <h2>Cuadro comparativo: repositorio, Pages y Vercel</h2>
+  <h4>Cada pieza tiene una función distinta</h4>
+  <table class="table">
+    <thead><tr><th style="width:32mm">Aspecto</th><th>Repositorio GitHub</th><th>GitHub Pages</th><th>Vercel</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Qué es</strong></td><td>Almacén de código con historial</td><td>Hosting <strong>estático</strong> desde un repo</td><td>Plataforma de despliegue conectada a Git</td></tr>
+      <tr><td><strong>¿Ejecuta Python/FastAPI?</strong></td><td class="no">No</td><td class="no">No</td><td class="ok">Sí (runtime de Python)</td></tr>
+      <tr><td><strong>¿Guarda claves?</strong></td><td class="no">No deben ir ahí</td><td class="no">No: es público</td><td class="ok">Variables de entorno cifradas</td></tr>
+      <tr><td><strong>Costo para el alumno</strong></td><td>Cuenta Free</td><td>Gratis con repos públicos (Free)</td><td>Plan Hobby gratuito con cuotas</td></tr>
+      <tr><td><strong>Cuándo usarlo</strong></td><td>Siempre, para guardar el código</td><td>Landing o sitio visual estático</td><td>Cuando hay backend, OpenRouter o base de datos</td></tr>
+      <tr><td><strong>Relación</strong></td><td>La fuente</td><td>Se publica desde el repo</td><td>Importa el repo y despliega en cada push</td></tr>
+      <tr><td><strong>URL típica</strong></td><td><code>github.com/USUARIO/REPO</code></td><td><code>USUARIO.github.io/REPO</code></td><td><code>NOMBRE.vercel.app</code></td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages</a> <a class="src" href="https://vercel.com/docs/git/vercel-for-github">vercel.com/docs/git/vercel-for-github</a> <a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/docs/frameworks/backend/fastapi</a> <a class="src" href="https://vercel.com/docs/environment-variables">vercel.com/docs/environment-variables</a> <a class="src" href="https://vercel.com/docs/plans/hobby">vercel.com/docs/plans/hobby</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p><span class="tag reconstruccion"></span><strong>Analogía:</strong> el repositorio es el <em>archivero</em> donde se guarda la receta; Pages es un <em>mostrador de exhibición</em> (solo muestra lo ya hecho); Vercel es la <em>cocina</em>, donde se procesa el pedido y se guardan los secretos del restaurante. No se citan cifras de planes: cambian; revisa la fuente.</p>
+  <p><span class="tag en-clase"></span>La <strong>Alumna D</strong> preguntó si Vercel y GitHub son «la misma idea» porque ambos hospedan. <span class="tag aclaracion"></span>Respuesta precisa: ambos pueden <em>alojar</em> una página, pero GitHub guarda el código y publica estáticos, mientras Vercel <strong>ejecuta</strong> backends. Se conectan: Vercel importa tu repositorio y despliega en cada push. La guía 03 desarrolla Vercel.</p>
+</section>
+
+<section class="chapter cont" id="cap-backend-aparte">
+  <h2>Cuándo una página estática habla con un backend aparte</h2>
+  <p>Una landing en Pages puede tener un chat con IA <em>si</em> su JavaScript llama por <code>fetch</code> a la URL de un backend alojado en otro lugar (por ejemplo, Vercel). Ese backend guarda la clave de OpenRouter y valida a quien consulta. La página sigue siendo estática; la inteligencia vive en el servidor.</p>
+  <h4>Seguridad mínima que exige esa conexión</h4>
+  <table class="table">
+    <thead><tr><th style="width:44mm">Requisito</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td>Clave solo en variables de entorno del backend</td><td>Nada secreto en HTML, JS, README ni capturas.</td></tr>
+      <tr><td>Autenticación y autorización antes de consultar datos</td><td>Sin ellas, cualquiera que encuentre la URL del backend consulta lo que quiera.</td></tr>
+      <tr><td>CORS restringido al dominio de tu sitio (<code>ALLOWED_ORIGINS</code>)</td><td>Evita que sitios ajenos usen tu backend desde el navegador.</td></tr>
+      <tr><td>Límites de uso y validación de entradas</td><td>Protegen tu cuota y evitan abusos.</td></tr>
+    </tbody>
+  </table>
+  <p><span class="tag complemento"></span>Esta es una regla de diseño del proyecto; los detalles de implementación están en las guías 03 (Vercel) y 04 (Supabase). En el kit, <code>config.js</code> solo contiene la URL pública del backend y, mientras esté vacía, el chat opera en modo demostración, <strong>rotulado como tal</strong>.</p>
+
+  <h2>Privado, público y la tentación de «solo borro el repositorio»</h2>
+  <ul>
+    <li><strong>Repositorio público:</strong> lo ve cualquiera, con su código y sus datos. <strong>Privado:</strong> solo tú y quien invites.</li>
+    <li><strong>Pages publica en Internet</strong> aunque el repositorio sea privado (si tu plan lo permite). La publicación privada es de GitHub Enterprise Cloud, no de las cuentas gratuitas.</li>
+    <li>Pages registra la dirección IP de los visitantes con fines de seguridad y <strong>no debe usarse</strong> para transacciones sensibles (contraseñas, tarjetas).</li>
+  </ul>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https">docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https</a> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages</a> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site">docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site</a> <span class="verified">verificado 23/11/2026</span></div>
+  <aside class="callout danger">
+    <p class="callout-title">Borrar el repositorio NO deshace una exposición</p>
+    <p>Si una clave o un dato sensible estuvo en un repositorio público: borrarlo <strong>no borra sus forks</strong>, los clones y copias que alguien hizo siguen existiendo y las vistas en caché pueden seguir accesibles. El único remedio fiable para un secreto es <strong>revocarlo</strong>.</p>
+  </aside>
+  <p><span class="tag aclaracion"></span><span class="tag en-clase"></span>En clase se dijo: «simplemente le dan la instrucción de que elimine el repositorio y lo deje localmente». Es correcto como forma de <em>retirar</em> el sitio. Para <em>deshacer una exposición</em> hay que sumar la revocación (siguiente apartado). Para solo retirar el sitio, también basta <span class="ui">Unpublish site</span>.</p>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository">docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository</a> <a class="src" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Si una clave ya se subió: el orden importa</h2>
+  <ol class="steps">
+    <li><p class="step-title">Revoca o rota la clave ya</p><p>En el servicio de origen (OpenRouter, Supabase, GitHub…): crea una nueva, reemplaza la vieja donde la uses y <strong>elimina la comprometida</strong>. Con eso suele bastar.</p></li>
+    <li><p class="step-title">Evalúa qué pudo hacerse con ella</p><p>Revisa el uso y la facturación del proveedor. <span class="tag pendiente"></span>Depende de cada proveedor.</p></li>
+    <li><p class="step-title">Quita el archivo del repositorio</p><p><code>git rm --cached .env</code>, commit y push. Reescribir el historial (<code>git-filter-repo</code>) es complejo y aun así puede haber copias accesibles; no sustituye al paso 1.</p></li>
+    <li><p class="step-title">Guarda la clave nueva solo en variables de entorno</p><p>Nunca en el código, ni en un chat.</p></li>
+  </ol>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a> <a class="src" href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning">docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p><em>Secret scanning</em> revisa el historial de todas las ramas en busca de credenciales conocidas y la <em>push protection</em> bloquea el push antes de que el secreto llegue; ayudan, pero <strong>no sustituyen a <code>.gitignore</code></strong> ni garantizan detectarlo todo.</p>
+</section>
+
+<section class="chapter cont" id="cap-aclaraciones">
+  <h2>Aclaraciones técnicas posteriores a la clase</h2>
+  <p>Correcciones y matices al contenido oral del 22/11/2026, con fuente primaria. Las citas de la transcripción están normalizadas (sin muletillas ni errores del reconocimiento automático); la del chat es literal.</p>
+  <table class="table">
+    <thead><tr><th style="width:38%">Lo dicho en clase</th><th style="width:62%">Precisión vigente (23/11/2026)</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag en-clase"></span>Chat 02:24:33: «Crea un nuevo repositorio en github y despliega en una page publica esta landing page con la IA desplegada igual»</td><td><span class="tag aclaracion"></span>Con Pages solo se publica la parte estática. El chat con IA necesita un backend aparte que guarde la clave. Publicado ≠ funcionando de punta a punta.</td></tr>
+      <tr><td><span class="tag en-clase"></span>«todos van a poder ver el dashboard con los datos que estén cambiando en mi computadora»</td><td><span class="tag aclaracion"></span>Pages sirve archivos estáticos y no lee el Excel de tu laptop. Para datos vivos se necesita base de datos en la nube (guía 04).</td></tr>
+      <tr><td><span class="tag en-clase"></span>«Si alguien encuentra el link, queda desprotegido»</td><td><span class="tag aclaracion"></span>Cierto, y en un repositorio público también el código y los datos son legibles aunque nadie tenga el link.</td></tr>
+      <tr><td><span class="tag en-clase"></span>«No se puede desplegar sin GitHub»</td><td><span class="tag aclaracion"></span>Inexacto como regla general. Para <strong>GitHub Pages</strong> sí hace falta un repositorio en GitHub; Vercel admite la integración con GitHub como una vía, pero existen otras. <span class="tag pendiente"></span>No se investigaron todas las alternativas por plataforma.</td></tr>
+      <tr><td><span class="tag en-clase"></span>Alumna E: código «enviado a su dispositivo» que no vio al desplegar</td><td><span class="tag reconstruccion"></span>Probablemente uno de los cuatro códigos (capítulo 2). No se puede saber cuál sin ver el mensaje.</td></tr>
+      <tr><td><span class="tag en-clase"></span>Alumno F: aviso de restricción temporal de la cuenta; el profesor sugirió crear otra cuenta</td><td><span class="tag pendiente"></span>La documentación describe límites de API (primarios y secundarios) pero no el mensaje exacto visto en la web. Recomendación: esperar, no insistir ni automatizar clics, contactar a GitHub Support. No se recomienda crear cuentas nuevas como solución de rutina (la política de varias cuentas no se verificó).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="cap-errores">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 5 · Diagnóstico</p>
+    <h1 class="chapter-title">Tabla de errores E1–E20 y tarjetas de los más frecuentes</h1>
+    <p class="lead">Cuando algo falla, <strong>no adivines</strong>: identifica el síntoma, comprueba la causa con una prueba que no rompa nada y aplica la reparación. Varias salidas de este capítulo son <strong>reales</strong>: se reprodujeron el 23/11/2026.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> Consulta</span><span><b>Dificultad</b> Todas</span><span><b>Necesitas</b> Tu mensaje de error completo</span></div>
+  </header>
+
+  <h2>Cómo leer este capítulo</h2>
+  <p>La tabla E1–E20 resume todos los casos. Las tarjetas desarrollan los más frecuentes; el identificador <code>E-GH-07</code> corresponde al error <strong>E7</strong>. Las marcas <strong>PROBADO</strong> indican que el mensaje salió de una ejecución real (Linux, <code>git 2.43.0</code>, <code>gh 2.89.0</code>); en Windows el texto puede cambiar un poco. <span class="tag pendiente"></span> Donde el mensaje exacto no se pudo reproducir, se dice.</p>
+  <aside class="callout tip">
+    <p class="callout-title">Al pedir ayuda, copia el mensaje completo</p>
+    <p>Pega a tu profesor o a tu herramienta de IA el texto del error, <strong>nunca</strong> tu token, tu contraseña ni un código 2FA. Si el mensaje trae una clave, bórrala del texto antes de compartirlo.</p>
+  </aside>
+
+  <h2>Tabla de errores E1–E20</h2>
+  <table class="table">
+    <thead><tr><th style="width:10mm">#</th><th style="width:46mm">Qué ves</th><th style="width:48mm">Causa probable</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>E1</td><td><code>gh</code> o <code>git</code> «no se reconoce como nombre de un cmdlet…»</td><td>Programa fuera del PATH, o terminal abierta antes de instalar</td><td>Cerrar y abrir PowerShell (ventana nueva); reinstalar con la opción de PATH recomendada</td></tr>
+      <tr><td>E2</td><td>Nombre de repositorio ocupado o inválido</td><td>Ya existe en tu cuenta, o usa caracteres no permitidos</td><td><code>gh repo view USUARIO/NOMBRE</code>; elegir otro nombre ASCII. <span class="tag pendiente"></span>Texto exacto sin comprobar</td></tr>
+      <tr><td>E3</td><td><code>error: remote origin already exists.</code></td><td>Ya hay un remoto <code>origin</code> en esa carpeta (<strong>PROBADO</strong>)</td><td><code>git remote -v</code>; <code>git remote set-url origin URL</code></td></tr>
+      <tr><td>E4</td><td><code>403</code> / <code>permission denied</code> al hacer push</td><td>Cuenta equivocada, sin permiso de escritura o credencial vieja de Windows</td><td><code>gh auth status</code>; <code>gh auth switch</code>; borrar la credencial vieja del Administrador de credenciales</td></tr>
+      <tr><td>E5</td><td><code>401</code>, «credenciales inválidas» o pide contraseña</td><td>La contraseña ya no vale para Git; credencial caducada; Git muy antiguo</td><td><code>gh auth login</code> y <code>gh auth setup-git</code>; actualizar Git for Windows</td></tr>
+      <tr><td>E6</td><td><code>! [rejected] main -&gt; main (fetch first)</code> o <code>(non-fast-forward)</code></td><td>El remoto tiene commits que tu carpeta no (<strong>PROBADO</strong>)</td><td><code>git pull</code> y luego <code>git push</code>; no usar <code>--force</code> sin entender</td></tr>
+      <tr><td>E7</td><td><code>Author identity unknown</code></td><td>Falta <code>user.name</code> o <code>user.email</code> (<strong>PROBADO</strong>)</td><td><code>git config --global user.name "…"</code> y <code>user.email "…"</code></td></tr>
+      <tr><td>E8</td><td><code>To get started with GitHub CLI, please run: gh auth login</code></td><td>No hay sesión de <code>gh</code> (<strong>PROBADO</strong>)</td><td><code>gh auth login</code> y comprobar con <code>gh auth status</code></td></tr>
+      <tr><td>E9</td><td>El código de <code>gh</code> no funciona o caducó</td><td>Pasaron ~15 minutos o se escribió mal; el navegador no abrió</td><td>Repetir <code>gh auth login</code>; abrir a mano <code>github.com/login/device</code></td></tr>
+      <tr><td>E10</td><td>GitHub pide un código que «se perdió» entre herramientas (caso Alumna E)</td><td>Varios flujos de código a la vez (TOTP, dispositivo, <code>gh</code>)</td><td>Identificar cuál es (capítulo 2); un flujo a la vez; revisar spam</td></tr>
+      <tr><td>E11</td><td>Perdí el teléfono o la app de 2FA</td><td>Sin segundo factor a la mano</td><td>Código de recuperación, passkey o llave de seguridad. Sin ninguno, GitHub Support no puede restaurar el acceso</td></tr>
+      <tr><td>E12</td><td>Restricción temporal o rate limit (caso Alumno F)</td><td>Límites de API primarios y secundarios; <code>403</code> o <code>429</code></td><td>Esperar el tiempo indicado, no reintentar en bucle, no automatizar clics</td></tr>
+      <tr><td>E13</td><td>Pages: 404 en <code>USUARIO.github.io/REPO</code></td><td>Sin <code>index.html</code> exacto en la raíz; rama o carpeta equivocada; repo privado en Free</td><td>Seguir la lista del capítulo 4</td></tr>
+      <tr><td>E14</td><td>Pages tarda o no muestra el cambio</td><td>Normal hasta 10 min; correo sin verificar; construcción fallida; caché</td><td>Pestaña Actions; esperar; <kbd>Ctrl</kbd>+<kbd>F5</kbd></td></tr>
+      <tr><td>E15</td><td>El sitio carga pero el chat de IA no responde</td><td>Pages es estático: no ejecuta Python ni guarda claves</td><td>Alojar un backend aparte (guía 03); mientras tanto, rotular el modo demostración</td></tr>
+      <tr><td>E16</td><td>Push rechazado por «secreto detectado»</td><td><em>Push protection</em> encontró una credencial conocida</td><td>Quitar el secreto, <strong>revocarlo</strong> y reintentar</td></tr>
+      <tr><td>E17</td><td>Se subió <code>.env</code> o una clave</td><td><code>.gitignore</code> tardío o inexistente (<strong>PROBADO</strong>)</td><td><strong>Revocar la clave primero</strong>; luego <code>git rm --cached .env</code></td></tr>
+      <tr><td>E18</td><td><code>Repository not found</code> / 404 al push o clone</td><td>URL del remoto errónea o repo ajeno, privado o borrado</td><td><code>git remote -v</code>; <code>git remote set-url origin URL</code></td></tr>
+      <tr><td>E19</td><td><code>gh repo create --push</code> deja el repo vacío o falla</td><td>No se hizo commit antes</td><td><code>git log --oneline</code>; hacer <code>git add .</code> y <code>git commit</code>. <span class="tag pendiente"></span>Mensaje exacto sin comprobar</td></tr>
+      <tr><td>E20</td><td>Advertencia <code>LF will be replaced by CRLF</code></td><td>Conversión de saltos de línea en Windows</td><td>No es un error; se ignora. <span class="tag pendiente"></span>No verificado en documentación</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/get-started/git-basics/managing-remote-repositories">docs.github.com/en/get-started/git-basics/managing-remote-repositories</a> <a class="src" href="https://docs.github.com/en/get-started/using-git/dealing-with-non-fast-forward-errors">docs.github.com/en/get-started/using-git/dealing-with-non-fast-forward-errors</a> <a class="src" href="https://docs.github.com/en/repositories/creating-and-managing-repositories/troubleshooting-cloning-errors">docs.github.com/en/repositories/creating-and-managing-repositories/troubleshooting-cloning-errors</a> <a class="src" href="https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git">docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git</a> <a class="src" href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api">docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<section class="chapter cont" id="cap-tarjetas-1">
+  <h2>Tarjetas de error: instalación y sesión</h2>
+
+  <div class="error-card" id="E-GH-01">
+    <div class="error-head"><span class="error-id">E-GH-01</span><span class="error-title">E1 · PowerShell no reconoce <code>gh</code> ni <code>git</code></span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Texto típico de PowerShell: «El término 'gh' no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable» (en inglés: <em>The term 'gh' is not recognized…</em>). <span class="tag pendiente"></span>No se reprodujo en un Windows real; el texto varía con el idioma.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El programa no está en el PATH, o abriste la terminal <em>antes</em> de instalar. En Git, se eligió «Use Git from Git Bash only».</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Cierra PowerShell, ábrelo de nuevo (ventana nueva, no pestaña) y ejecuta <code>gh --version</code> y <code>git --version</code>; también <code>Get-Command gh</code>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Abre una ventana nueva. Si sigue igual, reinstala con <code>winget install --id GitHub.cli --source winget</code> o el MSI; reinstala Git con la opción de PATH recomendada. <strong>Plan B:</strong> ruta A.</dd></div>
+    </dl>
+    <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://raw.githubusercontent.com/cli/cli/trunk/docs/install_windows.md">raw.githubusercontent.com/cli/cli/trunk/docs/install_windows.md</a> <a class="src" href="https://raw.githubusercontent.com/git-for-windows/build-extra/main/installer/install.iss">raw.githubusercontent.com/git-for-windows/build-extra/main/installer/install.iss</a> <span class="verified">verificado 23/11/2026</span></div>
+  </div>
+
+  <div class="error-card" id="E-GH-07">
+    <div class="error-head"><span class="error-id">E-GH-07</span><span class="error-title">E7 · Author identity unknown</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Al ejecutar <code>git commit</code>: <code>Author identity unknown</code>, seguido de <code>*** Please tell me who you are.</code></dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Git no sabe tu nombre ni tu correo.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd><code>git config --global user.name</code> (si no imprime nada, falta).</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Configura ambos y repite el commit.</dd></div>
+    </dl>
+    <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/get-started/git-basics/setting-your-username-in-git">docs.github.com/en/get-started/git-basics/setting-your-username-in-git</a> <a class="src" href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address</a> <span class="verified">verificado 23/11/2026</span></div>
+  </div>
+  <div class="terminal">
+    <div class="term-bar">Salida real · 23/11/2026 · Git 2.43.0 (Linux)</div>
+<pre><span class="p">$</span> <span class="k">git commit -m test</span>
+<span class="err">Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"</span></pre>
+  </div>
+
+  <div class="error-card" id="E-GH-08">
+    <div class="error-head"><span class="error-id">E-GH-08</span><span class="error-title">E8 · gh pide iniciar sesión</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>Al crear el repositorio: <code>To get started with GitHub CLI, please run: gh auth login</code>.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>No hay sesión de <code>gh</code> en este equipo.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd><code>gh auth status</code> termina con código de salida 1.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd><code>gh auth login</code> (capítulo 6) y repetir el comando.</dd></div>
+    </dl>
+    <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://cli.github.com/manual/gh_auth_login">cli.github.com/manual/gh_auth_login</a> <a class="src" href="https://cli.github.com/manual/gh_auth_status">cli.github.com/manual/gh_auth_status</a> <span class="verified">verificado 23/11/2026</span></div>
+  </div>
+  <div class="terminal">
+    <div class="term-bar">Salida real · 23/11/2026 · gh 2.89.0 (Linux), sin sesión</div>
+<pre><span class="p">$</span> <span class="k">gh repo create puerto-am-demo --public --source=. --remote=origin --push</span>
+<span class="err">To get started with GitHub CLI, please run:  gh auth login
+Alternatively, populate the GH_TOKEN environment variable with a GitHub API
+authentication token.</span>          <span class="c">(código de salida 4)</span>
+<span class="p">$</span> <span class="k">gh auth status</span>
+<span class="err">You are not logged into any GitHub hosts. To log in, run: gh auth login</span>
+                                 <span class="c">(código de salida 1)</span></pre>
+  </div>
+
+
+  <div class="error-card" id="E-GH-10">
+    <div class="error-head"><span class="error-id">E-GH-10</span><span class="error-title">E10 · «Me pidió un código y no lo encontré» (caso Alumna E)</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd>GitHub pide un código, pero no aparece donde lo esperas.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Hay <strong>cuatro códigos distintos</strong> y los pedirá en lugares distintos: el de la app (navegador), el de recuperación, el de dispositivo (correo) y el de <code>gh</code> (terminal).</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Mira dónde apareció la petición: ¿navegador, terminal o correo? Compara con la tabla del capítulo 2.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>Haz un flujo a la vez; revisa tu correo y spam; usa tu app TOTP o un código de recuperación. <span class="tag reconstruccion"></span>En clase no se vio el mensaje exacto; no se puede saber cuál fue.</dd></div>
+    </dl>
+    <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/verifying-new-devices-when-signing-in">docs.github.com/en/authentication/keeping-your-account-and-data-secure/verifying-new-devices-when-signing-in</a> <a class="src" href="https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication">docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication</a> <span class="verified">verificado 23/11/2026</span></div>
+  </div>
+
+</section>
+
+<section class="chapter cont" id="cap-tarjetas-2">
+  <h2>Tarjetas de error: repositorio remoto y subida</h2>
+
+  <div class="error-card" id="E-GH-03">
+    <div class="error-head"><span class="error-id">E-GH-03</span><span class="error-title">E3 · remote origin already exists</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd><code>error: remote origin already exists.</code></dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>La carpeta ya tiene un remoto llamado <code>origin</code> (por ejemplo, de un intento anterior).</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd><code>git remote -v</code> muestra a dónde apunta.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd><code>git remote set-url origin URL</code> para cambiarlo; o <code>git remote rename</code>/<code>remove</code>; o usa otro nombre de remoto.</dd></div>
+    </dl>
+    <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/get-started/git-basics/managing-remote-repositories">docs.github.com/en/get-started/git-basics/managing-remote-repositories</a> <span class="verified">verificado 23/11/2026</span></div>
+  </div>
+  <div class="terminal">
+    <div class="term-bar">Salida real · 23/11/2026 · Git 2.43.0 (Linux)</div>
+<pre><span class="p">$</span> <span class="k">git remote add origin https://github.com/USUARIO/puerto-am-demo.git</span>
+<span class="p">$</span> <span class="k">git remote add origin https://github.com/USUARIO/otro.git</span>
+<span class="err">error: remote origin already exists.</span>
+<span class="p">$</span> <span class="k">git remote set-url origin https://github.com/USUARIO/puerto-am-demo.git</span>
+<span class="p">$</span> <span class="k">git remote -v</span>
+<span class="o">origin	https://github.com/USUARIO/puerto-am-demo.git (fetch)
+origin	https://github.com/USUARIO/puerto-am-demo.git (push)</span></pre>
+  </div>
+
+  <div class="error-card" id="E-GH-06">
+    <div class="error-head"><span class="error-id">E-GH-06</span><span class="error-title">E6 · Push rechazado (fetch first / non-fast-forward)</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd><code>! [rejected] main -&gt; main (fetch first)</code> y <code>failed to push some refs</code>.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El repositorio remoto tiene commits que tu carpeta no tiene; típico si lo creaste <em>con README</em> en la web y luego hiciste <code>git init</code> local.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd><code>git fetch origin</code> y <code>git status</code>.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd><code>git pull origin main</code> (une los cambios) y repite <code>git push</code>. <strong>No uses <code>--force</code></strong> si no entiendes qué borrará.</dd></div>
+    </dl>
+    <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://docs.github.com/en/get-started/using-git/dealing-with-non-fast-forward-errors">docs.github.com/en/get-started/using-git/dealing-with-non-fast-forward-errors</a> <span class="verified">verificado 23/11/2026</span></div>
+  </div>
+  <div class="terminal">
+    <div class="term-bar">Salida real · remoto <em>bare</em> local que simula GitHub · Git 2.43.0</div>
+<pre><span class="p">$</span> <span class="k">git push origin main</span>
+<span class="err"> ! [rejected]        main -&gt; main (fetch first)
+error: failed to push some refs to '.../remoto.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.</span>
+<span class="p">$</span> <span class="k">git pull --no-rebase --no-edit origin main &amp;&amp; git push origin main</span>
+<span class="ok">   d199795..033f579  main -&gt; main</span></pre>
+  </div>
+  <p class="small">La documentación de GitHub muestra <code>(non-fast-forward)</code>; Git 2.43 dice <code>(fetch first)</code>. Significan lo mismo.</p>
+
+  <div class="error-card" id="E-GH-17">
+    <div class="error-head"><span class="error-id">E-GH-17</span><span class="error-title">E17 · Se subió <code>.env</code> o una clave</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd><code>git ls-files</code> lista <code>.env</code>; o el sitio/repositorio público contiene una clave.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>El <code>.gitignore</code> se creó <strong>después</strong> de commitear <code>.env</code>: Git sigue rastreando lo que ya rastreaba.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd><code>git ls-files</code> (¿aparece <code>.env</code>?) y <code>git log --all -- .env</code> (¿está en el historial?).</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd><strong>1) Revoca la clave ya.</strong> 2) <code>git rm --cached .env</code>, commit y push. 3) Evalúa si hace falta limpiar el historial. Si la clave era real, <em>borrar el archivo no basta</em>.</dd></div>
+    </dl>
+    <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/get-started/git-basics/ignoring-files">docs.github.com/en/get-started/git-basics/ignoring-files</a> <a class="src" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a> <span class="verified">verificado 23/11/2026</span></div>
+  </div>
+</section>
+
+<section class="chapter cont" id="cap-env-real">
+  <h2>El <code>.env</code> protegido y el caso en que ya se subió: salidas reales</h2>
+  <p><span class="tag demo"></span>El <code>.env</code> de estas pruebas es <strong>falso</strong> y no contiene ninguna clave real. Primero, el caso correcto: <code>.gitignore</code> existe <em>antes</em> del primer <code>git add</code>.</p>
+  <div class="terminal">
+    <div class="term-bar">Salida real · 23/11/2026 · Git 2.43.0 · caso correcto</div>
+<pre><span class="p">$</span> <span class="k">git check-ignore -v .env</span>
+<span class="o">.gitignore:1:.env	.env</span>
+<span class="p">$</span> <span class="k">git add .</span>
+<span class="p">$</span> <span class="k">git status --short</span>
+<span class="o">A  .env.example
+A  .gitignore
+A  README.md
+A  index.html</span>
+<span class="p">$</span> <span class="k">git add .env</span>
+<span class="err">The following paths are ignored by one of your .gitignore files:
+.env
+hint: Use -f if you really want to add them.</span></pre>
+  </div>
+  <p>Lectura: <code>.env</code> no aparece en <code>git status</code>; <code>git check-ignore -v</code> muestra la regla que lo ignora; y aun al intentar agregarlo, Git exige <code>-f</code>. <code>.env.example</code> sí se versiona (la regla <code>!.env.example</code> lo exceptúa).</p>
+  <p>Ahora el caso malo: <code>.env</code> ya estaba commiteado y el <code>.gitignore</code> llegó tarde.</p>
+  <div class="terminal">
+    <div class="term-bar">Salida real · 23/11/2026 · caso «.gitignore tardío»</div>
+<pre><span class="p">$</span> <span class="k">git ls-files</span>
+<span class="o">.env
+.gitignore
+index.html</span>              <span class="c"># .env sigue rastreado aunque .gitignore lo liste</span>
+<span class="p">$</span> <span class="k">echo cambio &gt;&gt; .env; git status --short</span>
+<span class="o"> M .env</span>                <span class="c"># Git sigue viendo sus cambios</span>
+<span class="p">$</span> <span class="k">git rm --cached .env &amp;&amp; git commit -q -m 'Dejar de rastrear .env' &amp;&amp; git ls-files</span>
+<span class="o">rm '.env'
+.gitignore
+index.html</span>
+<span class="p">$</span> <span class="k">git log --oneline --all -- .env</span>
+<span class="o">68466aa Dejar de rastrear .env
+2b1e374 c1</span>              <span class="c"># ¡el historial conserva el archivo!</span></pre>
+  </div>
+  <aside class="callout danger">
+    <p class="callout-title">Dejar de rastrear no es borrar del pasado</p>
+    <p>Tras <code>git rm --cached</code>, el archivo <strong>sigue en el historial</strong> (<code>git log --all -- .env</code> lo muestra, y también cualquier clon o fork). Si hubiera sido una clave real: <strong>revócala</strong>. Esa es la reparación.</p>
+  </aside>
+</section>
+
+<section class="chapter cont" id="cap-tarjetas-3">
+  <h2>Tarjeta de error: el chat de IA en Pages</h2>
+
+
+
+  <div class="error-card" id="E-GH-15">
+    <div class="error-head"><span class="error-id">E-GH-15</span><span class="error-title">E15 · El sitio carga pero el chatbot de IA no responde</span></div>
+    <dl>
+      <div><dt class="e-error">Error</dt><dd><span class="tag en-clase"></span>La landing publicada contesta solo frases fijas, aunque en <code>localhost</code> usaba IA.</dd></div>
+      <div><dt class="e-cause">Causa probable</dt><dd>Pages es estático: no ejecuta Python/FastAPI ni guarda la clave de OpenRouter. El chat solo funciona con reglas predefinidas.</dd></div>
+      <div><dt class="e-test">Prueba</dt><dd>Abre el sitio en otro dispositivo y revisa la consola del navegador (<kbd>F12</kbd>); comprueba si <code>API_BASE_URL</code> está vacía.</dd></div>
+      <div><dt class="e-fix">Reparación</dt><dd>No es un error del despliegue: es un límite. Aloja un backend aparte con la clave en variables de entorno (guía 03) y deja el chat rotulado en «modo demostración» hasta entonces.</dd></div>
+    </dl>
+    <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site</a> <a class="src" href="https://vercel.com/docs/frameworks/backend/fastapi">vercel.com/docs/frameworks/backend/fastapi</a> <span class="verified">verificado 23/11/2026</span></div>
+  </div>
+</section>
+
+<section class="chapter" id="cap-prompts">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 6 · Trabajar con un asistente de IA</p>
+    <h1 class="chapter-title">Prompts para publicar con OpenCode o Claude Code</h1>
+    <p class="lead">Los agentes pueden ejecutar <code>git</code> y <code>gh</code> por ti, pero <strong>tú decides qué se sube y tú inicias sesión</strong>. Estos prompts, rescatados del chat de la clase y mejorados, ya traen las reglas de seguridad y las verificaciones.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 20–40 min por prompt</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> <code>git</code> y <code>gh</code> instalados y <code>gh auth login</code> hecho por ti</span></div>
+  </header>
+
+  <h2>El prompt de clase y por qué conviene mejorarlo</h2>
+  <p><span class="tag en-clase"></span>Este es el mensaje literal que el profesor pegó en el chat a las 01:32:42 (con sus faltas de ortografía originales). El agente reaccionó «revisando si GitHub CLI estaba disponible» y a varios alumnos les tomó mucho tiempo:</p>
+  <div class="prompt-box bad" id="P-GH-00">
+    <div class="prompt-head">
+      <span class="prompt-id">P-GH-00</span>
+      <span class="prompt-title">Prompt de clase (cita literal, chat 01:32:42)</span>
+      <span class="prompt-meta"><b>Herramienta:</b> OpenCode &nbsp;·&nbsp; <b>Uso:</b> contraejemplo</span>
+    </div>
+<pre>Crea un nuevo repositorio en Github, con el nombre de el dashboard y publicalo en
+una page y dame el link publico</pre>
+    <p class="prompt-foot">Funciona si todo está en orden, pero no dice qué subir, qué NO subir ni qué verificar.</p>
+  </div>
+  <h4>Qué le falta al prompt original</h4>
+  <table class="table">
+    <thead><tr><th style="width:46mm">Hueco</th><th>Riesgo</th></tr></thead>
+    <tbody>
+      <tr><td>No prohíbe pegar claves ni códigos</td><td>La IA puede pedirte un token en el chat.</td></tr>
+      <tr><td>No pide revisar qué archivos se suben</td><td>Un <code>.env</code> o un Excel real podrían terminar en un repositorio público.</td></tr>
+      <tr><td>No aclara qué publica Pages</td><td>«Publícalo» sugiere que el backend también correrá; no es así.</td></tr>
+      <tr><td>No exige verificar la URL</td><td>Un enlace entregado no prueba que cargue.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cómo usar los prompts</h2>
+  <ol class="steps">
+    <li><p class="step-title">Haz tú el login</p><p>Ejecuta <code>gh auth login</code> en <em>tu</em> terminal y confirma con <code>gh auth status</code>. Ningún prompt te pide un token.</p></li>
+    <li><p class="step-title">Sustituye las variables</p><p>Los prompts usan marcadores con dobles llaves, como <code>{{NOMBRE_REPO}}</code>. Reemplázalos <strong>por completo, llaves incluidas</strong>, antes de pegar.</p></li>
+    <li><p class="step-title">Pega y vigila el pre-vuelo</p><p>El agente debe mostrar <code>git status</code> y la lista de archivos antes de subir. Si ves <code>.env</code> o un Excel real, di que se detenga.</p></li>
+    <li><p class="step-title">Verifica con tus ojos</p><p>Abre la URL que te dé, en ventana privada y en tu celular con datos móviles.</p></li>
+  </ol>
+  <h4>Variables sustituibles</h4>
+  <table class="table">
+    <thead><tr><th style="width:52mm">Variable</th><th>Qué poner</th></tr></thead>
+    <tbody>
+      <tr><td><code>{{CARPETA_PROYECTO}}</code></td><td>Ruta o nombre de tu carpeta de trabajo.</td></tr>
+      <tr><td><code>{{NOMBRE_REPO}}</code></td><td>Nombre único y tuyo, por ejemplo <code>puerto-am-dashboard-INICIALES</code>.</td></tr>
+      <tr><td><code>{{VISIBILIDAD}}</code></td><td><code>public</code> o <code>private</code> (para Pages Free: <code>public</code>).</td></tr>
+      <tr><td><code>{{URL_BACKEND}}</code></td><td>Déjala vacía si aún no tienes backend desplegado.</td></tr>
+      <tr><td><code>{{URL_REPO}}</code>, <code>{{CARPETA_DESTINO}}</code></td><td>Tu repositorio y la carpeta donde clonarlo (prompt P-GH-21).</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key, un token o un código 2FA en un chat ni en un prompt.</p>
+    <p>Si la herramienta te pide uno, <strong>detente</strong>: la autenticación la haces tú en tu navegador. Si ya lo pegaste, revócalo ahora.</p>
+  </aside>
+</section>
+
+<section class="chapter cont" id="cap-prompt-p13">
+  <h2>P13 · Publicar una versión estática y segura del dashboard</h2>
+  <p><span class="tag en-clase"></span><span class="tag prompt-mejorado"></span><strong>Cuándo usarlo:</strong> al terminar el dashboard con datos <strong>100 % DEMO</strong>. <strong>Qué hace:</strong> genera una instantánea estática (no se sincroniza con ningún Excel), la sube y publica con Pages. <strong>Requisitos:</strong> <code>git</code> y <code>gh</code> instalados; <code>gh auth login</code> hecho por ti. En el índice de prompts de la biblioteca es <strong>P13</strong>.</p>
+  <div class="prompt-box" id="P-GH-13">
+    <div class="prompt-head">
+      <span class="prompt-id">P-GH-13</span>
+      <span class="prompt-title">Publicar una versión estática y segura del dashboard</span>
+      <span class="prompt-meta"><b>Herramienta:</b> OpenCode / Claude Code + gh &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 20–40 min</span>
+    </div>
+<pre>Publica en GitHub una versión ESTÁTICA y SEGURA del dashboard de
+`{{CARPETA_PROYECTO}}` y dame el enlace público de GitHub Pages. Si algo no se puede
+verificar, dilo.
+
+REGLAS DE SEGURIDAD Y HONESTIDAD (obligatorias)
+1. NUNCA me pidas pegar una API key, token, contraseña ni código 2FA en este chat. Si
+   hace falta una clave, créame un archivo `.env` con la variable vacía y dime su
+   ruta: la escribiré yo mismo directamente en ese archivo.
+2. Las claves viven solo en el backend (variables de entorno). Prohibido ponerlas en
+   HTML/JS/CSS del frontend, commits, README, logs, capturas o mensajes tuyos.
+3. No leas, imprimas ni copies el contenido de `.env`. Crea `.env.example` con los
+   NOMBRES de las variables y los valores vacíos, y verifica que `.gitignore` incluya
+   `.env` y `.env.*` (excepto `.env.example`) ANTES de ejecutar cualquier `git add`.
+4. Todo dato de negocio es ficticio (SIMULACIÓN ACADÉMICA) y debe rotularse así. No
+   uses datos personales reales.
+5. No inventes datos, endpoints, comandos ni resultados. Si algo no se puede
+   verificar, dilo explícitamente en tu reporte final.
+
+PRE-VUELO ANTES DE SUBIR NADA A GITHUB (obligatorio)
+a) Muestra `git status` y la lista de archivos que se subirían (`git ls-files` o `git
+   diff --cached --name-only`). Confirma que NO aparecen: `.env`, `.env.*` (salvo
+   `.env.example`), `*.key`, `*.pem`, `.venv/`, `node_modules/`, bases de datos ni
+   Excel con datos reales.
+b) Busca secretos en TODO lo que se subiría: patrones `sk-or-`, `sk-`, `eyJ` (JWT),
+   `sb_secret_`, `service_role`, `Bearer `, `api_key`, `password`. Si encuentras
+   alguno, DETENTE y avísame (no lo subas ni lo imprimas completo).
+c) Comprueba que `.gitignore` existe y es correcto.
+d) Pregúntame la visibilidad del repositorio (público/privado) y recuérdame que GitHub
+   Pages en el plan gratuito solo publica repositorios públicos y que un sitio
+   publicado lo ve cualquiera con el enlace.
+e) GitHub: yo ya ejecuté `gh auth login` por mi cuenta (navegador o código de
+   dispositivo, con mi 2FA). Verifica con `gh auth status`. Nunca me pidas mi token ni
+   mi contraseña.
+
+QUÉ SE PUBLICA Y QUÉ NO
+- GitHub Pages solo sirve archivos ESTÁTICOS (HTML, CSS, JS, JSON, imágenes). NO
+  ejecuta Python/FastAPI ni protege claves, y NO puede leer el Excel de mi
+  computadora. Por eso NO se publica el backend, ni `.env`, ni ningún Excel con datos
+  reales. Si el proyecto tiene datos reales o confidenciales, DETENTE y avísame: un
+  dashboard con datos reales y sin autenticación jamás va a un repositorio ni a una
+  página pública.
+- Crea `scripts/exportar_snapshot.py` que lee el Excel DEMO, calcula los KPIs con el
+  mismo módulo del backend y genera una carpeta `docs/` con el frontend adaptado para
+  leer `docs/data/snapshot.json` en lugar de `/api/...`.
+- La página estática muestra un banner visible: «Instantánea DEMO generada el {fecha y
+  hora}. No se sincroniza con ningún Excel. Datos ficticios — SIMULACIÓN ACADÉMICA.»
+  El asistente de IA no se incluye (necesita un backend seguro); en su lugar la página
+  dice «El asistente requiere un backend; no disponible en esta versión estática».
+
+PASOS
+1. Ejecuta el pre-vuelo y muéstrame los resultados. No continúes si algo falla.
+2. `git init` (si hace falta), commit inicial con mensaje claro.
+3. Crea el repositorio `{{NOMBRE_REPO}}` con visibilidad {{VISIBILIDAD}} usando `gh
+   repo create {{NOMBRE_REPO}} --{{VISIBILIDAD}} --source=. --remote=origin --push`
+   (si el nombre ya existe o el remoto ya está configurado, explícame el error y
+   propón alternativas; no uses `--force`).
+4. Habilita GitHub Pages desde la rama principal, carpeta `/docs` (si puedes hacerlo
+   con `gh api` según la documentación oficial de GitHub, hazlo; si no, dime los clics
+   exactos de Settings → Pages).
+5. Espera a que el despliegue termine (revisa el estado en Actions/Pages), y verifica
+   con una petición HTTP real que la URL pública
+   `https://&lt;mi-usuario&gt;.github.io/{{NOMBRE_REPO}}/` responde 200 y que el contenido
+   muestra el banner DEMO.
+6. Dame el enlace público y un resumen: qué se publicó, qué NO se publicó, cuándo fue
+   la instantánea y qué falta para tener un sistema real (backend + base de datos +
+   autenticación).
+
+CRITERIOS DE ACEPTACIÓN
+- El enlace carga y muestra el banner «Instantánea DEMO».
+- Ninguna clave ni archivo `.env` en el repositorio (muestra la búsqueda).
+- El repositorio contiene un README que dice con claridad que es una demo estática
+  ficticia.
+No inventes datos; si algo no se puede verificar, dilo.</pre>
+    <p class="prompt-foot">Antes de pegarlo: sustituye las variables y confirma que no hay claves ni datos reales en la carpeta.</p>
+  </div>
+  <h3>Prueba observable y resultado esperado</h3>
+  <ul>
+    <li>La URL pública responde (código 200) y muestra el banner «Instantánea DEMO».</li>
+    <li>El agente muestra la búsqueda de secretos y el resultado: ninguno, ni <code>.env</code> en el repositorio.</li>
+    <li>El README declara que es una demo estática ficticia.</li>
+  </ul>
+  <h3>Si falla</h3>
+  <p>Revisa <code>gh auth status</code>, el nombre del repositorio (único y tuyo) y la tabla de errores. Si no tienes CLI: sube la carpeta <code>docs/</code> con <span class="ui">Add file → Upload files</span> y activa Pages en Settings (ruta A). <span class="tag aclaracion"></span>En clase se dijo que desplegado «todos verán los datos que cambien en mi computadora»; con Pages no es así, porque no ve el Excel de tu laptop.</p>
+</section>
+
+<section class="chapter cont" id="cap-prompt-p19">
+  <h2>P19 · Publicar la landing con Pages, con el chat en modo demostración</h2>
+  <p><span class="tag en-clase"></span><span class="tag prompt-mejorado"></span><strong>Original (chat 02:24:33):</strong> «Crea un nuevo repositorio en github y despliega en una page publica esta landing page con la IA desplegada igual». <span class="tag aclaracion"></span><strong>«Con la IA desplegada igual» no es posible solo con GitHub Pages.</strong> La versión mejorada publica la landing estática, rotula el chat como «modo demostración» y deja preparado el apuntador a un backend futuro (<code>config.js</code>).</p>
+  <div class="prompt-box" id="P-GH-19">
+    <div class="prompt-head">
+      <span class="prompt-id">P-GH-19</span>
+      <span class="prompt-title">Publicar la landing en Pages sin fingir IA</span>
+      <span class="prompt-meta"><b>Herramienta:</b> OpenCode / Claude Code + gh &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 20–40 min</span>
+    </div>
+<pre>Publica la landing de `{{CARPETA_PROYECTO}}` en GitHub Pages de forma segura y dame el
+enlace público. Si algo no se puede verificar, dilo.
+
+REGLAS DE SEGURIDAD Y HONESTIDAD (obligatorias)
+1. NUNCA me pidas pegar una API key, token, contraseña ni código 2FA en este chat. Si
+   hace falta una clave, créame un archivo `.env` con la variable vacía y dime su
+   ruta: la escribiré yo mismo directamente en ese archivo.
+2. Las claves viven solo en el backend (variables de entorno). Prohibido ponerlas en
+   HTML/JS/CSS del frontend, commits, README, logs, capturas o mensajes tuyos.
+3. No leas, imprimas ni copies el contenido de `.env`. Crea `.env.example` con los
+   NOMBRES de las variables y los valores vacíos, y verifica que `.gitignore` incluya
+   `.env` y `.env.*` (excepto `.env.example`) ANTES de ejecutar cualquier `git add`.
+4. Todo dato de negocio es ficticio (SIMULACIÓN ACADÉMICA) y debe rotularse así. No
+   uses datos personales reales.
+5. No inventes datos, endpoints, comandos ni resultados. Si algo no se puede
+   verificar, dilo explícitamente en tu reporte final.
+
+PRE-VUELO ANTES DE SUBIR NADA A GITHUB (obligatorio)
+a) Muestra `git status` y la lista de archivos que se subirían (`git ls-files` o `git
+   diff --cached --name-only`). Confirma que NO aparecen: `.env`, `.env.*` (salvo
+   `.env.example`), `*.key`, `*.pem`, `.venv/`, `node_modules/`, bases de datos ni
+   Excel con datos reales.
+b) Busca secretos en TODO lo que se subiría: patrones `sk-or-`, `sk-`, `eyJ` (JWT),
+   `sb_secret_`, `service_role`, `Bearer `, `api_key`, `password`. Si encuentras
+   alguno, DETENTE y avísame (no lo subas ni lo imprimas completo).
+c) Comprueba que `.gitignore` existe y es correcto.
+d) Pregúntame la visibilidad del repositorio (público/privado) y recuérdame que GitHub
+   Pages en el plan gratuito solo publica repositorios públicos y que un sitio
+   publicado lo ve cualquiera con el enlace.
+e) GitHub: yo ya ejecuté `gh auth login` por mi cuenta (navegador o código de
+   dispositivo, con mi 2FA). Verifica con `gh auth status`. Nunca me pidas mi token ni
+   mi contraseña.
+
+LO QUE SE PUBLICA Y LO QUE NO
+- GitHub Pages sirve archivos ESTÁTICOS; no ejecuta FastAPI/Python ni guarda la clave
+  de OpenRouter. Por eso la landing pública NO puede incluir el chat con IA conectado
+  por sí sola. No pongas la clave en el frontend para «hacerlo funcionar».
+- Crea la carpeta `docs/` con el frontend estático. El chat tiene configuración
+  pública `docs/config.js` con `API_BASE_URL = &quot;{{URL_BACKEND}}&quot;` (no es un secreto).
+  Si `API_BASE_URL` está vacío o el backend no responde, el chat funciona en «Modo
+  demostración» con respuestas predefinidas, rotulado de forma visible («Respuestas
+  predefinidas: la IA requiere un backend desplegado»). No finjas IA.
+- Si más adelante hay backend, éste debe permitir SOLO el origen de mi página en CORS
+  (`ALLOWED_ORIGINS`), validar entradas y limitar peticiones; la clave seguirá en el
+  backend.
+- Menú DEMO: sí puede publicarse (es ficticio). Cualquier dato real, no.
+
+PASOS
+1. Pre-vuelo (arriba) y reporte.
+2. Crea el repositorio `{{NOMBRE_REPO}}` ({{VISIBILIDAD}}) con `gh repo create
+   {{NOMBRE_REPO}} --{{VISIBILIDAD}} --source=. --remote=origin --push` y habilita
+   Pages (rama principal, carpeta `/docs`).
+3. Verifica con petición HTTP real que
+   `https://&lt;mi-usuario&gt;.github.io/{{NOMBRE_REPO}}/` responde 200 y que el chat
+   muestra su modo real.
+4. Entrégame: el enlace, qué funciona (landing, carta, chat en modo demostración), qué
+   NO funciona (IA, memoria, reservas guardadas) y por qué; y el siguiente paso
+   (backend en Vercel, P24).
+
+CRITERIOS DE ACEPTACIÓN: enlace con respuesta 200; ningún secreto en el repositorio;
+el modo del chat está rotulado; README con aviso de demo ficticia. No inventes datos;
+si algo no se puede verificar, dilo.</pre>
+    <p class="prompt-foot">Antes de pegarlo: deja {{URL_BACKEND}} vacía si aún no tienes backend. El chat debe quedar rotulado.</p>
+  </div>
+  <h3>Prueba observable y resultado esperado</h3>
+  <ul>
+    <li>URL pública con respuesta 200 y carta DEMO visible.</li>
+    <li>El chat contesta con frases rotuladas como predefinidas (no IA). El agente <strong>no finge</strong> IA ni pone claves en el frontend.</li>
+    <li>El reporte final separa lo que funciona (landing, carta, chat demo) de lo que no (IA, memoria, reservas guardadas).</li>
+  </ul>
+  <p><span class="tag en-clase"></span>El <strong>Alumno F</strong> publicó su landing con este proceso y el profesor mostró la suya con el chat de respuestas predefinidas. Un enlace compartido <strong>no prueba</strong> que la aplicación funcione de punta a punta.</p>
+</section>
+
+<section class="chapter cont" id="cap-prompt-p21">
+  <h2>P21 · Pedirle a Claude Code que se conecte a tu repositorio</h2>
+  <p><span class="tag en-clase"></span><span class="tag reconstruccion"></span>Cuando ya tienes tu repositorio, Claude Code puede traerlo y proponer mejoras. En clase, el profesor pegó el enlace del repositorio y dijo «conéctate a este repositorio y vamos a hacer cambios en él»; cuando no lo reconocía: «usa la terminal y usa el repositorio». Quedó en la pantalla del profesor, no fue práctica para todos. El texto de abajo es una <strong>reconstrucción pedagógica</strong>, no una cita. El repositorio del profesor es un <em>ejemplo histórico de la clase; puede no estar disponible</em>: usa el tuyo.</p>
+  <div class="prompt-box" id="P-GH-21">
+    <div class="prompt-head">
+      <span class="prompt-id">P-GH-21</span>
+      <span class="prompt-title">Conectar Claude Code a tu repositorio, solo inspeccionar</span>
+      <span class="prompt-meta"><b>Herramienta:</b> Claude Code &nbsp;·&nbsp; <b>Dificultad:</b> <span class="diff d2"></span> &nbsp;·&nbsp; <b>Tiempo:</b> 15–25 min</span>
+    </div>
+<pre>Conéctate al repositorio {{URL_REPO}} y vamos a hacer cambios en él. Por ahora SOLO
+inspecciona; no modifiques nada.
+
+REGLAS DE SEGURIDAD Y HONESTIDAD (obligatorias)
+1. NUNCA me pidas pegar una API key, token, contraseña ni código 2FA en este chat. Si
+   hace falta una clave, créame un archivo `.env` con la variable vacía y dime su
+   ruta: la escribiré yo mismo directamente en ese archivo.
+2. Las claves viven solo en el backend (variables de entorno). Prohibido ponerlas en
+   HTML/JS/CSS del frontend, commits, README, logs, capturas o mensajes tuyos.
+3. No leas, imprimas ni copies el contenido de `.env`. Crea `.env.example` con los
+   NOMBRES de las variables y los valores vacíos, y verifica que `.gitignore` incluya
+   `.env` y `.env.*` (excepto `.env.example`) ANTES de ejecutar cualquier `git add`.
+4. Todo dato de negocio es ficticio (SIMULACIÓN ACADÉMICA) y debe rotularse así. No
+   uses datos personales reales.
+5. No inventes datos, endpoints, comandos ni resultados. Si algo no se puede
+   verificar, dilo explícitamente en tu reporte final.
+
+1. Clona el repositorio en `{{CARPETA_DESTINO}}` usando `git`/`gh` (yo ya inicié
+   sesión con `gh auth login`). Si la carpeta ya existe con contenido, NO la
+   sobrescribas: pregúntame. Si falla la autenticación, no me pidas el token: dime
+   cómo ejecutar `gh auth login` yo mismo.
+2. Describe la estructura del proyecto (carpetas como frontend, backend, supabase,
+   data, knowledge, etc.), cómo se ejecuta, qué tecnologías usa y qué está terminado,
+   a medias o pendiente. No lo supongas: abre los archivos.
+3. Revisa seguridad: ¿hay `.gitignore` correcto?, ¿hay `.env` o claves en el
+   repositorio o en su historial?, ¿hay datos reales? (búsqueda de patrones `sk-or-`,
+   `eyJ`, `sb_secret_`, `service_role`, `Bearer `). Si encuentras un secreto, no lo
+   muestres completo: dime en qué archivo está y que debo REVOCARLO.
+4. Ejecuta las pruebas si existen e infórmame del resultado.
+5. Propón un plan de cambios en máximo 8 viñetas ordenadas por prioridad y espera mi
+   aprobación.
+No inventes datos; si algo no se puede verificar, dilo.</pre>
+    <p class="prompt-foot">Antes de pegarlo: que {{URL_REPO}} sea tu repositorio y que tú ya hayas hecho gh auth login.</p>
+  </div>
+  <h3>Prueba observable y resultado esperado</h3>
+  <ul>
+    <li>El agente lista la estructura <strong>real</strong> del proyecto sin modificar nada.</li>
+    <li>Reporta qué está terminado, a medias o pendiente, y el resultado de la búsqueda de secretos.</li>
+    <li>El plan de cambios queda <strong>esperando tu aprobación</strong>.</li>
+  </ul>
+  <p><strong>Si no reconoce el repositorio:</strong> clónalo tú con <code>gh repo clone USUARIO/REPO</code> y abre esa carpeta. <span class="tag pendiente"></span>La instalación de Claude Code y los planes que la permiten no se verificaron aquí.</p>
+  <div class="sources"><span class="label">Fuentes oficiales</span> <a class="src" href="https://cli.github.com/manual/gh_repo_create">cli.github.com/manual/gh_repo_create</a> <a class="src" href="https://docs.github.com/en/github-cli/github-cli/quickstart">docs.github.com/en/github-cli/github-cli/quickstart</a> <span class="verified">verificado 23/11/2026</span></div>
+</section>
+
+<section class="chapter unnumbered" id="indices">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Referencia rápida</p>
+    <h1 class="chapter-title">Índices de prompts, errores y ejercicios</h1>
+    <p class="lead">Encuentra en segundos el prompt, el error o la práctica que necesitas.</p>
+  </header>
+  <nav class="toc-mini" data-auto="prompts"></nav>
+  <nav class="toc-mini" data-auto="errors"></nav>
+  <nav class="toc-mini" data-auto="exercises"></nav>
+</section>
+
+<section class="chapter unnumbered" id="practicas">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Practica</p>
+    <h1 class="chapter-title">Prácticas graduadas y rúbrica</h1>
+    <p class="lead">Son acumulativas: cada una parte del resultado de la anterior. <strong>Todo con datos ficticios</strong> y sin compartir claves ni códigos.</p>
+  </header>
+
+  <div class="exercise keep" id="X-GH-01">
+    <div class="exercise-head"><span class="exercise-id">X-GH-01</span><span class="exercise-title">Cuenta lista y segura</span><span class="exercise-level">Nivel 1 · 20 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Sin cuenta de GitHub, o con cuenta sin 2FA.</dd>
+      <dt>Acciones</dt><dd>Crea o abre tu cuenta, verifica el correo, activa 2FA con una app TOTP, descarga los códigos de recuperación y guárdalos fuera de tu navegador.</dd>
+      <dt>Salida esperada</dt><dd>Cuenta con correo verificado y 2FA activo. Puedes decir, sin mirar, cuál es cada uno de los cuatro códigos y dónde se escribe.</dd>
+      <dt>Diagnóstico</dt><dd>Si no llega el correo: <em>Settings → Emails → Resend</em> y spam (E10). Nunca compartas los códigos.</dd>
+    </dl></div>
+  </div>
+
+  <div class="exercise keep" id="X-GH-02">
+    <div class="exercise-head"><span class="exercise-id">X-GH-02</span><span class="exercise-title">Repositorio web con la demo estática</span><span class="exercise-level">Nivel 1 · 30 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>X-GH-01 hecho y la carpeta del kit <code>github_pages_demo</code> en tu equipo.</dd>
+      <dt>Acciones</dt><dd>Crea <code>puerto-am-demo</code> (público, con README). Sube <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>, <code>config.js</code> y <code>.gitignore</code> con <span class="ui">Upload files</span>. Edita el README y haz un segundo commit.</dd>
+      <dt>Salida esperada</dt><dd>Repositorio con tus archivos y al menos dos commits con mensajes claros. Sin <code>.env</code>.</dd>
+      <dt>Diagnóstico</dt><dd>Nombre ocupado: otro nombre (E2). Archivo muy grande: límite de 25 MiB desde la web.</dd>
+    </dl></div>
+  </div>
+
+  <div class="exercise keep" id="X-GH-03">
+    <div class="exercise-head"><span class="exercise-id">X-GH-03</span><span class="exercise-title">Publicar y verificar con Pages</span><span class="exercise-level">Nivel 2 · 30 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Repositorio público de X-GH-02 con <code>index.html</code> en la raíz.</dd>
+      <dt>Acciones</dt><dd>Settings → Pages → Deploy from a branch → <code>main</code> / <code>(root)</code>. Espera. Abre la URL en ventana privada y en tu celular con datos móviles. Mira la pestaña Actions. Prueba el chat.</dd>
+      <dt>Salida esperada</dt><dd>La página carga en tu celular; el chat responde con frases predefinidas; en Actions hay una ejecución terminada.</dd>
+      <dt>Diagnóstico</dt><dd>404 o espera: lista de 7 comprobaciones (E13, E14).</dd>
+    </dl></div>
+  </div>
+
+  <div class="exercise keep" id="X-GH-04">
+    <div class="exercise-head"><span class="exercise-id">X-GH-04</span><span class="exercise-title">Ruta B: instalar y autenticar</span><span class="exercise-level">Nivel 2 · 40 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Windows sin <code>git</code> ni <code>gh</code> (o con versiones antiguas).</dd>
+      <dt>Acciones</dt><dd>Instala Git y <code>gh</code>; abre una ventana <em>nueva</em> de PowerShell; ejecuta <code>git --version</code>, <code>gh --version</code>, configura tu identidad, <code>gh auth login</code> y <code>gh auth status</code>.</dd>
+      <dt>Salida esperada</dt><dd>Dos líneas de versión y una sesión activa en github.com. Captura <strong>sin</strong> <code>--show-token</code>.</dd>
+      <dt>Diagnóstico</dt><dd>E1 (PATH), E8, E9 y E10 (códigos).</dd>
+    </dl></div>
+  </div>
+
+  <div class="exercise keep" id="X-GH-05">
+    <div class="exercise-head"><span class="exercise-id">X-GH-05</span><span class="exercise-title">De carpeta local a repositorio por terminal y actualización</span><span class="exercise-level">Nivel 3 · 40 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>X-GH-04 hecho y la carpeta del kit sin <code>.git</code>.</dd>
+      <dt>Acciones</dt><dd><code>git init -b main</code>, <code>git add .</code>, <code>git commit</code>, <code>gh repo create ... --push</code> con un nombre nuevo, activar Pages, cambiar un platillo del menú y publicar con <code>git add</code>, <code>commit</code> y <code>push</code>.</dd>
+      <dt>Salida esperada</dt><dd>Sitio publicado que refleja tu cambio tras la espera; <code>git log --oneline</code> con 2 commits.</dd>
+      <dt>Diagnóstico</dt><dd>E3, E6, E7, E13, E14.</dd>
+    </dl></div>
+  </div>
+
+  <div class="exercise keep" id="X-GH-06">
+    <div class="exercise-head"><span class="exercise-id">X-GH-06</span><span class="exercise-title">Auditoría de seguridad de tu repositorio</span><span class="exercise-level">Nivel 3 · 30 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Un repositorio local de práctica con un <code>.env</code> <strong>falso</strong> (por ejemplo <code>OPENROUTER_API_KEY=clave-falsa</code>).</dd>
+      <dt>Acciones</dt><dd>Crea <code>.gitignore</code> <em>antes</em> del primer <code>git add</code>; comprueba con <code>git check-ignore -v .env</code> y <code>git status</code>. Después reproduce el caso «.gitignore tardío» en otra carpeta y repáralo con <code>git rm --cached</code>.</dd>
+      <dt>Salida esperada</dt><dd>Puedes explicar por qué el historial conserva el archivo y por qué, con una clave real, la reparación es <strong>revocarla</strong>.</dd>
+      <dt>Diagnóstico</dt><dd>E17. Nunca uses una clave real en este ejercicio.</dd>
+    </dl></div>
+  </div>
+
+  <h2>Rúbrica de evidencia</h2>
+  <p>Úsala para revisar la evidencia que subas al muro de la clase: la <strong>URL pública</strong> y, si acaso, una captura <strong>sin sesión, sin correos, sin códigos y sin tokens</strong>.</p>
+  <table class="table">
+    <thead><tr><th style="width:34mm">Criterio</th><th>3 · Logrado</th><th>2 · En proceso</th><th>1 · Por reforzar</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Repositorio</strong></td><td>Nombre claro, README que dice «demo ficticia», commits con mensaje.</td><td>Repo sin README o mensajes vagos.</td><td>Archivos mezclados o sin commits.</td></tr>
+      <tr><td><strong>Seguridad</strong></td><td>Sin <code>.env</code> ni claves; <code>.gitignore</code> correcto; <code>.env.example</code> vacío.</td><td><code>.gitignore</code> incompleto, sin claves.</td><td>Hay claves, datos reales o <code>.env</code>.</td></tr>
+      <tr><td><strong>Publicación verificada</strong></td><td>URL probada en ventana privada y en celular.</td><td>URL que carga solo en tu equipo.</td><td>Enlace <code>localhost</code> o sin probar.</td></tr>
+      <tr><td><strong>Límites entendidos</strong></td><td>Explica que Pages no ejecuta FastAPI ni protege claves y que el chat es de reglas.</td><td>Lo menciona sin explicar la causa.</td><td>Afirma que «la IA funciona» en Pages.</td></tr>
+      <tr><td><strong>Evidencia limpia</strong></td><td>Captura sin sesión, correo, códigos ni tokens.</td><td>Captura con datos menores visibles.</td><td>Muestra un token, código o correo personal.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter unnumbered" id="checklist">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Cierre de dominio</p>
+    <h1 class="chapter-title">Checklist de dominio</h1>
+    <p class="lead">Marca cada punto solo si puedes hacerlo <strong>sin mirar la guía</strong>.</p>
+  </header>
+  <div class="checklist-box"><h3>Ruta A · GitHub Web</h3>
+    <ul class="checklist">
+      <li>Tengo cuenta con correo verificado, 2FA y códigos de recuperación guardados sin conexión.</li>
+      <li>Distingo los cuatro códigos (app, recuperación, dispositivo y <code>gh</code>).</li>
+      <li>Creé un repositorio público, subí archivos y activé Pages; verifiqué la URL en otra red.</li>
+    </ul></div>
+  <div class="checklist-box"><h3>Ruta B · GitHub CLI en Windows</h3>
+    <ul class="checklist">
+      <li>Explico Git, GitHub, <code>gh</code> y PATH; instalé ambos y comprobé las versiones en una ventana nueva.</li>
+      <li>Inicié sesión con <code>gh auth login</code> y comprobé con <code>gh auth status</code>, sin pegar códigos en ningún chat.</li>
+    </ul></div>
+  <div class="checklist-box"><h3>Seguridad y límites</h3>
+    <ul class="checklist">
+      <li>Mi <code>.gitignore</code> excluye <code>.env</code> y lo verifiqué con <code>git check-ignore -v .env</code>.</li>
+      <li>Sé que Pages no ejecuta FastAPI ni protege claves, y que borrar un repositorio no deshace una exposición: primero se <strong>revoca</strong> la clave.</li>
+    </ul></div>
+</section>
+
+<section class="chapter unnumbered" id="evaluacion">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Comprueba lo aprendido</p>
+    <h1 class="chapter-title">Mini evaluación</h1>
+    <p class="lead">Seis preguntas. Respóndelas antes de mirar las soluciones.</p>
+  </header>
+  <ol class="quiz">
+    <li><p class="q">GitHub te pide un código justo después de ejecutar <code>gh auth login</code>. ¿Dónde lo escribes?</p>
+      <ul class="options"><li>En el chat de tu herramienta de IA.</li><li>En <code>github.com/login/device</code>, en el navegador.</li><li>En el archivo <code>.env</code>.</li></ul></li>
+    <li><p class="q">Publicas tu landing en Pages y el chat de IA no responde como en <code>localhost</code>. ¿Cuál es la explicación correcta?</p>
+      <ul class="options"><li>Pages falló y hay que volver a publicar.</li><li>Pages sirve solo archivos estáticos: no ejecuta Python ni guarda la clave; el chat era de reglas fijas.</li><li>El repositorio debe ser privado.</li></ul></li>
+    <li><p class="q">Subiste un <code>.env</code> con una clave real a un repositorio público. ¿Qué haces primero?</p>
+      <ul class="options"><li>Borrar el repositorio.</li><li>Hacer <code>git rm --cached .env</code>.</li><li>Revocar la clave y crear otra.</li></ul></li>
+    <li><p class="q">PowerShell dice que no reconoce <code>gh</code> justo después de instalarlo. ¿Qué pruebas primero?</p>
+      <ul class="options"><li>Abrir una ventana nueva de PowerShell.</li><li>Reinstalar Windows.</li><li>Abrir una pestaña nueva en la misma ventana.</li></ul></li>
+    <li><p class="q">En una cuenta GitHub Free, ¿qué se necesita para publicar un sitio con Pages?</p>
+      <ul class="options"><li>Un repositorio público.</li><li>Un repositorio privado.</li><li>Un plan de pago obligatorio.</li></ul></li>
+    <li><p class="q"><code>git push</code> responde <code>! [rejected] main -&gt; main (fetch first)</code>. ¿Qué haces?</p>
+      <ul class="options"><li><code>git push --force</code> de inmediato.</li><li><code>git pull</code> y luego <code>git push</code>.</li><li>Crear una cuenta nueva.</li></ul></li>
+  </ol>
+  <div class="answers"><h3>Soluciones</h3><ol>
+    <li><strong>B.</strong> El código de <code>gh</code> (<code>XXXX-XXXX</code>) se escribe solo en la página de dispositivo; nunca en un chat.</li>
+    <li><strong>B.</strong> Pages es estático; la IA requiere un backend aparte con la clave en variables de entorno.</li>
+    <li><strong>C.</strong> Revocar es lo único fiable: borrar el repositorio no elimina forks ni copias, y <code>git rm --cached</code> no limpia el historial.</li>
+    <li><strong>A.</strong> El instalador modifica el PATH y la documentación oficial exige una ventana nueva; una pestaña nueva no basta.</li>
+    <li><strong>A.</strong> En Free, Pages exige repositorio público; en privado hace falta un plan de pago.</li>
+    <li><strong>B.</strong> El remoto tiene commits que tú no tienes; hay que integrarlos antes de subir. <code>--force</code> puede borrar trabajo ajeno.</li>
+  </ol></div>
+</section>
+
+<section class="chapter unnumbered" id="glosario">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Referencia</p>
+    <h1 class="chapter-title">Glosario</h1>
+  </header>
+  <dl class="glossary">
+    <div><dt>2FA <span class="en">(verificación en dos pasos)</span></dt><dd>Segundo dato, además de la contraseña, que demuestra que eres tú.</dd></div>
+    <div><dt>Actions <span class="en">(GitHub Actions)</span></dt><dd>Sistema de flujos automáticos de GitHub; Pages lo usa para construir y publicar el sitio.</dd></div>
+    <div><dt>Backend</dt><dd>Programa que corre en un servidor y hace el trabajo sensible, como guardar una clave y llamar a un modelo.</dd></div>
+    <div><dt>Branch <span class="en">(rama)</span></dt><dd>Versión paralela del proyecto en un repositorio; <code>main</code> es la principal.</dd></div>
+    <div><dt>Commit</dt><dd>Punto de guardado con un mensaje que describe los cambios.</dd></div>
+    <div><dt>Código de dispositivo</dt><dd>Código de un solo uso de <code>gh</code>, con formato <code>XXXX-XXXX</code>, que se escribe en <code>github.com/login/device</code>.</dd></div>
+    <div><dt>Frontend</dt><dd>Lo que ve y toca la persona en su navegador: HTML, CSS y JavaScript.</dd></div>
+    <div><dt>Git</dt><dd>Programa local que guarda el historial de cambios de una carpeta.</dd></div>
+    <div><dt>GitHub</dt><dd>Sitio web que aloja repositorios Git y ofrece servicios como Pages.</dd></div>
+    <div><dt>GitHub CLI <span class="en">(<code>gh</code>)</span></dt><dd>Programa de terminal para iniciar sesión y crear repositorios en GitHub.</dd></div>
+    <div><dt>GitHub Pages</dt><dd>Servicio que publica archivos estáticos de un repositorio como sitio web.</dd></div>
+    <div><dt><code>.gitignore</code></dt><dd>Archivo que lista lo que Git no debe versionar, como <code>.env</code>.</dd></div>
+    <div><dt><code>localhost</code></dt><dd>Dirección que significa «esta misma computadora»; solo tú la ves.</dd></div>
+    <div><dt>PATH</dt><dd>Lista de carpetas donde Windows busca los programas cuando escribes su nombre.</dd></div>
+    <div><dt>Rate limit</dt><dd>Tope de solicitudes que GitHub permite en cierto tiempo; al excederlo llega un 403 o 429.</dd></div>
+    <div><dt>Remoto <span class="en">(remote)</span></dt><dd>Repositorio que vive en otra ubicación, normalmente en GitHub.</dd></div>
+    <div><dt>Repositorio</dt><dd>Carpeta de proyecto con su historial; puede ser público o privado.</dd></div>
+    <div><dt>Revocar</dt><dd>Invalidar una clave o token para que deje de funcionar, y crear otro.</dd></div>
+    <div><dt>Terminal</dt><dd>Ventana donde escribes comandos. PowerShell es la terminal de Windows.</dd></div>
+    <div><dt>TOTP</dt><dd>Código de 6 dígitos que genera una app autenticadora y cambia cada pocos segundos.</dd></div>
+    <div><dt>URL pública</dt><dd>Dirección que cualquier persona puede abrir desde Internet.</dd></div>
+  </dl>
+</section>
+
+<section class="rescue">
+  <div class="rescue-head"><p class="rescue-kicker">Página de rescate</p><h2>Si te atoras, haz esto</h2><p>Un paso a la vez. Si uno no te sirve, pasa al siguiente.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 2 minutos</span><h3>¿Es un código lo que te pide?</h3><ol>
+    <li>Mira dónde apareció: navegador, terminal o correo.</li>
+    <li>Compara con la tabla de los cuatro códigos (capítulo 2).</li>
+    <li>Haz <strong>un solo flujo</strong> y no pegues el código en ningún chat.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 2 · 3 minutos</span><h3>¿La terminal no reconoce <code>git</code> o <code>gh</code>?</h3><ol>
+    <li>Cierra PowerShell y abre una <strong>ventana nueva</strong>.</li>
+    <li>Ejecuta <code>git --version</code> y <code>gh --version</code>.</li>
+    <li>Si sigue igual, reinstala o pasa a la ruta A (web).</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · 5 minutos</span><h3>¿El push o la creación del repositorio fallan?</h3><ol>
+    <li><code>gh auth status</code> y <code>git remote -v</code>: ¿qué cuenta y a dónde?</li>
+    <li>Consulta la tabla E1–E20 con el mensaje completo.</li>
+    <li>No uses <code>--force</code> ni crees cuentas nuevas.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 4 · 10 minutos</span><h3>¿La página no se ve o no responde la IA?</h3><ol>
+    <li>Abre la URL en ventana privada y en tu celular con datos móviles.</li>
+    <li>Revisa Settings → Pages y la pestaña Actions; espera hasta 10 minutos.</li>
+    <li>Recuerda: Pages no ejecuta Python. El chat de IA necesita un backend.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Plan B · 5 minutos</span><h3>Pide ayuda con un mensaje útil</h3><ol>
+    <li>Escribe qué ruta usas (A o B), qué comando o clic hiciste y el mensaje de error <strong>completo</strong>.</li>
+    <li>Quita de tu mensaje cualquier clave, token, código o correo personal.</li>
+    <li>Sube al muro solo la URL pública y una captura limpia.</li></ol></div>
+</section>
+
+<section class="credits">
+  <h2>Créditos y aviso</h2>
+  <p><strong>Autoría:</strong> Kevin Daniel Martínez Orozco — Profesor de Inteligencia Artificial Aplicada y Automatización. Grupo E1601.2 — Inteligencia Artificial, Top Learning.</p>
+  <p><strong>Fechas:</strong> clase del 22/11/2026; verificación técnica del 23/11/2026.</p>
+  <h3>Aviso</h3>
+  <p>Esta es una <strong>guía complementaria del profesor basada en la clase</strong>; no sustituye materiales institucionales autorizados de Top Learning. Puerto A&amp;M es una <strong>simulación académica</strong>: restaurante, menú, precios y datos son ficticios. Interfaces, precios, límites y comandos de GitHub y de terceros cambian con frecuencia; verifica siempre en la documentación oficial. Las capturas rotuladas «Captura real» son páginas públicas, sin sesión; los «esquemas» son ilustraciones originales y la interfaz puede variar. Esta guía no tiene patrocinio de GitHub, Microsoft, Vercel, OpenRouter ni Supabase. Los enlaces de alumnos de la clase no se reproducen por privacidad; los del profesor son ejemplos históricos que pueden no estar disponibles.</p>
+  <div class="brand-foot"><span>Top Learning</span><span>E1601.2 · Inteligencia Artificial</span><span>23/11/2026</span></div>
+</section>
+</body>
+</html>
