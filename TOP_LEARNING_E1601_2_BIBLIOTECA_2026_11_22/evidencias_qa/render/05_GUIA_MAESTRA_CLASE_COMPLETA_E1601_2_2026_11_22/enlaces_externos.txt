@@ -16,7 +16,6 @@ https://openrouter.ai/docs/api_reference/errors-and-debugging
 https://openrouter.ai/docs/api_reference/limits
 https://openrouter.ai/docs/faq
 https://openrouter.ai/docs/guides/privacy/data-collection
-https://openrouter.ai/docs/guides/privacy/provider-logging
 https://openrouter.ai/docs/quickstart
 https://openrouter.ai/pricing
 https://supabase.com/docs/guides/auth/auth-anonymous

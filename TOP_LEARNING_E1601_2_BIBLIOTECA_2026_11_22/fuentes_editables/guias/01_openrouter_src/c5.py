@@ -108,9 +108,8 @@ $r.choices[0].message.content     # texto de la respuesta''', "ps"))
   <p>El kit <code>vercel_landing</code> contiene un backend mínimo que sirve de ejemplo para la landing. Su lógica cabe en tres ideas: <strong>(1)</strong> lee la clave solo del entorno, <strong>(2)</strong> arma los mensajes con el <code>soul.md</code> como <code>system</code> y <strong>(3)</strong> traduce los errores del proveedor a respuestas claras para el chat. Piezas clave de <code>app.py</code>:</p>
 ''')
     h.append(code("app.py · POST /api/chat (recortado del kit)", kit_lines("vercel_landing/app.py", [(103, 108), (113, 123), (131, 140)])))
-    h.append('''  <p>El navegador solo conoce <code>/api/chat</code> de <em>tu mismo</em> sitio; no hay claves en este archivo:</p>
+    h.append('''  <p>El frontend del kit (<code>public/app.js</code>) solo hace <code>fetch("/api/chat")</code> a <em>tu mismo</em> sitio y envía <code>message</code> y los últimos turnos: no hay ninguna clave en ese archivo.</p>
 ''')
-    h.append(code("public/app.js · el frontend (sin claves)", kit_lines("vercel_landing/public/app.js", [(1, 2), (12, 18)]), "py").replace('<span class="c">// ', '<span class="c">// '))
     h.append('''  <h3>Qué responde el backend ante cada situación</h3>
 ''')
     h.append(table("Mapa de errores de <code>/api/chat</code> (probado contra servidor simulado y con clave falsa real)", ["Situación del proveedor", "El backend responde", "Mensaje al chat"], [
