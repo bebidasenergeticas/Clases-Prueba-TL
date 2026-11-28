@@ -1,0 +1,61 @@
+<!-- ============================ CAPÍTULO 9 ============================ -->
+<section class="chapter cont" id="cap-pedidos">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 9 · Pedidos y reservas</p>
+    <h1 class="chapter-title">Solicitud DEMO frente a pedido confirmado</h1>
+    <p class="lead">El chatbot puede <strong>registrar una solicitud</strong>, pero no puede <strong>confirmarla</strong>. Esa diferencia está escrita en la base de datos y fue probada.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 25 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> SQL 01 y 02 ejecutados</span></div>
+  </header>
+
+  <h2>El problema</h2>
+  <p><span class="tag en-clase"></span><span class="tag demo"></span>En la demostración, el agente dijo “ya está anotado” sin haber escrito nada. Ahora lo corregimos: en <strong>Puerto A&amp;M</strong> <span class="sim-badge">Simulación académica</span> un pedido o una reserva es una <strong>solicitud DEMO</strong>. No se procesa dinero y nada se cobra.</p>
+
+  <h2>Quién puede poner cada estado</h2>
+  <table class="table">
+    <caption>Estados de <code>orders</code> y <code>reservations</code></caption>
+    <thead><tr><th>Estado</th><th>Significa</th><th>¿Lo puede crear el cliente?</th><th>¿Quién lo cambia?</th></tr></thead>
+    <tbody>
+      <tr><td><code>solicitud_demo</code></td><td>El cliente pidió; nadie lo ha validado.</td><td class="ok">Sí</td><td>—</td></tr>
+      <tr><td><code>confirmado</code></td><td>El negocio validó cupo, catálogo, precio y disponibilidad.</td><td class="no">No (RLS lo rechaza)</td><td>Solo el servidor</td></tr>
+      <tr><td><code>cancelado</code></td><td>La solicitud se canceló.</td><td class="no">No</td><td>Solo el servidor</td></tr>
+    </tbody>
+  </table>
+  <p>Resultados reales de las pruebas del 23/11/2026: un pedido con estado <code>confirmado</code> desde el cliente fue rechazado con <code>42501</code> (T08); una reserva igual, también (T09); el cliente no puede <code>update</code> (T15). El rol de servidor con la secret key <em>sí</em> pudo pasar un pedido a <code>confirmado</code> (T51): ese es el papel del backend o del personal, <strong>no del chat</strong>.</p>
+
+  <h2>Cómo registra el backend una solicitud</h2>
+@@PYX reserva | memoria.py · crear_solicitud_reserva_demo@@
+  <p>La función devuelve <strong>la fila escrita</strong>. El asistente solo puede hablar de “solicitud registrada” usando esa fila; si la escritura falla, la función lanza un error y el chat debe decir que <strong>no</strong> se guardó.</p>
+  <div class="comparison">
+    <div class="compare-col bad">
+      <h4>Respuesta que no debe dar</h4>
+      <div class="compare-body"><p>“¡Listo! Tu reserva para 4 personas el sábado quedó <strong>confirmada</strong>.”</p><p class="small">Nadie validó cupo ni se leyó una fila de la base.</p></div>
+    </div>
+    <div class="compare-col good">
+      <h4>Respuesta correcta</h4>
+      <div class="compare-body"><p>“Registré tu <strong>solicitud DEMO</strong> (id a1f…). Un integrante del equipo la revisará.”</p><p class="small">Generada a partir de la fila que devolvió la base.</p></div>
+    </div>
+  </div>
+  <p><span class="tag prompt-mejorado"></span>El <code>soul.md</code> del anfitrión (guía maestra, Anexo B) obliga a esta redacción; pero recuerda que <code>soul.md</code> es una <strong>convención del proyecto</strong>, no seguridad: lo que impide el “confirmado” es la política RLS, no la buena educación del modelo.</p>
+
+  <h2>Reglas para un negocio real (fuera del demo)</h2>
+  <ul>
+    <li><strong>El servidor calcula el total</strong> desde el catálogo y los precios vigentes. En el demo el cliente envía <code>total</code>, y <span class="tag pendiente"></span> esa práctica no se debe copiar a producción.</li>
+    <li><strong>Comprueba disponibilidad</strong> (cupo, horario, existencias) antes de confirmar.</li>
+    <li><strong>No proceses pagos</strong> dentro de esta práctica y no pidas datos bancarios, identificaciones ni tarjetas.</li>
+    <li>El campo <code>notas</code> admite texto libre: avisa a la persona que <strong>no escriba datos personales</strong>.</li>
+  </ul>
+  <div class="callout warning">
+    <p class="callout-title">Menú y reglas DEMO</p>
+    <p>El menú de referencia tiene 20 platillos, atiende de martes a domingo de 13:00 a 22:00 (DEMO) y limita a 10 personas por solicitud DEMO. Los precios son ficticios; nunca los presentes como una oferta real.</p>
+  </div>
+
+  <div class="exercise" id="X-SB-05">
+    <div class="exercise-head"><span class="exercise-id">X-SB-05</span><span class="exercise-title">Intenta auto-confirmar una reserva (prueba negativa)</span><span class="exercise-level">Nivel 2 · 20 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>SQL 01 y 02 ejecutados. Una sesión de usuario (por ejemplo, desde tu backend de práctica).</dd>
+      <dt>Acciones</dt><dd>Con el cliente del usuario, inserta una reserva con <code>estado</code> igual a <code>solicitud_demo</code> (debe funcionar) y otra con <code>confirmado</code> (debe fallar).</dd>
+      <dt>Salida esperada</dt><dd>La primera devuelve una fila; la segunda lanza <code>42501</code> “violates row-level security policy”.</dd>
+      <dt>Diagnóstico</dt><dd>Si <code>confirmado</code> se guardó, RLS está apagado o falta la condición del <code>with check</code>: repite el SQL 02. No lo “arregles” apagando RLS.</dd>
+    </dl></div>
+  </div>
+</section>

@@ -1,0 +1,133 @@
+<!-- ============================ CAPÍTULO 10 ============================ -->
+<section class="chapter" id="cap-ejercicios">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 10 · Práctica</p>
+    <h1 class="chapter-title">Ejercicios: demuestra que la memoria funciona</h1>
+    <p class="lead">Tres pruebas que convierten “creo que funciona” en <strong>“lo vi funcionar”</strong>: dos clientes sin mezcla, memoria que sobrevive a una recarga y un tablero que lee tablas sin exponer datos privados.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 90 min</span><span><b>Dificultad</b> Intermedia a avanzada</span><span><b>Necesitas</b> Capítulos 3 a 8 completados</span></div>
+  </header>
+
+  <h2>Qué se probó y qué te toca probar a ti</h2>
+  <p><span class="tag pendiente"></span>El SQL y la lógica del código se probaron en local. <strong>Ningún ejercicio de este capítulo se ejecutó contra un proyecto Supabase real</strong>, porque no hubo cuenta de pruebas. Los resultados esperados vienen de las pruebas locales y de la documentación; compáralos con lo que veas tú. Si algo difiere, anótalo y consulta el capítulo 11.</p>
+
+  <h2>Ejercicio de aislamiento: dos clientes que no se mezclan</h2>
+  <p><span class="tag reconstruccion"></span>Es la prueba más importante de la guía: demuestra que RLS funciona en <em>tu</em> proyecto. Usa dos “navegadores” distintos para tener dos identidades anónimas distintas.</p>
+  <div class="exercise" id="X-SB-06">
+    <div class="exercise-head"><span class="exercise-id">X-SB-06</span><span class="exercise-title">Dos clientes, dos conversaciones, cero mezcla</span><span class="exercise-level">Nivel 2 · 30 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Tablas con RLS (SQL 00 o 01 + 02); <em>Anonymous sign-ins</em> activado en Authentication; backend y frontend corriendo; una ventana normal y una de incógnito.</dd>
+      <dt>Acciones</dt><dd>Sigue el guion de la tabla siguiente, paso por paso.</dd>
+      <dt>Salida esperada</dt><dd>La ventana A recuerda su mensaje tras recargar; la ventana B no sabe nada de A; el Table Editor muestra dos <code>owner_id</code> distintos.</dd>
+      <dt>Diagnóstico</dt><dd>Si B ve datos de A, <strong>detén la práctica</strong>: RLS no está activo. Revisa <a href="#E-SB-06">E-SB-06</a>; nunca “lo arregles” apagando RLS.</dd>
+    </dl></div>
+  </div>
+  <table class="table">
+    <caption>Guion de prueba (marca cada paso al terminarlo)</caption>
+    <thead><tr><th style="width:9mm">#</th><th>Acción</th><th>Resultado esperado</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Ventana A (normal): abre la página y escribe “Mi mesa será la 5”.</td><td>El chat responde. Nada más.</td></tr>
+      <tr><td class="num">2</td><td>En el Table Editor abre <code>conversations</code> y <code>messages</code>.</td><td>Una conversación y dos mensajes (usuario y asistente).</td></tr>
+      <tr><td class="num">3</td><td>Ventana A: recarga con <kbd>F5</kbd> y pregunta “¿Qué mesa te dije?”.</td><td>El asistente responde “la 5”. <strong>Memoria tras recarga.</strong></td></tr>
+      <tr><td class="num">4</td><td>Ventana B (incógnito): abre la página y pregunta “¿Qué mesa te dije?”.</td><td>No lo sabe. <strong>Aislamiento.</strong></td></tr>
+      <tr><td class="num">5</td><td>Ventana B: escribe “Prefiero la terraza”. Revisa el Table Editor.</td><td>Hay dos conversaciones con <code>owner_id</code> distintos.</td></tr>
+      <tr><td class="num">6</td><td>Ventana A: borra los datos del sitio y recarga.</td><td>Nueva identidad: la memoria anterior ya no se ve. Es esperado.</td></tr>
+      <tr><td class="num">7</td><td>Prueba negativa sin sesión: pide <code>/rest/v1/messages</code> solo con la clave publishable.</td><td>Error de permiso o 0 filas. Nunca datos.</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted"><span class="tag aclaracion"></span> Para la prueba 7 puedes pedir ayuda a tu asistente, pero <strong>no le pegues la clave</strong>: ejecútala tú y comparte solo el resultado. El paso 6 no es un error: los usuarios anónimos se pierden al borrar los datos del navegador.</p>
+
+  <h2>Ejercicio A · El chat se reinicia y conserva la memoria autorizada</h2>
+  <div class="exercise" id="X-SB-07">
+    <div class="exercise-head"><span class="exercise-id">X-SB-07</span><span class="exercise-title">Pedido DEMO que sobrevive a una recarga</span><span class="exercise-level">Nivel 2 · 20 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Proyecto activo, SQL 00 ejecutado, <em>Anonymous sign-ins</em> activado y backend con <code>memoria.py</code>. <span class="tag pendiente"></span> Comprobación en proyecto real.</dd>
+      <dt>Acciones</dt><dd>Abre la página y escribe “Quiero 10 tostadas de atún (DEMO)”. Recarga la página. Pregunta “¿Qué pedí?”.</dd>
+      <dt>Salida esperada</dt><dd>El asistente cita las tostadas, porque el historial viene de la tabla <code>messages</code>. En una ventana de incógnito no sabe nada.</dd>
+      <dt>Diagnóstico</dt><dd>Responde sin recordar: <a href="#E-SB-08">E-SB-08</a> y <a href="#E-SB-09">E-SB-09</a>. Da error de permiso: <a href="#E-SB-05">E-SB-05</a>.</dd>
+    </dl></div>
+  </div>
+  <p>Observa lo que <em>sí</em> y lo que <em>no</em> demuestra: el asistente recuerda lo <strong>conversado</strong>, pero eso no crea un pedido. Para un pedido guardado hace falta una fila en <code>orders</code> (capítulo 9).</p>
+
+  <h2>Ejercicio B · Un dashboard que lee tablas sin exponer datos privados</h2>
+  <p><span class="tag complemento"></span>El dashboard del negocio (guía maestra) puede mostrar las <strong>solicitudes de reserva por día</strong>, pero no debe poder leer las <code>notas</code> ni los dueños. La solución es una función que entrega solo totales y que únicamente puede invocar el servidor.</p>
+@@SQL 04_ejercicio_b_resumen_dashboard 1-26 | 04_ejercicio_b_resumen_dashboard.sql@@
+  <div class="terminal">
+    <div class="term-bar">Resultado real con 3 reservas DEMO de prueba (PostgreSQL local, 23/11/2026)</div>
+<pre><span class="c"># Llamada como service_role (secret key, en el servidor):</span>
+<span class="o">   fecha    | solicitudes | personas_total</span>
+<span class="o">------------+-------------+----------------</span>
+<span class="ok"> 2026-12-05 |           2 |              6</span>
+<span class="ok"> 2026-12-06 |           1 |              6</span>
+
+<span class="c"># Llamada como authenticated (un cliente con sesión):</span>
+<span class="err">ERROR:  permission denied for function resumen_reservas_por_dia</span></pre>
+  </div>
+  <div class="exercise" id="X-SB-08">
+    <div class="exercise-head"><span class="exercise-id">X-SB-08</span><span class="exercise-title">Resumen por día para el dashboard</span><span class="exercise-level">Nivel 3 · 30 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>SQL 01 y 02 ejecutados y algunas reservas DEMO creadas con distintos usuarios.</dd>
+      <dt>Acciones</dt><dd>Ejecuta el SQL 04. Desde tu backend (con la secret key en variable de entorno del servidor) llama a la función; desde el navegador, intenta lo mismo con la publishable.</dd>
+      <dt>Salida esperada</dt><dd>El servidor recibe fechas y totales; el navegador recibe un error de permiso. En ningún caso aparecen <code>notas</code> ni <code>owner_id</code>.</dd>
+      <dt>Diagnóstico</dt><dd>Si el navegador recibió datos, revisa el <code>revoke</code> de la función. Una vista normal <strong>saltaría RLS</strong>: por eso aquí se usa una función con permisos controlados. <span class="tag pendiente"></span> Llamada por la Data API real sin comprobar.</dd>
+    </dl></div>
+  </div>
+  <aside class="callout warning">
+    <p class="callout-title">Cuidado con los agregados pequeños</p>
+    <p>Con muy pocos clientes, un total por día puede delatar a una persona. En un negocio real, agrupa por rangos más amplios o fija un mínimo de filas por grupo.</p>
+  </aside>
+
+  <h2>Actividad complementaria · Importar un CSV con validación</h2>
+  <p><span class="tag complemento"></span>Para cargar catálogos o datos exportados de Excel, primero guarda la hoja como <strong>CSV</strong> (el panel documenta CSV; no se documenta importar <code>.xlsx</code> directamente). Valida tres cosas: <strong>tipos</strong>, <strong>duplicados</strong> y <strong>permisos</strong>.</p>
+@@SQL 05_importacion_csv_catalogo 1-28 | 05_importacion_csv_catalogo.sql@@
+  <pre class="code" data-file="datos_catalogo_demo_ejemplo.csv"><span class="c">id,nombre,categoria,precio_mxn</span>
+PAM-C01,Tostadas de atun,Crudos y ceviches,145
+PAM-T01,Tacos de pescado,Tacos,155
+PAM-P01,Flan de coco,Postres,85</pre>
+  <table class="table">
+    <caption>Importación con <code>\copy</code> de psql en PostgreSQL local (sin filas a medias) <span class="sim-badge">Simulación académica</span></caption>
+    <thead><tr><th>Archivo</th><th>Resultado real</th><th>Filas guardadas</th></tr></thead>
+    <tbody>
+      <tr><td>Correcto (3 platillos)</td><td class="ok">Importado sin error</td><td class="num">3</td></tr>
+      <tr><td>Mismo <code>id</code> dos veces</td><td class="warn">Error <code>23505</code> duplicate key</td><td class="num">0</td></tr>
+      <tr><td>Precio escrito como “abc”</td><td class="warn">Error <code>22P02</code> invalid input syntax</td><td class="num">0</td></tr>
+      <tr><td>Precio negativo</td><td class="warn">Error <code>23514</code> check violation</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warning">
+    <p class="callout-title">Una importación del panel no pasa por RLS</p>
+    <p>Se ejecuta como el rol dueño. Si importas datos <em>por usuario</em>, la columna <code>owner_id</code> debe venir en el CSV o asignarse después. Haz siempre la prueba en una tabla de práctica, nunca en una de producción.</p>
+  </div>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/database/import-data">supabase.com/docs/guides/database/import-data</a> <span class="verified">verificado 23/11/2026</span></div>
+  <div class="exercise" id="X-SB-09">
+    <div class="exercise-head"><span class="exercise-id">X-SB-09</span><span class="exercise-title">Importa un catálogo y rompe el archivo a propósito</span><span class="exercise-level">Nivel 2 · 25 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Tabla <code>catalogo_demo</code> creada con el SQL 05.</dd>
+      <dt>Acciones</dt><dd>Importa el CSV correcto. Luego repite con un <code>id</code> duplicado, con un precio “abc” y con uno negativo.</dd>
+      <dt>Salida esperada</dt><dd>El archivo correcto sube 3 filas; los defectuosos son rechazados con los códigos de la tabla y no dejan filas parciales.</dd>
+      <dt>Diagnóstico</dt><dd>Si el panel acepta el defectuoso, revisa que las restricciones existen (SQL 05) antes de repetir.</dd>
+    </dl></div>
+  </div>
+
+  <h2>Plan B: si no puedes completar la prueba</h2>
+  <ol class="steps">
+    <li><p class="step-title">Comprueba solo la estructura</p><p>En el Table Editor verifica que las tablas existen con RLS activado. Eso valida los capítulos 5 a 7 aunque el backend no esté listo.</p></li>
+    <li><p class="step-title">Prueba la lógica sin Supabase</p><p>Ejecuta <code>python -m unittest -v test_memoria</code>: las 18 pruebas no necesitan proyecto real.</p></li>
+    <li><p class="step-title">Si todo lo demás falla, sé honesto</p><p>Haz que el chat diga “la memoria no está disponible; esta conversación no se guardará” y siga funcionando sin memoria. Es preferible a fingir.</p></li>
+  </ol>
+
+  <h2>Rúbrica de evaluación</h2>
+  <table class="table">
+    <caption>Rúbrica (cada criterio vale 0, 1 o 2 puntos; máximo 16)</caption>
+    <thead><tr><th>Criterio</th><th>2 puntos</th><th>1 punto</th><th>0 puntos</th></tr></thead>
+    <tbody>
+      <tr><td>Cuenta y proyecto</td><td>Proyecto activo y contraseña guardada en gestor</td><td>Proyecto sin contraseña a salvo</td><td>Solo organización</td></tr>
+      <tr><td>Claves</td><td>Solo URL y publishable; <code>.env</code> ignorado</td><td>Clave correcta en lugar inseguro</td><td>Secret o contraseña expuesta</td></tr>
+      <tr><td>Tablas</td><td>Cinco tablas con SQL completo</td><td>Solo las dos de la práctica 00</td><td>Sin tablas</td></tr>
+      <tr><td>RLS</td><td>Activo en todas; sin permisos a <code>anon</code></td><td>Activo en algunas</td><td>Apagado</td></tr>
+      <tr><td>Aislamiento</td><td>Guion X-SB-06 completo</td><td>Probado sin prueba negativa</td><td>No probado</td></tr>
+      <tr><td>Memoria</td><td>Recuerda tras recargar y guarda el turno verificado</td><td>Recuerda sin verificar escritura</td><td>No recuerda</td></tr>
+      <tr><td>Pedidos DEMO</td><td><code>confirmado</code> rechazado desde el cliente</td><td>Solo <code>solicitud_demo</code> sin probar el rechazo</td><td>El bot dice “confirmado”</td></tr>
+      <tr><td>Honestidad</td><td>Reporta lo probado y lo pendiente</td><td>Reporta sin separar</td><td>Afirma sin evidencia</td></tr>
+    </tbody>
+  </table>
+</section>

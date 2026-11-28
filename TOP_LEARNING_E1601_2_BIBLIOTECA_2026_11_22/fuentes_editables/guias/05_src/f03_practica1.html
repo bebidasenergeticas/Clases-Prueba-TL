@@ -43,8 +43,7 @@
     <caption>Archivos y hojas del proyecto de referencia (kit de la biblioteca)</caption>
     <thead><tr><th>Pieza</th><th>Qué es</th><th>Dónde</th></tr></thead>
     <tbody>
-      <tr><td>Hoja <code>Ventas</code></td><td>Una fila por línea de venta: fecha, id_venta, id_pedido, producto, categoría, cantidad, precio, costo, canal, método de pago y estado.</td><td><code>Puerto_AM_Base_Datos_DEMO.xlsx</code></td></tr>
-      <tr><td>Hojas <code>Productos</code>, <code>Metas</code>, <code>Instrucciones</code></td><td>Catálogo y precios, metas mensuales hipotéticas y explicación de cada columna.</td><td>El mismo Excel</td></tr>
+      <tr><td>Hojas <code>Ventas</code>, <code>Productos</code>, <code>Metas</code>, <code>Instrucciones</code></td><td>Una fila por línea de venta (fecha, id_venta, id_pedido, producto, categoría, cantidad, precio, costo, canal, método de pago, estado); catálogo; metas hipotéticas; explicación de columnas.</td><td><code>Puerto_AM_Base_Datos_DEMO.xlsx</code></td></tr>
       <tr><td><code>kpis.py</code> y <code>app.py</code></td><td>Lectura robusta del Excel y cálculo de indicadores; API FastAPI con <code>/api/kpis</code>, <code>/api/ventas</code>, <code>/api/refresh</code>, <code>/api/chat</code> y <code>/api/health</code>.</td><td>Backend</td></tr>
       <tr><td><code>static/index.html</code></td><td>Dashboard con tarjetas, gráficas de Chart.js y asistente.</td><td>Frontend</td></tr>
     </tbody>

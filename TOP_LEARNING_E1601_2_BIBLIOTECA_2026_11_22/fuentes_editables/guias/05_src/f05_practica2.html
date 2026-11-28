@@ -100,17 +100,16 @@
       <tr><td>Landing local con chat y menú DEMO</td><td class="ok">Funcional en local</td><td>Demostrada por el profesor y por <strong>Alumna H</strong> (chat con IA real que rechaza lo ajeno)</td></tr>
       <tr><td>Reservas y pedidos guardados</td><td class="no">No demostrado</td><td>El agente solo «registra la solicitud» de palabra</td></tr>
       <tr><td>Memoria entre mensajes</td><td class="no">No lograda en clase</td><td>El agente olvidó el pedido</td></tr>
-      <tr><td>n8n y panel administrativo</td><td class="no">No implementado</td><td>Retirado en 01:44:17; «nivel dos»</td></tr>
     </tbody>
   </table>
 
   <div class="exercise" id="X-MA-02">
     <div class="exercise-head"><span class="exercise-id">X-MA-02</span><span class="exercise-title">Landing con chat honesto, sin n8n</span><span class="exercise-level">Nivel 2 · 60 min</span></div>
     <div class="exercise-body"><dl>
-      <dt>Estado inicial</dt><dd>Carpeta nueva <code>puerto-am-landing</code>, agente abierto, modelo elegido. El dashboard sigue intacto en su carpeta.</dd>
+      <dt>Estado inicial</dt><dd>Carpeta nueva <code>puerto-am-landing</code>, agente y modelo listos; el dashboard intacto.</dd>
       <dt>Acciones</dt><dd>Pega P04; añade el menú con P16; pega P17; ejecuta la batería de pruebas de la tabla anterior. Si tu landing menciona «webhook», aplica P15.</dd>
       <dt>Salida esperada</dt><dd>Landing en <code>http://127.0.0.1:8000</code> (o el puerto que elijas); chat que lista el menú, rechaza lo ajeno y presenta solicitudes DEMO sin decir «confirmado».</dd>
-      <dt>Diagnóstico</dt><dd>Si el chat responde frases fijas, falta la clave o el backend no la lee (P09/P14). Si olvida el pedido, es lo esperado hasta añadir memoria (capítulo 6).</dd>
+      <dt>Diagnóstico</dt><dd>Frases fijas: falta la clave o el backend no la lee (P09/P14). Olvida el pedido: esperado hasta añadir memoria (cap. 6).</dd>
     </dl></div>
   </div>
 </section>

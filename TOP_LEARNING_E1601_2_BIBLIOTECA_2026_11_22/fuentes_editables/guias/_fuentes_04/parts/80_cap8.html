@@ -1,0 +1,91 @@
+<!-- ============================ CAPÍTULO 8 ============================ -->
+<section class="chapter" id="cap-flujo">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 8 · Memoria en el backend</p>
+    <h1 class="chapter-title">El flujo de un turno: leer, responder, guardar</h1>
+    <p class="lead">Cada vez que alguien escribe, el backend repite el mismo ciclo: <strong>identificar, leer los últimos N mensajes, llamar al modelo y guardar el turno</strong> verificando que de verdad se escribió.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 45 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Tablas con RLS (capítulos 5 a 7)</span></div>
+  </header>
+
+  <h2>Los seis pasos de un turno</h2>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/flujo_turno_memoria.svg" alt="Flujo de seis pasos de un turno de chat con memoria: 1 el navegador envía el ID de sesión y el mensaje; 2 el backend lee los últimos N mensajes de esa sesión en Supabase filtrando por el usuario antes de llamar al modelo; 3 construye el prompt con soul.md, el historial y el mensaje nuevo; 4 llama a OpenRouter; 5 guarda el turno en Supabase; 6 devuelve la respuesta al navegador.">
+    <figcaption>Un turno completo: una pregunta y su respuesta, ambas guardadas. Los pasos 2 y 5 son los que tocan Supabase.<span class="credit">Diagrama original · Top Learning E1601.2</span></figcaption>
+  </figure>
+  <p><span class="tag reconstruccion"></span>Con la implementación de referencia, esto se traduce en llamadas concretas:</p>
+  <ol class="steps">
+    <li><p class="step-title">Identificar a la persona</p><p>El navegador obtiene una sesión de Supabase Auth y envía su token (<em>access token</em>, un JWT) al backend en el encabezado <code>Authorization: Bearer …</code>.</p></li>
+    <li><p class="step-title">Crear un cliente que actúa como ese usuario</p><p>El backend usa la clave <strong>publishable</strong> más el token. RLS sigue activo.</p></li>
+    <li><p class="step-title">Obtener o crear la conversación y leer los últimos N mensajes</p><p>Solo llegan filas que RLS deja ver al usuario.</p></li>
+    <li><p class="step-title">Armar el contexto y llamar al modelo</p><p>Instrucciones (<code>soul.md</code>) + historial + mensaje nuevo, y la clave de OpenRouter, que solo existe en el backend.</p></li>
+    <li><p class="step-title">Guardar el turno y verificarlo</p><p>Se insertan los dos mensajes en una sola sentencia y se comprueba que la base devolvió <strong>dos filas</strong>. Si el modelo falló, no se guarda nada.</p></li>
+  </ol>
+
+  <h2>Quién es “la sesión”: Auth con inicio anónimo</h2>
+  <p>El profesor lo planteó como “un ID de sesión” por cliente. La opción más sencilla y segura es el <strong>inicio de sesión anónimo</strong> de Supabase Auth: el visitante recibe una identidad (<code>auth.uid()</code>) y un token <strong>sin dar correo ni datos personales</strong>. Tú no inventas el ID y el cliente tampoco puede adivinar el de otro: la barrera real es RLS.</p>
+  <pre class="code" data-file="Frontend (navegador) · supabase-js"><span class="c">// Solo la clave PUBLISHABLE. Nunca la secret.</span>
+<span class="k">import</span> { createClient } <span class="k">from</span> <span class="s">'@supabase/supabase-js'</span>
+
+<span class="k">const</span> supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+<span class="k">const</span> { data: { session } } = <span class="k">await</span> supabase.auth.signInAnonymously()
+<span class="k">const</span> token = session.access_token   <span class="c">// se envía al backend en Authorization</span></pre>
+  <p class="small muted"><span class="tag actualizacion"></span> Forma tomada de la documentación oficial de inicios anónimos y de supabase-js (verificada 23/11/2026). <span class="tag pendiente"></span> No se ejecutó contra un proyecto real.</p>
+  <table class="table">
+    <caption>Lo que debes saber de los usuarios anónimos</caption>
+    <thead><tr><th style="width:42mm">Hecho</th><th>Consecuencia</th></tr></thead>
+    <tbody>
+      <tr><td>Usan el rol <code>authenticated</code></td><td>Tus políticas del SQL 02 les aplican igual que a cualquier usuario.</td></tr>
+      <tr><td>Se pierden si cierran sesión, borran los datos del navegador o cambian de dispositivo</td><td>“La memoria desapareció” es un comportamiento esperado, no un fallo de la base.</td></tr>
+      <tr><td>Se guardan en la base de datos</td><td>Un abusador podría crear miles. Supabase recomienda <strong>CAPTCHA</strong> (invisible o Turnstile).</td></tr>
+      <tr><td>Límite por IP: 30 solicitudes por hora (ajustable)</td><td><span class="tag reconstruccion"></span> En un salón con la misma red, el grupo podría toparse con el límite si todos inician a la vez: escalona la práctica.</td></tr>
+      <tr><td>No hay limpieza automática</td><td>Borra los antiguos con cuidado (borra también sus conversaciones por cascada).</td></tr>
+    </tbody>
+  </table>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/auth/auth-anonymous">supabase.com/docs/guides/auth/auth-anonymous</a> <span class="verified">verificado 23/11/2026</span></div>
+  <p class="small muted">Para que la memoria sobreviva entre dispositivos, el usuario debería vincular un correo o un proveedor (cuenta permanente). Para la demo no hace falta.</p>
+
+  <h2>Qué cliente usar: la decisión de seguridad más importante</h2>
+  <table class="table">
+    <caption>Dos formas de hablar con la base desde el backend</caption>
+    <thead><tr><th>Opción</th><th>RLS</th><th>Si tu código tiene un error</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Publishable + token del usuario</strong></td><td class="ok">Aplica</td><td class="ok">La base no entrega filas ajenas</td><td class="ok">Chat de clientes</td></tr>
+      <tr><td><strong>Secret key</strong> (<code>service_role</code>)</td><td class="no">Se salta</td><td class="no">Tú debes vigilar el dueño de cada fila</td><td class="warn">Solo administración</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Matiz oficial: la secret key salta RLS “cuando la petición no lleva token de usuario”; si lleva uno, aplican las políticas del usuario. No lo uses como excusa: separa los clientes por diseño.</p>
+
+  <h2>El código de referencia, por partes</h2>
+  <p><span class="tag complemento"></span>Archivo completo: <code>fuentes_editables/kit_referencia/supabase_memoria/memoria.py</code>, con sus pruebas en <code>test_memoria.py</code>. Abajo aparecen las funciones clave, con comentarios acortados para que quepan al imprimir; la lógica es idéntica a la del archivo.</p>
+  <h3>1 · Cliente del usuario</h3>
+@@PYX cliente | memoria.py · crear_cliente_usuario@@
+  <p>Se crea <strong>un cliente por petición</strong>: nunca compartas un cliente con el token de una persona entre varias. La clave publishable viaja en el encabezado <code>apikey</code> y el token del usuario en <code>Authorization</code> (verificado en el cable con supabase-py 2.34.1).</p>
+  <p><span class="tag reconstruccion"></span>Las funciones <code>obtener_o_crear_conversacion</code> y <code>construir_mensajes_openrouter</code> completan el cuadro (están en el archivo): la primera solo acepta un <code>conversation_id</code> si RLS deja leerlo (uno ajeno se trata como inexistente, sin revelar que existe) y la segunda reenvía únicamente roles <code>user</code> y <code>assistant</code> —un registro guardado con rol <code>system</code> se descarta— y recorta por caracteres conservando lo más reciente. <strong>Lo que viene de la base es dato, no instrucciones.</strong></p>
+  <h3>2 · Leer los últimos N y guardar el turno</h3>
+@@PYX lectura_escritura | memoria.py · ultimos_mensajes y guardar_turno@@
+  <p>El índice <code>(conversation_id, created_at desc)</code> hace rápida la lectura. Guardar ambos mensajes en <strong>una sola sentencia</strong> evita turnos a medias, y la verificación de dos filas evita decir “guardado” cuando no lo está.</p>
+  <h3>3 · El turno completo</h3>
+@@PYX turno | memoria.py · responder_turno@@
+  <div class="callout tip">
+    <p class="callout-title">Prueba observable del código</p>
+    <p>En <code>supabase_memoria/</code> ejecuta <code>python -m unittest -v test_memoria</code>. Resultado del 23/11/2026: <strong>18 pruebas, OK</strong>, entre ellas “si el modelo falla no se guarda nada”, “el id ajeno no se acepta ni se revela” y “el JWT del usuario viaja en Authorization”.</p>
+  </div>
+
+  <h2>Contexto largo, retención y borrado</h2>
+  <table class="table">
+    <caption>Qué hacer cuando la conversación crece</caption>
+    <thead><tr><th style="width:36mm">Estrategia</th><th>Cómo</th><th style="width:28mm">Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Ventana de N mensajes</td><td>Solo se relee <code>n_historial</code> mensajes (por defecto 12).</td><td class="ok">Implementada</td></tr>
+      <tr><td>Tope de caracteres</td><td><code>max_caracteres</code> recorta lo más antiguo; cada mensaje ≤ 4 000 por <code>check</code>.</td><td class="ok">Implementada</td></tr>
+      <tr><td>Resumen periódico</td><td>Guardar un resumen generado por el servidor como contexto.</td><td class="warn">Idea de diseño; no implementada <span class="tag pendiente"></span></td></tr>
+      <tr><td>Vencimiento</td><td><code>purgar_conversaciones_antiguas(dias)</code>, solo servidor.</td><td class="ok">Probada en local</td></tr>
+      <tr><td>Borrado a petición</td><td>El usuario borra su conversación; sus mensajes caen en cascada.</td><td class="ok">Probada (T60–T62)</td></tr>
+    </tbody>
+  </table>
+  <p>Los pedidos sobreviven al borrado del chat (<code>conversation_id</code> queda vacío): es una decisión de diseño, porque las solicitudes del negocio no deberían desaparecer cuando alguien limpia su conversación. Los respaldos automáticos <strong>no</strong> se incluyen en el plan Free y los logs duran 1 día.</p>
+  <aside class="callout warning">
+    <p class="callout-title">La memoria en Supabase no impide que el texto viaje a otros</p>
+    <p>Cada turno se envía al router y al proveedor del modelo. Guardar en tu base no lo evita: revisa las políticas de datos de OpenRouter y del proveedor (guía 01). <strong>API en la nube ≠ procesamiento local.</strong></p>
+  </aside>
+</section>

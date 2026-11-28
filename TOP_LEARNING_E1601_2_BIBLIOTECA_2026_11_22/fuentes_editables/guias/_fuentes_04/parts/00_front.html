@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supabase: memoria y bases de datos · Top Learning E1601.2</title>
+<meta name="description" content="Guía 04: cómo crear una cuenta y un proyecto de Supabase, diseñar tablas con SQL probado, protegerlas con RLS y dar memoria real y separada por cliente al asistente de Puerto A&M.">
+<meta name="keywords" content="Supabase, PostgreSQL, RLS, memoria de chatbot, publishable key, secret key, SQL, Auth anónimo, Puerto A&M, E1601.2, Top Learning">
+</head>
+<body data-guide-title="Supabase: memoria y bases de datos">
+
+<!-- ============================ PORTADA ============================ -->
+<section class="cover" data-guide-number="04">
+  <div class="cover-top">
+    <span class="brand">Top Learning</span>
+    <span>Biblioteca de clase · E1601.2</span>
+  </div>
+  <div class="cover-main">
+    <p class="kicker">Guía 04 de 05 · Supabase</p>
+    <h1 class="cover-title">Supabase: memoria y bases de datos</h1>
+    <p class="cover-subtitle">Del agente que “anotó” un pedido y lo olvidó a una memoria que se guarda, se recupera y no se mezcla entre clientes.</p>
+  </div>
+  <dl class="cover-meta">
+    <div><dt>Grupo</dt><dd>E1601.2 — Inteligencia Artificial</dd></div>
+    <div><dt>Módulo</dt><dd>Vibe Coding y Análisis de Datos · Semana 13/28, Nivel 1</dd></div>
+    <div><dt>Profesor</dt><dd>Kevin Daniel Martínez Orozco —<br>Profesor de IA Aplicada y Automatización</dd></div>
+    <div><dt>Número de guía</dt><dd>Guía 04 de 05</dd></div>
+    <div><dt>Fecha de la clase</dt><dd>Fecha de la clase: 22/11/2026</dd></div>
+    <div><dt>Verificación técnica</dt><dd>Verificación técnica: 23/11/2026</dd></div>
+  </dl>
+</section>
+
+<!-- ============================ CONTENIDO ============================ -->
+<section class="toc-page">
+  <h1 class="toc-title">Contenido</h1>
+  <nav class="toc" data-auto aria-label="Tabla de contenido"></nav>
+</section>
+
+<!-- ============================ CÓMO USAR ============================ -->
+<section class="chapter unnumbered" id="como-usar">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Antes de empezar</p>
+    <h1 class="chapter-title">Cómo usar esta guía</h1>
+    <p class="lead">Esta guía te lleva de cero a una <strong>memoria de chat que se guarda en una base de datos, se recupera después de recargar la página y no se mezcla entre clientes</strong>. Cada paso termina con una prueba que puedes ver con tus ojos.</p>
+    <div class="chapter-meta"><span><b>Tiempo total</b> 3 a 4 h en varias sesiones</span><span><b>Dificultad</b> Básica a intermedia</span><span><b>Necesitas</b> Navegador, cuenta gratuita y paciencia</span></div>
+  </header>
+
+  <h2 class="no-toc">Qué enseña y qué no enseña</h2>
+  <p>El objetivo observable es éste: <strong>registrar tu cuenta y tu proyecto, crear tablas, insertar y consultar registros ficticios, protegerlas con reglas por fila (RLS) y comprobar que dos clientes distintos no ven la conversación del otro</strong>. La guía <em>no</em> te pide pagar nada y <em>no</em> usa datos reales: todo lo del restaurante <strong>Puerto A&amp;M</strong> es una <span class="sim-badge">Simulación académica</span>.</p>
+
+  <h2 class="no-toc">Etiquetas de contenido</h2>
+  <p>Cada fragmento lleva una etiqueta que dice <em>de dónde viene</em>. Nunca dependen solo del color: siempre incluyen texto.</p>
+  <table class="table">
+    <thead><tr><th style="width:52mm">Etiqueta</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag en-clase"></span></td><td>Ocurrió realmente durante la sesión del 22/11/2026.</td></tr>
+      <tr><td><span class="tag prompt-mejorado"></span></td><td>Prompt recuperado del chat y mejorado después de la clase.</td></tr>
+      <tr><td><span class="tag complemento"></span></td><td>Material adicional del profesor; no es documentación oficial de la plataforma.</td></tr>
+      <tr><td><span class="tag actualizacion"></span></td><td>Dato tomado de documentación oficial reciente, con URL y fecha de verificación.</td></tr>
+      <tr><td><span class="tag demo"></span></td><td>Dato o resultado de práctica ficticia (<span class="sim-badge">Simulación académica</span>).</td></tr>
+      <tr><td><span class="tag pendiente"></span></td><td>No se pudo comprobar; verifícalo antes de depender de ello.</td></tr>
+      <tr><td><span class="tag aclaracion"></span></td><td>Precisión técnica añadida después de la clase, con fuente primaria.</td></tr>
+      <tr><td><span class="tag reconstruccion"></span></td><td>Reconstruido para enseñar mejor; no sucedió literalmente así en vivo.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="no-toc">Qué se verificó el 23/11/2026 y qué no</h2>
+  <p>Para no prometer lo que no se comprobó, éste es el estado real de las pruebas de esta guía:</p>
+  <table class="table">
+    <thead><tr><th>Verificado</th><th>Cómo</th></tr></thead>
+    <tbody>
+      <tr><td>Documentación, claves y precios de Supabase</td><td>Lectura de las páginas oficiales citadas, el 23/11/2026.</td></tr>
+      <tr><td>Pantallas públicas (acceso, precios, documentación)</td><td>Capturas reales, sin sesión iniciada.</td></tr>
+      <tr><td>SQL de las prácticas (00, 01, 02)</td><td>Ejecutado en PostgreSQL 16.15 local: <strong>57 de 57</strong> pruebas de aislamiento aprobadas.</td></tr>
+      <tr><td>Código <code>memoria.py</code></td><td>18 pruebas unitarias aprobadas (cliente simulado y servidor HTTP local).</td></tr>
+    </tbody>
+  </table>
+  <table class="table">
+    <thead><tr><th>No verificado <span class="tag pendiente"></span></th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Pantallas con sesión iniciada (New project, SQL Editor, API Keys, Logs)</td><td>No hubo cuenta de pruebas: se muestran <strong>esquemas rotulados</strong>, no capturas inventadas.</td></tr>
+      <tr><td>Ejecución en un proyecto Supabase real (Data API, Auth, JWT firmados)</td><td>Hazla tú con los ejercicios de esta guía y compara con el resultado esperado.</td></tr>
+      <tr><td>Latencia real, pausa real de un proyecto, importación de CSV real</td><td>Marcados en cada sección donde aparecen.</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="callout key-warning">
+    <p class="callout-title">NUNCA pegues una API key en un chat, en el frontend ni en GitHub.</p>
+    <p>En Supabase esto incluye la clave <strong>secret</strong> (<code>sb_secret_…</code>), la antigua <code>service_role</code> y la <strong>contraseña de la base de datos</strong>. Solo viven en el servidor. Si las expones, <strong>revócalas de inmediato</strong> y crea otras.</p>
+  </aside>
+</section>

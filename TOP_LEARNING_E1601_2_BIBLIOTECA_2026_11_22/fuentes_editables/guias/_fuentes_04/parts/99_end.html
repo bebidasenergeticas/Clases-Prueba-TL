@@ -1,0 +1,154 @@
+<!-- ============================ ÍNDICES Y CIERRE ============================ -->
+<section class="chapter unnumbered" id="indices">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Referencia rápida</p>
+    <h1 class="chapter-title">Índices de prompts, errores y ejercicios</h1>
+  </header>
+  <nav class="toc-mini" data-auto="prompts"></nav>
+  <nav class="toc-mini" data-auto="errors"></nav>
+  <nav class="toc-mini" data-auto="exercises"></nav>
+</section>
+
+<section class="chapter unnumbered cont" id="checklist">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Cierre de la guía</p>
+    <h1 class="chapter-title">Checklist de dominio y prácticas graduadas</h1>
+  </header>
+  <div class="checklist-box"><h3>Puedo… (marca con lápiz al imprimir)</h3>
+    <ul class="checklist">
+      <li>Explicar por qué un agente “olvida” y por qué “anotado” no es un dato guardado.</li>
+      <li>Crear mi cuenta, mi organización y mi proyecto, y guardar la contraseña de la base fuera de cualquier chat.</li>
+      <li>Distinguir la clave publishable de la secret y decir dónde vive cada una.</li>
+      <li>Ejecutar un SQL en el SQL Editor y comprobar que RLS está activo.</li>
+      <li>Leer una política RLS y decir en voz alta qué permite y qué impide.</li>
+      <li>Reconocer un error <code>42501</code> y un “0 filas sin error”, y saber cuál es cuál.</li>
+      <li>Describir los pasos de un turno: identificar, leer N, llamar al modelo, guardar y verificar.</li>
+      <li>Probar con dos usuarios que uno no ve la conversación del otro.</li>
+      <li>Explicar por qué un pedido solo es “solicitud DEMO” hasta que el servidor lo valide.</li>
+      <li>Responder a “la memoria no funciona” con diagnóstico, sin apagar RLS.</li>
+    </ul>
+  </div>
+  <h2 class="no-toc">Prácticas graduadas</h2>
+  <p>Las nueve prácticas son acumulativas: cada una parte del estado en que dejó la anterior.</p>
+  <table class="table">
+    <caption>Ruta de prácticas</caption>
+    <thead><tr><th style="width:20mm">Práctica</th><th>Qué lograrás</th><th style="width:22mm">Nivel</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#X-SB-01">X-SB-01</a></td><td>Cuenta, organización y proyecto vacío</td><td>1</td></tr>
+      <tr><td><a href="#X-SB-02">X-SB-02</a></td><td>Archivo <code>.env</code> sin exponer nada</td><td>1</td></tr>
+      <tr><td><a href="#X-SB-03">X-SB-03</a></td><td>Dos tablas con RLS (SQL 00)</td><td>1</td></tr>
+      <tr><td><a href="#X-SB-04">X-SB-04</a></td><td>Esquema completo y políticas (SQL 01 y 02)</td><td>2</td></tr>
+      <tr><td><a href="#X-SB-05">X-SB-05</a></td><td>Prueba negativa: no auto-confirmar</td><td>2</td></tr>
+      <tr><td><a href="#X-SB-06">X-SB-06</a></td><td>Dos clientes, cero mezcla</td><td>2</td></tr>
+      <tr><td><a href="#X-SB-07">X-SB-07</a></td><td>Memoria que sobrevive a una recarga</td><td>2</td></tr>
+      <tr><td><a href="#X-SB-08">X-SB-08</a></td><td>Resumen por día para el dashboard</td><td>3</td></tr>
+      <tr><td><a href="#X-SB-09">X-SB-09</a></td><td>Importar un CSV con validación</td><td>2</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter unnumbered" id="evaluacion">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Comprueba lo aprendido</p>
+    <h1 class="chapter-title">Mini evaluación</h1>
+  </header>
+  <ol class="quiz">
+    <li><p class="q">El asistente responde “¡Listo, tu pedido quedó anotado!”. ¿Qué demuestra que el pedido existe?</p>
+      <ul class="options"><li>La propia respuesta del asistente.</li><li>Una fila escrita en la tabla de pedidos y devuelta por la base de datos.</li><li>Que la página no mostró ningún error.</li></ul></li>
+    <li><p class="q">¿Qué clave puede viajar al navegador, siempre que RLS esté activo?</p>
+      <ul class="options"><li>La publishable (<code>sb_publishable_…</code>).</li><li>La secret (<code>sb_secret_…</code>).</li><li>La contraseña de la base de datos.</li></ul></li>
+    <li><p class="q">Con RLS bien configurado, el usuario B pide los mensajes de la conversación de A. ¿Qué recibe?</p>
+      <ul class="options"><li>Un error 500.</li><li>Los mensajes, pero cifrados.</li><li>0 filas, sin error.</li></ul></li>
+    <li><p class="q">Un cliente intenta insertar un pedido con estado <code>confirmado</code>. ¿Qué ocurre?</p>
+      <ul class="options"><li>Se guarda y queda pendiente de revisión.</li><li>La base lo rechaza con el error <code>42501</code>.</li><li>Se guarda como <code>solicitud_demo</code> automáticamente.</li></ul></li>
+    <li><p class="q">Un usuario anónimo borra los datos de su navegador y al volver no ve su conversación. ¿Por qué?</p>
+      <ul class="options"><li>Su identidad anónima se perdió: es un comportamiento esperado.</li><li>Supabase borró la base de datos.</li><li>RLS está apagado.</li></ul></li>
+    <li><p class="q">Aparece <code>permission denied for table messages</code>. ¿Cuál es la reparación correcta?</p>
+      <ul class="options"><li>Desactivar RLS en <code>messages</code>.</li><li>Pegar la secret key en el frontend.</li><li>Conceder el permiso mínimo al rol y mantener RLS activo.</li></ul></li>
+  </ol>
+  <div class="answers">
+    <h3>Soluciones</h3>
+    <ol>
+      <li><strong>B.</strong> Respuesta generativa ≠ dato guardado: solo cuenta una fila verificada.</li>
+      <li><strong>A.</strong> La publishable es segura para exponer <em>solo</em> con RLS; la secret salta las políticas.</li>
+      <li><strong>C.</strong> El filtrado de lecturas es silencioso: 0 filas y sin error (prueba T21).</li>
+      <li><strong>B.</strong> La política exige <code>estado = 'solicitud_demo'</code>; el rechazo lanza <code>42501</code> (prueba T08).</li>
+      <li><strong>A.</strong> Los usuarios anónimos se pierden al borrar datos del navegador o cambiar de dispositivo.</li>
+      <li><strong>C.</strong> Un permiso faltante se arregla con un <code>grant</code> mínimo, nunca apagando RLS.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="chapter unnumbered" id="glosario">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Referencia</p>
+    <h1 class="chapter-title">Glosario</h1>
+  </header>
+  <dl class="glossary">
+    <div><dt>Auth <span class="en">(autenticación)</span></dt><dd>Servicio de Supabase que identifica a cada persona usuaria y emite su token.</dd></div>
+    <div><dt>Check <span class="en">(restricción)</span></dt><dd>Regla de una tabla que rechaza valores no permitidos, por ejemplo un mensaje vacío.</dd></div>
+    <div><dt>Clave foránea <span class="en">(foreign key)</span></dt><dd>Columna que obliga a que su valor exista en otra tabla.</dd></div>
+    <div><dt>Clave primaria <span class="en">(primary key)</span></dt><dd>Columna que identifica cada fila de forma única.</dd></div>
+    <div><dt>Cron</dt><dd>Función para programar tareas recurrentes, como limpiar conversaciones viejas.</dd></div>
+    <div><dt>Data API</dt><dd>API web que Supabase genera a partir de tus tablas (REST, bajo <code>/rest/v1/</code>).</dd></div>
+    <div><dt>Edge Functions</dt><dd>Código de servidor que se ejecuta cerca del usuario.</dd></div>
+    <div><dt>Egress</dt><dd>Datos que salen de tu proyecto hacia internet; tiene tope mensual en el plan Free.</dd></div>
+    <div><dt>Fila / columna</dt><dd>Fila: un registro. Columna: un dato con nombre y tipo.</dd></div>
+    <div><dt>Grant</dt><dd>Permiso que se concede a un rol sobre una tabla (leer, insertar…).</dd></div>
+    <div><dt>Inicio de sesión anónimo</dt><dd>Identidad sin correo que Supabase Auth crea para un visitante; usa el rol <code>authenticated</code>.</dd></div>
+    <div><dt>JWT <span class="en">(token)</span></dt><dd>Credencial firmada que prueba quién es el usuario; viaja en <code>Authorization</code>.</dd></div>
+    <div><dt>Memoria almacenada</dt><dd>Historial de mensajes guardado en una tabla y reenviado al modelo en cada turno.</dd></div>
+    <div><dt>Organización</dt><dd>Contenedor de proyectos de Supabase; el plan se elige por organización.</dd></div>
+    <div><dt>owner_id</dt><dd>Columna con el dueño de cada fila; por defecto <code>auth.uid()</code>.</dd></div>
+    <div><dt>Política <span class="en">(policy)</span></dt><dd>Regla RLS que dice qué filas puede ver o escribir un rol.</dd></div>
+    <div><dt>PostgreSQL</dt><dd>Motor de base de datos relacional que usa cada proyecto de Supabase.</dd></div>
+    <div><dt>Project URL</dt><dd>Dirección pública de tu proyecto, como <code>https://‹ref›.supabase.co</code>.</dd></div>
+    <div><dt>Publishable key</dt><dd>Clave <code>sb_publishable_…</code> de privilegios bajos; segura con RLS activo.</dd></div>
+    <div><dt>Realtime</dt><dd>Servicio que avisa a la página de cambios en los datos en vivo.</dd></div>
+    <div><dt>Región</dt><dd>Lugar donde se aloja tu proyecto; no se puede cambiar después.</dd></div>
+    <div><dt>RLS <span class="en">(Row Level Security)</span></dt><dd>Reglas dentro de la base que limitan qué filas ve cada usuario.</dd></div>
+    <div><dt>Secret key</dt><dd>Clave <code>sb_secret_…</code> de privilegios altos que salta RLS; solo en el servidor.</dd></div>
+    <div><dt>Solicitud DEMO</dt><dd>Pedido o reserva ficticia en estado <code>solicitud_demo</code>; no está confirmada.</dd></div>
+    <div><dt>soul.md</dt><dd>Convención del proyecto: system prompt en Markdown que el backend inyecta. No es seguridad.</dd></div>
+    <div><dt>SQL <span class="en">(lenguaje)</span></dt><dd>Lenguaje para crear tablas y consultar o guardar filas.</dd></div>
+    <div><dt>SQL Editor</dt><dd>Pantalla del panel donde se pega y ejecuta SQL; corre como dueño y no aplica RLS.</dd></div>
+    <div><dt>SQLSTATE</dt><dd>Código de cinco caracteres del error de Postgres; <code>42501</code> es falta de permiso.</dd></div>
+    <div><dt>Storage</dt><dd>Almacén de archivos de Supabase.</dd></div>
+    <div><dt>Tabla</dt><dd>Conjunto de filas con columnas tipadas, como una hoja con reglas.</dd></div>
+    <div><dt>Trigger <span class="en">(disparador)</span></dt><dd>Código que la base ejecuta sola cuando ocurre un evento, como insertar un mensaje.</dd></div>
+    <div><dt>Variable de entorno</dt><dd>Valor guardado fuera del código; ideal para claves del backend.</dd></div>
+  </dl>
+</section>
+
+<!-- ============================ SI TE ATORAS ============================ -->
+<section class="rescue">
+  <div class="rescue-head">
+    <p class="rescue-kicker">Página de rescate</p>
+    <h2 id="si-te-atoras">Si te atoras, haz esto</h2>
+    <p>Casi siempre el problema es uno de cinco. Sigue el orden: cada paso descarta una causa.</p>
+  </div>
+  <div class="rescue-block"><span class="meta">Paso 1 · 2 minutos</span><h3>¿Tienes sesión y proyecto?</h3>
+    <ol><li>Entra por <code>supabase.com/dashboard</code> con el <strong>mismo método</strong> de tu registro.</li><li>Si solo ves la organización, crea el proyecto. Si está pausado, restáuralo.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 2 · 3 minutos</span><h3>¿Existen las tablas y tienen RLS?</h3>
+    <ol><li>Abre el Table Editor: ¿están <code>conversations</code> y <code>messages</code>?</li><li>Si no, ejecuta el SQL 00. Si no tienen RLS, vuelve a ejecutar la parte 2.</li></ol></div>
+  <div class="rescue-block"><span class="meta">Paso 3 · 3 minutos</span><h3>¿Son correctas las claves?</h3>
+    <p>La URL termina en <code>.supabase.co</code> y la clave empieza con <code>sb_publishable_</code>. Si empieza con <code>eyJ</code>, es una legacy. Nunca uses la secret en el chat.</p></div>
+  <div class="rescue-block"><span class="meta">Paso 4 · 5 minutos</span><h3>¿Se guardó o no se guardó?</h3>
+    <ol><li>Mira en el Table Editor si la fila existe. Si no existe, la escritura falló.</li><li>Si existe y la app no la ve, es un problema de sesión o de política (<a href="#E-SB-07">E-SB-07</a>).</li></ol></div>
+  <div class="rescue-block"><span class="meta">Plan B</span><h3>Pide ayuda con un mensaje útil</h3>
+    <ul><li>Qué intentabas hacer y en qué paso estás.</li><li>El texto <strong>exacto</strong> del error (sin claves, tokens ni contraseñas).</li><li>Una captura sin información sensible. Jamás pegues una clave.</li></ul></div>
+</section>
+
+<!-- ============================ CRÉDITOS ============================ -->
+<section class="credits">
+  <h2>Créditos y aviso</h2>
+  <p><strong>Autoría:</strong> Kevin Daniel Martínez Orozco — Profesor de Inteligencia Artificial Aplicada y Automatización. Grupo E1601.2 — Inteligencia Artificial, Top Learning.</p>
+  <p><strong>Fechas:</strong> clase del 22/11/2026; verificación técnica del 23/11/2026.</p>
+  <h3>Aviso</h3>
+  <p>Esta guía es una guía complementaria del profesor basada en la clase; no sustituye materiales institucionales autorizados de Top Learning. Restaurante, menú, ventas, clientes y reservas de <strong>Puerto A&amp;M</strong> son una <strong>simulación académica</strong>. Los precios, límites y pantallas de las plataformas cambian; consulta siempre la documentación oficial citada. Los esquemas ilustrativos están rotulados y pueden diferir de la interfaz real. Las plataformas mencionadas pertenecen a sus respectivos titulares; no hay patrocinio ni respaldo de su parte.</p>
+  <p>Las pruebas de SQL se hicieron en PostgreSQL local con una emulación de Supabase; la ejecución en un proyecto Supabase real queda como práctica del alumno.</p>
+  <div class="brand-foot"><span>Top Learning</span><span>E1601.2 · Inteligencia Artificial</span><span>23/11/2026</span></div>
+</section>
+
+</body>
+</html>

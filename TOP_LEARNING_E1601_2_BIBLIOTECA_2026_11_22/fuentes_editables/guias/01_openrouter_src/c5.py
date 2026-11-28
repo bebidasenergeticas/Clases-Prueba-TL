@@ -95,7 +95,7 @@ $r.choices[0].message.content     # texto de la respuesta''', "ps"))
 ''')
     h.append('''
   <h2>Prompt para que tu agente lo configure sin ver tu clave</h2>
-  <p><span class="tag en-clase"></span> En clase el prompt decía «añade la api» y se pegó la clave en el chat. <span class="tag prompt-mejorado"></span> Esta versión pide al agente crear el <code>.env</code> vacío, elegir un modelo gratuito <strong>de hoy</strong> y manejar errores, sin que la clave pase por el chat.</p>
+  <p><span class="tag en-clase"></span> En clase el prompt decía «añade la api» y se pegó la clave en el chat. <span class="tag prompt-mejorado"></span> Esta versión pide al agente crear el <code>.env</code> vacío, elegir un modelo gratuito <strong>de hoy</strong> y manejar errores, sin que la clave pase por el chat. Las variables escritas <code>{{ASÍ}}</code> se sustituyen <strong>antes</strong> de pegar el prompt (incluidas las llaves).</p>
 ''')
     h.append(prompt_box("P-OR-01", "Conectar OpenRouter de forma segura con un modelo gratuito vigente (P09)", "OpenCode / Claude Code", "d2", "30 min",
                         extraer("## P09"),

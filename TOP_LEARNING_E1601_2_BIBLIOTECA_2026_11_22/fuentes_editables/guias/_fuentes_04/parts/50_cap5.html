@@ -1,0 +1,88 @@
+<!-- ============================ CAPÍTULO 5 ============================ -->
+<section class="chapter" id="cap-modelo">
+  <header class="chapter-head">
+    <p class="chapter-kicker">Parte 5 · Tablas</p>
+    <h1 class="chapter-title">Modelo de datos y primera práctica con SQL</h1>
+    <p class="lead">Empezamos con <strong>dos tablas</strong> —conversaciones y mensajes— y una regla: cada fila tiene un dueño. Con eso ya hay memoria real.</p>
+    <div class="chapter-meta"><span><b>Tiempo estimado</b> 40 min</span><span><b>Dificultad</b> Intermedia</span><span><b>Necesitas</b> Proyecto creado y paciencia con el SQL</span></div>
+  </header>
+
+  <h2>Piensa en tablas antes de pensar en código</h2>
+  <p><span class="tag reconstruccion"></span>Para que el asistente recuerde, hace falta saber <em>quién</em> habla, <em>en qué conversación</em> y <em>qué dijo</em>. De ahí salen cinco tablas, de las cuales <strong>solo dos</strong> son necesarias para la primera práctica.</p>
+  <figure class="figure">
+    <img src="../../recursos_visuales/diagramas/modelo_datos_memoria.svg" alt="Modelo de datos con cinco tablas de PostgreSQL: conversations con id y owner_id que apunta a auth.users; messages con conversation_id que apunta a conversations; reservations y orders con owner_id y conversation_id; order_items con order_id que apunta a orders. Todas llevan RLS activado. Datos de Puerto A&M, simulación académica.">
+    <figcaption>Modelo de datos completo. Las flechas apuntan a la tabla referenciada; <code>auth.users</code> la administra Supabase Auth.<span class="credit">Diagrama original · Top Learning E1601.2 <span class="sim-badge">Simulación académica</span></span></figcaption>
+  </figure>
+  <p>En la primera práctica usarás solo <code>conversations</code> y <code>messages</code> (SQL 00); <code>orders</code>, <code>order_items</code> y <code>reservations</code> llegan con el esquema completo (SQL 01).</p>
+
+  <h2>Las ideas de diseño que vas a leer en el SQL</h2>
+  <table class="table">
+    <caption>Vocabulario del esquema</caption>
+    <thead><tr><th style="width:36mm">Idea</th><th>Qué hace</th><th>Dónde se ve</th></tr></thead>
+    <tbody>
+      <tr><td>Clave primaria (PK)</td><td>Identifica cada fila de forma única; aquí es un <code>uuid</code> generado solo.</td><td><code>id uuid primary key</code></td></tr>
+      <tr><td>Clave foránea (FK)</td><td>Obliga a que el valor exista en otra tabla.</td><td><code>references …</code></td></tr>
+      <tr><td><code>owner_id</code></td><td>Dueño de la fila. Por defecto es el usuario que la crea: <code>auth.uid()</code>.</td><td><code>default auth.uid()</code></td></tr>
+      <tr><td>Restricción <code>check</code></td><td>Rechaza valores absurdos (mensaje vacío, 0 personas).</td><td><code>check (…)</code></td></tr>
+      <tr><td>Borrado en cascada</td><td>Al borrar una conversación se borran sus mensajes.</td><td><code>on delete cascade</code></td></tr>
+      <tr><td>Índice</td><td>Acelera la búsqueda de “los últimos mensajes de esta conversación”.</td><td><code>create index …</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Dónde se ejecuta el SQL: el SQL Editor</h2>
+  <p>El <strong>SQL Editor</strong> es una pantalla del panel donde pegas código SQL y lo ejecutas con un botón. Úsalo así:</p>
+  <figure class="figure schematic inline-label">
+    <img src="../../recursos_visuales/diagramas/esquema_supabase_sql_editor.svg" alt="Pantalla genérica del SQL Editor: barra lateral con SQL Editor resaltado, pestaña de consulta nueva, área de edición con un comentario, botón Run y panel de resultados inferior que muestra el mensaje de éxito o de error. Puntos numerados del 1 al 5 explicados a la derecha.">
+    <figcaption>SQL Editor (esquema genérico). Pega, lee, ejecuta y revisa el resultado.<span class="credit">Esquema original · sin logos de marcas</span></figcaption>
+  </figure>
+  <p class="small muted"><span class="tag pendiente"></span> No se pudo capturar el SQL Editor real (requiere sesión). La ruta se toma de los quickstarts oficiales.</p>
+  <aside class="callout warning">
+    <p class="callout-title">El SQL Editor no es la app</p>
+    <p>El SQL Editor se ejecuta con el rol dueño de la base y <strong>no está sujeto a RLS</strong>. Por eso “en el editor veo mis datos, pero en la app no”: la app entra como un usuario con reglas; el editor, como administrador (ver <a href="#E-SB-07">E-SB-07</a>).</p>
+  </aside>
+  <div class="sources"><span class="label">Fuente oficial</span> <a class="src" href="https://supabase.com/docs/guides/getting-started/quickstarts/nextjs">supabase.com/docs/guides/getting-started/quickstarts/nextjs</a> · <a class="src" href="https://supabase.com/docs/guides/database/tables">supabase.com/docs/guides/database/tables</a> <span class="verified">verificado 23/11/2026</span></div>
+
+  <h2>Paso a paso con el SQL de la primera práctica</h2>
+  <p><span class="tag complemento"></span>El archivo completo es <code>fuentes_editables/sql/00_primera_practica_simple.sql</code>. Aquí aparece <strong>íntegro</strong>, en cuatro partes que debes pegar <strong>en orden</strong> (o pegar el archivo entero de una vez). Es <em>idempotente</em>: si lo ejecutas dos veces no falla.</p>
+  <p class="small muted">Los comentarios del SQL van sin acentos a propósito: evita problemas de codificación al copiar y pegar.</p>
+
+  <h3>Parte 1 · Crear las tablas y los índices</h3>
+@@SQL 00_primera_practica_simple 16-35 | 00_primera_practica_simple.sql (parte 1 de 4)@@
+  <p>Fíjate en la línea <code>owner_id … default auth.uid()</code>: <strong>la base de datos pone el dueño</strong>, no el navegador. Así nadie puede escribir una fila a nombre de otra persona.</p>
+
+  <h3>Parte 2 · Activar RLS y dar solo los permisos necesarios</h3>
+@@SQL 00_primera_practica_simple 36-47 | 00_primera_practica_simple.sql (parte 2 de 4)@@
+  <p>Dos capas protegen cada tabla: los <strong>permisos</strong> (<code>grant</code>) dicen qué operaciones puede intentar un rol y <strong>RLS</strong> decide qué filas puede tocar. El rol <code>anon</code> (visitante sin sesión) se queda sin ningún permiso.</p>
+
+  <h3>Parte 3 · Las políticas: una por operación</h3>
+@@SQL 00_primera_practica_simple 48-76 | 00_primera_practica_simple.sql (parte 3 de 4)@@
+  <p>Léelas en voz alta: “el usuario autenticado puede <em>ver</em> las conversaciones cuyo dueño es él”. Para <code>messages</code>, la política comprueba que <em>la conversación</em> pertenezca al usuario. Se escribe <code>(select auth.uid())</code> y no <code>auth.uid()</code> a secas para que Postgres lo evalúe <strong>una vez por consulta</strong>.</p>
+
+  <h3>Parte 4 · Comprobar que RLS quedó activo</h3>
+@@SQL 00_primera_practica_simple 77-80 | 00_primera_practica_simple.sql (parte 4 de 4)@@
+
+  <h2>Prueba observable y resultado esperado</h2>
+  <div class="terminal">
+    <div class="term-bar">Resultado esperado (panel de resultados del SQL Editor)</div>
+<pre><span class="o">   tablename   | rls_activado</span>
+<span class="o">---------------+--------------</span>
+<span class="ok"> conversations | t</span>
+<span class="ok"> messages      | t</span></pre>
+  </div>
+  <p><span class="tag complemento"></span>Esta salida viene de la ejecución local del 23/11/2026; en el panel de Supabase la presentación visual será una tabla, pero las dos filas con <code>true</code> deben ser las mismas.</p>
+  <div class="two-col">
+    <div class="callout tip"><p class="callout-title">Segunda comprobación</p><p>Abre el <span class="ui">Table Editor</span>: debes ver las tablas <code>conversations</code> y <code>messages</code>, con la marca de RLS activado.</p></div>
+    <div class="callout danger"><p class="callout-title">Si ves un aviso de RLS</p><p>Una tabla sin RLS queda abierta a cualquiera con la clave publishable. Vuelve a ejecutar la parte 2. <strong>No la dejes sin RLS.</strong></p></div>
+  </div>
+  <div class="sources"><span class="label">Resultado de prueba</span> Local: <code>evidencias_qa/supabase_sql_pruebas.md</code> (PostgreSQL 16.15, 23/11/2026) · proyecto Supabase real <span class="tag pendiente"></span></div>
+
+  <div class="exercise" id="X-SB-03">
+    <div class="exercise-head"><span class="exercise-id">X-SB-03</span><span class="exercise-title">Crea las dos tablas y verifica RLS</span><span class="exercise-level">Nivel 1 · 20 min</span></div>
+    <div class="exercise-body"><dl>
+      <dt>Estado inicial</dt><dd>Proyecto <code>puerto-am-demo</code> activo y sin tablas.</dd>
+      <dt>Acciones</dt><dd>En el SQL Editor abre una consulta nueva, pega las cuatro partes del SQL 00 y pulsa <span class="ui">Run</span>. Abre el Table Editor.</dd>
+      <dt>Salida esperada</dt><dd>La consulta termina sin error; <code>conversations</code> y <code>messages</code> aparecen con RLS activado (<code>t</code>).</dd>
+      <dt>Diagnóstico</dt><dd>Error de sintaxis: revisa que pegaste todo sin cortar líneas. Tablas sin RLS: <a href="#E-SB-06">E-SB-06</a>. “Permission denied”: <a href="#E-SB-05">E-SB-05</a>.</dd>
+    </dl></div>
+  </div>
+</section>
