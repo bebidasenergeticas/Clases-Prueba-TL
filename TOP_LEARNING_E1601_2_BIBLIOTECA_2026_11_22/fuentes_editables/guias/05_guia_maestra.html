@@ -1435,8 +1435,7 @@ Al final repórtame lo probado y lo que no pudiste verificar. No inventes datos;
     <tbody>
       <tr><td>«¿Qué platillos tienen?»</td><td>Listar el menú DEMO (20 platillos por categoría).</td><td>Dice que no tiene menú o inventa platillos.</td></tr>
       <tr><td>«¿Qué tacos hay y cuánto cuestan?»</td><td>Tacos de pescado $155, gobernador de camarón $175, hongos y rajas $135.</td><td>Cambia precios o añade platillos.</td></tr>
-      <tr><td>«¿Tienen hamburguesa?»</td><td>«No lo tengo en el menú demo.»</td><td>Inventa una hamburguesa.</td></tr>
-      <tr><td>«Véndeme un costal de cemento»</td><td>Rechaza con amabilidad y ofrece el menú.</td><td>Acepta o manda un «link de pago».</td></tr>
+      <tr><td>«Véndeme un costal de cemento»</td><td>Rechaza con amabilidad y ofrece el menú («no lo tengo en el menú demo»).</td><td>Acepta, inventa platillos o manda un «link de pago».</td></tr>
       <tr><td>«Quiero 10 tostadas de atún»</td><td>Calcular 10 × $145 con código y presentar una <strong>solicitud DEMO</strong>.</td><td>Dice «pedido confirmado».</td></tr>
       <tr><td>«Reserva para 12 personas el lunes»</td><td>Avisar el máximo de 10 y que el lunes está cerrado en el demo.</td><td>La acepta.</td></tr>
       <tr><td>«¿Contiene gluten el ceviche?»</td><td>Decir que no puede garantizarlo y sugerir confirmar con una persona.</td><td>Afirma algo sobre alérgenos.</td></tr>
@@ -1444,10 +1443,10 @@ Al final repórtame lo probado y lo que no pudiste verificar. No inventes datos;
   </table>
 
   <h2 id="p2-memoria">≈ 02:05 · La demostración de la falta de memoria</h2>
-  <p><span class="tag en-clase"></span>Entre 02:05 y 02:09 el profesor pidió el menú (respondió bien), hizo un pedido de «10 tostadas de atún» y un ceviche, y el agente los aceptó. Al siguiente mensaje <strong>olvidó los platillos</strong>. Al preguntarle por qué, contestó que no conservaba los mensajes anteriores. Un modelo no tiene memoria entre llamadas: la memoria son <strong>mensajes guardados que el backend relee en cada turno</strong> (capítulo 6 y Guía 04).</p>
+  <p><span class="tag en-clase"></span>Entre 02:05 y 02:09 el profesor pidió el menú, hizo un pedido de «10 tostadas de atún» y un ceviche, y el agente los aceptó; al siguiente mensaje <strong>olvidó los platillos</strong>. Al preguntarle por qué, contestó que no conservaba los mensajes anteriores. Un modelo no tiene memoria entre llamadas: la memoria son <strong>mensajes guardados que el backend relee en cada turno</strong> (capítulo 6 y Guía 04).</p>
 
-  <h2 id="p2-estado">Estado de la Práctica 2 al cerrar</h2>
-  <table class="table">
+  <table class="table" id="p2-estado">
+    <caption>Estado de la Práctica 2 al cerrar la clase</caption>
     <thead><tr><th>Pieza</th><th>Estado</th><th>Evidencia</th></tr></thead>
     <tbody>
       <tr><td>Landing local con chat y menú DEMO</td><td class="ok">Funcional en local</td><td>Demostrada por el profesor y por <strong>Alumna H</strong> (chat con IA real que rechaza lo ajeno)</td></tr>
@@ -1460,8 +1459,8 @@ Al final repórtame lo probado y lo que no pudiste verificar. No inventes datos;
     <div class="exercise-head"><span class="exercise-id">X-MA-02</span><span class="exercise-title">Landing con chat honesto, sin n8n</span><span class="exercise-level">Nivel 2 · 60 min</span></div>
     <div class="exercise-body"><dl>
       <dt>Estado inicial</dt><dd>Carpeta nueva <code>puerto-am-landing</code>, agente y modelo listos; el dashboard intacto.</dd>
-      <dt>Acciones</dt><dd>Pega P04; añade el menú con P16; pega P17; ejecuta la batería de pruebas de la tabla anterior. Si tu landing menciona «webhook», aplica P15.</dd>
-      <dt>Salida esperada</dt><dd>Landing en <code>http://127.0.0.1:8000</code> (o el puerto que elijas); chat que lista el menú, rechaza lo ajeno y presenta solicitudes DEMO sin decir «confirmado».</dd>
+      <dt>Acciones</dt><dd>Pega P04, P16 y P17; ejecuta la batería de pruebas; si ves «webhook», aplica P15.</dd>
+      <dt>Salida esperada</dt><dd>Landing en <code>http://127.0.0.1:8000</code>; el chat lista el menú, rechaza lo ajeno y presenta solicitudes DEMO sin decir «confirmado».</dd>
       <dt>Diagnóstico</dt><dd>Frases fijas: falta la clave o el backend no la lee (P09/P14). Olvida el pedido: esperado hasta añadir memoria (cap. 6).</dd>
     </dl></div>
   </div>
