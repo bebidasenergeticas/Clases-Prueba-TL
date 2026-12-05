@@ -1,0 +1,12 @@
+.shot{margin:5mm 0;break-inside:avoid}
+.shot img{width:100%;border:1px solid #E5E7EB;border-radius:6px;display:block}
+.shot .cap{font-size:8.5pt;color:#4B5563;margin-top:2mm}
+.shot .cap b{color:#183153}
+.mini{font-size:8.5pt;color:#4B5563}
+.src li{font-size:9pt;margin-bottom:1.2mm}
+table.t td,table.t th{font-size:8.6pt}
+.yes{color:#15803D;font-weight:600}.no{color:#B5172F;font-weight:600}
+.flow{display:flex;gap:2mm;align-items:center;flex-wrap:wrap;margin:4mm 0}
+.flow span{background:#FAFAF7;border:1px solid #E5E7EB;border-radius:5px;padding:1.5mm 3mm;font-size:9pt}
+.flow i{color:#0866FF;font-style:normal}
+.fname{margin-top:5mm}.fname code{background:#183153;color:#fff;padding:.6mm 2mm;border-radius:3px}

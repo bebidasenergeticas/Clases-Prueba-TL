@@ -1,0 +1,54 @@
+// opencode.jsonc — Puerto A&M (ilustrativo, sintaxis OpenCode V2 según opencode.ai/docs, 5-dic-2026)
+// Colócalo en la raíz del proyecto. Verifica contra la documentación de tu versión antes de usar.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openrouter/anthropic/claude-sonnet-5.5",
+  "update": "notify",
+  "instructions": ["knowledge/REGLAS_FINANCIERAS.md"],
+
+  // Reglas globales: la última que coincide gana; cualquier deny bloquea.
+  "permissions": [
+    { "action": "*",                  "resource": "*",             "effect": "ask"   },
+    { "action": "read",               "resource": "*",             "effect": "allow" },
+    { "action": "glob",               "resource": "*",             "effect": "allow" },
+    { "action": "grep",               "resource": "*",             "effect": "allow" },
+    { "action": "read",               "resource": "*.env",         "effect": "deny"  },
+    { "action": "read",               "resource": "*.env.*",       "effect": "deny"  },
+    { "action": "read",               "resource": "*.env.example", "effect": "allow" },
+    { "action": "external_directory", "resource": "*",             "effect": "deny"  },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *",   "effect": "allow" },
+    { "action": "shell", "resource": "git log *",    "effect": "allow" },
+    { "action": "shell", "resource": "git push *",   "effect": "deny"  },
+    { "action": "shell", "resource": "rm *",         "effect": "deny"  }
+  ],
+
+  // Tres perfiles de uso
+  "agents": {
+    "consulta": {
+      "description": "Lee archivos autorizados y explica código y documentación. No modifica nada.",
+      "mode": "primary",
+      "permissions": [
+        { "action": "edit",  "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "desarrollo": {
+      "description": "Edita archivos del proyecto y ejecuta pruebas autorizadas.",
+      "mode": "primary",
+      "permissions": [
+        { "action": "edit",  "resource": "*",        "effect": "ask"   },
+        { "action": "shell", "resource": "pytest *", "effect": "allow" }
+      ]
+    },
+    "revision": {
+      "description": "Audita cambios, detecta errores y emite recomendaciones sin modificar archivos.",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "edit",  "resource": "*",          "effect": "deny"  },
+        { "action": "shell", "resource": "git diff *", "effect": "allow" },
+        { "action": "shell", "resource": "pytest *",   "effect": "allow" }
+      ]
+    }
+  }
+}

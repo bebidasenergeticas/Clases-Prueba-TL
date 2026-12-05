@@ -1,0 +1,179 @@
+<section class="chapter"><div class="chapter-kicker">Capítulo 1</div><h2>Qué es OpenRouter</h2>
+<p class="lead">OpenRouter es una “central de pedidos” que te permite usar cientos de modelos de inteligencia artificial de distintos proveedores con una sola cuenta, una sola API key y un solo saldo.</p>
+<div class="grid2"><div class="card"><div class="eyebrow">Modelo de IA</div><p>El “chef” que genera las respuestas: Claude, GPT, Gemini, DeepSeek, etc. Cada uno tiene fortalezas y precios distintos.</p></div>
+<div class="card"><div class="eyebrow">Proveedor</div><p>La empresa que opera el servidor donde corre el modelo (Anthropic, OpenAI, Google u otros que alojan modelos abiertos).</p></div>
+<div class="card"><div class="eyebrow">API de IA</div><p>La forma en que un programa (n8n, OpenCode) le pide una respuesta al modelo, sin abrir una ventana de chat.</p></div>
+<div class="card"><div class="eyebrow">OpenRouter</div><p>Un intermediario que unifica esas APIs: cambias de modelo cambiando un nombre, sin crear otra cuenta.</p></div></div>
+<div class="diagram"><svg viewBox="0 0 620 110" width="640"><g font-family="Inter" font-size="11" text-anchor="middle">
+<rect x="5" y="30" width="100" height="46" rx="8" fill="#183153"/><text x="55" y="57" fill="#fff" font-weight="600">Puerto A&amp;M</text>
+<rect x="130" y="30" width="110" height="46" rx="8" fill="#FAFAF7" stroke="#E5E7EB"/><text x="185" y="52" fill="#183153" font-weight="600">n8n / OpenCode</text><text x="185" y="66" font-size="9" fill="#6B7280">tu herramienta</text>
+<rect x="265" y="30" width="110" height="46" rx="8" fill="#EAF2FF" stroke="#0866FF"/><text x="320" y="52" fill="#0866FF" font-weight="700">OpenRouter</text><text x="320" y="66" font-size="9" fill="#6B7280">1 clave · 1 saldo</text>
+<rect x="400" y="30" width="110" height="46" rx="8" fill="#FAFAF7" stroke="#E5E7EB"/><text x="455" y="52" fill="#183153" font-weight="600">Proveedor</text><text x="455" y="66" font-size="9" fill="#6B7280">ejecuta el modelo</text>
+<rect x="535" y="30" width="80" height="46" rx="8" fill="#FBEDEF" stroke="#B5172F"/><text x="575" y="57" fill="#B5172F" font-weight="600">Respuesta</text>
+<g stroke="#0866FF" stroke-width="1.5"><path d="M105 53h25"/><path d="M240 53h25"/><path d="M375 53h25"/><path d="M510 53h25"/></g></g></svg>
+<div class="figcap"><b>Figura 1.1</b> Recorrido de una solicitud. La respuesta regresa por el mismo camino.</div></div>
+<h3>Chat por suscripción vs. API</h3>
+<table class="t"><thead><tr><th style="width:24%"></th><th>ChatGPT / Claude (app de chat)</th><th>API (vía OpenRouter)</th></tr></thead><tbody>
+<tr><td>Quién lo usa</td><td>Una persona escribiendo</td><td>Un programa automatizado</td></tr>
+<tr><td>Cobro</td><td>Suscripción mensual fija</td><td>Pago por uso (tokens), con créditos prepagados</td></tr>
+<tr><td>Ideal para</td><td>Pensar, redactar, investigar</td><td>Clasificar 300 facturas cada noche en n8n</td></tr></tbody></table>
+<div class="callout warn"><div class="callout-title">Importante</div><p>Pagar ChatGPT o Claude <b>no</b> incluye créditos de API. Son productos separados con facturación separada. Para que n8n use un modelo necesitas créditos en OpenRouter (o en la API del proveedor).</p></div>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 2</div><h2>Crear una cuenta y conocer la interfaz</h2>
+<p class="lead">El registro toma dos minutos. Lo importante es saber dónde están las cinco secciones que usarás: modelos, claves, créditos, actividad y privacidad.</p>
+<figure class="shot"><img src="img/or_home.jpg"><div class="cap"><b>Paso 1 · Sitio oficial.</b> Entra a <a href="https://openrouter.ai">openrouter.ai</a> y pulsa <b>Sign up</b> (arriba a la derecha) o <b>Sign in</b> si ya tienes cuenta. Captura real de la página pública, 5-dic-2026.</div></figure>
+<div class="steps">
+<div class="step"><div class="step-n">2</div><div><h4>Crea la cuenta</h4><p>Usa el correo de trabajo del restaurante (no uno personal) para que la cuenta pertenezca al negocio. Activa la verificación en dos pasos si está disponible.</p></div></div>
+<div class="step"><div class="step-n">3</div><div><h4>Ubica las secciones</h4><p>Desde el menú de tu cuenta encontrarás las páginas de configuración. Las direcciones documentadas oficialmente son:</p></div></div></div>
+<table class="t"><thead><tr><th style="width:22%">Sección</th><th style="width:38%">Dirección</th><th>Para qué</th></tr></thead><tbody>
+<tr><td>Modelos</td><td><a href="https://openrouter.ai/models">openrouter.ai/models</a></td><td>Catálogo, precios y filtros (incluye filtro <i>Zero data retention</i>).</td></tr>
+<tr><td>API keys</td><td><a href="https://openrouter.ai/settings/keys">openrouter.ai/settings/keys</a></td><td>Crear, limitar y eliminar claves.</td></tr>
+<tr><td>Créditos</td><td>Menú de cuenta → Credits</td><td>Comprar saldo y ver el disponible.</td></tr>
+<tr><td>Actividad</td><td>Menú de cuenta → Activity</td><td>Consumo por modelo, clave y día; exportación.</td></tr>
+<tr><td>Privacidad</td><td><a href="https://openrouter.ai/settings/privacy">openrouter.ai/settings/privacy</a></td><td>Entrenamiento, ZDR, proveedores permitidos.</td></tr></tbody></table>
+<div class="callout info"><div class="callout-title">Sobre las capturas</div><p>Las pantallas que requieren iniciar sesión (dashboard, formulario de claves, privacidad) <b>no se capturaron</b>: no se usaron credenciales. Donde se muestran, son <b>esquemas de referencia</b> claramente marcados. Los nombres de botones pueden variar ligeramente; guíate por la dirección de la página.</p></div>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 3</div><h2>Crear una API key paso a paso</h2>
+<p class="lead">Una API key es la llave con la que n8n u OpenCode se identifican ante OpenRouter. Crea una por cada uso y ponle siempre un límite de gasto.</p>
+<div class="diagram"><div class="schematic-note"></div><svg viewBox="0 0 560 230" width="600"><g font-family="Inter">
+<rect x="0" y="0" width="560" height="230" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/><rect x="0" y="0" width="560" height="28" rx="10" fill="#FAFAF7"/><text x="16" y="18" font-size="10" fill="#6B7280">openrouter.ai/settings/keys</text>
+<text x="20" y="54" font-size="14" font-weight="700" fill="#171717">API Keys</text><rect x="440" y="40" width="100" height="24" rx="6" fill="#0866FF"/><text x="490" y="56" font-size="10" fill="#fff" text-anchor="middle">Create Key</text>
+<circle cx="430" cy="52" r="9" fill="#B5172F"/><text x="430" y="56" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<rect x="20" y="80" width="520" height="132" rx="8" fill="#FAFAF7" stroke="#E5E7EB"/>
+<text x="36" y="102" font-size="10" fill="#6B7280">Name</text><rect x="36" y="108" width="230" height="22" rx="5" fill="#fff" stroke="#0866FF"/><text x="44" y="123" font-size="10" fill="#171717">PUERTO_AM_N8N</text>
+<circle cx="278" cy="119" r="9" fill="#B5172F"/><text x="278" y="123" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+<text x="300" y="102" font-size="10" fill="#6B7280">Credit limit (USD)</text><rect x="300" y="108" width="110" height="22" rx="5" fill="#fff" stroke="#0866FF"/><text x="308" y="123" font-size="10" fill="#171717">5</text>
+<text x="420" y="102" font-size="10" fill="#6B7280">Reset</text><rect x="420" y="108" width="100" height="22" rx="5" fill="#fff" stroke="#E5E7EB"/><text x="428" y="123" font-size="10" fill="#171717">Monthly ▾</text>
+<circle cx="530" cy="146" r="9" fill="#B5172F"/><text x="530" y="150" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<rect x="36" y="160" width="400" height="22" rx="5" fill="#fff" stroke="#E5E7EB"/><text x="44" y="175" font-size="10" fill="#9CA3AF" font-family="DejaVu Sans Mono">sk-or-v1-████████████████████████</text>
+<rect x="444" y="160" width="76" height="22" rx="5" fill="#183153"/><text x="482" y="175" font-size="10" fill="#fff" text-anchor="middle">Copy</text>
+<circle cx="452" cy="196" r="9" fill="#B5172F"/><text x="452" y="200" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">4</text></g></svg>
+<div class="figcap"><b>Figura 3.1</b> Esquema del proceso (no es una captura): 1) crear, 2) nombre, 3) límite y reinicio, 4) copiar una sola vez.</div></div>
+<div class="steps">
+<div class="step"><div class="step-n">1</div><div><h4>Abre la sección de claves</h4><p>Ve a <a href="https://openrouter.ai/settings/keys">openrouter.ai/settings/keys</a> y pulsa el botón para crear una clave.</p></div></div>
+<div class="step"><div class="step-n">2</div><div><h4>Ponle un nombre descriptivo</h4><p><code>PUERTO_AM_N8N</code>, <code>PUERTO_AM_OPENCODE</code> o <code>PUERTO_AM_PRUEBAS</code>. Así sabrás en Actividad quién gastó qué.</p></div></div>
+<div class="step"><div class="step-n">3</div><div><h4>Fija un límite de crédito</h4><p>La documentación oficial recomienda un límite en cada clave. El reinicio puede ser <b>diario, semanal, mensual</b> o nunca (horario UTC). Sugerencia inicial: 5 USD mensuales para n8n y 3 USD para pruebas.</p></div></div>
+<div class="step"><div class="step-n">4</div><div><h4>Copia y guarda de inmediato</h4><p>La clave empieza con <code>sk-or-v1-</code>. Pégala directamente en la credencial de n8n o en el gestor de contraseñas. No la guardes en notas, chats ni documentos.</p></div></div>
+<div class="step"><div class="step-n">5</div><div><h4>Revocar y reemplazar</h4><p>Si sospechas que se expuso: elimínala en la misma página, crea otra con el mismo nombre + fecha y actualiza la credencial en n8n.</p></div></div></div>
+<div class="callout tip"><div class="callout-title">Comprobar una clave sin gastar</div><p>La API ofrece <code>GET https://openrouter.ai/api/v1/key</code>, que devuelve el límite, lo restante y el uso del día de la clave usada. En n8n puedes probarla con un nodo HTTP Request usando la credencial.</p></div>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 4</div><h2>Recorrido visual por la interfaz</h2>
+<p class="lead">Capturas reales de las páginas públicas tomadas el 5 de diciembre de 2026, más esquemas de referencia para las páginas privadas.</p>
+<figure class="shot"><img src="img/or_models.jpg"><div class="cap"><b>Paso 7 · Catálogo de modelos.</b> A la izquierda, filtros por modalidad, precio, <b>Zero data retention</b> y enrutamiento por región. Cada tarjeta muestra el nombre real, el proveedor, el contexto y el precio por millón de tokens de entrada y de salida.</div></figure>
+<figure class="shot"><img src="img/or_pricing.jpg"><div class="cap"><b>Paso 8 · Planes y precios.</b> Plan gratuito (con límite diario en modelos <code>:free</code>) y pago por uso. La comisión de plataforma se cobra al <b>comprar créditos</b> (5.5% en el plan estándar según la página de precios), no por solicitud.</div></figure>
+<table class="t"><thead><tr><th style="width:8%">#</th><th style="width:30%">Pantalla</th><th>Qué revisar</th><th style="width:20%">Tipo</th></tr></thead><tbody>
+<tr><td>1</td><td>Página principal</td><td>Botones Sign up / Sign in</td><td>Captura real</td></tr>
+<tr><td>2–3</td><td>Inicio de sesión y dashboard</td><td>Saldo y accesos a configuración</td><td>Requiere sesión · no capturada</td></tr>
+<tr><td>4–6</td><td>Claves, formulario y límites</td><td>Nombre, límite, reinicio</td><td>Esquema (Fig. 3.1)</td></tr>
+<tr><td>7</td><td>Catálogo de modelos</td><td>Precios, filtros, ZDR</td><td>Captura real</td></tr>
+<tr><td>8</td><td>Precios</td><td>Comisión y límites del plan</td><td>Captura real</td></tr>
+<tr><td>9</td><td>Actividad</td><td>Gasto por clave y modelo</td><td>Requiere sesión · no capturada</td></tr>
+<tr><td>10</td><td>Privacidad</td><td>Entrenamiento, ZDR, proveedores</td><td>Esquema (cap. 8)</td></tr></tbody></table>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 5</div><h2>Cómo funcionan los costos</h2>
+<p class="lead">Se paga por “tokens”: pedacitos de texto que el modelo lee (entrada) y escribe (salida). Con una fórmula sencilla puedes estimar tu gasto mensual antes de gastar.</p>
+<div class="grid3"><div class="card"><div class="eyebrow">Token</div><p>≈ ¾ de palabra en inglés; en español suele ser algo menos. 1,000 tokens ≈ 600–750 palabras.</p></div>
+<div class="card"><div class="eyebrow">Entrada</div><p>Instrucciones + datos que envías (prompt, archivo, contexto).</p></div>
+<div class="card"><div class="eyebrow">Salida</div><p>Lo que el modelo responde. Suele costar entre 3 y 10 veces más que la entrada.</p></div></div>
+<div class="callout info"><div class="callout-title">Fórmula</div><p><b>Costo = (tokens de entrada ÷ 1,000,000) × precio de entrada + (tokens de salida ÷ 1,000,000) × precio de salida</b></p></div>
+<h3>Escenarios estimados para Puerto A&amp;M</h3>
+<p class="mini">Supuestos: clasificar conceptos de gastos/facturas; cada solicitud ≈ 1,500 tokens de entrada y 300 de salida (intensivo: 3,000/600). Precios de <b>anthropic/claude-haiku-5.5</b> según el catálogo público de OpenRouter consultado el 5-dic-2026: <b>0.10 USD</b> por millón de entrada y <b>0.50 USD</b> por millón de salida. No incluye la comisión al comprar créditos ni el tipo de cambio.</p>
+<table class="t"><thead><tr><th>Escenario</th><th>Solicitudes/mes</th><th>Entrada</th><th>Salida</th><th>Cálculo</th><th>Costo estimado</th></tr></thead><tbody>
+<tr><td>Ocasional</td><td>200</td><td>0.3 M</td><td>0.06 M</td><td>0.3×0.10 + 0.06×0.50</td><td><b>≈ 0.06 USD</b></td></tr>
+<tr><td>Moderado</td><td>2,000</td><td>3 M</td><td>0.6 M</td><td>3×0.10 + 0.6×0.50</td><td><b>≈ 0.60 USD</b></td></tr>
+<tr><td>Intensivo</td><td>10,000</td><td>30 M</td><td>6 M</td><td>30×0.10 + 6×0.50</td><td><b>≈ 6.00 USD</b></td></tr>
+<tr><td>Intensivo con modelo avanzado</td><td>10,000</td><td>30 M</td><td>6 M</td><td>30×2 + 6×10 (claude-sonnet-5.5)</td><td><b>≈ 120 USD</b></td></tr></tbody></table>
+<div class="callout tip"><div class="callout-title">Lección</div><p>El modelo elegido cambia el costo hasta 20 veces. Usa modelos económicos para clasificar y reserva los avanzados para análisis puntuales. Los precios cambian: verifica en <a href="https://openrouter.ai/models">openrouter.ai/models</a> antes de presupuestar.</p></div>
+<h3>Modelos gratuitos: útiles, pero limitados</h3>
+<ul><li>Su identificador termina en <code>:free</code>.</li><li>Límite de <b>20 solicitudes por minuto</b> y <b>50 por día</b> si has comprado menos de 10 créditos en total; <b>1,000 por día</b> si has comprado al menos 10.</li><li>Los intentos fallidos cuentan para el límite diario. Disponibilidad y proveedores pueden cambiar sin aviso.</li><li><b>No</b> los uses con datos financieros reales sin revisar su política de datos (cap. 8).</li></ul>
+<p class="mini">Herramientas adicionales (por ejemplo, búsqueda web) pueden tener cargos propios y no quedan cubiertas por ZDR.</p>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 6</div><h2>Selección inteligente de modelos</h2>
+<p class="lead">No existe “el mejor modelo”: existe el adecuado para cada tarea. Esta tabla parte de modelos reales del catálogo, con precios verificados el 5-dic-2026.</p>
+<table class="t"><thead><tr><th style="width:24%">Modelo (ID real)</th><th style="width:12%">Proveedor</th><th style="width:15%">USD / M entrada · salida</th><th>Perfil (recomendación)</th><th style="width:22%">Uso sugerido en Puerto A&amp;M</th></tr></thead><tbody>
+<tr><td><code>anthropic/claude-haiku-5.5</code></td><td>Anthropic</td><td>0.10 · 0.50</td><td>Económico y rápido; buena extracción y clasificación.</td><td>Clasificar conceptos de gasto y facturas.</td></tr>
+<tr><td><code>deepseek/deepseek-v4-flash</code></td><td>DeepSeek</td><td>0.09 · 0.18</td><td>Muy económico; contexto amplio.</td><td>Pruebas con datos sintéticos; revisar política del proveedor antes de datos reales.</td></tr>
+<tr><td><code>openai/gpt-5.4-nano</code></td><td>OpenAI</td><td>0.20 · 1.25</td><td>Tareas simples y respuestas cortas.</td><td>Normalizar textos, etiquetas.</td></tr>
+<tr><td><code>mistralai/mistral-small-2603</code></td><td>Mistral</td><td>0.15 · 0.60</td><td>Económico de propósito general.</td><td>Alternativa para clasificación.</td></tr>
+<tr><td><code>google/gemini-3.5-flash-lite</code></td><td>Google</td><td>0.30 · 2.50</td><td>Rápido; entiende documentos e imágenes.</td><td>Leer PDF de estados de cuenta (con datos anonimizados).</td></tr>
+<tr><td><code>anthropic/claude-sonnet-5.5</code></td><td>Anthropic</td><td>2.00 · 10.00</td><td>Avanzado: razonamiento y programación.</td><td>Análisis de anomalías puntuales; OpenCode.</td></tr>
+<tr><td><code>google/gemma-4-31b-it:free</code></td><td>Google (abierto)</td><td>Gratis con límites</td><td>Modelo abierto gratuito.</td><td>Solo aprendizaje con datos ficticios.</td></tr></tbody></table>
+<div class="callout info"><div class="callout-title">Cómo leer esta tabla</div><p>Precios y nombres son reales del catálogo; la columna “Perfil” y “Uso sugerido” son <b>recomendaciones pedagógicas</b>, no clasificaciones oficiales. La política de datos depende del <b>proveedor concreto</b> que atienda la solicitud: revísala en la ficha de cada modelo (pestaña de proveedores) o filtra por <i>Zero data retention</i>.</p></div>
+<div class="grid4"><div class="card"><div class="eyebrow">Clasificación</div><p>Haiku 5.5, Mistral Small</p></div><div class="card"><div class="eyebrow">Tareas simples</div><p>GPT-5.4 nano</p></div><div class="card"><div class="eyebrow">Análisis complejo</div><p>Sonnet 5.5</p></div><div class="card"><div class="eyebrow">Programación</div><p>Sonnet 5.5 (vía OpenCode)</p></div></div>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 7</div><h2>Conexión con n8n</h2>
+<p class="lead">n8n incluye el nodo <b>OpenRouter Chat Model</b> (confirmado en el catálogo de nodos de una instancia actual). Se conecta a un nodo de IA como <i>Basic LLM Chain</i> o <i>AI Agent</i>.</p>
+<div class="steps">
+<div class="step"><div class="step-n">1</div><div><h4>Crear la credencial</h4><p>En n8n: <b>Credentials → Add credential → OpenRouter</b>. Nómbrala <code>OPENROUTER_N8N</code>.</p></div></div>
+<div class="step"><div class="step-n">2</div><div><h4>Pegar la API key</h4><p>Pega la clave <code>PUERTO_AM_N8N</code> y guarda. n8n la almacena cifrada; no volverá a mostrarse completa.</p></div></div>
+<div class="step"><div class="step-n">3</div><div><h4>Armar el flujo de prueba</h4><p><i>Manual Trigger</i> → <i>Basic LLM Chain</i> con el sub-nodo <i>OpenRouter Chat Model</i>.</p></div></div>
+<div class="step"><div class="step-n">4</div><div><h4>Elegir el modelo</h4><p>En el sub-nodo selecciona la credencial y el modelo, por ejemplo <code>anthropic/claude-haiku-5.5</code>.</p></div></div>
+<div class="step"><div class="step-n">5</div><div><h4>Ejecutar con datos ficticios</h4><p>Usa el prompt de abajo y pulsa <b>Test workflow</b>.</p></div></div>
+<div class="step"><div class="step-n">6</div><div><h4>Revisar respuesta, costo y errores</h4><p>Verifica que el JSON tenga la categoría esperada; en OpenRouter → Activity confirma que el gasto quedó bajo la clave <code>PUERTO_AM_N8N</code>.</p></div></div></div>
+<pre><code>Eres un asistente contable. Clasifica el siguiente concepto en UNA categoría:
+[Insumos de cocina, Bebidas, Servicios, Nómina, Renta, Mantenimiento, Otros].
+Responde solo JSON: {"categoria": "...", "confianza": 0-1, "motivo": "..."}
+
+Concepto (DATO FICTICIO): "Proveedor de verduras: $1,250 MXN"</code></pre>
+<p class="mini">Resultado esperado: <code>{"categoria":"Insumos de cocina", ...}</code>. Si la confianza es baja, el flujo debe enviar el caso a revisión humana, no decidir solo.</p>
+<h3>Alternativa: nodo HTTP Request</h3>
+<p>Si tu versión de n8n no tiene el nodo, usa <i>HTTP Request</i> con la API compatible con OpenAI:</p>
+<pre><code>Método:  POST
+URL:     https://openrouter.ai/api/v1/chat/completions
+Auth:    credencial de tipo Header Auth → Name: Authorization · Value: Bearer &lt;tu clave&gt;
+Body (JSON):
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [{"role": "user", "content": "Clasifica: Proveedor de verduras: $1,250 MXN"}],
+  "provider": { "data_collection": "deny" }
+}</code></pre>
+<p class="mini">El archivo <code>RECURSOS_PRACTICOS/n8n_openrouter_ejemplo_sanitizado.json</code> contiene este flujo listo para importar, sin credenciales.</p>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 8</div><h2>Privacidad y control de consumo</h2>
+<p class="lead">OpenRouter permite decidir a qué proveedores se envían tus datos. Para información financiera real, la configuración de privacidad es tan importante como el modelo.</p>
+<table class="t"><thead><tr><th style="width:26%">Concepto</th><th>Qué significa (según la documentación oficial)</th></tr></thead><tbody>
+<tr><td>Entrenamiento</td><td>Puedes desactivar el uso de proveedores que entrenan con tus datos; hay ajustes separados para modelos de pago y gratuitos.</td></tr>
+<tr><td>Zero Data Retention (ZDR)</td><td>Sin almacenamiento rutinario de prompts ni respuestas después de procesarlos (con una excepción documentada para revisión de abuso infantil). Se activa por grupo de modelos en la configuración o por solicitud con <code>"provider": {"zdr": true}</code>.</td></tr>
+<tr><td><code>data_collection: "deny"</code></td><td>Por solicitud: usar solo proveedores que no recolectan datos del usuario. El valor por defecto es <code>"allow"</code>.</td></tr>
+<tr><td>Proveedores permitidos</td><td>Con <code>only</code> / <code>ignore</code> puedes limitar a qué proveedores se enruta.</td></tr>
+<tr><td>Herramientas</td><td>ZDR no cubre plugins ni herramientas como búsqueda web.</td></tr></tbody></table>
+<div class="diagram"><div class="schematic-note"></div><svg viewBox="0 0 560 150" width="580"><g font-family="Inter" font-size="10">
+<rect x="0" y="0" width="560" height="150" rx="10" fill="#fff" stroke="#E5E7EB"/><text x="16" y="22" fill="#6B7280">openrouter.ai/settings/privacy</text>
+<text x="20" y="50" fill="#171717" font-weight="600">Permitir proveedores que entrenan con mis datos (pago)</text><rect x="480" y="38" width="36" height="18" rx="9" fill="#E5E7EB"/><circle cx="489" cy="47" r="7" fill="#fff"/><text x="525" y="51" fill="#15803D">off</text>
+<text x="20" y="80" fill="#171717" font-weight="600">Permitir proveedores que entrenan con mis datos (gratuitos)</text><rect x="480" y="68" width="36" height="18" rx="9" fill="#E5E7EB"/><circle cx="489" cy="77" r="7" fill="#fff"/><text x="525" y="81" fill="#15803D">off</text>
+<text x="20" y="110" fill="#171717" font-weight="600">Solo endpoints ZDR (por grupo de modelos)</text><rect x="480" y="98" width="36" height="18" rx="9" fill="#0866FF"/><circle cx="507" cy="107" r="7" fill="#fff"/><text x="525" y="111" fill="#0866FF">on</text>
+<text x="20" y="136" fill="#9CA3AF" font-size="9">Los nombres reales de los controles pueden diferir; la función está documentada en /docs/features/zdr.</text></g></svg>
+<div class="figcap"><b>Figura 8.1</b> Configuración recomendada para la clave de producción (esquema).</div></div>
+<div class="callout warn"><div class="callout-title">Sin garantías universales</div><p>Cada proveedor tiene su propia política. Activar ZDR puede reducir los modelos disponibles: si aparece un error 503 (“no hay proveedor que cumpla los requisitos”), es la privacidad funcionando, no una falla.</p></div>
+<h3>Control de consumo — rutina</h3>
+<ul class="check"><li class="must"><span class="tag">Imprescindible</span> Límite de crédito en cada clave.</li><li class="rec"><span class="tag">Recomendable</span> Revisar Activity cada semana (5 minutos).</li><li class="rec"><span class="tag">Recomendable</span> Compras de crédito pequeñas (10 USD) en lugar de recarga automática.</li></ul>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 9</div><h2>Solución de problemas y checklist</h2>
+<p class="lead">Los códigos de error de OpenRouter dicen exactamente qué pasó. Esta tabla traduce cada uno a una acción.</p>
+<table class="t"><thead><tr><th style="width:9%">Código</th><th style="width:24%">Significado</th><th>Causa típica</th><th style="width:30%">Qué hacer</th></tr></thead><tbody>
+<tr><td>401</td><td>Credencial inválida</td><td>Clave mal copiada, eliminada o expirada; falta “Bearer ”.</td><td>Copiar de nuevo o crear otra clave; revisar el encabezado.</td></tr>
+<tr><td>402</td><td>Créditos insuficientes</td><td>Saldo agotado o límite de la clave alcanzado.</td><td>Agregar créditos o subir el límite; esperar el reinicio.</td></tr>
+<tr><td>403</td><td>Prohibido</td><td>Límite de presupuesto, guardrail o moderación.</td><td>Revisar límites y el contenido enviado.</td></tr>
+<tr><td>400</td><td>Solicitud incorrecta</td><td>JSON mal formado o parámetro inválido.</td><td>Validar el cuerpo; revisar el ID del modelo.</td></tr>
+<tr><td>408</td><td>Tiempo de espera</td><td>Respuesta muy larga o servicio lento.</td><td>Reintentar; reducir el texto enviado.</td></tr>
+<tr><td>429</td><td>Rate limit</td><td>Demasiadas solicitudes (p. ej. &gt;20/min en gratuitos) o límite del proveedor.</td><td>Activar <i>Retry on fail</i> con espera en n8n; procesar en lotes.</td></tr>
+<tr><td>502</td><td>Modelo caído</td><td>El proveedor falló.</td><td>Reintentar o cambiar de modelo.</td></tr>
+<tr><td>503</td><td>Sin proveedor disponible</td><td>Ningún proveedor cumple tus requisitos (p. ej. ZDR o <code>data_collection: deny</code>).</td><td>Elegir un modelo con endpoints compatibles; no relajar la privacidad para datos reales.</td></tr></tbody></table>
+<h3>Checklist de configuración completa</h3>
+<ul class="check"><li class="must"><span class="tag">Imprescindible</span> Cuenta con correo del negocio y 2FA.</li><li class="must"><span class="tag">Imprescindible</span> Claves separadas: N8N, OPENCODE, PRUEBAS, cada una con límite.</li><li class="must"><span class="tag">Imprescindible</span> Entrenamiento desactivado en privacidad.</li><li class="must"><span class="tag">Imprescindible</span> Clave de n8n solo en Credentials.</li><li class="rec"><span class="tag">Recomendable</span> ZDR para el flujo con datos reales.</li><li class="rec"><span class="tag">Recomendable</span> Prueba con “Proveedor de verduras: $1,250 MXN” exitosa.</li><li class="opt"><span class="tag">Opcional</span> Alertas de saldo bajo si la interfaz lo ofrece.</li></ul>
+<h3>Glosario</h3>
+<table class="t"><tbody><tr><td style="width:22%"><b>Crédito</b></td><td>Saldo prepagado en USD que se descuenta con el uso.</td></tr><tr><td><b>Endpoint</b></td><td>Dirección de la API, p. ej. <code>/api/v1/chat/completions</code>.</td></tr><tr><td><b>Rate limit</b></td><td>Máximo de solicitudes por periodo.</td></tr><tr><td><b>Token</b></td><td>Unidad de texto que se cobra.</td></tr><tr><td><b>ZDR</b></td><td>Zero Data Retention: sin retención rutinaria de datos.</td></tr></tbody></table>
+<h3>Fuentes · verificación 5-dic-2026</h3>
+<ul class="src"><li><a href="https://openrouter.ai/docs/quickstart">openrouter.ai/docs/quickstart</a> · <a href="https://openrouter.ai/docs/api-reference/authentication">authentication</a> · <a href="https://openrouter.ai/docs/api-reference/limits">limits</a></li>
+<li><a href="https://openrouter.ai/docs/features/privacy-and-logging">privacy-and-logging</a> · <a href="https://openrouter.ai/docs/features/zdr">zdr</a> · <a href="https://openrouter.ai/docs/features/provider-routing">provider-routing</a></li>
+<li><a href="https://openrouter.ai/pricing">openrouter.ai/pricing</a> · catálogo <a href="https://openrouter.ai/api/v1/models">api/v1/models</a> (precios) · página de errores de la documentación.</li>
+<li>Catálogo de nodos de una instancia n8n actual (nodo <i>OpenRouter Chat Model</i>). La página <a href="https://docs.n8n.io/integrations/builtin/credentials/openrouter/">docs.n8n.io · credencial OpenRouter</a> no pudo consultarse.</li></ul>
+</section>
