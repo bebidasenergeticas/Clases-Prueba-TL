@@ -1,0 +1,29 @@
+# Secretos — nunca al repositorio
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.cer
+*.pfx
+secrets/
+CLAUDE.local.md
+
+# Datos reales del restaurante (viven en Drive/Supabase, no aquí)
+data/real/
+*.xml
+!tests/synthetic-data/**/*.xml
+estados_de_cuenta/
+facturas/
+
+# Exportaciones de n8n con datos de ejecución
+automation/n8n/**/executions/
+
+# Sistema y dependencias
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
+dist/
+.vercel/

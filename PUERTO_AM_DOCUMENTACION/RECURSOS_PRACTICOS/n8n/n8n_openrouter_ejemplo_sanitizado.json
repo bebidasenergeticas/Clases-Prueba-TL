@@ -1,0 +1,91 @@
+{
+  "name": "PUERTO_AM · Prueba clasificación OpenRouter (SANITIZADO)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "concepto",
+              "value": "Proveedor de verduras: $1,250 MXN",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2",
+      "name": "Dato ficticio",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"anthropic/claude-haiku-5.5\",\n  \"provider\": { \"data_collection\": \"deny\" },\n  \"messages\": [\n    {\"role\": \"system\", \"content\": \"Clasifica el concepto en UNA categoría: Insumos de cocina, Bebidas, Servicios, Nómina, Renta, Mantenimiento, Otros. Responde solo JSON: {\\\"categoria\\\":\\\"...\\\",\\\"confianza\\\":0-1,\\\"motivo\\\":\\\"...\\\"}\"},\n    {\"role\": \"user\", \"content\": {{ JSON.stringify($json.concepto) }} }\n  ]\n}",
+        "options": {}
+      },
+      "id": "3",
+      "name": "OpenRouter (HTTP Request)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REEMPLAZAR",
+          "name": "OPENROUTER_HEADER (Authorization: Bearer <clave>)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Dato ficticio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dato ficticio": {
+      "main": [
+        [
+          {
+            "node": "OpenRouter (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "pinData": {}
+}

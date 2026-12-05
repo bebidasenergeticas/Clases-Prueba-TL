@@ -1,0 +1,213 @@
+<section class="chapter"><div class="chapter-kicker">Capítulo 1</div><h2>Qué es un sistema multiagente</h2>
+<p class="lead">Varias inteligencias artificiales trabajando sobre el mismo proyecto, cada una con un rol, coordinadas por una persona y por documentos compartidos. No es magia ni comunicación directa entre IAs: es organización.</p>
+<div class="analogy"><p>Viridiana es la <b>directora del restaurante</b>. Claude Code es el <b>jefe de cocina</b> que prepara los platillos (código); ChatGPT es el <b>gerente de compras</b> que investiga proveedores y redacta especificaciones; OpenCode es el <b>control de calidad</b> que prueba cada platillo antes de servirlo. Todos escriben en la misma <b>bitácora de cocina</b> (el repositorio) para que el siguiente turno sepa qué pasó.</p></div>
+<table class="t"><thead><tr><th style="width:24%">Concepto</th><th>Qué es</th><th style="width:32%">En Puerto A&amp;M</th></tr></thead><tbody>
+<tr><td>Agente</td><td>IA capaz de usar herramientas para cumplir una tarea.</td><td>Claude Code, OpenCode, ChatGPT.</td></tr>
+<tr><td>Especialista</td><td>Agente con un rol acotado.</td><td>OpenCode como revisor.</td></tr>
+<tr><td>Orquestador</td><td>Quien decide qué tarea va a quién.</td><td><b>Viridiana</b> (no una IA).</td></tr>
+<tr><td>Contexto compartido</td><td>Información que todos leen antes de trabajar.</td><td>AGENTS.md y carpeta <code>knowledge/</code>.</td></tr>
+<tr><td>Tarea</td><td>Unidad de trabajo con objetivo y criterio de terminado.</td><td>Fila en TASKS.md.</td></tr>
+<tr><td>Transferencia (handoff)</td><td>Entrega documentada del trabajo al siguiente.</td><td>Bloque en HANDOFF.md.</td></tr>
+<tr><td>Revisión cruzada</td><td>Un agente revisa lo que hizo otro.</td><td>OpenCode revisa código de Claude Code.</td></tr></tbody></table>
+<div class="callout info"><div class="callout-title">Realidad técnica</div><p>Claude Code, ChatGPT y OpenCode <b>no se hablan entre sí en tiempo real</b>. Se coordinan porque leen y escriben los mismos archivos. Esa es la base sencilla y confiable de este sistema.</p></div>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 2</div><h2>Responsabilidades de cada herramienta</h2>
+<p class="lead">Roles iniciales propuestos. Son configurables: no reflejan límites de los productos, sino una división de trabajo que evita duplicar esfuerzos.</p>
+<div class="grid2">
+<div class="card"><div class="eyebrow">Directora del sistema</div><h4>Viridiana</h4><ul><li>Define objetivos y prioridades.</li><li>Autoriza decisiones importantes.</li><li>Revisa resultados.</li><li>Controla las cuentas y credenciales.</li></ul></div>
+<div class="card"><div class="eyebrow">Desarrollador principal</div><h4>Claude Code</h4><ul><li>Construye funcionalidades y automatizaciones.</li><li>Trabaja con código.</li><li>Resuelve problemas técnicos.</li><li>Mantiene la arquitectura.</li></ul></div>
+<div class="card"><div class="eyebrow">Investigador y coordinador</div><h4>ChatGPT (espacio de trabajo)</h4><ul><li>Investiga documentación y alternativas.</li><li>Redacta guías y especificaciones.</li><li>Ayuda a gestionar tareas.</li><li>Revisa decisiones técnicas.</li><li>Solo con archivos y conectores autorizados.</li></ul></div>
+<div class="card"><div class="eyebrow">Revisor y desarrollador complementario</div><h4>OpenCode</h4><ul><li>Audita código e identifica errores.</li><li>Ejecuta pruebas.</li><li>Mejora documentación.</li><li>Propone alternativas y mantenimiento.</li></ul></div></div>
+<div class="callout tip"><div class="callout-title">Regla práctica</div><p>Una tarea = un responsable a la vez. Si dos agentes necesitan el mismo archivo, trabajan uno después del otro o en ramas separadas (cap. 7).</p></div>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 3</div><h2>Arquitectura de conocimiento compartido</h2>
+<p class="lead">Una única fuente de verdad para código y documentación técnica, y un espacio separado para la información financiera real. Nunca se mezclan.</p>
+<div class="diagram"><svg viewBox="0 0 600 230" width="640"><g font-family="Inter" font-size="10">
+<rect x="10" y="10" width="270" height="210" rx="10" fill="#EAF2FF" stroke="#0866FF"/><text x="25" y="32" font-size="12" font-weight="700" fill="#0866FF">Espacio A · Repositorio técnico privado</text>
+<g fill="#183153"><text x="25" y="58">• Código y parsers</text><text x="25" y="76">• Configuraciones NO secretas</text><text x="25" y="94">• Workflows de n8n sanitizados</text><text x="25" y="112">• Documentación e instrucciones</text><text x="25" y="130">• Tareas, handoff, decisiones</text><text x="25" y="148">• Pruebas con datos sintéticos</text></g>
+<text x="25" y="185" fill="#6B7280">Lo leen: Claude Code, OpenCode,</text><text x="25" y="199" fill="#6B7280">ChatGPT (vía conector/archivos)</text>
+<rect x="320" y="10" width="270" height="210" rx="10" fill="#FBEDEF" stroke="#B5172F"/><text x="335" y="32" font-size="12" font-weight="700" fill="#B5172F">Espacio B · Información empresarial</text>
+<g fill="#183153"><text x="335" y="58">• Estados bancarios</text><text x="335" y="76">• Facturas y CFDI</text><text x="335" y="94">• Datos de proveedores</text><text x="335" y="112">• Documentos financieros</text><text x="335" y="130">• Reportes internos</text></g>
+<text x="335" y="185" fill="#6B7280">Vive en: Google Drive y Supabase</text><text x="335" y="199" fill="#6B7280">Acceso: Viridiana, n8n, socios (lectura)</text>
+<path d="M282 115 H318" stroke="#B5172F" stroke-width="2" stroke-dasharray="4 3"/><text x="300" y="108" text-anchor="middle" font-size="16" fill="#B5172F">✕</text></g></svg>
+<div class="figcap"><b>Figura 3.1</b> La información bancaria no se copia al repositorio de programación.</div></div>
+<h3>Cómo se aplica</h3><ul><li>El código lee datos reales en producción (n8n en Hostinger) usando credenciales del servidor, no copias en el repositorio.</li><li>Para desarrollar y probar se usan archivos de <code>tests/synthetic-data/</code> con la misma estructura que los reales.</li><li>El <code>.gitignore</code> bloquea <code>.env</code>, XML, carpetas de facturas y estados de cuenta.</li></ul>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 4</div><h2>Estructura del repositorio</h2>
+<p class="lead">La estructura propuesta se adopta tal cual: es suficientemente simple para una persona y deja un lugar claro para cada cosa.</p>
+<div class="grid2"><pre><code>PUERTO-AM-AI/
+├── README.md
+├── AGENTS.md
+├── CLAUDE.md
+├── .gitignore
+├── .env.example
+├── knowledge/
+│   ├── CONTEXTO_MAESTRO.md
+│   ├── ARQUITECTURA.md
+│   ├── REGLAS_FINANCIERAS.md
+│   ├── GLOSARIO.md
+│   ├── ESTADO_ACTUAL.md
+│   └── DECISIONES.md
+├── coordination/
+│   ├── TASKS.md
+│   ├── HANDOFF.md
+│   ├── CHANGELOG.md
+│   └── PENDING_APPROVALS.md
+├── automation/
+│   ├── n8n/  integrations/
+│   └── parsers/  reconciliation/
+├── dashboard/
+├── database/ schema/ migrations/
+├── tests/ synthetic-data/
+└── docs/ manuals/ troubleshooting/</code></pre>
+<table class="t"><thead><tr><th style="width:38%">Elemento</th><th>Para qué sirve</th></tr></thead><tbody>
+<tr><td>AGENTS.md</td><td>Instrucciones centrales para todos los agentes.</td></tr>
+<tr><td>CLAUDE.md</td><td>Importa AGENTS.md (<code>@AGENTS.md</code>) + notas de Claude Code.</td></tr>
+<tr><td>.env.example</td><td>Nombres de variables sin valores reales.</td></tr>
+<tr><td>knowledge/</td><td>Lo que no cambia seguido: contexto, reglas, arquitectura, decisiones.</td></tr>
+<tr><td>coordination/</td><td>Lo que cambia a diario: tareas, transferencias, cambios, aprobaciones.</td></tr>
+<tr><td>automation/</td><td>Workflows sanitizados, integraciones, lectores de bancos, conciliación.</td></tr>
+<tr><td>dashboard/</td><td>Código del dashboard privado.</td></tr>
+<tr><td>database/</td><td>Esquema SQL y migraciones (se aplican solo con aprobación).</td></tr>
+<tr><td>tests/synthetic-data/</td><td>Datos ficticios para pruebas.</td></tr>
+<tr><td>docs/</td><td>Manuales y solución de problemas.</td></tr></tbody></table></div>
+<div class="callout info"><div class="callout-title">Por qué AGENTS.md y CLAUDE.md</div><p>OpenCode lee <b>AGENTS.md</b> (y si no existe, CLAUDE.md). Claude Code lee <b>CLAUDE.md</b>, que puede importar AGENTS.md con <code>@AGENTS.md</code>. Así hay <b>una sola fuente</b> de instrucciones y ninguna duplicación. A ChatGPT se le comparte AGENTS.md como archivo o mediante un conector.</p></div>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 5</div><h2>Archivos de coordinación (plantillas)</h2>
+<p class="lead">Plantillas completas, listas para copiar. También están como archivos en <code>RECURSOS_PRACTICOS/plantillas_repositorio/</code>. Ninguna contiene credenciales reales.</p>
+<!--INCLUDE plantillas_repositorio/AGENTS.md-->
+<!--INCLUDE plantillas_repositorio/CLAUDE.md-->
+<!--INCLUDE plantillas_repositorio/knowledge/CONTEXTO_MAESTRO.md-->
+<!--INCLUDE plantillas_repositorio/knowledge/ESTADO_ACTUAL.md-->
+<!--INCLUDE plantillas_repositorio/coordination/TASKS.md-->
+<!--INCLUDE plantillas_repositorio/coordination/HANDOFF.md-->
+<!--INCLUDE plantillas_repositorio/knowledge/DECISIONES.md-->
+<!--INCLUDE plantillas_repositorio/coordination/CHANGELOG.md-->
+<!--INCLUDE plantillas_repositorio/coordination/PENDING_APPROVALS.md-->
+<!--INCLUDE plantillas_repositorio/.gitignore-->
+<!--INCLUDE plantillas_repositorio/.env.example-->
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 6</div><h2>Cómo compartir el proyecto</h2>
+<p class="lead">Dos opciones complementarias. Recomendación: empezar con la carpeta local y pasar a GitHub privado en cuanto haya código que valga la pena versionar.</p>
+<div class="grid2"><div class="card"><div class="eyebrow">Opción 1</div><h4>Carpeta local compartida</h4><p>Claude Code y OpenCode abren la misma carpeta en tu Mac. Sencillo y sin cuentas adicionales. Limitación: ChatGPT no ve esa carpeta automáticamente, y no hay historial de versiones sin Git.</p></div>
+<div class="card"><div class="eyebrow">Opción 2</div><h4>Repositorio privado en GitHub</h4><p>Historial completo, ramas y revisiones. Claude Code y OpenCode trabajan sobre una copia local; ChatGPT puede leerlo si se autoriza un conector de GitHub en tu plan, o compartiéndole archivos.</p></div></div>
+<h3>Crear un repositorio privado (GitHub, pasos oficiales)</h3>
+<div class="steps"><div class="step"><div class="step-n">1</div><div><h4>Nuevo repositorio</h4><p>En github.com, ícono <b>+</b> (arriba a la derecha) → <b>New repository</b>. Atajo: <a href="https://github.com/new?visibility=private">github.com/new?visibility=private</a>.</p></div></div>
+<div class="step"><div class="step-n">2</div><div><h4>Nombre y visibilidad</h4><p>Nombre <code>PUERTO-AM-AI</code>, visibilidad <b>Private</b>. Sin README (lo traes de las plantillas).</p></div></div>
+<div class="step"><div class="step-n">3</div><div><h4>Create repository</h4><p>GitHub muestra los comandos para conectar tu carpeta.</p></div></div></div>
+<h3>Primera subida y sincronización</h3>
+<pre><code># Una sola vez, dentro de la carpeta PUERTO-AM-AI
+git init
+git add .
+git status                 # confirma que NO aparece ningún .env
+git commit -m "Estructura inicial"
+git branch -M main
+git remote add origin https://github.com/&lt;tu-usuario&gt;/PUERTO-AM-AI.git
+git push -u origin main
+
+# Uso diario
+git pull                   # traer cambios
+git add . &amp;&amp; git commit -m "Describe el cambio"
+git push                   # enviar cambios</code></pre>
+<table class="t"><thead><tr><th style="width:20%">Concepto</th><th>Qué es</th><th style="width:34%">Analogía</th></tr></thead><tbody>
+<tr><td>Commit</td><td>Fotografía guardada de los archivos con una descripción.</td><td>Una entrada en la bitácora de cocina.</td></tr>
+<tr><td>Rama</td><td>Línea de trabajo paralela que no afecta <code>main</code>.</td><td>Probar una receta en una estación aparte.</td></tr>
+<tr><td>Pull request</td><td>Solicitud para integrar una rama a <code>main</code>, con revisión.</td><td>El chef pide al control de calidad aprobar el platillo.</td></tr>
+<tr><td>Recuperar versión</td><td>Volver a un commit anterior (<code>git revert &lt;commit&gt;</code> o desde la web).</td><td>Volver a la receta que funcionaba.</td></tr></tbody></table>
+<div class="callout warn"><div class="callout-title">Lo que no debes suponer</div><p>ChatGPT no tiene acceso automático a tu carpeta local ni a las sesiones de Claude Code u OpenCode. El acceso real se da por: archivos que le subes, un repositorio de GitHub conectado mediante un conector autorizado (si tu plan lo ofrece), o copiando el contenido. Verifica en la configuración de tu espacio de trabajo de ChatGPT qué conectores están disponibles.</p></div>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 7</div><h2>Protocolo de colaboración</h2>
+<p class="lead">Doce pasos que cualquier agente sigue en cada sesión. Para Viridiana: trabajo secuencial primero; ramas separadas solo cuando haga falta trabajar en paralelo.</p>
+<div class="grid3">
+<div class="card"><div class="eyebrow">1</div><p>Leer el contexto maestro.</p></div><div class="card"><div class="eyebrow">2</div><p>Consultar el estado actual.</p></div><div class="card"><div class="eyebrow">3</div><p>Revisar las tareas pendientes.</p></div>
+<div class="card"><div class="eyebrow">4</div><p>Seleccionar una tarea.</p></div><div class="card"><div class="eyebrow">5</div><p>Registrar quién trabaja en ella (TASKS.md).</p></div><div class="card"><div class="eyebrow">6</div><p>Analizar los archivos relevantes.</p></div>
+<div class="card"><div class="eyebrow">7</div><p>Implementar los cambios (en su rama).</p></div><div class="card"><div class="eyebrow">8</div><p>Ejecutar pruebas con datos sintéticos.</p></div><div class="card"><div class="eyebrow">9</div><p>Documentar resultados (CHANGELOG).</p></div>
+<div class="card"><div class="eyebrow">10</div><p>Actualizar HANDOFF.md.</p></div><div class="card"><div class="eyebrow">11</div><p>Solicitar aprobación (PENDING_APPROVALS).</p></div><div class="card"><div class="eyebrow">12</div><p>Entregar al siguiente agente.</p></div></div>
+<div class="callout ok"><div class="callout-title">Cómo se evitan conflictos</div><p>Una tarea EN CURSO tiene un solo responsable. Nadie edita archivos de una tarea ajena. Si se trabaja en paralelo, cada agente usa su rama (<code>feature/bbva-parser</code>, <code>review/bbva-parser</code>) y Viridiana integra con un pull request.</p></div>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 8</div><h2>Protocolo de transferencia de trabajo</h2>
+<p class="lead">El handoff es lo que hace que un agente nuevo pueda continuar sin leer conversaciones anteriores.</p>
+<pre><code>## 2026-12-10 18:30 · Claude Code → OpenCode
+- Objetivo: leer estados de cuenta BBVA en CSV sin errores de fecha ni signo.
+- Tarea realizada: T-001 (rama feature/bbva-parser)
+- Archivos modificados: automation/parsers/bbva_parser.py, tests/test_bbva_parser.py
+- Decisiones tomadas: fechas siempre dd/mm/aaaa; cargos negativos, abonos positivos.
+- Pruebas realizadas y resultado: 6/6 OK con tests/synthetic-data/bbva_ficticio.csv
+- Problemas encontrados: filas de "SALDO" se confundían con movimientos (resuelto).
+- Pendientes: probar archivo con 2 meses en un solo CSV.
+- Riesgos: el formato real puede variar; validar con Viridiana usando un archivo real fuera del repo.
+- Próximo paso sugerido: OpenCode (agente "revision") revisa y corre pruebas.
+- Aprobaciones necesarias: A-002 fusionar a main tras la revisión.</code></pre>
+<p class="mini">Ejemplo ilustrativo: fechas, resultados y archivos son ficticios.</p>
+<h3>Cómo lo usa cada agente</h3>
+<ul><li><b>Claude Code</b> deja la tarea preparada: rama con commits, pruebas pasando, bloque en HANDOFF y estado “EN REVISIÓN”.</li>
+<li><b>OpenCode</b> lee AGENTS.md y el último handoff, cambia a la rama y revisa con el agente “revision”.</li>
+<li><b>ChatGPT</b> interpreta el contexto documentado cuando le compartes HANDOFF.md, TASKS.md y ESTADO_ACTUAL.md (o los lee por un conector autorizado).</li></ul>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 9</div><h2>Ejemplo completo: lector de estados de cuenta BBVA</h2>
+<p class="lead">Un caso de principio a fin con datos sintéticos. Muestra quién hace qué, con qué prompt y dónde queda registrado.</p>
+<div class="diagram"><svg viewBox="0 0 620 120" width="640"><g font-family="Inter" font-size="9" text-anchor="middle">
+<g fill="#FFFFFF" stroke="#E5E7EB"><rect x="5" y="30" width="78" height="56" rx="8"/><rect x="92" y="30" width="78" height="56" rx="8"/><rect x="179" y="30" width="78" height="56" rx="8"/><rect x="266" y="30" width="78" height="56" rx="8"/><rect x="353" y="30" width="78" height="56" rx="8"/><rect x="440" y="30" width="78" height="56" rx="8"/><rect x="527" y="30" width="88" height="56" rx="8"/></g>
+<g font-weight="700" fill="#0866FF"><text x="44" y="48">1 Viridiana</text><text x="131" y="48">2 ChatGPT</text><text x="218" y="48">3 Claude Code</text><text x="305" y="48">4 OpenCode</text><text x="392" y="48">5 Claude Code</text><text x="479" y="48">6 Viridiana</text><text x="571" y="48">7 Registro</text></g>
+<g fill="#183153"><text x="44" y="64">detecta</text><text x="44" y="76">el problema</text><text x="131" y="64">investiga y</text><text x="131" y="76">especifica</text><text x="218" y="64">implementa</text><text x="218" y="76">(sintéticos)</text><text x="305" y="64">revisa y</text><text x="305" y="76">prueba</text><text x="392" y="64">corrige</text><text x="392" y="76">observaciones</text><text x="479" y="64">valida</text><text x="479" y="76">resultado</text><text x="571" y="64">DECISIONES +</text><text x="571" y="76">documentación</text></g>
+<g stroke="#0866FF" stroke-width="1.4"><path d="M83 58h9"/><path d="M170 58h9"/><path d="M257 58h9"/><path d="M344 58h9"/><path d="M431 58h9"/><path d="M518 58h9"/></g>
+<path d="M392 92 C392 110 305 110 305 92" fill="none" stroke="#B5172F" stroke-dasharray="3 2"/><text x="348" y="114" fill="#B5172F">ciclo de corrección</text></g></svg>
+<div class="figcap"><b>Figura 9.1</b> Flujo de siete pasos.</div></div>
+<table class="t"><thead><tr><th style="width:18%">Paso</th><th>Prompt / acción</th><th style="width:22%">Queda en</th></tr></thead><tbody>
+<tr><td>1 · Viridiana</td><td>Crea T-001 en TASKS.md: “El lector de BBVA confunde fechas y la fila de saldo. Criterio: 0 errores con el archivo sintético.”</td><td>TASKS.md</td></tr>
+<tr><td>2 · ChatGPT</td><td>“Con los archivos adjuntos (AGENTS.md, TASKS.md, ejemplo sintético de BBVA), propone una especificación técnica para leer el CSV: columnas, formato de fecha, signos, filas a ignorar y casos de prueba. Marca supuestos como PENDIENTE.”</td><td>docs/manuals/spec_bbva.md</td></tr>
+<tr><td>3 · Claude Code</td><td>“Lee AGENTS.md y docs/manuals/spec_bbva.md. En la rama feature/bbva-parser implementa automation/parsers/bbva_parser.py con pruebas usando solo tests/synthetic-data/. Al terminar, actualiza HANDOFF y CHANGELOG.”</td><td>Rama + HANDOFF</td></tr>
+<tr><td>4 · OpenCode</td><td>Agente “revision”: “Lee el último HANDOFF. Revisa git diff main...feature/bbva-parser, corre pytest y entrega hallazgos Crítico/Importante/Menor con archivo y línea.”</td><td>HANDOFF (revisión)</td></tr>
+<tr><td>5 · Claude Code</td><td>“Atiende los hallazgos del último HANDOFF de OpenCode. Explica cada corrección y vuelve a correr las pruebas.”</td><td>Commits + HANDOFF</td></tr>
+<tr><td>6 · Viridiana</td><td>Prueba con un estado de cuenta real <b>fuera del repositorio</b> (en su equipo) y aprueba A-002 en PENDING_APPROVALS.</td><td>PENDING_APPROVALS</td></tr>
+<tr><td>7 · Registro</td><td>“Registra en DECISIONES.md el formato adoptado y actualiza ESTADO_ACTUAL.md: Parser BBVA = funcionando con evidencia de pruebas.”</td><td>knowledge/</td></tr></tbody></table>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 10</div><h2>MCP, APIs y comunicación avanzada</h2>
+<p class="lead">Existen formas de conectar agentes y herramientas de manera automática. Son útiles, pero no son un requisito para empezar.</p>
+<table class="t"><thead><tr><th style="width:24%">Concepto</th><th>Explicación sencilla</th></tr></thead><tbody>
+<tr><td>API</td><td>Reglas para que dos programas se comuniquen (Guía 01, cap. 3).</td></tr>
+<tr><td>Webhook</td><td>Una dirección que “escucha”: cuando otro sistema le envía un aviso, n8n arranca un flujo.</td></tr>
+<tr><td>MCP</td><td>Model Context Protocol: estándar abierto para conectar herramientas y datos a una IA de forma uniforme.</td></tr>
+<tr><td>Servidor MCP</td><td>Programa que ofrece herramientas a un agente (p. ej. n8n tiene integración MCP; OpenCode y Claude Code pueden conectarse a servidores MCP).</td></tr>
+<tr><td>Conectar herramienta vs. agente</td><td>Conectar una herramienta da al agente una acción concreta (“leer workflows”). Conectar un agente completo implica que otra IA actúe con su propio criterio: más potente y más riesgoso.</td></tr>
+<tr><td>Cola de trabajo</td><td>Lista ordenada de tareas pendientes que se procesan una por una.</td></tr>
+<tr><td>Aprobación humana</td><td>Pausa en la que el sistema espera que Viridiana confirme antes de continuar.</td></tr></tbody></table>
+<h3>Tres niveles de implementación</h3>
+<div class="grid3"><div class="card"><div class="eyebrow">Nivel inicial · recomendado</div><h4>Archivos y coordinación manual</h4><p>AGENTS.md, TASKS.md, HANDOFF.md en una carpeta. Viridiana pasa el trabajo de un agente a otro.</p></div>
+<div class="card"><div class="eyebrow">Nivel intermedio · recomendado</div><h4>Repositorio privado</h4><p>GitHub, ramas, commits, pull requests y revisión cruzada de OpenCode.</p></div>
+<div class="card"><div class="eyebrow">Nivel avanzado · futuro</div><h4>MCP, webhooks y n8n</h4><p>n8n podría crear tareas, notificar a Viridiana y esperar aprobación. Solo con capacidades verificadas y si aporta valor.</p></div></div>
+<div class="callout warn"><div class="callout-title">Precaución</div><p>Cada conexión MCP da acceso real a un sistema. Empieza en solo lectura, en la instancia de pruebas, y nunca conectes un agente a cuentas bancarias.</p></div>
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 11</div><h2>Prompts listos para usar</h2>
+<p class="lead">Doce prompts para copiar y pegar. Archivo editable: <code>RECURSOS_PRACTICOS/prompts/PROMPTS_REUTILIZABLES.md</code>.</p>
+<!--PROMPTS prompts/PROMPTS_REUTILIZABLES.md-->
+</section>
+
+<section class="chapter"><div class="chapter-kicker">Capítulo 12</div><h2>Plan de implementación</h2>
+<p class="lead">Seis etapas progresivas. Cada una tiene un criterio claro para saber si está lista antes de pasar a la siguiente.</p>
+<table class="t"><thead><tr><th style="width:24%">Etapa</th><th>Qué hacer</th><th style="width:34%">Criterio de aceptación</th></tr></thead><tbody>
+<tr><td>1 · Organización</td><td>Crear PUERTO-AM-AI con las plantillas; llenar CONTEXTO_MAESTRO y ESTADO_ACTUAL.</td><td>Un agente nuevo resume el proyecto correctamente solo leyendo los archivos.</td></tr>
+<tr><td>2 · Incorporar agentes</td><td>Prompts 1, 2 y 3 en cada herramienta.</td><td>Los tres identifican las mismas reglas y tareas.</td></tr>
+<tr><td>3 · Tarea pequeña</td><td>Ejemplo: script de duplicados sobre transacciones_ficticias.csv.</td><td>Claude Code implementa, OpenCode revisa, HANDOFF completo.</td></tr>
+<tr><td>4 · Revisión</td><td>Viridiana revisa el resultado y el registro.</td><td>Sin conflictos de archivos; tiempo razonable; hallazgos útiles.</td></tr>
+<tr><td>5 · Proyecto financiero</td><td>Aplicar el flujo a T-001 (BBVA) y siguientes.</td><td>Pruebas pasan; decisión registrada; datos reales fuera del repo.</td></tr>
+<tr><td>6 · Automatizar más</td><td>Solo si aporta valor: notificaciones o colas en n8n.</td><td>Beneficio medible (horas ahorradas) frente a complejidad agregada.</td></tr></tbody></table>
+<h3>Glosario</h3>
+<p class="mini"><b>Rama:</b> línea de trabajo paralela · <b>Commit:</b> cambio guardado con descripción · <b>Handoff:</b> transferencia documentada · <b>MCP:</b> protocolo para conectar herramientas a agentes · <b>Pull request:</b> solicitud revisada para integrar cambios · <b>Fuente de verdad:</b> lugar oficial donde está la versión correcta.</p>
+<h3>Fuentes · verificación 5-dic-2026</h3>
+<ul class="src"><li><a href="https://code.claude.com/docs/en/memory">code.claude.com/docs/en/memory</a> — CLAUDE.md, importación <code>@AGENTS.md</code>.</li>
+<li><a href="https://code.claude.com/docs/en/overview">code.claude.com/docs/en/overview</a> — instalación y lectura de AGENTS.md.</li>
+<li><a href="https://opencode.ai/docs/rules">opencode.ai/docs/rules</a> — AGENTS.md y respaldo con CLAUDE.md · <a href="https://opencode.ai/docs/config">config</a> (MCP en <code>mcp.servers</code>).</li>
+<li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">docs.github.com · crear un repositorio</a>.</li>
+<li><b>No verificado</b> (sitios inaccesibles desde el entorno de investigación): <a href="https://modelcontextprotocol.io/introduction">modelcontextprotocol.io</a>, ayuda de OpenAI sobre conectores de GitHub y nombre exacto/capacidades de “ChatGPT Work”. Confirmar en la configuración del espacio de trabajo de ChatGPT.</li></ul>
+</section>
