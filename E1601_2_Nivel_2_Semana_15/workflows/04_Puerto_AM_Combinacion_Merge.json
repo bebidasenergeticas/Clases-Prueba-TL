@@ -1,0 +1,318 @@
+{
+  "name": "04 · Puerto A&M · Combinación con Merge",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e936c0f7-55d8-4d2f-92bf-e9b66e360bb2",
+      "name": "Ejecutar prueba manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2c0f72bc-8f08-4640-a6d7-ac6e2a996a85",
+              "name": "cliente_id",
+              "value": "C001",
+              "type": "string"
+            },
+            {
+              "id": "54007c52-6528-4179-9f29-b94b3619d9c5",
+              "name": "nombre",
+              "value": "Laura Demo",
+              "type": "string"
+            },
+            {
+              "id": "bef1330d-b859-49e1-b6d2-5b94071bbd59",
+              "name": "canal",
+              "value": "WhatsApp simulado",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bfab08b8-8c48-41f4-a902-1726c042682b",
+      "name": "Datos del cliente",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1c17fd33-0ffd-4c9b-a03a-403f88f29860",
+              "name": "cliente_id",
+              "value": "C001",
+              "type": "string"
+            },
+            {
+              "id": "8a34f985-c934-407b-822c-0ba201586f28",
+              "name": "segmento",
+              "value": "cliente frecuente",
+              "type": "string"
+            },
+            {
+              "id": "685ac707-5dbf-4dca-940c-a81925ea7e2b",
+              "name": "pedidos_previos",
+              "value": 5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0c501d6e-f376-4ee7-9dce-2c65e7881ae8",
+      "name": "Datos del CRM",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "5e3ed3ad-9e84-4aa2-bf53-d5142a04f306",
+      "name": "Merge · Combinar por posición",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        540,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cbee8341-8d24-4400-a013-bd2fcd037b80",
+              "name": "perfil",
+              "value": "={{ $json.nombre }} · {{ $json.segmento }} · {{ $json.pedidos_previos }} pedidos",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "06974495-192e-4f5f-b44f-c042d0391e04",
+      "name": "Perfil enriquecido",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { cliente_id: 'C001', nombre: 'Laura Demo' } },\n  { json: { cliente_id: 'C002', nombre: 'Mario Prueba' } },\n];"
+      },
+      "id": "dc39d057-0840-4cc3-80f2-a486ab24cea2",
+      "name": "Clientes (orden A)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ¡Orden distinto a propósito!\nreturn [\n  { json: { cliente_id: 'C002', segmento: 'nuevo', pedidos_previos: 0 } },\n  { json: { cliente_id: 'C001', segmento: 'cliente frecuente', pedidos_previos: 5 } },\n];"
+      },
+      "id": "4313f36d-c1b4-48b3-8c23-903949bfb08d",
+      "name": "CRM (orden B)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "4474e90d-b1c1-46cb-8498-6868074a2de8",
+      "name": "Merge · Por posición (RIESGO)",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        560,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByFields",
+        "fieldsToMatchString": "cliente_id",
+        "options": {}
+      },
+      "id": "2cbe0c75-74e0-468c-a6ab-2db63cfe0d8a",
+      "name": "Merge · Por cliente_id (CORRECTO)",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        560,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 04 · Enriquecimiento con Merge\nCombinar por **posición**: item 1 + item 1, item 2 + item 2.\nFunciona aquí porque cada rama trae **un solo** item del mismo cliente.",
+        "height": 180,
+        "width": 520
+      },
+      "id": "d5b57383-affb-4b78-9499-cc99f08aefa1",
+      "name": "Nota 7f7d29",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Prueba de riesgo ⚠\nLas dos listas tienen **orden distinto**.\n- *Por posición*: Laura recibe el segmento de Mario → **dato incorrecto sin error**.\n- *Por cliente_id*: cada registro se une con su par.\n\nRegla: si existe un identificador común, combina por campo.",
+        "height": 300,
+        "width": 380,
+        "color": 3
+      },
+      "id": "c1603ff4-af18-4517-8ceb-cbb7e5aefcf0",
+      "name": "Nota 70e78c",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        860,
+        640
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ejecutar prueba manual": {
+      "main": [
+        [
+          {
+            "node": "Datos del cliente",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Datos del CRM",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Clientes (orden A)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "CRM (orden B)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos del cliente": {
+      "main": [
+        [
+          {
+            "node": "Merge · Combinar por posición",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos del CRM": {
+      "main": [
+        [
+          {
+            "node": "Merge · Combinar por posición",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge · Combinar por posición": {
+      "main": [
+        [
+          {
+            "node": "Perfil enriquecido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clientes (orden A)": {
+      "main": [
+        [
+          {
+            "node": "Merge · Por posición (RIESGO)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge · Por cliente_id (CORRECTO)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CRM (orden B)": {
+      "main": [
+        [
+          {
+            "node": "Merge · Por posición (RIESGO)",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge · Por cliente_id (CORRECTO)",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
