@@ -1,0 +1,238 @@
+{
+  "name": "02 · Puerto A&M · Decisiones con IF",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "3809cc2f-d91c-45a1-8efe-32816b8b0165",
+      "name": "Ejecutar prueba manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "53d7fe9c-c515-490e-a9b2-31da41b1d3d8",
+              "name": "cliente_id",
+              "value": "C001",
+              "type": "string"
+            },
+            {
+              "id": "1b67dc14-c42d-45eb-9147-f7bfe995a6df",
+              "name": "cliente",
+              "value": "Laura Demo",
+              "type": "string"
+            },
+            {
+              "id": "75d79aeb-3590-4757-8ab5-a1605a01eb1a",
+              "name": "mensaje",
+              "value": "Quiero conocer los precios",
+              "type": "string"
+            },
+            {
+              "id": "6576f135-0a48-4a1a-8f9f-1fc6f7f38112",
+              "name": "canal",
+              "value": "web",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4965ec54-1584-4f18-8a5f-847e4e506932",
+      "name": "Solicitud",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "06b40326-7695-4b00-b4e7-e51b17cfe5c1",
+              "leftValue": "={{ $json.mensaje }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "rightValue": "precio"
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "id": "b505a9c5-9f92-4890-ae28-4d3ac30aafb4",
+      "name": "IF · ¿Pregunta por precios?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1477501d-b5d0-4b6f-8007-fcaca0b375b6",
+              "name": "ruta",
+              "value": "comercial",
+              "type": "string"
+            },
+            {
+              "id": "0c144241-d582-4e93-b30a-833442c34d4a",
+              "name": "respuesta",
+              "value": "Con gusto te compartimos nuestro menú y precios.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "bc61191a-b906-4bde-9529-236bb1c22d8d",
+      "name": "Respuesta comercial",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        760,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "36121afb-0356-41a3-b401-a4b70de54c11",
+              "name": "ruta",
+              "value": "general",
+              "type": "string"
+            },
+            {
+              "id": "edcf66f2-03a6-4ec7-bcbe-68bade9e6c66",
+              "name": "respuesta",
+              "value": "Gracias por escribirnos. Un miembro del equipo revisará tu mensaje.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "16adc87d-0fcc-42d5-a7dc-8d142ab32b94",
+      "name": "Atención general",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        760,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 02 · Primera decisión con IF\nRegla literal: el mensaje **contiene \"precio\"**.\n\nPrueba en *Solicitud → mensaje*:\n- `Quiero conocer los precios` → TRUE\n- `Quiero presentar una queja` → FALSE\n- `¿Cuánto cuesta el menú?` → **FALSE** ⚠\n\nEl 3.er caso SÍ pregunta por precios, pero no contiene la palabra. La regla compara texto, no entiende significado.",
+        "height": 340,
+        "width": 520
+      },
+      "id": "90782623-5f71-42e9-a4b8-f8853ceb20e9",
+      "name": "Nota cde5c7",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Más adelante\nUn agente de IA podría clasificar la **intención semántica** y devolver `{\"intencion\":\"precios\"}`. El IF seguiría decidiendo la ruta, pero sobre un dato ya interpretado.",
+        "height": 200,
+        "width": 340,
+        "color": 5
+      },
+      "id": "c403b4ec-9968-43b4-be93-7938dadb4fd5",
+      "name": "Nota 05bd85",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        220
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ejecutar prueba manual": {
+      "main": [
+        [
+          {
+            "node": "Solicitud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Solicitud": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿Pregunta por precios?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Pregunta por precios?": {
+      "main": [
+        [
+          {
+            "node": "Respuesta comercial",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Atención general",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

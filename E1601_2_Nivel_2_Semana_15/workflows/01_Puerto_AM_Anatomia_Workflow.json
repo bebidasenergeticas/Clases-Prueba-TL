@@ -1,0 +1,170 @@
+{
+  "name": "01 · Puerto A&M · Anatomía de un workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "9e9373de-6c6e-4ed4-a296-3cdad7302bae",
+      "name": "Ejecutar prueba manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "92776461-741c-4c92-ba5a-f81a2b1d8cbb",
+              "name": "cliente_id",
+              "value": "C001",
+              "type": "string"
+            },
+            {
+              "id": "2aa06a6d-7b19-4c74-8c1e-46129c9a7d44",
+              "name": "cliente",
+              "value": "Laura Demo",
+              "type": "string"
+            },
+            {
+              "id": "be482a24-d16c-43ea-806d-3b7374512a39",
+              "name": "mensaje",
+              "value": "Quiero conocer los precios del menú",
+              "type": "string"
+            },
+            {
+              "id": "27e32763-e88f-484e-aec5-fe51879c6ec2",
+              "name": "canal",
+              "value": "web",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "737a5ea0-bb18-4889-8d0a-0635e90914e0",
+      "name": "Solicitud del cliente",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cd6afcff-cf76-4a5e-a465-5a1688b75cb7",
+              "name": "cliente_id",
+              "value": "={{ $json.cliente_id }}",
+              "type": "string"
+            },
+            {
+              "id": "4354db1a-b71d-4a4f-80ec-163791ffd986",
+              "name": "resumen",
+              "value": "={{ $json.cliente }} escribió por {{ $json.canal }}: \"{{ $json.mensaje }}\"",
+              "type": "string"
+            },
+            {
+              "id": "0312e166-434c-4807-8ee1-d7e6f1854f1e",
+              "name": "longitud_mensaje",
+              "value": "={{ $json.mensaje.length }}",
+              "type": "number"
+            },
+            {
+              "id": "0dad5f46-0da6-48c5-ba4a-677675ca186f",
+              "name": "recibido_en",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "1781cdf9-02fa-42c8-87d5-f06ba22c69ed",
+              "name": "estado",
+              "value": "recibido",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5033f1bd-2ec3-420b-adec-24bb876aa0af",
+      "name": "Resultado estructurado",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 01 · Anatomía de un workflow\n**Trigger → Entrada → Salida**\n\n1. Pulsa *Execute workflow*.\n2. Abre cada nodo: compara **INPUT** y **OUTPUT**.\n3. Cambia el `mensaje` y vuelve a ejecutar.\n\nUn nodo **recibe items JSON, opera y devuelve items JSON**.",
+        "height": 300,
+        "width": 560
+      },
+      "id": "b6ee2f7c-eeaa-4cd5-a10a-59aebbc2b0f0",
+      "name": "Nota 3b96c1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Pregunta\n¿Qué campos son *datos fijos* y cuáles son *expresiones* `{{ }}`?",
+        "height": 160,
+        "width": 300,
+        "color": 6
+      },
+      "id": "f0f51b2d-7525-42fd-9de5-b5fcb7b8f523",
+      "name": "Nota 0a137a",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        120
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ejecutar prueba manual": {
+      "main": [
+        [
+          {
+            "node": "Solicitud del cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Solicitud del cliente": {
+      "main": [
+        [
+          {
+            "node": "Resultado estructurado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "name": "05 · Puerto A&M · Filtrado de clientes",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "70f15822-e99a-4330-8491-dfa986fcf10c",
+      "name": "Ejecutar prueba manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Un Code node puede devolver VARIOS items\nreturn [\n  { json: { cliente_id: 'C001', nombre: 'Laura Demo', segmento: 'prioritario', pedidos_previos: 12 } },\n  { json: { cliente_id: 'C002', nombre: 'Mario Prueba', segmento: 'frecuente', pedidos_previos: 5 } },\n  { json: { cliente_id: 'C003', nombre: 'Ana Ejemplo', segmento: 'nuevo', pedidos_previos: 0 } },\n];"
+      },
+      "id": "1e068055-862d-41af-ac65-d4ee3a563039",
+      "name": "Datos de clientes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "552a2fde-76d6-456e-af37-842cdc36b8d2",
+              "leftValue": "={{ $json.segmento }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "prioritario"
+            },
+            {
+              "id": "b85ca1e2-f528-412f-8638-0958bee3f2e2",
+              "leftValue": "={{ $json.pedidos_previos }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              },
+              "rightValue": 10
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "id": "43117623-e9d1-49d1-82f0-c455ae5ae82a",
+      "name": "Filter · Clientes prioritarios",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c099be00-8461-4e8c-a9b5-5becd20e61ef",
+              "name": "accion",
+              "value": "Llamada de seguimiento personalizada",
+              "type": "string"
+            },
+            {
+              "id": "2c62bbaf-94c2-4319-b376-154e876dea1f",
+              "name": "responsable",
+              "value": "Gerencia de servicio",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "e291336c-5864-4c6a-80f8-b437eaadb7af",
+      "name": "Preparar seguimiento",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 05 · Selección con Filter\nEntran **3 items**, salen solo los que cumplen:\n`segmento = prioritario` **O** `pedidos_previos ≥ 10`.\n\nMira el contador de items en cada conexión.\n\n**Descartado ≠ error.** Un registro que no pasa el filtro simplemente no continúa; la ejecución termina en verde. Activa *Settings → Always Output Data* o revisa el contador para distinguirlo.",
+        "height": 340,
+        "width": 560
+      },
+      "id": "afbe02a4-7a20-4858-8045-ec22793273d5",
+      "name": "Nota 12e6c1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Reto\nCambia la regla a `pedidos_previos ≥ 5`. ¿Cuántos clientes pasan ahora?",
+        "height": 140,
+        "width": 280,
+        "color": 6
+      },
+      "id": "8d938423-bb65-4431-82d4-2c0e24510cd1",
+      "name": "Nota da0267",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        760,
+        120
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ejecutar prueba manual": {
+      "main": [
+        [
+          {
+            "node": "Datos de clientes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos de clientes": {
+      "main": [
+        [
+          {
+            "node": "Filter · Clientes prioritarios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter · Clientes prioritarios": {
+      "main": [
+        [
+          {
+            "node": "Preparar seguimiento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

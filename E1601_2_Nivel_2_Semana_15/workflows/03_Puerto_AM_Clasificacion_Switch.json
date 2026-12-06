@@ -1,0 +1,617 @@
+{
+  "name": "03 · Puerto A&M · Clasificación con Switch",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "30adb863-d7dd-4af6-939a-b1c0b69dbf71",
+      "name": "Ejecutar prueba manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "601ac818-5a74-442f-a4e6-eaf6a0de635a",
+              "name": "cliente_id",
+              "value": "C001",
+              "type": "string"
+            },
+            {
+              "id": "4609a69a-68e7-4424-a3f6-c439d433d8bd",
+              "name": "cliente",
+              "value": "Laura Demo",
+              "type": "string"
+            },
+            {
+              "id": "e8d8033e-1aeb-4d8a-b915-7ac173bc23a5",
+              "name": "mensaje",
+              "value": "Quiero reservar una mesa para 4",
+              "type": "string"
+            },
+            {
+              "id": "56575b1e-beef-42dd-baa0-09e49e3391a5",
+              "name": "canal",
+              "value": "web",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "37aca1ce-44bf-45c5-b988-4801a6a43819",
+      "name": "Solicitud",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "631b6819-d3c9-4698-be96-2c870ab0b3e1",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "queja"
+                  },
+                  {
+                    "id": "b77aa9a2-8b71-4059-bb0a-83591045c204",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "reclamo"
+                  },
+                  {
+                    "id": "2e95503a-10f1-400d-99e7-8c919771bd3a",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "molest"
+                  },
+                  {
+                    "id": "48d5b4a0-1019-4be3-980d-5f502288d4ee",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "mal servicio"
+                  },
+                  {
+                    "id": "b6e4ff43-5aa8-48d4-a7ee-3d06123b5d8a",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "frío"
+                  },
+                  {
+                    "id": "9a614541-051c-423d-a47d-1b451fb69b58",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "frio"
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "Quejas"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "511466f2-2577-4bc8-95ea-86bba2a74232",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "reserv"
+                  },
+                  {
+                    "id": "cfb057fd-dbd5-4825-b6d8-620fcca856ae",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "mesa para"
+                  },
+                  {
+                    "id": "0f3bd06c-99f6-4c31-9e03-699181c89b19",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "apartar"
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "Reservaciones"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "05dc17ae-5be8-48de-b716-b01b985a79c4",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "pedir"
+                  },
+                  {
+                    "id": "55ebc5dc-c4ee-4e22-a3d3-6cc794aa38f0",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "pedido"
+                  },
+                  {
+                    "id": "d89b096f-4ee1-484b-b302-a1819e1237ba",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "ordenar"
+                  },
+                  {
+                    "id": "2e4f955e-e968-47d9-a3f9-2515cb9d2481",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "para llevar"
+                  },
+                  {
+                    "id": "f55beba8-5ebf-4f1b-8cb5-478a3e7bfe99",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "domicilio"
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "Pedidos"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9bd9f104-e54a-43e8-8764-e4708e1ddb7b",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "precio"
+                  },
+                  {
+                    "id": "677b9be1-af86-4ab0-95cb-a48184699715",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "cuesta"
+                  },
+                  {
+                    "id": "5dbae877-994a-4585-a20e-e2e1f7a37da6",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "costo"
+                  },
+                  {
+                    "id": "e83fbce2-0e11-43ef-b77c-b7dfed4e23ba",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "cuánto"
+                  },
+                  {
+                    "id": "148950ee-f479-45a7-97e1-1fb524837d05",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "cuanto"
+                  },
+                  {
+                    "id": "42302c2c-a79f-4799-9820-0c112583251f",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "menú"
+                  },
+                  {
+                    "id": "0157bce3-dec7-4949-a6d1-0b4429bee8c7",
+                    "leftValue": "={{ $json.mensaje }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "rightValue": "menu"
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "Precios"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true,
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Otros"
+        }
+      },
+      "id": "60c6b12b-9cad-4144-8b83-48029ee7da96",
+      "name": "Switch · Clasificar mensaje",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        480,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c950854a-4db5-44fd-be88-452d2fd6b0e5",
+              "name": "intencion",
+              "value": "queja",
+              "type": "string"
+            },
+            {
+              "id": "150c5c3d-2c62-450a-b1ba-3234c635bf24",
+              "name": "requiere_revision_humana",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "65e52685-b646-48e1-a466-bd99ae95d5c2",
+              "name": "respuesta",
+              "value": "Lamentamos lo ocurrido. Un responsable revisará tu caso.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "2a272e4e-3229-4023-8fe5-5a872e368ba8",
+      "name": "Respuesta · Quejas",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "42accaef-05d2-4b59-9ae8-f8dbb3b25c5f",
+              "name": "intencion",
+              "value": "reservacion",
+              "type": "string"
+            },
+            {
+              "id": "a50b7ddc-6d83-4358-9afa-aea4256d1af9",
+              "name": "requiere_revision_humana",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "99632f54-2932-4d4b-8d18-0f0ddd6aa054",
+              "name": "respuesta",
+              "value": "Con gusto registramos tu solicitud de reservación.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "f1453928-885c-4f49-b9a6-337c6c47f32b",
+      "name": "Respuesta · Reservaciones",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "182fc1cf-4f11-4bbe-9040-c95310ddfef0",
+              "name": "intencion",
+              "value": "pedido",
+              "type": "string"
+            },
+            {
+              "id": "0bcf4eb2-356a-4c3d-95e3-cb18860d98b6",
+              "name": "requiere_revision_humana",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "f4ccbdb4-c60a-4776-aaa6-9b87f3988fa9",
+              "name": "respuesta",
+              "value": "Recibimos tu solicitud de pedido. Confirmaremos disponibilidad.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "0b0ba4f9-5e5e-412c-a189-45fb1dc810c5",
+      "name": "Respuesta · Pedidos",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f04a3f37-5abb-47d2-afe3-931d6850853c",
+              "name": "intencion",
+              "value": "precios",
+              "type": "string"
+            },
+            {
+              "id": "990559cf-89a5-48fd-abff-772b926645b4",
+              "name": "requiere_revision_humana",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "3db2a745-e91d-4d75-b040-de07fce868e8",
+              "name": "respuesta",
+              "value": "Te compartimos nuestro menú con precios actualizados.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "770fd812-41e8-43d8-9462-e34f4ee9ae6f",
+      "name": "Respuesta · Precios",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0cf40185-95a2-4933-bdf3-13c7fac3815b",
+              "name": "intencion",
+              "value": "otros",
+              "type": "string"
+            },
+            {
+              "id": "3ad12599-9246-4437-8ec1-0a8c995d245d",
+              "name": "requiere_revision_humana",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "732bf0de-7f6f-4814-b570-acd8a606261c",
+              "name": "respuesta",
+              "value": "Gracias por escribirnos. ¿En qué podemos ayudarte?",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "7cb34d9f-5563-430d-9f37-f405903f087f",
+      "name": "Respuesta · Otros",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 03 · Clasificación con Switch\n**IF = 2 caminos · Switch = N caminos.**\n\n**Prioridad explícita** (gana la 1.ª regla que coincide):\n1. Quejas  2. Reservaciones  3. Pedidos  4. Precios  5. Otros (fallback)\n\nPrueba:\n- `Tengo una queja del servicio`\n- `Quiero reservar una mesa para 4`\n- `Quiero pedir dos ceviches`\n- `¿Cuánto cuesta el menú?`\n- `Hola, buenas tardes`\n- `Quiero reservar, pero tengo una queja` → Quejas",
+        "height": 420,
+        "width": 520
+      },
+      "id": "5647147d-c1cc-404c-aae7-a4d549b0b13e",
+      "name": "Nota 195db0",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### ¿Por qué quejas primero?\nUn cliente molesto que también quiere reservar necesita atención humana antes que una respuesta automática.",
+        "height": 180,
+        "width": 300,
+        "color": 3
+      },
+      "id": "e9bdf623-e732-4826-8999-65845e83a8e9",
+      "name": "Nota f70103",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        120
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ejecutar prueba manual": {
+      "main": [
+        [
+          {
+            "node": "Solicitud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Solicitud": {
+      "main": [
+        [
+          {
+            "node": "Switch · Clasificar mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch · Clasificar mensaje": {
+      "main": [
+        [
+          {
+            "node": "Respuesta · Quejas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta · Reservaciones",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta · Pedidos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta · Precios",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta · Otros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
