@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos de IA para Contabilidad con IA · Bloque 1</title>
+<style>
+:root{
+  --white:#FFFFFF; --bone:#F8F6F2; --blue:#1877F2; --blue-soft:#E8F1FE; --cherry:#C62839; --cherry-soft:#FBEAEC;
+  --ink:#14213D; --gray:#E9EDF3; --muted:#5C677D; --green:#1F8A5B; --green-soft:#E6F4EE;
+  --radius:20px; --shadow:0 1px 2px rgba(20,33,61,.04),0 8px 28px rgba(20,33,61,.07);
+  --shadow-hover:0 2px 4px rgba(20,33,61,.06),0 16px 40px rgba(20,33,61,.12);
+  --font:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --top:68px; --bottom:78px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bone);color:var(--ink);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+/* ===== TOP BAR ===== */
+.top{position:fixed;top:0;left:0;right:0;height:var(--top);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray);display:flex;align-items:center;gap:18px;padding:0 28px;z-index:20;transition:height .35s,background .35s}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px;white-space:nowrap}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),#5AA2FF);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;letter-spacing:0}
+.progress-wrap{flex:1;display:flex;flex-direction:column;gap:6px;min-width:120px}
+.progress-label{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+.progress-label b{color:var(--ink);font-weight:700}
+.progress{height:6px;background:var(--gray);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#5AA2FF);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.menu-btn{border:1px solid var(--gray);background:#fff;border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px;transition:.2s;white-space:nowrap}
+.menu-btn:hover{border-color:var(--blue);color:var(--blue)}
+.menu-btn.present-btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.menu-btn.present-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+/* ===== SIDE MENU ===== */
+.menu{position:fixed;top:var(--top);right:0;bottom:0;width:330px;background:#fff;border-left:1px solid var(--gray);transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:30;padding:20px;overflow:auto;box-shadow:-20px 0 50px rgba(20,33,61,.08)}
+.menu.open{transform:none}
+.menu h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:4px 8px 12px}
+.menu button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:12px;font-size:16px;color:var(--ink);transition:.15s}
+.menu button span{width:28px;height:28px;border-radius:8px;background:var(--gray);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.menu button:hover{background:var(--bone)}
+.menu button.cur{background:var(--blue-soft);color:var(--blue);font-weight:700}
+.menu button.cur span{background:var(--blue);color:#fff}
+.menu button.lab span{background:var(--cherry-soft);color:var(--cherry)}
+/* ===== STAGE ===== */
+main{position:fixed;top:var(--top);bottom:var(--bottom);left:0;right:0;overflow:hidden;transition:top .35s,bottom .35s}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:38px 56px 40px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.inner{max-width:1240px;margin:0 auto}
+/* ===== BOTTOM NAV ===== */
+.nav{position:fixed;bottom:0;left:0;right:0;height:var(--bottom);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--gray);display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:20;transition:height .35s,opacity .35s}
+.nav .btn{min-width:150px;justify-content:center}
+.dots{display:flex;gap:7px}
+.dots i{width:9px;height:9px;border-radius:99px;background:var(--gray);transition:.3s;cursor:pointer}
+.dots i.on{width:28px;background:var(--blue)}
+.hint{font-size:13px;color:var(--muted)}
+/* ===== PRESENTATION MODE ===== */
+body.present{--top:50px;--bottom:60px;font-size:21px}
+body.present .top{background:rgba(255,255,255,.6);border-color:transparent}
+body.present .brand,body.present #menuBtn,body.present .progress-label,body.present .hint,body.present .menu{display:none}
+body.present .progress-wrap{justify-content:center}
+body.present .nav{border-color:transparent;background:transparent;opacity:.3}
+body.present .nav:hover{opacity:1}
+body.present .nav .btn{min-width:120px;padding:9px 16px}
+body.present .slide{padding:30px 64px 30px}
+body.present .inner{max-width:1360px}
+body.present h1{font-size:62px}
+body.present h2{font-size:46px}
+body.present .lead{font-size:23px;max-width:1040px}
+body.present .card p,body.present .analogy p{font-size:19.5px}
+body.present .note{display:none}
+body.present .tip{border-bottom-color:transparent}
+.present-badge{position:fixed;top:12px;left:24px;z-index:25;font-size:13px;font-weight:700;color:var(--muted);display:none;align-items:center;gap:8px}
+.present-badge i{width:8px;height:8px;border-radius:50%;background:var(--cherry);animation:pulseR 1.8s infinite}
+@keyframes pulseR{50%{box-shadow:0 0 0 6px rgba(198,40,57,0)}0%{box-shadow:0 0 0 0 rgba(198,40,57,.35)}}
+body.present .present-badge{display:flex}
+/* ===== TYPO & COMPONENTS ===== */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:var(--blue-soft);padding:7px 14px;border-radius:99px;margin-bottom:16px}
+.eyebrow.red{color:var(--cherry);background:var(--cherry-soft)}
+h1{font-size:54px;line-height:1.08;letter-spacing:-.03em;font-weight:800}
+h2{font-size:40px;line-height:1.12;letter-spacing:-.025em;font-weight:800;margin-bottom:10px}
+h3{font-size:22px;letter-spacing:-.01em;font-weight:750;margin-bottom:8px}
+.lead{font-size:21px;color:var(--muted);max-width:900px}
+.muted{color:var(--muted)}
+.blue{color:var(--blue)} .red{color:var(--cherry)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--gray);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card.hov:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:#cfd8e6}
+.card p{color:var(--muted);font-size:18px}
+.card.tint-blue{background:var(--blue-soft);border-color:#cfe1fd}
+.card.tint-red{background:var(--cherry-soft);border-color:#f2c9cf}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);margin-bottom:14px}
+.ico.red{background:var(--cherry-soft);color:var(--cherry)}
+.ico.green{background:var(--green-soft);color:var(--green)}
+.ico svg{width:24px;height:24px}
+.label{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gray);background:#fff;color:var(--ink);font-weight:650;font-size:16px;padding:12px 20px;border-radius:12px;transition:.2s}
+.btn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#0f66d8;color:#fff}
+.btn.ghost-red{color:var(--cherry);border-color:#f2c9cf}
+.btn.ghost-red:hover{background:var(--cherry-soft)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.quote{border-left:4px solid var(--blue);padding:14px 22px;background:#fff;border-radius:0 16px 16px 0;font-size:20px;box-shadow:var(--shadow)}
+.quote.red{border-color:var(--cherry)}
+.analogy{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(135deg,#fff, var(--bone));border:1px dashed #cdd5e2;border-radius:var(--radius);padding:22px 24px}
+.analogy .ico{flex:none;margin:0}
+.analogy p{font-size:19px;color:var(--ink)}
+.tip{position:relative;border-bottom:2px dotted var(--blue);cursor:help}
+.tip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(6px);width:280px;background:var(--ink);color:#fff;font-size:14.5px;line-height:1.45;padding:11px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:5;font-weight:500}
+.tip:hover::after{opacity:1;transform:translateX(-50%)}
+/* ===== COVER ===== */
+.cover{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;min-height:calc(100vh - 230px)}
+.cover h1 span{color:var(--blue)}
+.cover .sub{font-size:23px;color:var(--muted);margin-top:18px;max-width:640px}
+.author{display:flex;align-items:center;gap:16px;margin-top:34px}
+.avatar{width:58px;height:58px;border-radius:18px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.author b{font-size:19px;display:block}
+.author span{color:var(--muted);font-size:16px}
+.cover-art{background:#fff;border:1px solid var(--gray);border-radius:28px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cover-art::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(24,119,242,.14),transparent 70%);top:-80px;right:-80px}
+.flow{display:flex;flex-direction:column;gap:12px;position:relative}
+.flow .row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--bone);font-weight:600;font-size:17px;animation:slideIn .6s both}
+.flow .row:nth-child(2){animation-delay:.12s}.flow .row:nth-child(3){animation-delay:.24s}.flow .row:nth-child(4){animation-delay:.36s}
+.flow .row em{font-style:normal;margin-left:auto;font-size:13px;color:var(--muted);font-weight:600}
+.flow .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:14px}
+.flow .row.r .n{background:var(--cherry)}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.micro{margin-top:30px;font-size:19px;padding:18px 22px;border-radius:16px;background:#fff;border:1px solid var(--gray);box-shadow:var(--shadow);max-width:720px}
+/* ===== ROUTE ===== */
+.route{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:28px}
+.route .step{background:#fff;border:1px solid var(--gray);border-radius:18px;padding:20px 16px;text-align:center;box-shadow:var(--shadow);transition:.25s;cursor:pointer}
+.route .step:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:var(--shadow-hover)}
+.route .num{width:42px;height:42px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:800;background:var(--blue-soft);color:var(--blue)}
+.route .step.r .num{background:var(--cherry-soft);color:var(--cherry)}
+.route b{display:block;font-size:17px;line-height:1.25}
+.route small{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.timebar{display:flex;align-items:center;gap:22px;margin-top:28px}
+.clock{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:18px 26px;border-radius:18px}
+.clock b{font-size:36px;letter-spacing:-.02em}
+/* ===== TOKENS ===== */
+.tokline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.tok{display:inline-flex;align-items:center;padding:6px 10px;border-radius:9px;font-size:17px;font-weight:600;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;border:1px solid transparent;animation:pop .35s both;white-space:pre}
+.t0{background:#E8F1FE;border-color:#cfe1fd;color:#0d4fa8}
+.t1{background:#FBEAEC;border-color:#f2c9cf;color:#9b1f2d}
+.t2{background:#ECEFF5;border-color:#dde3ec;color:#14213D}
+.t3{background:#E6F4EE;border-color:#c7e7d8;color:#17694a}
+.tok .sp{color:#9aa5b8;margin-right:2px}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+/* ===== LAB ===== */
+.labbadge{display:inline-flex;gap:8px;align-items:center;background:var(--ink);color:#fff;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:800;letter-spacing:.1em;margin-bottom:14px}
+.labbadge i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+textarea,input[type=text]{width:100%;font-family:inherit;font-size:19px;padding:16px 18px;border:1.5px solid var(--gray);border-radius:14px;resize:vertical;color:var(--ink);background:#fff;transition:.2s;outline:none}
+textarea:focus,input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(24,119,242,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--gray);background:#fff;border-radius:99px;padding:8px 15px;font-size:15px;font-weight:600;color:var(--ink);transition:.2s;text-align:left}
+.chip:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:var(--bone);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-size:34px;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:14px;color:var(--muted);font-weight:600}
+.stat.hl{background:var(--blue);color:#fff}.stat.hl span{color:rgba(255,255,255,.85)}
+.out{min-height:120px;background:var(--bone);border-radius:16px;padding:18px;border:1px solid var(--gray)}
+.note{font-size:15px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--gray);border-radius:14px;padding:12px 14px}
+.note svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--blue)}
+.simtag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--gray);padding:3px 9px;border-radius:99px;margin-left:8px;vertical-align:middle}
+/* ===== CONTEXT WINDOW ===== */
+.window{border:2px solid var(--ink);border-radius:20px;padding:14px;background:#fff;position:relative;min-height:96px}
+.window .cap{position:absolute;top:-13px;left:18px;background:#fff;padding:0 10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.wbar{display:flex;height:60px;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(45deg,#f3f5f9,#f3f5f9 8px,#fff 8px,#fff 16px)}
+.wseg{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;text-align:center;padding:0 6px;line-height:1.15;transition:width .4s;border-right:2px solid #fff;animation:pop .35s both;overflow:hidden}
+.wseg.good{background:var(--blue)} .wseg.bad{background:#9AA5B8}
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--gray);background:#fff;font-size:16px;font-weight:600;transition:.2s;text-align:left;color:var(--ink)}
+.doc:hover{border-color:var(--blue);transform:translateY(-2px)}
+.doc small{font-weight:700;font-size:12.5px;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.doc.good small{background:var(--blue-soft);color:var(--blue)} .doc.bad small{background:var(--gray);color:var(--muted)}
+.doc.in{opacity:.45}
+.meter{height:12px;background:var(--gray);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s,background .5s}
+.drop{font-size:14px;color:var(--cherry);font-weight:600;min-height:22px}
+/* ===== ALERT ===== */
+.alert{background:var(--cherry);color:#fff;border-radius:var(--radius);padding:24px 28px;display:flex;gap:18px;align-items:flex-start;box-shadow:0 14px 34px rgba(198,40,57,.25)}
+.alert svg{width:34px;height:34px;flex:none}
+.alert h3{color:#fff}
+.alert p{color:rgba(255,255,255,.92);font-size:18px}
+.err{border-left:4px solid var(--cherry)}
+.err .bad{font-size:16px;background:var(--cherry-soft);color:#8d1d29;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.err .fix{font-size:16px;color:var(--green);font-weight:600}
+.symptoms li{list-style:none;padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--gray);font-size:17.5px}
+.symptoms li:last-child{border:0}
+.symptoms li::before{content:"!";position:absolute;left:0;top:10px;width:20px;height:20px;border-radius:50%;background:var(--cherry);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+/* ===== CONTEXT ENG ===== */
+.formula{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:22px;padding:22px 28px;font-size:26px;font-weight:800;letter-spacing:-.01em}
+.formula .box{background:rgba(255,255,255,.1);padding:8px 18px;border-radius:12px}
+.formula .eq{color:#7fb5ff}
+.comp{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.comp button{background:#fff;border:1px solid var(--gray);border-radius:16px;padding:16px 10px;text-align:center;box-shadow:var(--shadow);transition:.2s;color:var(--ink)}
+.comp button:hover,.comp button.sel{border-color:var(--blue);background:var(--blue-soft);transform:translateY(-3px)}
+.comp b{display:block;font-size:16px}
+.comp span{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;font-size:14px}
+.comp button.v span{background:var(--cherry)}
+.compdetail{min-height:110px}
+.prompt{font-family:"SFMono-Regular",Consolas,monospace;font-size:15.5px;line-height:1.6;white-space:pre-wrap;background:var(--bone);border-radius:14px;padding:16px 18px;border:1px solid var(--gray);color:var(--ink)}
+.prompt .k{color:var(--blue);font-weight:700}
+/* ===== CHECKLIST ===== */
+.check{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--gray);border-radius:14px;padding:14px 16px;font-size:18px;font-weight:600;transition:.2s;color:var(--ink)}
+.check:hover{border-color:var(--blue)}
+.check .box{width:28px;height:28px;border-radius:8px;border:2px solid #b9c3d3;display:grid;place-items:center;flex:none;transition:.2s}
+.check.on{background:var(--green-soft);border-color:#c7e7d8}
+.check.on .box{background:var(--green);border-color:var(--green)}
+.check.on .box::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.verdict{border-radius:14px;padding:14px 16px;font-weight:700;font-size:17px;transition:.3s}
+/* ===== PREDICTOR ===== */
+.cands{display:flex;flex-direction:column;gap:10px}
+.cand{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:14px;background:#fff;border:1px solid var(--gray);border-radius:14px;padding:12px 16px;transition:.2s;text-align:left;font-size:18px;font-weight:700;color:var(--ink);animation:pop .3s both}
+.cand:hover{border-color:var(--blue);transform:translateX(4px);box-shadow:var(--shadow)}
+.cand .bar{height:12px;border-radius:99px;background:var(--gray);overflow:hidden}
+.cand .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.cand.top .bar i{background:linear-gradient(90deg,var(--blue),#5AA2FF)}
+.cand .pc{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.sentence{font-size:24px;font-weight:650;line-height:1.5;min-height:44px}
+.sentence .new{color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:0 4px;animation:pop .35s both}
+.ctxused{font-size:15px;color:var(--muted)}
+.ctxused code{background:var(--blue-soft);color:var(--blue);padding:2px 8px;border-radius:6px;font-weight:700}
+.switch{display:inline-flex;background:var(--gray);border-radius:12px;padding:4px}
+.switch button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:650;font-size:14.5px;color:var(--muted)}
+.switch button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(20,33,61,.1)}
+/* ===== CLOSING ===== */
+.syn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.syn .card{padding:18px 20px}
+.syn b{font-size:19px}
+.syn p{font-size:16.5px;margin-top:4px}
+.final{background:var(--ink);color:#fff;border-radius:26px;padding:34px 40px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(24,119,242,.45),transparent 70%)}
+.final::after{content:"";position:absolute;inset:-120px auto auto -60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(198,40,57,.35),transparent 70%)}
+.final q{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.25;position:relative;z-index:1;quotes:"“" "”"}
+.final small{display:block;margin-top:14px;color:rgba(255,255,255,.7);font-size:16px;position:relative;z-index:1}
+.uses li{list-style:none;display:flex;gap:12px;align-items:center;padding:10px 0;font-size:18px;font-weight:600;border-bottom:1px solid var(--gray)}
+.uses li:last-child{border:0}
+.uses li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--blue);flex:none}
+@media (max-width:1100px){
+  .g4,.comp{grid-template-columns:repeat(2,1fr)} .route{grid-template-columns:repeat(3,1fr)} .g3,.syn{grid-template-columns:1fr 1fr}
+  .cover{grid-template-columns:1fr} h1{font-size:42px} h2{font-size:32px} .slide{padding:28px 26px}
+  .brand small,.hint{display:none}
+}
+@media (max-width:760px){.g2,.g3,.syn,.docs{grid-template-columns:1fr}.cand{grid-template-columns:110px 1fr 54px}.present-label{display:none}}
+</style>
+</head>
+<body>
+
+<div class="present-badge"><i></i>Modo presentación · <span style="font-weight:600">P o Esc para salir</span></div>
+
+<header class="top">
+  <div class="brand"><div class="dot">IA</div><div>AI Lab · Contabilidad<small>Bloque 1 · Fundamentos de IA</small></div></div>
+  <div class="progress-wrap">
+    <div class="progress-label"><b id="slideTitle">Portada</b><span id="slideCount">1 / 11</span></div>
+    <div class="progress"><i id="bar"></i></div>
+  </div>
+  <button class="menu-btn present-btn" id="presentBtn" title="Oculta elementos secundarios para proyectar (tecla P)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="present-label" id="presentLabel">Modo presentación</span>
+  </button>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir índice">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg> Índice
+  </button>
+</header>
+
+<nav class="menu" id="menu"><h4>Ruta del bloque</h4><div id="menuList"></div></nav>
+
+<main id="stage">
+
+<!-- 1 PORTADA -->
+<section class="slide" data-title="Portada">
+  <div class="inner cover">
+    <div>
+      <div class="eyebrow">Gestión Contable con Inteligencia Artificial · Bloque 1</div>
+      <h1>Fundamentos de IA para <span>Contabilidad con IA</span></h1>
+      <p class="sub">Cómo piensa un modelo, cómo procesa texto y por qué debemos validarlo</p>
+      <div class="author">
+        <div class="avatar">KM</div>
+        <div><b>Kevin Daniel Martínez Orozco</b><span>Profesor de Gestión Contable con Inteligencia Artificial</span></div>
+      </div>
+      <p class="micro">“Antes de usar IA en contabilidad, primero hay que entender <b>cómo razona</b>, <b>qué limita sus respuestas</b> y <b>por qué necesita supervisión humana</b>.”</p>
+    </div>
+    <div class="cover-art">
+      <div class="label">Lo que pasa cuando le escribes a una IA</div>
+      <div class="flow mt16">
+        <div class="row"><span class="n">1</span>Escribes tu instrucción<em>prompt</em></div>
+        <div class="row"><span class="n">2</span>Se divide en piezas<em>tokens</em></div>
+        <div class="row"><span class="n">3</span>El modelo calcula lo más probable<em>LLM</em></div>
+        <div class="row r"><span class="n">4</span>Tú revisas antes de confiar<em>validación</em></div>
+      </div>
+      <p class="muted mt24" style="font-size:16px">Presiona <b>→</b> o <b>Siguiente</b> para comenzar · <b>P</b> activa el modo presentación.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 RUTA -->
+<section class="slide" data-title="Ruta del bloque">
+  <div class="inner">
+    <div class="eyebrow">Ruta del bloque</div>
+    <h2>Seis ideas que cambian cómo usas la IA</h2>
+    <p class="lead">Vamos de lo más básico (qué es) a lo más profesional (cómo usarla con criterio). Da clic en cualquier tema para ir directo.</p>
+    <div class="route">
+      <div class="step" data-go="2"><div class="num">1</div><b>LLM</b><small>Qué es el modelo</small></div>
+      <div class="step" data-go="3"><div class="num">2</div><b>Tokens</b><small>Cómo lee el texto</small></div>
+      <div class="step" data-go="5"><div class="num">3</div><b>Ventana de contexto</b><small>Cuánto puede considerar</small></div>
+      <div class="step r" data-go="6"><div class="num">4</div><b>Alucinaciones</b><small>Por qué se equivoca</small></div>
+      <div class="step" data-go="7"><div class="num">5</div><b>Context engineering</b><small>Cómo darle mejor entrada</small></div>
+      <div class="step r" data-go="8"><div class="num">6</div><b>Validación humana</b><small>Por qué revisamos</small></div>
+    </div>
+    <div class="timebar">
+      <div class="clock"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>25 minutos</b><div style="font-size:14px;opacity:.8">incluye 2 AI Labs prácticos</div></div></div>
+      <div class="card tint-blue" style="flex:1"><div class="label" style="color:var(--blue)">Meta del bloque</div><p style="color:var(--ink);font-size:20px;font-weight:600">Entender cómo funciona la IA para usarla mejor y con más criterio en contabilidad.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 LLM -->
+<section class="slide" data-title="1 · ¿Qué es un LLM?">
+  <div class="inner">
+    <div class="eyebrow">Fundamento 1 · LLM</div>
+    <h2>¿Qué es un LLM?</h2>
+    <p class="lead"><b style="color:var(--ink)">L</b>arge <b style="color:var(--ink)">L</b>anguage <b style="color:var(--ink)">M</b>odel = <b style="color:var(--ink)">Modelo de Lenguaje de Gran Escala</b>. Es el “motor” detrás de herramientas como ChatGPT, Claude o Gemini.</p>
+    <div class="grid g3 mt24">
+      <div class="card hov">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <div class="label">Definición simple</div>
+        <h3>Un predictor de texto muy avanzado</h3>
+        <p>Un programa que aprendió los patrones del lenguaje leyendo enormes cantidades de texto y que, con eso, genera respuestas <b>una pieza a la vez</b>, eligiendo lo que más probablemente sigue.</p>
+      </div>
+      <div class="card hov">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 15l3-4 3 3 4-5"/></svg></div>
+        <div class="label">Definición técnica accesible</div>
+        <h3>Probabilidades sobre secuencias</h3>
+        <p>Es una <span class="tip" data-tip="Un sistema matemático con miles de millones de parámetros (números ajustables) que se calibran durante el entrenamiento.">red neuronal</span> entrenada para estimar, dado todo el texto anterior, la probabilidad de cada posible <b>siguiente token</b>. Repite ese cálculo una y otra vez hasta formar la respuesta.</p>
+      </div>
+      <div class="card hov tint-red">
+        <div class="ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+        <div class="label">Lo que NO es</div>
+        <h3>No piensa como una persona</h3>
+        <p>No tiene experiencia, intención ni criterio profesional. No “comprende” como tú: <b>calcula qué es plausible</b>. Por eso puede sonar muy seguro y aun así equivocarse.</p>
+      </div>
+    </div>
+    <div class="grid g2 mt24">
+      <div class="analogy">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6M8 11h6"/></svg></div>
+        <div><div class="label">Analogía</div><p>Es como el <b>autocompletar de tu celular</b>, pero entrenado con una biblioteca gigantesca: no sabe lo que quieres decir, pero ha visto tantos textos que predice muy bien cómo suelen continuar.</p></div>
+      </div>
+      <div class="analogy">
+        <div class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+        <div><div class="label">Analogía contable</div><p>Un LLM no es un contador real: se parece más a un <b>asistente que ha leído muchísimos documentos contables</b> y detecta patrones, formatos, relaciones y formas de responder. Ayuda mucho, pero <b>no sustituye el criterio profesional</b>.</p></div>
+      </div>
+    </div>
+    <div class="quote mt24"><b>¿Por qué importa en contabilidad?</b> Porque una respuesta “bien redactada” no es lo mismo que una respuesta <b>correcta</b>. El modelo imita la forma de un asiento contable; tú garantizas que el fondo sea verdadero.</div>
+  </div>
+</section>
+
+<!-- 4 TOKENS -->
+<section class="slide" data-title="2 · ¿Qué son los tokens?">
+  <div class="inner">
+    <div class="eyebrow">Fundamento 2 · Tokens</div>
+    <h2>¿Qué son los tokens?</h2>
+    <p class="lead">La IA no lee letras ni palabras como nosotros. Divide el texto en <b style="color:var(--ink)">piezas pequeñas llamadas tokens</b>: pueden ser una palabra completa, un pedazo de palabra, un número, un signo o un espacio.</p>
+    <div class="grid g3 mt24">
+      <div class="card"><div class="label">Oración normal</div><div class="tokline" data-demo="La empresa vendió mercancía."></div></div>
+      <div class="card"><div class="label">Cifra / operación contable</div><div class="tokline" data-demo="Cargo a Bancos $15,000.00"></div></div>
+      <div class="card"><div class="label">Nota de texto</div><div class="tokline" data-demo="Pendiente: conciliar estado de cuenta."></div></div>
+    </div>
+    <p class="muted mt8" style="font-size:15px">Cada caja de color = un token (ilustrativo). El punto gris <span class="tok t2" style="padding:1px 6px;font-size:13px"><span class="sp">·</span></span> indica un espacio que va pegado al token.</p>
+    <div class="grid g4 mt24">
+      <div class="card hov"><h3>Costo</h3><p>Muchas plataformas cobran por tokens de entrada y de salida.</p></div>
+      <div class="card hov"><h3>Límites</h3><p>Cada modelo tiene un máximo de tokens que puede manejar a la vez.</p></div>
+      <div class="card hov"><h3>Capacidad</h3><p>Números largos y palabras poco comunes suelen ocupar más tokens.</p></div>
+      <div class="card hov tint-blue"><h3>Regla clave</h3><p style="color:var(--ink)"><b>Más contexto = más tokens.</b> Por eso hay que elegir bien qué le damos.</p></div>
+    </div>
+    <div class="analogy mt24">
+      <div class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div>
+      <div><div class="label">Analogía contable</div><p>Así como en contabilidad <b>desglosamos una operación en partes</b> para registrarla correctamente, la IA <b>descompone el texto en tokens</b> para procesarlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 LAB 1 -->
+<section class="slide" data-title="AI Lab 1 · Simulador de tokens">
+  <div class="inner">
+    <div class="labbadge"><i></i>AI LAB 1</div>
+    <h2>Simulador de tokens <span class="simtag">Simulación</span></h2>
+    <p class="lead">Escribe cualquier texto (o carga un ejemplo) y observa cómo se “rebana” en piezas.</p>
+    <div class="grid g2 mt24" style="grid-template-columns:1.05fr 1fr">
+      <div>
+        <div class="label">1. Carga un ejemplo</div>
+        <div class="chips">
+          <button class="chip" data-ex="Compra de papelería por $850 pagada en efectivo.">Papelería $850</button>
+          <button class="chip" data-ex="Registra un asiento contable por la compra de una computadora de $15,000 más IVA.">Computadora + IVA</button>
+          <button class="chip" data-ex="Clasifica activo, pasivo, capital, ingreso y gasto.">Clasificación de cuentas</button>
+        </div>
+        <div class="label mt16">2. O escribe tu propio texto</div>
+        <textarea id="tokIn" rows="4" placeholder="Ejemplo: Pago de renta de oficina por $12,500 con transferencia.">Compra de papelería por $850 pagada en efectivo.</textarea>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button class="btn primary" id="tokBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Analizar</button>
+          <button class="btn" id="tokClear">Limpiar</button>
+        </div>
+        <div class="note mt16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Simulación pedagógica:</b> este laboratorio usa reglas simplificadas para ilustrar la idea. No es un tokenizador oficial; cada modelo divide el texto de forma un poco distinta y los conteos reales pueden variar.</span></div>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b id="sChars">0</b><span>Caracteres</span></div>
+          <div class="stat"><b id="sWords">0</b><span>Palabras</span></div>
+          <div class="stat hl"><b id="sToks">0</b><span>Tokens estimados</span></div>
+        </div>
+        <div class="label mt16">3. Así lo “ve” la IA</div>
+        <div class="out"><div class="tokline" id="tokOut"></div></div>
+        <p class="muted mt8" style="font-size:15.5px" id="tokInsight"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 CONTEXTO -->
+<section class="slide" data-title="3 · Ventana de contexto">
+  <div class="inner">
+    <div class="eyebrow">Fundamento 3 · Ventana de contexto</div>
+    <h2>¿Qué es la ventana de contexto?</h2>
+    <p class="lead">Es la <b style="color:var(--ink)">cantidad máxima de información (medida en tokens)</b> que el modelo puede considerar al mismo tiempo: tu instrucción, los documentos, la conversación previa y su propia respuesta. Su tamaño varía según el modelo.</p>
+    <div class="grid g2 mt24" style="grid-template-columns:1.2fr 1fr;align-items:start">
+      <div>
+        <div class="window"><span class="cap">Ventana de contexto · <span id="wUsed">0</span>/100</span><div class="wbar" id="wBar"></div></div>
+        <div class="drop mt8" id="wDrop"></div>
+        <div class="label mt8">Da clic para meter información a la ventana</div>
+        <div class="docs" id="docs"></div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button class="btn" id="wReset">Vaciar ventana</button><button class="btn primary" id="wIdeal">Ver contexto ideal</button></div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="label">Calidad del contexto</div>
+          <div class="meter mt8"><i id="wMeter"></i></div>
+          <p class="mt16" id="wMsg" style="color:var(--ink);font-size:18px"></p>
+        </div>
+        <div class="grid g2 mt16" style="gap:12px">
+          <div class="card tint-blue" style="padding:16px 18px"><b class="blue">Contexto útil</b><p style="font-size:16px">Catálogo de cuentas, regla de registro, factura, objetivo y formato.</p></div>
+          <div class="card" style="padding:16px 18px"><b class="muted">Contexto inútil</b><p style="font-size:16px">Chats viejos, correos sin relación, datos de otro cliente.</p></div>
+        </div>
+        <div class="quote mt16" style="font-size:17.5px">Poco contexto → respuestas genéricas.<br>Demasiado texto irrelevante → se distrae o pierde precisión.<br><b>Lo correcto: contexto suficiente y relevante.</b></div>
+      </div>
+    </div>
+    <div class="analogy mt24">
+      <div class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg></div>
+      <div><div class="label">Analogía contable</div><p>Es como pedirle a un auxiliar contable que registre operaciones: si le das <b>el catálogo de cuentas, las reglas, los comprobantes y el objetivo</b>, trabajará mejor; si le das información incompleta o desordenada, <b>aumentan los errores</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ALUCINACIONES -->
+<section class="slide" data-title="4 · Alucinaciones">
+  <div class="inner">
+    <div class="eyebrow red">Fundamento 4 · Alucinaciones</div>
+    <h2>¿Qué son las alucinaciones?</h2>
+    <div class="alert mt16">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <div><h3>Definición simple</h3><p>Una alucinación ocurre cuando la IA <b>inventa, asume o completa</b> información incorrecta y la presenta <b>con total seguridad</b>. Puede confundir normas, tasas, cuentas o cálculos. No miente “con intención”: simplemente genera lo que <b>suena plausible</b>, aunque no sea cierto.</p></div>
+    </div>
+    <div class="grid mt24" style="grid-template-columns:1fr 2fr;gap:20px">
+      <div class="card">
+        <div class="label">Síntomas para detectarla</div>
+        <ul class="symptoms">
+          <li>Datos muy precisos sin fuente</li>
+          <li>Cuentas o artículos que no reconoces</li>
+          <li>Tasas o porcentajes “dados por hecho”</li>
+          <li>Cálculos que no cuadran al revisarlos</li>
+          <li>Tono seguro aunque falte información</li>
+        </ul>
+      </div>
+      <div class="grid g2" style="gap:14px">
+        <div class="card err hov"><b>Inventar una cuenta</b><div class="bad">“Cárgalo a la cuenta 1185 Fondos Digitales Diferidos.”</div><div class="fix">✓ Verifica contra tu catálogo de cuentas real.</div></div>
+        <div class="card err hov"><b>Clasificar mal un préstamo</b><div class="bad">“El préstamo bancario recibido es un ingreso.”</div><div class="fix">✓ Un préstamo recibido genera un pasivo, no un ingreso.</div></div>
+        <div class="card err hov"><b>Asumir una tasa</b><div class="bad">“Aplica IVA al 16%.” (sin preguntar)</div><div class="fix">✓ Confirma la tasa aplicable: puede haber tasa 0%, exención o región fronteriza.</div></div>
+        <div class="card err hov"><b>“Suena lógico”</b><div class="bad">“El asiento está correcto.” — pero cargos ≠ abonos.</div><div class="fix">✓ Suma y comprueba que el asiento cuadre.</div></div>
+      </div>
+    </div>
+    <div class="quote red mt24"><b>Clave:</b> la fluidez no es evidencia. Mientras más importante sea la decisión, más debes verificar.</div>
+  </div>
+</section>
+
+<!-- 8 CONTEXT ENGINEERING -->
+<section class="slide" data-title="5 · Context engineering">
+  <div class="inner">
+    <div class="eyebrow">Fundamento 5 · Context engineering</div>
+    <h2>¿Qué es el context engineering?</h2>
+    <p class="lead">Es <b style="color:var(--ink)">diseñar deliberadamente toda la información que recibe la IA</b>: instrucciones, documentos, datos, reglas, restricciones y formato. No se trata de “hacer prompts bonitos”, sino de preparar la entrada para obtener resultados confiables en trabajo serio.</p>
+    <div class="formula mt24"><span class="box">Mejor contexto</span><span class="eq">=</span><span class="box">Mejor resultado</span><span style="font-size:17px;font-weight:600;opacity:.75">+ menos errores</span></div>
+    <div class="label mt24">Sus 7 componentes · da clic en cada uno</div>
+    <div class="comp" id="comp"></div>
+    <div class="card compdetail mt16" id="compDetail"></div>
+    <div class="grid g2 mt24">
+      <div class="card"><div class="label" style="color:var(--cherry)">Instrucción débil</div><div class="prompt">Hazme el asiento de la compu.</div><p class="mt8" style="font-size:16px">La IA debe adivinar importe, IVA, forma de pago y cuentas.</p></div>
+      <div class="card"><div class="label" style="color:var(--blue)">Con context engineering</div><div class="prompt"><span class="k">Rol:</span> auxiliar contable en México.
+<span class="k">Tarea:</span> asiento de compra de equipo de cómputo.
+<span class="k">Datos:</span> $15,000 + IVA 16%, pago por transferencia.
+<span class="k">Reglas:</span> usa solo cuentas del catálogo adjunto.
+<span class="k">Formato:</span> tabla Cuenta | Cargo | Abono.
+<span class="k">Validación:</span> confirma que cargos = abonos y señala supuestos.</div></div>
+    </div>
+    <div class="analogy mt24">
+      <div class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+      <div><div class="label">Analogía contable</div><p>Es como <b>preparar un expediente de trabajo</b> para que un auxiliar haga bien una tarea: no basta con decir “hazlo”; hay que darle los documentos, el catálogo, la regla, el objetivo y el formato esperado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 VALIDACION -->
+<section class="slide" data-title="6 · Validación humana">
+  <div class="inner">
+    <div class="eyebrow red">Fundamento 6 · Validación humana</div>
+    <h2>¿Qué es la validación humana?</h2>
+    <p class="lead">Es la revisión profesional que hace una persona <b style="color:var(--ink)">antes de usar</b> una respuesta de la IA. En contabilidad verificamos lógica, clasificación, evidencia y cálculo. La IA acelera el trabajo, pero <b style="color:var(--ink)">la responsabilidad sigue siendo tuya</b>.</p>
+    <div class="grid g2 mt24" style="grid-template-columns:1fr 1.1fr;align-items:start">
+      <div>
+        <div class="card">
+          <div class="label">Validar es revisar que la respuesta…</div>
+          <ul class="uses">
+            <li>Tenga sentido lógico</li>
+            <li>Use la cuenta correcta</li>
+            <li>Cuadre (cargos = abonos)</li>
+            <li>No invente información</li>
+            <li>Respete la instrucción y la norma aplicable</li>
+          </ul>
+        </div>
+        <div class="grid g2 mt16" style="gap:12px">
+          <div class="card tint-blue" style="padding:16px 18px"><b class="blue">La IA</b><p style="font-size:16px">Redacta, propone, organiza, acelera.</p></div>
+          <div class="card tint-red" style="padding:16px 18px"><b class="red">Tú</b><p style="font-size:16px">Verificas, decides, firmas, respondes.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="label">Checklist de validación · marca al revisar</div>
+        <div class="grid" style="gap:10px" id="checks"></div>
+        <div class="verdict mt16" id="verdict"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 LAB 2 -->
+<section class="slide" data-title="AI Lab 2 · Predicción de la siguiente palabra">
+  <div class="inner">
+    <div class="labbadge"><i></i>AI LAB 2</div>
+    <h2>¿Cómo predice la siguiente palabra? <span class="simtag">Simulación</span></h2>
+    <p class="lead">Elige un inicio de frase. El “motor” mostrará las continuaciones más probables. Escoge una y observa cómo <b style="color:var(--ink)">cada elección cambia las siguientes probabilidades</b>.</p>
+    <div class="grid g2 mt24" style="grid-template-columns:1fr 1.05fr;align-items:start">
+      <div>
+        <div class="label">1. Elige un inicio</div>
+        <div class="chips" id="starters"></div>
+        <div class="label mt16">2. O escribe/edita la frase</div>
+        <input type="text" id="pIn" value="El activo representa">
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn primary" id="pBtn">Predecir</button>
+          <button class="btn" id="pAuto">▶ Continuar frase</button>
+          <button class="btn ghost-red" id="pReset">Reiniciar</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <span class="label" style="margin:0">Modo automático:</span>
+          <div class="switch" id="mode"><button class="on" data-m="greedy">Más probable</button><button data-m="sample">Con variación</button></div>
+        </div>
+        <div class="note mt16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Simulación simplificada:</b> los porcentajes son ilustrativos y vienen de un pequeño diccionario educativo. Un LLM real calcula probabilidades sobre decenas de miles de tokens posibles, considerando todo el contexto.</span></div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="label">Frase en construcción</div>
+          <div class="sentence" id="pSentence"></div>
+          <div class="ctxused mt8" id="pCtx"></div>
+        </div>
+        <div class="label mt16">Siguiente palabra: probabilidades</div>
+        <div class="cands" id="cands"></div>
+      </div>
+    </div>
+    <div class="grid g4 mt24">
+      <div class="card hov" style="padding:16px 18px"><b>No es magia</b><p style="font-size:16px">Es cálculo de probabilidades.</p></div>
+      <div class="card hov" style="padding:16px 18px"><b>No “sabe”</b><p style="font-size:16px">Elige lo plausible, no lo verificado.</p></div>
+      <div class="card hov" style="padding:16px 18px"><b>Paso a paso</b><p style="font-size:16px">Arma la respuesta pieza por pieza.</p></div>
+      <div class="card hov" style="padding:16px 18px"><b>Depende del contexto</b><p style="font-size:16px">Lo anterior cambia lo siguiente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CIERRE -->
+<section class="slide" data-title="Cierre y resumen">
+  <div class="inner">
+    <div class="eyebrow">Cierre · Puente hacia contabilidad</div>
+    <h2>¿Para qué nos sirve esto en contabilidad?</h2>
+    <div class="grid g2 mt16" style="grid-template-columns:.9fr 1.4fr;align-items:start">
+      <div class="card">
+        <ul class="uses">
+          <li>Para dar mejores instrucciones</li>
+          <li>Para detectar errores de la IA</li>
+          <li>Para usar mejor Excel + IA</li>
+          <li>Para construir prompts más útiles</li>
+          <li>Para no confiar ciegamente</li>
+          <li>Para pensar como profesionales</li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">Mini síntesis</div>
+        <div class="syn">
+          <div class="card hov"><b class="blue">LLM</b><p>Modelo que predice patrones de lenguaje.</p></div>
+          <div class="card hov"><b class="blue">Tokens</b><p>Piezas con las que procesa texto.</p></div>
+          <div class="card hov"><b class="blue">Contexto</b><p>Información que puede considerar.</p></div>
+          <div class="card hov"><b class="red">Alucinaciones</b><p>Errores plausibles pero falsos.</p></div>
+          <div class="card hov"><b class="blue">Context engineering</b><p>Diseñar mejor la entrada.</p></div>
+          <div class="card hov"><b class="red">Validación humana</b><p>Revisar antes de confiar.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="final mt24">
+      <q>En contabilidad, la IA no reemplaza el criterio: lo pone a prueba.</q>
+      <small>Kevin Daniel Martínez Orozco · Gestión Contable con Inteligencia Artificial · Top Learning</small>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="nav">
+  <button class="btn" id="prev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Anterior</button>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div class="dots" id="dots"></div><span class="hint">← → navegar · P modo presentación</span></div>
+  <button class="btn primary" id="next">Siguiente<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</footer>
+
+<script>
+(function(){
+/* ================= NAVIGATION ================= */
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length; let cur=0;
+const bar=document.getElementById('bar'),title=document.getElementById('slideTitle'),count=document.getElementById('slideCount');
+const dots=document.getElementById('dots'),menuList=document.getElementById('menuList'),menu=document.getElementById('menu');
+slides.forEach((s,i)=>{
+  const d=document.createElement('i');d.title=s.dataset.title;d.onclick=()=>go(i);dots.appendChild(d);
+  const b=document.createElement('button');const lab=s.dataset.title.indexOf('AI Lab')===0;
+  if(lab)b.className='lab';
+  b.innerHTML='<span>'+(lab?'⚗':(i+1))+'</span>'+s.dataset.title;b.onclick=()=>{go(i);menu.classList.remove('open')};menuList.appendChild(b);
+});
+function go(i){
+  cur=Math.max(0,Math.min(N-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  slides[cur].scrollTop=0;
+  bar.style.width=((cur+1)/N*100)+'%';
+  title.textContent=slides[cur].dataset.title;count.textContent=(cur+1)+' / '+N;
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+  [...menuList.children].forEach((d,k)=>d.classList.toggle('cur',k===cur));
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').disabled=cur===N-1;
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('menuBtn').onclick=()=>menu.classList.toggle('open');
+document.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>go(+el.dataset.go));
+
+/* ================= PRESENTATION MODE ================= */
+const pLabel=document.getElementById('presentLabel');
+function setPresent(on){
+  document.body.classList.toggle('present',on);
+  menu.classList.remove('open');
+  pLabel.textContent=on?'Salir de presentación':'Modo presentación';
+  try{
+    if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+    if(!on&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+  }catch(e){}
+}
+document.getElementById('presentBtn').onclick=()=>setPresent(!document.body.classList.contains('present'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('present'))setPresent(false)});
+
+document.addEventListener('keydown',e=>{
+  const t=e.target.tagName; if(t==='TEXTAREA'||t==='INPUT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  if(e.key==='p'||e.key==='P')setPresent(!document.body.classList.contains('present'));
+  if(e.key==='Escape'){menu.classList.remove('open');if(document.body.classList.contains('present'))setPresent(false)}
+});
+go(0);
+
+/* ================= TOKENIZER (pedagógico) ================= */
+const common=new Set(['compra','venta','pago','cargo','abono','cuenta','activo','pasivo','capital','ingreso','gasto','efectivo','bancos','registra','asiento','contable','empresa','iva','por','de','la','el','en','un','una','con','más','y','los','las','del','que','para','total','caja','renta','factura','nota','estado','saldo','monto']);
+function splitWord(w){
+  if(w.length<=5||common.has(w.toLowerCase()))return[w];
+  const out=[w.slice(0,5)];let r=w.slice(5);
+  while(r.length>4){out.push(r.slice(0,4));r=r.slice(4)}
+  if(r.length===1){out[out.length-1]+=r}else if(r)out.push(r);
+  return out;
+}
+function tokenize(text){
+  const parts=text.match(/\s*(?:\d+|[A-Za-zÀ-ÿ]+|[^\sA-Za-zÀ-ÿ\d])/g)||[];
+  const toks=[];
+  parts.forEach(p=>{
+    const sp=/^\s/.test(p);const core=p.trim();let pieces;
+    if(/^\d+$/.test(core)){pieces=[];for(let i=0;i<core.length;i+=3)pieces.push(core.slice(i,i+3))}
+    else if(/^[A-Za-zÀ-ÿ]+$/.test(core))pieces=splitWord(core);
+    else pieces=[core];
+    pieces.forEach((pc,k)=>toks.push({t:pc,sp:sp&&k===0}));
+  });
+  return toks;
+}
+function renderToks(el,toks){
+  el.innerHTML='';
+  toks.forEach((tk,i)=>{
+    const s=document.createElement('span');s.className='tok t'+(i%4);s.style.animationDelay=Math.min(i*25,900)+'ms';
+    s.innerHTML=(tk.sp?'<span class="sp">·</span>':'')+tk.t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    el.appendChild(s);
+  });
+}
+document.querySelectorAll('[data-demo]').forEach(el=>renderToks(el,tokenize(el.dataset.demo)));
+
+const tokIn=document.getElementById('tokIn');
+function analyze(){
+  const v=tokIn.value;const toks=tokenize(v);
+  const words=(v.trim().match(/\S+/g)||[]).length;
+  document.getElementById('sChars').textContent=v.length;
+  document.getElementById('sWords').textContent=words;
+  document.getElementById('sToks').textContent=toks.length;
+  renderToks(document.getElementById('tokOut'),toks);
+  const ins=document.getElementById('tokInsight');
+  if(!toks.length){ins.textContent='Escribe algo para ver cómo se divide.';return}
+  const nums=toks.filter(t=>/^\d+$/.test(t.t)).length;
+  const ratio=(toks.length/Math.max(words,1)).toFixed(2);
+  ins.innerHTML='Hay <b>'+ratio+'</b> tokens por palabra en promedio'+(nums?' y las cifras ocuparon <b>'+nums+'</b> tokens: los números largos se fragmentan.':'.')+' Signos como “$”, “,” y “.” también cuentan.';
+}
+document.getElementById('tokBtn').onclick=analyze;
+document.getElementById('tokClear').onclick=()=>{tokIn.value='';analyze();tokIn.focus()};
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{tokIn.value=b.dataset.ex;analyze()});
+tokIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();analyze()}});
+analyze();
+
+/* ================= CONTEXT WINDOW ================= */
+const DOCS=[
+ {id:'cat',n:'Catálogo de cuentas',w:22,g:1},
+ {id:'reg',n:'Reglas de registro',w:14,g:1},
+ {id:'fac',n:'Factura de la compra',w:14,g:1},
+ {id:'obj',n:'Objetivo y formato',w:10,g:1},
+ {id:'chat',n:'Chat viejo sin relación',w:30,g:0},
+ {id:'mail',n:'Correo de cumpleaños',w:14,g:0},
+ {id:'otro',n:'Datos de otro cliente',w:24,g:0},
+ {id:'manual',n:'Manual completo de 300 págs.',w:45,g:0}
+];
+const CAP=100;let win=[];
+const docsEl=document.getElementById('docs');
+DOCS.forEach(d=>{const b=document.createElement('button');b.className='doc '+(d.g?'good':'bad');b.dataset.id=d.id;
+  b.innerHTML='<span>'+d.n+'</span><small>'+d.w+' tk · '+(d.g?'útil':'ruido')+'</small>';b.onclick=()=>addDoc(d);docsEl.appendChild(b)});
+function addDoc(d,silent){
+  if(win.find(x=>x.id===d.id))return;
+  win.push(d);const dropped=[];
+  while(win.reduce((a,x)=>a+x.w,0)>CAP)dropped.push(win.shift().n);
+  document.getElementById('wDrop').textContent=dropped.length&&!silent?'⚠ Se salió de la ventana: '+dropped.join(', ')+'. La IA ya no puede “verlo”.':'';
+  renderWin();
+}
+function renderWin(){
+  const used=win.reduce((a,x)=>a+x.w,0);
+  document.getElementById('wUsed').textContent=used;
+  const wb=document.getElementById('wBar');wb.innerHTML='';
+  win.forEach(d=>{const s=document.createElement('div');s.className='wseg '+(d.g?'good':'bad');s.style.width=d.w+'%';s.textContent=d.n;s.title=d.n;wb.appendChild(s)});
+  [...docsEl.children].forEach(b=>b.classList.toggle('in',!!win.find(x=>x.id===b.dataset.id)));
+  const useful=win.filter(x=>x.g).reduce((a,x)=>a+x.w,0);
+  const coverage=win.filter(x=>x.g).length/4;
+  const purity=used?useful/used:0;
+  const q=Math.round((coverage*0.6+purity*0.4)*100);
+  const m=document.getElementById('wMeter');m.style.width=q+'%';
+  m.style.background=q>=80?'var(--green)':q>=45?'var(--blue)':'var(--cherry)';
+  let msg;
+  if(!used)msg='La ventana está vacía: la IA tendría que responder solo con patrones generales… y eso aumenta el riesgo de error.';
+  else if(q>=90)msg='<b class="blue">Contexto excelente:</b> información suficiente y relevante. Es el escenario con menor riesgo de error (aunque igual hay que validar).';
+  else if(purity<.5)msg='<b class="red">Mucho ruido:</b> la ventana se llena de información irrelevante. El modelo puede distraerse y lo importante puede quedar fuera.';
+  else if(coverage<1)msg='<b>Contexto incompleto:</b> falta(n) '+(4-win.filter(x=>x.g).length)+' pieza(s) útil(es). La IA podría rellenar huecos con suposiciones.';
+  else msg='<b>Buen contexto,</b> pero con algo de ruido. Quita lo que no aporta para ganar precisión.';
+  document.getElementById('wMsg').innerHTML=msg+' <span class="muted">(Calidad: '+q+'%)</span>';
+}
+document.getElementById('wReset').onclick=()=>{win=[];document.getElementById('wDrop').textContent='';renderWin()};
+document.getElementById('wIdeal').onclick=()=>{win=[];DOCS.filter(d=>d.g).forEach(d=>addDoc(d,true));document.getElementById('wDrop').textContent=''};
+renderWin();
+
+/* ================= CONTEXT ENGINEERING COMPONENTS ================= */
+const COMP=[
+ ['Rol','¿Quién debe ser la IA?','Define desde qué perspectiva responde.','“Actúa como auxiliar contable que trabaja con normativa mexicana.”'],
+ ['Tarea','¿Qué debe hacer exactamente?','Un verbo claro y un alcance concreto.','“Elabora el asiento de diario de esta operación.”'],
+ ['Contexto','¿Cuál es la situación?','Para qué es, quién lo usará, qué antecedentes importan.','“Es una PyME comercial; el registro es para la contabilidad del mes de marzo.”'],
+ ['Datos','¿Con qué información trabaja?','Importes, fechas, comprobantes, tablas. Sin datos, inventa.','“Factura: computadora $15,000 + IVA, pagada por transferencia.”'],
+ ['Reglas','¿Qué límites debe respetar?','Restricciones que reducen la improvisación.','“Usa solo cuentas del catálogo adjunto. Si falta un dato, pregúntalo; no lo supongas.”'],
+ ['Formato','¿Cómo quiero la salida?','Estructura que facilita revisar y reutilizar.','“Entrega una tabla: Cuenta | Cargo | Abono | Explicación.”'],
+ ['Validación','¿Cómo sé si está bien?','Criterios que la IA debe comprobar y declarar.','“Verifica que cargos = abonos y lista los supuestos que hiciste.”']
+];
+const compEl=document.getElementById('comp'),cd=document.getElementById('compDetail');
+COMP.forEach((c,i)=>{const b=document.createElement('button');if(i===6)b.className='v';b.innerHTML='<span>'+(i+1)+'</span><b>'+c[0]+'</b>';
+  b.onclick=()=>selComp(i);compEl.appendChild(b)});
+function selComp(i){
+  [...compEl.children].forEach((b,k)=>b.classList.toggle('sel',k===i));
+  const c=COMP[i];
+  cd.innerHTML='<div style="display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center"><div><div class="label">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div><div class="prompt">'+c[3]+'</div></div>';
+  if(cd.animate)cd.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300});
+}
+selComp(0);
+
+/* ================= CHECKLIST ================= */
+const CHK=['¿La cuenta es correcta?','¿La clasificación es correcta?','¿Cuadran los importes?','¿Falta contexto?','¿La IA inventó algo?','¿Necesito evidencia o documento?'];
+const ch=document.getElementById('checks');
+CHK.forEach(t=>{const b=document.createElement('button');b.className='check';b.innerHTML='<span class="box"></span>'+t;b.onclick=()=>{b.classList.toggle('on');verdict()};ch.appendChild(b)});
+function verdict(){
+  const n=ch.querySelectorAll('.on').length;const v=document.getElementById('verdict');
+  if(n===6){v.style.background='var(--green-soft)';v.style.color='var(--green)';v.textContent='✓ 6/6 revisado. Ahora sí: la respuesta puede usarse con criterio profesional.'}
+  else if(n>=3){v.style.background='var(--blue-soft)';v.style.color='var(--blue)';v.textContent=n+'/6 revisado. Vas bien, pero aún no está lista para usarse.'}
+  else{v.style.background='var(--cherry-soft)';v.style.color='var(--cherry)';v.textContent=n+'/6 revisado. Todavía no confíes en esta respuesta.'}
+}
+verdict();
+
+/* ================= NEXT-WORD PREDICTOR ================= */
+const M={
+'activo representa':[['los',46],['un',20],['lo',16],['el',10],['todos',8]],
+'representa los':[['recursos',52],['bienes',26],['derechos',14],['activos',8]],
+'representa un':[['recurso',60],['bien',25],['derecho',15]],
+'representa lo':[['que',88],['económico',12]],
+'representa el':[['valor',60],['conjunto',40]],
+'representa todos':[['los',100]],
+'todos los':[['bienes',55],['recursos',45]],
+'lo que':[['tiene',38],['posee',32],['controla',30]],
+'el valor':[['de',70],['económico',30]],
+'el conjunto':[['de',100]],
+'de los':[['recursos',50],['bienes',35],['derechos',15]],
+'los recursos':[['que',50],['económicos',25],['controlados',15],['de',10]],
+'los bienes':[['y',45],['que',35],['de',20]],
+'los derechos':[['que',60],['de',40]],
+'los activos':[['de',100]],
+'bienes y':[['derechos',80],['recursos',20]],
+'y derechos':[['que',60],['de',40]],
+'recursos económicos':[['que',60],['de',40]],
+'recursos controlados':[['por',100]],
+'controlados por':[['la',100]],
+'de la':[['empresa',55],['entidad',35],['organización',10]],
+'que la':[['empresa',50],['entidad',40],['organización',10]],
+'por la':[['empresa',55],['entidad',45]],
+'empresa y':[['generan',100]],'entidad y':[['generan',100]],'organización y':[['generan',100]],
+'generan':[['beneficios',100]],
+'la':[['empresa',55],['entidad',35],['organización',10]],
+'una':[['empresa',60],['entidad',40]],
+'empresa':[['.',45],['y',20],['para',20],['con',15]],
+'entidad':[['.',45],['y',20],['para',20],['con',15]],
+'organización':[['.',50],['y',25],['para',25]],
+'para':[['generar',50],['obtener',30],['operar',20]],
+'generar':[['beneficios',55],['ingresos',45]],
+'obtener':[['beneficios',100]],
+'operar':[['.',100]],
+'beneficios':[['futuros',60],['económicos',25],['.',15]],
+'ingresos':[['futuros',60],['.',40]],
+'futuros':[['.',100]],
+'con':[['valor',50],['beneficios',50]],
+'valor':[['económico',60],['de',40]],
+'económico':[['.',60],['futuro',40]],
+'económicos':[['futuros',60],['.',40]],
+'futuro':[['.',100]],
+'recurso':[['económico',50],['controlado',30],['que',20]],
+'bien':[['económico',50],['controlado',30],['que',20]],
+'derecho':[['económico',50],['controlado',30],['que',20]],
+'controlado':[['por',100]],'por':[['la',100]],
+'que':[['controla',40],['posee',30],['tiene',30]],
+'controla':[['la',80],['una',20]],'posee':[['la',80],['una',20]],'tiene':[['la',80],['una',20]],
+'de':[['la',60],['los',40]],
+'los':[['datos',35],['recursos',35],['comprobantes',30]],
+'compra de':[['mercancía',70],['papelería',15],['equipo',15]],
+'de mercancía':[['se',40],['a',25],['aumenta',20],['implica',15]],
+'de papelería':[['se',60],['es',40]],
+'de equipo':[['se',60],['es',40]],
+'papelería es':[['un',100]],'equipo es':[['un',100]],
+'es un':[['gasto',55],['activo',45]],
+'gasto':[['.',60],['de',40]],
+'gasto de':[['operación',100]],'operación':[['.',100]],
+'activo':[['fijo',70],['.',30]],'fijo':[['.',100]],
+'mercancía se':[['registra',70],['contabiliza',30]],
+'papelería se':[['registra',70],['contabiliza',30]],
+'equipo se':[['registra',70],['contabiliza',30]],
+'se registra':[['como',55],['en',45]],
+'se contabiliza':[['como',60],['en',40]],
+'como':[['inventario',45],['un',25],['gasto',20],['compras',10]],
+'como un':[['activo',55],['gasto',45]],
+'inventario':[['.',50],['o',25],['según',25]],
+'o':[['costo',60],['compras',40]],
+'costo':[['de',100]],'costo de':[['ventas',100]],'ventas':[['.',100]],
+'según':[['el',100]],'según el':[['sistema',100]],'sistema':[['de',100]],'sistema de':[['inventarios',100]],'inventarios':[['.',100]],
+'en':[['el',60],['la',40]],
+'en el':[['inventario',45],['almacén',30],['libro',25]],
+'el':[['inventario',50],['almacén',25],['libro',25]],
+'almacén':[['.',100]],'libro':[['diario',100]],'diario':[['.',100]],
+'en la':[['cuenta',100]],
+'a':[['crédito',55],['contado',45]],
+'crédito':[['aumenta',60],['.',40]],
+'contado':[['disminuye',60],['.',40]],
+'aumenta':[['el',60],['las',40]],
+'aumenta el':[['inventario',70],['pasivo',30]],
+'pasivo':[['.',100]],
+'las':[['cuentas',45],['reglas',35],['compras',20]],
+'cuentas':[['por',60],['.',40]],'cuentas por':[['pagar',100]],'pagar':[['.',100]],
+'disminuye':[['la',100]],'disminuye la':[['caja',60],['cuenta',40]],
+'caja':[['.',60],['o',40]],'caja o':[['bancos',100]],'bancos':[['.',100]],
+'cuenta':[['de',100]],'cuenta de':[['bancos',100]],
+'implica':[['un',60],['una',40]],'implica un':[['cargo',70],['registro',30]],
+'cargo':[['al',100]],'al':[['inventario',70],['almacén',30]],
+'registro':[['contable',100]],'contable':[['.',100]],
+'implica una':[['salida',60],['entrada',40]],'salida':[['de',100]],'salida de':[['efectivo',100]],'efectivo':[['.',100]],'entrada':[['al',100]],
+'compras':[['.',60],['o',40]],
+'prompt contable':[['debe',100]],'contable debe':[['incluir',100]],
+'debe incluir':[['el',30],['contexto',25],['datos',20],['reglas',15],['un',10]],
+'incluir el':[['rol',40],['catálogo',35],['objetivo',25]],
+'rol':[['del',50],['y',50]],'del':[['asistente',60],['contador',40]],
+'asistente':[[',',50],['y',30],['.',20]],'contador':[[',',50],['y',30],['.',20]],
+',':[['los',40],['las',30],['el',30]],
+'y':[['el',25],['las',25],['los',25],['formato',25]],
+'datos':[['y',40],['del',30],['.',30]],
+'datos y':[['reglas',60],['el',40]],
+'reglas':[['contables',50],['y',30],['.',20]],
+'contables':[['.',60],['y',40]],
+'formato':[['de',60],['esperado',40]],'formato de':[['salida',100]],
+'de salida':[['.',70],['esperado',30]],'esperado':[['.',100]],
+'catálogo':[['de',100]],'catálogo de':[['cuentas',100]],'de cuentas':[['.',40],['y',60]],
+'objetivo':[['de',40],['y',30],['.',30]],
+'contexto':[['y',50],['suficiente',30],['.',20]],'suficiente':[['.',50],['y',50]],
+'un':[['ejemplo',50],['formato',50]],'ejemplo':[['de',50],['.',50]],'ejemplo de':[['salida',100]],
+'comprobantes':[['.',60],['y',40]],
+'puede ayudar':[['a',100]],
+'ayudar a':[['clasificar',30],['registrar',20],['analizar',20],['revisar',15],['automatizar',15]],
+'clasificar':[['operaciones',50],['gastos',30],['cuentas',20]],
+'operaciones':[['contables',60],['.',40]],'gastos':[['.',50],['y',50]],
+'registrar':[['operaciones',50],['asientos',50]],'asientos':[['contables',100]],
+'analizar':[['datos',40],['estados',60]],'estados':[['financieros',100]],'financieros':[['.',100]],
+'revisar':[['asientos',40],['documentos',60]],'documentos':[['.',50],['y',50]],
+'automatizar':[['tareas',70],['reportes',30]],'tareas':[['repetitivas',100]],'repetitivas':[['.',100]],'reportes':[['.',100]],
+'iva trasladado':[['es',40],['se',30],['representa',30]],
+'trasladado es':[['el',100]],'es el':[['impuesto',100]],
+'impuesto':[['que',100]],'impuesto que':[['se',50],['cobra',50]],
+'que se':[['cobra',100]],'se cobra':[['al',100]],'cobra':[['al',100]],'cobra al':[['cliente',100]],
+'cliente':[['.',60],['en',40]],'cliente en':[['la',100]],'cliente en la':[['venta',100]],'venta':[['.',100]],
+'trasladado se':[['cobra',100]],
+'trasladado representa':[['un',50],['una',50]],
+'trasladado representa un':[['pasivo',100]],
+'trasladado representa una':[['obligación',100]],
+'obligación':[['fiscal',60],['por',40]],'fiscal':[['.',100]],'obligación por':[['pagar',100]]
+};
+const STARTERS=['El activo representa','La compra de mercancía','Un buen prompt contable debe incluir','La inteligencia artificial puede ayudar a','El IVA trasladado'];
+const pIn=document.getElementById('pIn'),cands=document.getElementById('cands'),sent=document.getElementById('pSentence'),ctx=document.getElementById('pCtx');
+let base='El activo representa',added=[],mode='greedy',timer=null,last=null;
+const st=document.getElementById('starters');
+STARTERS.forEach(s=>{const b=document.createElement('button');b.className='chip';b.textContent=s+'…';b.onclick=()=>{stopAuto();pIn.value=s;start()};st.appendChild(b)});
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m});
+
+function words(s){return s.toLowerCase().replace(/…|\.\.\./g,'').replace(/,/g,' , ').replace(/[¿?¡!"“”.:;]/g,' ').split(/\s+/).filter(Boolean)}
+function lookup(text){
+  const w=words(text);
+  for(let n=3;n>=1;n--){if(w.length<n)continue;const k=w.slice(-n).join(' ');if(M[k])return{list:M[k],key:k}}
+  return null;
+}
+function full(){return pIn.value.trim()}
+function ended(){return /\.$/.test(full())&&!/\.\.\.$|…$/.test(full())}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderSentence(){
+  let html=esc(base);
+  added.forEach((w,i)=>{const isP=(w==='.'||w===',');html+=(isP?'':' ')+(i===added.length-1?'<span class="new">'+w+'</span>':w)});
+  sent.innerHTML=html||'<span class="muted">Escribe un inicio…</span>';
+}
+function predict(){
+  renderSentence();
+  cands.innerHTML='';
+  if(ended()){ctx.innerHTML='<b style="color:var(--green)">✓ Frase completa.</b> El modelo “decidió” terminar porque el punto final era lo más probable.';last=null;return}
+  const r=lookup(full());
+  if(!r){
+    last=[['.',30],['y',22],['de',20],['que',16],['con',12]];
+    ctx.innerHTML='<b class="red">Contexto no reconocido:</b> sin patrones claros, las predicciones se vuelven genéricas y poco útiles. Así se ve una IA con mal contexto.';
+  }else{
+    last=r.list;
+    ctx.innerHTML='Contexto que más pesó en esta predicción: <code>'+r.key+'</code>';
+  }
+  last.forEach((c,i)=>{
+    const b=document.createElement('button');b.className='cand'+(i===0?' top':'');b.style.animationDelay=(i*60)+'ms';
+    b.innerHTML='<span>'+(c[0]==='.'?'“.” (fin)':c[0]===','?'“,”':c[0])+'</span><span class="bar"><i></i></span><span class="pc">'+c[1]+'%</span>';
+    b.onclick=()=>{stopAuto();choose(c[0])};cands.appendChild(b);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{b.querySelector('i').style.width=c[1]+'%'}));
+  });
+}
+function choose(w){
+  const isP=(w==='.'||w===',');
+  pIn.value=full().replace(/…$|\.\.\.$/,'')+(isP?'':' ')+w;added.push(w);predict();
+}
+function start(){added=[];base=full().replace(/…$|\.\.\.$/,'');pIn.value=base;predict()}
+function pick(){
+  if(!last)return null;
+  if(mode==='greedy')return last[0][0];
+  let r=Math.random()*100,acc=0;for(const c of last){acc+=c[1];if(r<=acc)return c[0]}return last[0][0];
+}
+function stopAuto(){if(timer){clearInterval(timer);timer=null;document.getElementById('pAuto').textContent='▶ Continuar frase'}}
+document.getElementById('pBtn').onclick=()=>{stopAuto();start()};
+document.getElementById('pReset').onclick=()=>{stopAuto();pIn.value='El activo representa';start()};
+document.getElementById('pAuto').onclick=()=>{
+  if(timer){stopAuto();return}
+  if(ended()){pIn.value=base;added=[];predict()}
+  if(base!==full()&&!added.length)start();
+  document.getElementById('pAuto').textContent='❚❚ Pausar';
+  let steps=0;
+  timer=setInterval(()=>{const w=pick();if(!w||steps++>14||ended()){stopAuto();return}choose(w);if(ended())stopAuto()},1100);
+};
+pIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();stopAuto();start()}});
+pIn.addEventListener('input',()=>{stopAuto();added=[];base=full();renderSentence()});
+start();
+})();
+</script>
+</body>
+</html>
