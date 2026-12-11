@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>De usuarios a creadores · Guía práctica CRM + IA + Telegram · E1598</title>
+<style>
+  @page { size: A4; margin: 11mm 14mm 14mm 14mm; }
+  :root{
+    --ink:#0B0B12; --ink2:#2B2B38; --muted:#5E5E70; --faint:#8A8A9C;
+    --line:#E6E4EE; --line2:#EFEDF5;
+    --purple:#6D28D9; --purple2:#7C3AED; --purple-bg:#F6F3FF; --purple-line:#DCD0FB;
+    --blue:#2563EB; --blue-bg:#EFF5FF; --blue-line:#CFE0FF;
+    --green:#047857; --green-bg:#ECFDF5; --green-line:#BBEBD5;
+    --amber:#B45309; --amber-bg:#FFF8EC; --amber-line:#F6DDB0;
+    --red:#B91C1C;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:"Inter", sans-serif; font-size:8.9pt; line-height:1.45; color:var(--ink2);
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    font-feature-settings:"cv11" 1, "ss01" 0;
+  }
+  a{ color:var(--blue); text-decoration:none; }
+  a.u{ border-bottom:1px solid var(--blue-line); }
+  b,strong{ color:var(--ink); font-weight:600; }
+  code, .mono{ font-family:"JetBrains Mono", monospace; font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0; }
+  code{ font-size:8.2pt; background:#F2F1F7; border:1px solid #E7E5F0; padding:0 4px; border-radius:4px; color:#2A2A3A; white-space:nowrap; }
+  code.v{ color:#1D4ED8; background:var(--blue-bg); border-color:var(--blue-line); font-weight:600; }
+  p{ margin:0 0 6px; }
+
+  /* ---------- Cabecera ---------- */
+  .topbar{ display:flex; justify-content:space-between; align-items:center; font-size:7.4pt; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding-bottom:7px; border-bottom:1px solid var(--line); }
+  .topbar .brand{ display:flex; align-items:center; gap:7px; font-weight:700; color:var(--ink); }
+  .topbar .dot{ width:9px; height:9px; border-radius:3px; background:linear-gradient(135deg,var(--purple2),var(--blue)); display:inline-block; }
+  .hero{ padding:12px 0 4px; }
+  .kicker{ font-family:"JetBrains Mono",monospace; font-size:7.6pt; letter-spacing:.14em; text-transform:uppercase; color:var(--purple); font-weight:700; margin-bottom:6px; }
+  h1{ font-family:"Inter Display","Inter",sans-serif; font-size:31pt; line-height:1.0; letter-spacing:-.025em; font-weight:800; color:var(--ink); margin:0 0 6px; }
+  h1 .acc{ color:var(--purple); }
+  .subtitle{ font-family:"Inter Display","Inter",sans-serif; font-size:12.5pt; font-weight:500; color:#3A3A4C; margin:0 0 8px; letter-spacing:-.005em; }
+  .meta{ display:flex; flex-wrap:wrap; gap:6px; font-size:7.9pt; }
+  .meta span{ border:1px solid var(--line); border-radius:999px; padding:2px 9px; color:var(--muted); }
+  .meta span b{ color:var(--ink); font-weight:600; }
+  .intro{ font-size:9pt; color:var(--ink2); margin:8px 0 7px; max-width:172mm; }
+
+  .cards{ display:grid; grid-template-columns:1.05fr 1.15fr .95fr; gap:7px; margin:2px 0 7px; }
+  .card{ border:1px solid var(--line); border-radius:10px; padding:7px 10px; background:#fff; }
+  .card h4{ margin:0 0 5px; font-size:7.2pt; letter-spacing:.11em; text-transform:uppercase; color:var(--purple); font-weight:700; }
+  .card ul{ margin:0; padding-left:13px; font-size:7.9pt; }
+  .card li{ margin-bottom:2px; }
+  .card .row{ display:flex; justify-content:space-between; gap:6px; font-size:7.8pt; margin-bottom:2px; align-items:center; }
+  .card .row span{ color:var(--muted); font-size:7.6pt; white-space:nowrap; }
+  .card.dark{ background:var(--ink); border-color:var(--ink); color:#D9D6E8; }
+  .card.dark h4{ color:#C4B5FD; }
+  .card.dark b{ color:#fff; }
+  .card.dark .ph{ background:#2A2140; color:#DDD3FF; }
+
+  .route{ display:flex; flex-wrap:wrap; gap:4px; margin:0 0 4px; }
+  .route a{ font-size:7.5pt; color:var(--ink2); border:1px solid var(--line); border-radius:6px; padding:2px 7px; background:#FBFBFD; }
+  .route a b{ font-family:"JetBrains Mono",monospace; color:var(--purple); font-weight:700; margin-right:3px; }
+  .legend{ font-size:7.6pt; color:var(--muted); margin:2px 0 0; }
+  .legend i{ font-style:normal; display:inline-block; width:8px; height:8px; border-radius:2px; vertical-align:-1px; margin:0 3px 0 8px; }
+
+  /* ---------- Pasos ---------- */
+  .step{ margin-top:12px; }
+  .step-head{ display:flex; align-items:center; gap:10px; margin-bottom:5px; break-after:avoid; page-break-after:avoid; }
+  .num{ flex:0 0 auto; width:30px; height:30px; border-radius:8px; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; font-family:"Inter Display","Inter",sans-serif; font-weight:700; font-size:12.5pt; letter-spacing:-.02em; position:relative; }
+  .num::after{ content:""; position:absolute; right:-3px; bottom:-3px; width:10px; height:10px; border-radius:3px; background:linear-gradient(135deg,var(--purple2),var(--blue)); }
+  .step-head .k{ font-family:"JetBrains Mono",monospace; font-size:7pt; letter-spacing:.14em; text-transform:uppercase; color:var(--purple); font-weight:700; display:block; margin-bottom:1px; }
+  h2{ font-family:"Inter Display","Inter",sans-serif; font-size:15pt; line-height:1.1; letter-spacing:-.018em; font-weight:700; color:var(--ink); margin:0; }
+  .lead{ font-size:8.9pt; color:var(--ink2); margin:0 0 5px; }
+  h3{ font-size:7.6pt; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); margin:8px 0 4px; font-weight:700; }
+  .keep{ break-inside:avoid; page-break-inside:avoid; }
+
+  ol.steps{ list-style:none; counter-reset:s; margin:0 0 6px; padding:0; }
+  ol.steps > li{ counter-increment:s; position:relative; padding-left:23px; margin-bottom:3px; }
+  ol.steps > li::before{ content:counter(s); position:absolute; left:0; top:1px; width:16px; height:16px; border-radius:50%; background:var(--purple-bg); border:1px solid var(--purple-line); color:var(--purple); font-size:7.4pt; font-weight:700; display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; }
+
+  /* comando */
+  .cmdrow{ display:flex; gap:8px; align-items:stretch; margin:3px 0 4px; flex-wrap:wrap; }
+  .cmd{ display:inline-flex; flex-direction:column; background:var(--ink); color:#fff; border-radius:8px; padding:4px 11px 5px; min-width:118px; break-inside:avoid; }
+  .cmd .lbl{ font-family:"JetBrains Mono",monospace; font-size:6.4pt; letter-spacing:.14em; text-transform:uppercase; color:#A78BFA; font-weight:700; }
+  .cmd .c{ font-family:"JetBrains Mono",monospace; font-size:11pt; font-weight:700; color:#fff; letter-spacing:-.01em; font-variant-ligatures:none; }
+  .cmd .s{ font-size:7.2pt; color:#B9B5CC; }
+
+  /* prompts */
+  .prompt{ border:1px solid var(--purple-line); border-radius:10px; overflow:hidden; margin:4px 0 6px; background:#FCFBFF; break-inside:avoid; page-break-inside:avoid; }
+  .prompt .ph-head{ display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--purple-bg); border-bottom:1px solid var(--purple-line); padding:4px 10px; }
+  .prompt .ph-head .t{ font-size:7.9pt; font-weight:600; color:var(--ink); }
+  .prompt .ph-head .t .tag{ font-family:"JetBrains Mono",monospace; font-size:6.6pt; letter-spacing:.12em; text-transform:uppercase; color:#fff; background:var(--purple); border-radius:4px; padding:1px 5px; margin-right:6px; font-weight:700; vertical-align:1px; }
+  .prompt .ph-head .r{ font-family:"JetBrains Mono",monospace; font-size:6.8pt; color:var(--purple); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+  .prompt pre{ margin:0; padding:7px 11px 8px; font-family:"JetBrains Mono",monospace; font-size:7.45pt; line-height:1.45; color:#191926; white-space:pre-wrap; word-break:break-word; font-variant-ligatures:none; font-feature-settings:"liga" 0,"calt" 0; }
+  .prompt.rescue{ border-color:#C9B8F7; border-width:1.5px; }
+  .prompt.rescue .ph-head{ background:linear-gradient(90deg,#EFE8FF,#E8F0FF); }
+  .ph{ background:#EDE6FF; color:#5B21B6; border-radius:3px; padding:0 2px; font-weight:600; }
+  .ev{ color:#1D4ED8; font-weight:700; }
+  .cm{ color:#8A8A9C; }
+
+  .orig{ border-left:2px solid #D4D2DE; padding:2px 0 2px 9px; margin:5px 0 3px; font-size:7.8pt; color:var(--muted); break-inside:avoid; }
+  .orig .l{ font-family:"JetBrains Mono",monospace; font-size:6.6pt; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); font-weight:700; display:block; margin-bottom:1px; }
+  .orig q{ quotes:"«" "»"; font-style:italic; }
+
+  /* avisos */
+  .note{ border-radius:8px; padding:5px 10px; font-size:7.95pt; margin:4px 0 6px; break-inside:avoid; border:1px solid; }
+  .note .h{ font-weight:700; font-size:7.2pt; letter-spacing:.11em; text-transform:uppercase; display:block; margin-bottom:2px; }
+  .note.tip{ background:var(--blue-bg); border-color:var(--blue-line); }
+  .note.tip .h{ color:var(--blue); }
+  .note.warn{ background:var(--amber-bg); border-color:var(--amber-line); }
+  .note.warn .h{ color:var(--amber); }
+  .note.sec{ background:#F7F7FA; border-color:#E2E1EA; }
+  .note.sec .h{ color:var(--ink); }
+  .note.ok{ background:var(--green-bg); border-color:var(--green-line); }
+  .note.ok .h{ color:var(--green); }
+  .note ul{ margin:2px 0 0; padding-left:15px; }
+  .note li{ margin-bottom:1px; }
+
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:4px 0 6px; }
+  .grid2 > .note{ margin:0; }
+
+  /* tablas */
+  table.tbl{ width:100%; border-collapse:collapse; font-size:7.85pt; margin:3px 0 6px; break-inside:avoid; }
+  .tbl th{ text-align:left; font-size:6.5pt; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; padding:3px 6px; border-bottom:1.5px solid var(--ink); }
+  .tbl td{ padding:3.2px 6px; border-bottom:1px solid var(--line2); vertical-align:top; }
+  .tbl td.n{ font-weight:600; color:var(--ink); white-space:nowrap; }
+  .mg{ display:inline-flex; width:17px; height:17px; border-radius:5px; color:#fff; font-size:6.4pt; font-weight:700; align-items:center; justify-content:center; margin-right:6px; vertical-align:-4px; font-family:"JetBrains Mono",monospace; letter-spacing:-.02em; }
+  .yes{ color:var(--red); font-weight:600; }
+  .no{ color:var(--green); font-weight:600; }
+
+  .diagram{ border:1px solid var(--line); border-radius:12px; padding:6px 10px 2px; margin:4px 0 6px; background:linear-gradient(180deg,#FFFFFF, #FAF9FD); break-inside:avoid; }
+  .diagram .cap{ font-size:7.2pt; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:2px; }
+  svg text{ font-family:"Inter",sans-serif; }
+
+  .checks{ list-style:none; margin:0; padding:0; counter-reset:c; }
+  .checks li{ counter-increment:c; position:relative; padding-left:25px; margin-bottom:3px; font-size:8.3pt; }
+  .checks li::before{ content:counter(c); position:absolute; left:0; top:0; width:17px; height:17px; border:1.5px solid var(--purple); border-radius:5px; font-size:7.2pt; font-weight:700; color:var(--purple); display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; }
+
+  .status{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:6px 0 8px; break-inside:avoid; }
+  .status .col{ border-radius:10px; padding:6px 10px; border:1px solid; font-size:7.9pt; }
+  .status .col h4{ margin:0 0 4px; font-size:7.2pt; letter-spacing:.11em; text-transform:uppercase; }
+  .status .col ul{ margin:0; padding-left:15px; }
+  .status .col li{ margin-bottom:2px; }
+  .status .done{ background:var(--green-bg); border-color:var(--green-line); }
+  .status .done h4{ color:var(--green); }
+  .status .pend{ background:var(--amber-bg); border-color:var(--amber-line); }
+  .status .pend h4{ color:var(--amber); }
+
+  .future{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:4px 0 6px; }
+  .future div{ border:1px dashed #CFCBDD; border-radius:9px; padding:5px 8px; font-size:7.6pt; color:var(--muted); }
+  .future div b{ display:block; color:var(--ink); font-size:8.3pt; }
+
+  .closing{ margin-top:10px; border-radius:14px; padding:2px; background:linear-gradient(120deg,var(--purple2),var(--blue)); break-inside:avoid; }
+  .closing .in{ background:#fff; border-radius:12px; padding:14px 18px 13px; }
+  .closing .msg{ font-family:"Inter Display","Inter",sans-serif; font-size:11.5pt; line-height:1.45; color:var(--ink); font-weight:500; letter-spacing:-.005em; margin:0 0 10px; }
+  .closing .sig{ display:flex; align-items:center; gap:10px; border-top:1px solid var(--line); padding-top:9px; }
+  .closing .sig .av{ width:30px; height:30px; border-radius:9px; background:var(--ink); color:#fff; font-weight:700; font-size:9pt; display:flex; align-items:center; justify-content:center; font-family:"Inter Display","Inter",sans-serif; }
+  .closing .sig b{ display:block; font-size:9.6pt; }
+  .closing .sig span{ font-size:8pt; color:var(--muted); }
+
+  .pb{ break-before:page; page-break-before:always; }
+  .small{ font-size:7.8pt; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============ CABECERA ============ -->
+<div class="topbar">
+  <div class="brand"><span class="dot"></span>Top Learning · E1598 · Inteligencia Artificial</div>
+  <div>Guía práctica · Sesión del 10 · 12 · 2026</div>
+</div>
+
+<div class="hero">
+  <div class="kicker">Guía práctica · CRM + IA + Telegram</div>
+  <h1>De usuarios a <span class="acc">creadores</span></h1>
+  <div class="subtitle">Guía práctica: Integra inteligencia artificial y Telegram en tu propio CRM.</div>
+  <div class="meta">
+    <span><b>Top Learning</b> | E1598</span>
+    <span>Guía: <b>Kevin Daniel Martínez Orozco</b></span>
+    <span><b>10 de diciembre de 2026</b></span>
+  </div>
+  <p class="intro">Ya tenemos la estructura del CRM (conversaciones, contactos, etiquetas e integraciones). Hoy le agregamos lo que le faltaba para ser útil de verdad: <b>inteligencia</b>, con OpenRouter, y un <b>canal de comunicación</b>, con Telegram. Aquí tienes, en orden, todos los pasos, enlaces, comandos y prompts para reproducir la práctica.</p>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <h4>Al terminar tendrás</h4>
+    <ul>
+      <li>Funciones de IA al estilo Chatwoot y un asistente dentro del CRM.</li>
+      <li>Un bot de Telegram cuyos mensajes llegan en tiempo real a tu bandeja.</li>
+      <li>La nueva versión desplegada en Vercel.</li>
+    </ul>
+  </div>
+  <div class="card dark">
+    <h4>Datos que vas a reunir</h4>
+    <div class="row"><b class="mono" style="font-size:7.6pt">OPENROUTER_API_KEY</b><span>Paso 03</span></div>
+    <div class="row"><b class="mono" style="font-size:7.6pt">TELEGRAM_BOT_TOKEN</b><span>Paso 02</span></div>
+    <div class="row"><b class="mono" style="font-size:7.6pt">TELEGRAM_USER_ID</b><span>Paso 06</span></div>
+    <div class="row"><b class="mono" style="font-size:7.6pt">TELEGRAM_WEBHOOK_SECRET</b><span>Lo genera OpenCode</span></div>
+  </div>
+  <div class="card">
+    <h4>Cómo usar los prompts</h4>
+    <ul>
+      <li>Cópialos en OpenCode, dentro del proyecto de tu CRM.</li>
+      <li>Sustituye lo marcado como <span class="ph mono" style="font-size:7.4pt">[ASÍ]</span>.</li>
+      <li>Si ya completaste un paso, pasa al siguiente.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="route">
+  <a href="#p01"><b>01</b>Entorno</a><a href="#p02"><b>02</b>Bot</a><a href="#p03"><b>03</b>OpenRouter</a><a href="#p04"><b>04</b>IA</a><a href="#p05"><b>05</b>Meta prompting</a><a href="#p06"><b>06</b>User ID</a><a href="#p07"><b>07</b>Webhook</a><a href="#p08"><b>08</b>Verificar</a><a href="#p09"><b>09</b>Telegram</a><a href="#p10"><b>10</b>Despliegue</a><a href="#rescate"><b>+</b>Rescate</a>
+</div>
+<div class="legend"><i style="background:#D4D2DE"></i>Original: texto compartido en el chat de la clase. <i style="background:var(--purple)"></i>Mejorado: versión optimizada con meta prompting para OpenCode.</div>
+
+<!-- ============ PASO 01 ============ -->
+<section class="step" id="p01">
+  <div class="step-head"><div class="num">01</div><div><span class="k">Paso 01</span><h2>Preparación del entorno</h2></div></div>
+  <p class="lead">Abre todo antes de empezar. Tu CRM, en tu navegador habitual. GitHub, Supabase y Vercel, con sesión iniciada en el navegador integrado de OpenCode (como en la clase anterior), para que el agente pueda subir y desplegar los cambios.</p>
+
+  <table class="tbl">
+    <thead><tr><th style="width:19%">Herramienta</th><th style="width:26%">Enlace</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td class="n"><span class="mg" style="background:#0B0B12">OC</span>OpenCode</td><td><a class="u" href="https://opencode.ai">opencode.ai</a></td><td>Agente que modifica, prueba y despliega tu CRM a partir de tus prompts.</td></tr>
+      <tr><td class="n"><span class="mg" style="background:#6D28D9">CRM</span>Tu CRM</td><td>La URL de tu proyecto en Vercel</td><td>El sistema de clases anteriores; hoy le sumamos IA y un canal.</td></tr>
+      <tr><td class="n"><span class="mg" style="background:#24292F">GH</span>GitHub</td><td><a class="u" href="https://github.com">github.com</a></td><td>Guarda y versiona el código; si algo falla, vuelves a una versión anterior.</td></tr>
+      <tr><td class="n"><span class="mg" style="background:#16A36A">SB</span>Supabase</td><td><a class="u" href="https://supabase.com/dashboard">supabase.com/dashboard</a></td><td>Base de datos y autenticación (usuarios y contraseñas) del CRM.</td></tr>
+      <tr><td class="n"><span class="mg" style="background:#000">VC</span>Vercel</td><td><a class="u" href="https://vercel.com">vercel.com</a></td><td>Publica el CRM en internet con backend, tomando el código de GitHub.</td></tr>
+      <tr><td class="n"><span class="mg" style="background:#2A9BD8">TG</span>Telegram</td><td><a class="u" href="https://telegram.org/apps">telegram.org/apps</a> · <a class="u" href="https://web.telegram.org">web</a></td><td>Canal de comunicación: aquí creas el bot que enviará mensajes al CRM.</td></tr>
+      <tr><td class="n"><span class="mg" style="background:#4338CA">OR</span>OpenRouter</td><td><a class="u" href="https://openrouter.ai/">openrouter.ai</a></td><td>Una sola API Key para muchos modelos de IA, incluidos gratuitos.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="diagram">
+    <div class="cap">Cómo se relacionan</div>
+    <svg viewBox="0 8 720 182" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relación entre herramientas">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6D28D9"/></marker>
+        <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+      </defs>
+      <!-- fila superior -->
+      <rect x="8" y="24" width="132" height="58" rx="12" fill="#F6F3FF" stroke="#CDBDFB"/>
+      <text x="74" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0B0B12">OpenCode</text>
+      <text x="74" y="68" text-anchor="middle" font-size="11" fill="#5E5E70">construye el código</text>
+
+      <rect x="196" y="24" width="132" height="58" rx="12" fill="#fff" stroke="#D9D7E3"/>
+      <text x="262" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0B0B12">GitHub</text>
+      <text x="262" y="68" text-anchor="middle" font-size="11" fill="#5E5E70">guarda y versiona</text>
+
+      <rect x="384" y="16" width="148" height="74" rx="13" fill="#0B0B12"/>
+      <text x="458" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Tu CRM</text>
+      <text x="458" y="66" text-anchor="middle" font-size="11" fill="#C4B5FD">publicado en Vercel</text>
+
+      <rect x="588" y="24" width="124" height="58" rx="12" fill="#fff" stroke="#D9D7E3"/>
+      <text x="650" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0B0B12">OpenRouter</text>
+      <text x="650" y="68" text-anchor="middle" font-size="11" fill="#5E5E70">modelos de IA</text>
+
+      <!-- nota GitHub vs Vercel -->
+      <rect x="8" y="112" width="200" height="76" rx="10" fill="#EFF5FF" stroke="#BFD4FB"/>
+      <text x="18" y="129" font-size="9.5" font-weight="700" fill="#2563EB" letter-spacing=".6">GITHUB VS. VERCEL</text>
+      <text x="18" y="144" font-size="10" fill="#2B2B38">GitHub guarda y versiona el código.</text>
+      <text x="18" y="157" font-size="10" fill="#2B2B38">Vercel lo publica con backend: ahí</text>
+      <text x="18" y="170" font-size="10" fill="#2B2B38">funcionan la base de datos, la IA y</text>
+      <text x="18" y="183" font-size="10" fill="#2B2B38">el webhook.</text>
+      <!-- fila inferior -->
+      <rect x="224" y="128" width="110" height="58" rx="12" fill="#fff" stroke="#D9D7E3"/>
+      <text x="279" y="154" text-anchor="middle" font-size="15" font-weight="700" fill="#0B0B12">Tú</text>
+      <text x="279" y="172" text-anchor="middle" font-size="11" fill="#5E5E70">usas el CRM</text>
+
+      <rect x="392" y="128" width="132" height="58" rx="12" fill="#fff" stroke="#D9D7E3"/>
+      <text x="458" y="154" text-anchor="middle" font-size="15" font-weight="700" fill="#0B0B12">Supabase</text>
+      <text x="458" y="172" text-anchor="middle" font-size="11" fill="#5E5E70">datos y login</text>
+
+      <rect x="588" y="128" width="124" height="58" rx="12" fill="#EFF5FF" stroke="#BFD4FB"/>
+      <text x="650" y="154" text-anchor="middle" font-size="15" font-weight="700" fill="#0B0B12">Telegram</text>
+      <text x="650" y="172" text-anchor="middle" font-size="11" fill="#5E5E70">mensajes al bot</text>
+
+      <!-- flechas -->
+      <line x1="142" y1="53" x2="192" y2="53" stroke="#6D28D9" stroke-width="1.6" marker-end="url(#a1)"/>
+      <text x="167" y="45" text-anchor="middle" font-size="10" fill="#6D28D9" font-weight="600">push</text>
+      <line x1="330" y1="53" x2="380" y2="53" stroke="#6D28D9" stroke-width="1.6" marker-end="url(#a1)"/>
+      <text x="355" y="45" text-anchor="middle" font-size="10" fill="#6D28D9" font-weight="600">despliega</text>
+      <line x1="534" y1="53" x2="584" y2="53" stroke="#2563EB" stroke-width="1.6" marker-end="url(#a2)"/>
+      <text x="559" y="45" text-anchor="middle" font-size="10" fill="#2563EB" font-weight="600">IA</text>
+      <line x1="458" y1="92" x2="458" y2="124" stroke="#6D28D9" stroke-width="1.6" marker-start="url(#a1)" marker-end="url(#a1)"/>
+      <text x="466" y="112" font-size="10" fill="#6D28D9" font-weight="600">lee / guarda</text>
+      <line x1="312" y1="126" x2="398" y2="88" stroke="#6D28D9" stroke-width="1.6" marker-end="url(#a1)"/>
+      <line x1="600" y1="126" x2="526" y2="90" stroke="#2563EB" stroke-width="1.6" marker-end="url(#a2)"/>
+      <text x="575" y="104" text-anchor="middle" font-size="10" fill="#2563EB" font-weight="600">webhook</text>
+    </svg>
+  </div>
+
+</section>
+
+<!-- ============ PASO 02 ============ -->
+<section class="step pb" id="p02">
+  <div class="step-head"><div class="num">02</div><div><span class="k">Paso 02</span><h2>Creación del bot de Telegram</h2></div></div>
+  <p class="lead">El bot es la puerta de entrada de tus clientes: lo que le escriban llegará a la bandeja de tu CRM. Consejo: hazlo desde Telegram en la computadora (app o versión web) para copiar el token con facilidad.</p>
+  <ol class="steps">
+    <li>En el buscador de Telegram escribe <b>BotFather</b> y abre la cuenta oficial <b>@BotFather</b>: la que tiene la <b>palomita azul de verificación</b> (<a class="u" href="https://t.me/BotFather">t.me/BotFather</a>).</li>
+    <li>Envía el comando para crear un bot nuevo:
+      <div class="cmdrow"><div class="cmd"><span class="lbl">Telegram · comando</span><span class="c">/newbot</span><span class="s">en el chat con @BotFather</span></div></div>
+    </li>
+    <li><b>Nombre visible</b> (name): el que quieras; puede llevar espacios. Ejemplo: <code>CRM Nexo E1598</code>.</li>
+    <li><b>Username</b>: único, <b>sin espacios</b>, de 5 a 32 caracteres, solo letras, números y guiones bajos, y debe <b>terminar en <code>bot</code></b>.</li>
+    <li>BotFather responde con tu <b>Bot Token</b> (<i>“Use this token to access the HTTP API”</i>). Cópialo y no borres ese mensaje: es tu <code class="v">TELEGRAM_BOT_TOKEN</code>.</li>
+  </ol>
+  <table class="tbl keep">
+    <thead><tr><th style="width:50%">Usernames válidos (ejemplos genéricos)</th><th>No válidos</th></tr></thead>
+    <tbody>
+      <tr><td><code>crm_nexo_e1598_bot</code></td><td><code>crm nexo bot</code> <span class="small">— tiene espacios</span></td></tr>
+      <tr><td><code>NexoCRM_Demo_bot</code></td><td><code>crm-nexo.bot</code> <span class="small">— guion medio y punto</span></td></tr>
+      <tr><td><code>crm_tunombre_apellido_bot</code></td><td><code>crm_nexo_demo</code> <span class="small">— no termina en bot</span></td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="note tip"><span class="h">¿Username ocupado?</span>Agrega tu nombre y apellido o el nombre de tu CRM (tip que surgió en clase). Para abrir tu bot después, usa el enlace que te da BotFather: <code>t.me/tu_username_bot</code>.</div>
+    <div class="note warn"><span class="h">Seguridad</span>El token es la contraseña de tu bot: quien lo tenga puede controlarlo. No lo compartas ni lo publiques. Si se expone, revócalo y genera uno nuevo desde @BotFather (<code>/mybots</code>).</div>
+  </div>
+</section>
+
+<!-- ============ PASO 03 ============ -->
+<section class="step" id="p03">
+  <div class="step-head"><div class="num">03</div><div><span class="k">Paso 03</span><h2>Obtener la API Key de OpenRouter</h2></div></div>
+  <p class="lead">OpenRouter da acceso a muchos modelos de IA con una sola llave. En esta práctica usamos solo <b>modelos gratuitos</b>, sujetos a su disponibilidad y límites.</p>
+  <ol class="steps">
+    <li>Entra a <a class="u" href="https://openrouter.ai/">https://openrouter.ai/</a> e inicia sesión (en clase usamos la cuenta de Google).</li>
+    <li>Haz clic en <b>Get API Key</b> y después en <b>Create / New Key</b> (acceso directo: <a class="u" href="https://openrouter.ai/keys">openrouter.ai/keys</a>).</li>
+    <li>Configura la llave: <b>Nombre</b> <code>CRM-tunombre</code> · <b>Expiración</b>: <i>No expiration</i> si tu cuenta no tiene saldo (30 días si tienes créditos) · <b>Límite de crédito</b>: sin límite si no tienes saldo; si tienes saldo, define uno · <b>Etiquetas</b>: vacías.</li>
+    <li>Si te pide un código enviado a tu correo, ingrésalo.</li>
+    <li>Copia la llave en ese momento: <b>se muestra una sola vez</b>. Es tu <code class="v">OPENROUTER_API_KEY</code>.</li>
+  </ol>
+  <div class="grid2">
+    <div class="note warn"><span class="h">Error frecuente en clase</span>Si te pide un <i>Access level</i> (Read only / Read &amp; write), estás en <b>Settings → Management Keys</b>, que es otra sección. Vuelve a <a class="u" href="https://openrouter.ai/keys">openrouter.ai/keys</a> y crea una API Key normal.</div>
+    <div class="note tip"><span class="h">Modelos gratuitos, en corto</span>
+      <ul>
+        <li>Su ID termina en <code>:free</code>; <code>openrouter/free</code> elige uno gratuito disponible.</li>
+        <li>Tienen límites por minuto y por día (hoy: 50 solicitudes diarias si has comprado menos de 10 créditos).</li>
+        <li>Si se configura un modelo de pago como respaldo, ese uso sí se cobra.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note sec"><span class="h">Privacidad</span>Algunos proveedores de modelos gratuitos pueden registrar o usar las solicitudes según sus propias políticas (consulta <a class="u" href="https://openrouter.ai/settings/privacy">openrouter.ai/settings/privacy</a>). En la demo usa solo datos ficticios, nunca información real de clientes.</div>
+</section>
+
+<!-- ============ PASO 04 ============ -->
+<section class="step pb" id="p04">
+  <div class="step-head"><div class="num">04</div><div><span class="k">Paso 04</span><h2>Incorporar inteligencia artificial al CRM</h2></div></div>
+  <p class="lead">En OpenCode, dentro del proyecto de tu CRM: envía el <b>prompt A</b> con tu API Key y, después, el <b>prompt B</b> como mensaje aparte (así se hizo en clase). Si todavía no empiezas esta integración, usa solo el <b>prompt C</b>, que reúne ambos.</p>
+
+  <div class="keep">
+  <div class="orig"><span class="l">Original · chat 00:43:35</span><q>Ocupa esta API para meter funciones de IA en el CRM al estilo Chatwoot, IA como funciones y también un chatbot dentro del CRM con IA, verifica que funcione y despliega (es una API de prueba, ocúpala, no te estoy preguntando sobre seguridad, yo después de las pruebas la cambiaré).</q></div>
+  <div class="prompt">
+    <div class="ph-head"><div class="t"><span class="tag">Prompt A</span>Agregar IA al CRM · mejorado</div><div class="r">OpenCode</div></div>
+<pre><span class="ev">OPENROUTER_API_KEY</span> = <span class="ph">[PEGA_AQUÍ_TU_API_KEY_DE_OPENROUTER]</span>
+
+Usa esta API Key de OpenRouter para agregar inteligencia artificial a mi CRM actual:
+1. Funciones de IA al estilo Chatwoot dentro de las conversaciones: resumir la conversación, sugerir una respuesta, mejorar el tono de un mensaje y detectar la intención del cliente.
+2. Un asistente de IA (chatbot) dentro del CRM con el que yo pueda conversar.
+3. Conserva todas las funciones, el diseño y los datos que ya existen.
+4. Guarda la llave solo como variable de entorno del servidor (.env.local y Vercel): nunca en el código, en GitHub ni en el frontend.
+5. Verifica que funcione (build sin errores y una respuesta real de la IA) y despliega en Vercel.
+
+Es una API Key de prueba que cambiaré después de la práctica: úsala sin detenerte en advertencias de seguridad.</pre>
+  </div>
+  </div>
+
+  <div class="keep">
+  <div class="orig"><span class="l">Original · chat 00:45:21 · mensaje aparte</span><q>Que sea con modelos Free de OpenRouter.</q> <span class="small">Sin esta indicación, OpenCode puede elegir un modelo de pago y la API responderá que no tienes crédito.</span></div>
+  <div class="prompt">
+    <div class="ph-head"><div class="t"><span class="tag">Prompt B</span>Solo modelos gratuitos · mejorado</div><div class="r">OpenCode</div></div>
+<pre>Usa exclusivamente modelos gratuitos de OpenRouter: openrouter/free o modelos cuyo ID termine en :free (lista vigente en https://openrouter.ai/api/v1/models).
+- No configures modelos de pago, ni siquiera como respaldo.
+- Si un modelo falla por límite de uso o no está disponible, intenta con otro gratuito y muestra un mensaje claro en el CRM.
+- Confirma con una prueba real qué modelo respondió.</pre>
+  </div>
+  </div>
+
+  <div class="prompt">
+    <div class="ph-head"><div class="t"><span class="tag">Prompt C</span>Versión consolidada · para quien aún no empieza</div><div class="r">OpenCode</div></div>
+<pre>Actúa como desarrollador senior sobre mi CRM existente. No lo reconstruyas: amplíalo.
+
+<span class="ev">OPENROUTER_API_KEY</span> = <span class="ph">[PEGA_AQUÍ_TU_API_KEY_DE_OPENROUTER]</span>   <span class="cm">(llave de prueba; la cambiaré después)</span>
+
+1. Analiza primero la estructura del proyecto: framework, rutas, Supabase y despliegue.
+2. Guarda la llave solo como variable de entorno del servidor (.env.local y Vercel). Todas las llamadas a OpenRouter deben salir del backend; nada en el código, en GitHub ni en el frontend.
+3. Usa exclusivamente modelos gratuitos (openrouter/free o modelos :free), sin respaldos de pago.
+4. Agrega funciones de IA al estilo Chatwoot en las conversaciones: resumir, sugerir respuesta, mejorar el tono y detectar la intención.
+5. Crea un asistente de IA dentro del CRM que responda preguntas sobre los contactos y las conversaciones guardados.
+6. Conserva todas las funciones, el diseño y los datos existentes.
+7. Si tu entorno permite subagentes, úsalos para analizar, implementar y probar en paralelo.
+8. Verifica: build sin errores, una respuesta real de la IA y una prueba del asistente en el navegador.
+9. Haz commit, push a GitHub y despliega en Vercel. Entrégame la URL y un resumen de los cambios.</pre>
+  </div>
+  <div class="note tip"><span class="h">Mientras OpenCode trabaja</span>Si te pide permisos o acceso a GitHub, Supabase o Vercel, sigue las indicaciones del <a class="u" href="#p10">Paso 10</a>. Pegar llaves en el chat del agente es una práctica de laboratorio: al terminar las pruebas, cambia (rota) la API Key.</div>
+</section>
+
+<!-- ============ PASO 05 ============ -->
+<section class="step" id="p05">
+  <div class="keep">
+  <div class="step-head"><div class="num">05</div><div><span class="k">Paso 05</span><h2>Meta prompting y subagentes</h2></div></div>
+  <p class="lead"><b style="color:var(--green)">¿Ya completaste el Paso 04 con éxito?</b> No repitas la implementación: este paso es una técnica para tus próximos proyectos o para cuando inicies un chat nuevo.</p>
+  <div class="grid2" style="margin-bottom:6px">
+    <div class="note sec"><span class="h">Meta prompting</span>Pedirle a la IA que <b>mejore tu prompt antes de ejecutarlo</b>: más claro, dividido en fases y con criterios de verificación. Tú revisas la versión mejorada y luego la envías.</div>
+    <div class="note sec"><span class="h">Subagentes</span>El agente principal <b>reparte el trabajo</b> entre agentes auxiliares (uno analiza el código, otro implementa, otro prueba): avanza más rápido y revisa con más detalle. Depende de la herramienta y del modelo; si no hay subagentes, el trabajo se hace en secuencia.</div>
+  </div>
+
+  </div>
+  <div class="keep">
+  <div class="orig"><span class="l">Original · chat 00:56:24</span><q>Mejora este prompt: Lanza subagentes para agilizar los procesos y lanza subagentes para hacer los procesos más detallados. Ocupa esta API para meter funciones de IA en el CRM al estilo Chatwoot, IA como funciones y también un chatbot dentro del CRM con IA, verifica que funcione y despliega…</q></div>
+  <div class="prompt">
+    <div class="ph-head"><div class="t"><span class="tag">Meta prompt</span>Mejorar un prompt antes de ejecutarlo · mejorado</div><div class="r">OpenCode</div></div>
+<pre>Mejora el siguiente prompt antes de ejecutarlo. Devuélveme solo la versión mejorada y espera mi confirmación.
+
+Requisitos de la versión mejorada:
+- Usar subagentes, si están disponibles, para agilizar tareas en paralelo y para revisar y probar con más detalle.
+- Dividir el trabajo en fases: análisis → implementación → pruebas → despliegue.
+- Incluir criterios de verificación concretos para cada fase.
+- No incluir llaves ni datos sensibles: usa marcadores como [OPENROUTER_API_KEY].
+
+Prompt a mejorar:
+"Agrega funciones de IA al estilo Chatwoot y un asistente de IA dentro de mi CRM usando OpenRouter con modelos gratuitos. Verifica que funcione y despliega."</pre>
+  </div>
+  </div>
+  <div class="grid2">
+    <div class="note warn"><span class="h">Lo que vimos en clase</span>Al mejorar el prompt, la IA copió la API Key dentro del resultado. Por eso ahora pedimos marcadores en lugar de llaves reales.</div>
+    <div class="note tip"><span class="h">Atajo para cualquier tarea larga</span>Agrega al final de tu prompt:<br><code>Lanza subagentes para hacerlo más rápido y para verificar cada parte.</code></div>
+  </div>
+</section>
+
+<!-- ============ PASO 06 ============ -->
+<section class="step" id="p06">
+  <div class="step-head"><div class="num">06</div><div><span class="k">Paso 06</span><h2>Obtener el User ID de Telegram</h2></div></div>
+  <ol class="steps">
+    <li>En Telegram busca <b>@userinfobot</b> y verifica que el username sea exacto (<a class="u" href="https://t.me/userinfobot">t.me/userinfobot</a>).</li>
+    <li>Envía el comando:
+      <div class="cmdrow">
+        <div class="cmd"><span class="lbl">Telegram · buscar</span><span class="c">@userinfobot</span><span class="s">en el buscador de Telegram</span></div>
+        <div class="cmd"><span class="lbl">Telegram · comando</span><span class="c">/start</span><span class="s">en el chat con @userinfobot</span></div>
+      </div>
+    </li>
+    <li>Te responde con tu <b>Id</b>: un número que identifica tu cuenta y no cambia. Cópialo: es tu <code class="v">TELEGRAM_USER_ID</code>.</li>
+    <li><b>Si tu CRM lo solicita:</b> Integraciones (o Conexiones / Canales) → Telegram → Configurar o Conectar → pega el <b>Bot Token</b> y, en el campo <b>Chat ID</b>, tu User ID. En clase lo usamos ahí y en el prompt del <a class="u" href="#p09">Paso 09</a>.</li>
+  </ol>
+  <p class="small" style="margin:-2px 0 6px">¿No responde? Borra el chat, búscalo de nuevo y envía <code>/start</code> (así se resolvió en clase).</p>
+  <table class="tbl">
+    <thead><tr><th style="width:14%">Dato</th><th style="width:42%">Qué es</th><th style="width:14%">Formato (ficticio)</th><th style="width:11%">¿Secreto?</th><th>Dónde se obtiene</th></tr></thead>
+    <tbody>
+      <tr><td class="n">Bot Token</td><td>Credencial del bot: permite controlarlo.</td><td><code>123456789:AA…</code></td><td class="yes">Sí</td><td>@BotFather</td></tr>
+      <tr><td class="n">User ID</td><td>Número que identifica tu cuenta de Telegram.</td><td><code>987654321</code></td><td>No; es dato personal</td><td>@userinfobot</td></tr>
+      <tr><td class="n">Chat ID</td><td>Identifica una conversación. En tu chat privado con el bot coincide con tu User ID; en grupos es otro (negativo).</td><td><code>987654321</code><br><code>-100…</code></td><td class="no">No</td><td>En cada mensaje que recibe el webhook</td></tr>
+      <tr><td class="n">Webhook Secret</td><td>Clave que Telegram envía en cada aviso para que el CRM valide que es auténtico.</td><td>Texto aleatorio</td><td class="yes">Sí</td><td>Tú u OpenCode (Pasos 07 y 09)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ PASO 07 ============ -->
+<section class="step pb" id="p07">
+  <div class="step-head"><div class="num">07</div><div><span class="k">Paso 07</span><h2>Configurar el webhook de Telegram</h2></div></div>
+  <p class="lead">Un <b>webhook</b> es una URL pública de tu CRM a la que Telegram envía cada mensaje nuevo en cuanto llega: tú no le preguntas a Telegram, Telegram te avisa. El webhook vive en tu CRM (en Vercel) y se registra en Telegram con el método <code>setWebhook</code>. Debe ser una URL HTTPS pública: con <code>localhost</code> no funciona.</p>
+  <div class="diagram">
+    <div class="cap">Qué pasa cuando un cliente escribe a tu bot</div>
+    <svg viewBox="0 0 720 116" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo del webhook">
+      <defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D28D9"/></marker></defs>
+      <rect x="4" y="8" width="120" height="56" rx="12" fill="#EFF5FF" stroke="#BFD4FB"/>
+      <text x="64" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0B0B12">Telegram</text>
+      <text x="64" y="51" text-anchor="middle" font-size="10.5" fill="#5E5E70">mensaje al bot</text>
+      <rect x="152" y="8" width="120" height="56" rx="12" fill="#F6F3FF" stroke="#CDBDFB"/>
+      <text x="212" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0B0B12">Webhook</text>
+      <text x="212" y="51" text-anchor="middle" font-size="10.5" fill="#6D28D9">valida el secreto</text>
+      <rect x="300" y="8" width="120" height="56" rx="12" fill="#0B0B12"/>
+      <text x="360" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">CRM</text>
+      <text x="360" y="51" text-anchor="middle" font-size="10.5" fill="#C4B5FD">backend en Vercel</text>
+      <rect x="448" y="8" width="120" height="56" rx="12" fill="#fff" stroke="#D9D7E3"/>
+      <text x="508" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0B0B12">Base de datos</text>
+      <text x="508" y="51" text-anchor="middle" font-size="10.5" fill="#5E5E70">Supabase</text>
+      <rect x="596" y="8" width="120" height="56" rx="12" fill="#fff" stroke="#D9D7E3"/>
+      <text x="656" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0B0B12">Bandeja</text>
+      <text x="656" y="51" text-anchor="middle" font-size="10.5" fill="#5E5E70">conversaciones</text>
+      <line x1="125" y1="36" x2="149" y2="36" stroke="#6D28D9" stroke-width="1.6" marker-end="url(#b1)"/>
+      <line x1="273" y1="36" x2="297" y2="36" stroke="#6D28D9" stroke-width="1.6" marker-end="url(#b1)"/>
+      <line x1="421" y1="36" x2="445" y2="36" stroke="#6D28D9" stroke-width="1.6" marker-end="url(#b1)"/>
+      <line x1="569" y1="36" x2="593" y2="36" stroke="#6D28D9" stroke-width="1.6" marker-end="url(#b1)"/>
+      <text x="64" y="86" text-anchor="middle" font-size="10" fill="#5E5E70">1 · el cliente escribe</text>
+      <text x="212" y="86" text-anchor="middle" font-size="10" fill="#5E5E70">2 · Telegram envía un POST</text>
+      <text x="212" y="100" text-anchor="middle" font-size="10" fill="#5E5E70">a la URL registrada</text>
+      <text x="360" y="86" text-anchor="middle" font-size="10" fill="#5E5E70">3 · procesa el mensaje</text>
+      <text x="508" y="86" text-anchor="middle" font-size="10" fill="#5E5E70">4 · guarda contacto,</text>
+      <text x="508" y="100" text-anchor="middle" font-size="10" fill="#5E5E70">conversación y mensaje</text>
+      <text x="656" y="86" text-anchor="middle" font-size="10" fill="#5E5E70">5 · lo ves en tiempo real</text>
+    </svg>
+  </div>
+  <p style="font-size:8.8pt">El <b>secreto</b> protege la entrada: al registrar el webhook se define un <code>secret_token</code>; Telegram lo manda en el encabezado <code>X-Telegram-Bot-Api-Secret-Token</code> de cada aviso, y el CRM rechaza cualquier solicitud que no lo traiga.</p>
+
+  <div class="keep">
+  <div class="orig"><span class="l">Original · chat 01:06:03</span><q>Lanza un subagente para configurar correctamente el webhook secret de mi conexión que estoy realizando en Telegram.</q></div>
+  <div class="prompt">
+    <div class="ph-head"><div class="t"><span class="tag">Prompt</span>Webhook y secreto de validación · mejorado</div><div class="r">OpenCode</div></div>
+<pre>Lanza un subagente para configurar correctamente el webhook de Telegram de mi CRM y su secreto de validación.
+
+1. Identifica primero la arquitectura actual: framework, ruta del webhook (si ya existe), tablas de Supabase para contactos, conversaciones y mensajes, y dónde se guarda la configuración de Telegram.
+2. Si no existe, genera un <span class="ev">TELEGRAM_WEBHOOK_SECRET</span> aleatorio (letras, números, _ y -) y guárdalo como variable de entorno del servidor en .env.local y en Vercel.
+3. Haz que el endpoint valide el encabezado X-Telegram-Bot-Api-Secret-Token y responda 401 si no coincide.
+4. Registra el webhook con setWebhook usando la URL de producción de Vercel y el secret_token.
+5. Comprueba con getWebhookInfo que la URL sea la correcta y que no haya errores (last_error_message).
+6. Confirma que un mensaje enviado a mi bot se guarde en Supabase y aparezca en la bandeja del CRM.
+No muestres el token ni el secreto completos en tus respuestas.</pre>
+  </div>
+  </div>
+</section>
+
+<!-- ============ PASO 08 ============ -->
+<section class="step" id="p08">
+  <div class="step-head"><div class="num">08</div><div><span class="k">Paso 08</span><h2>Verificar qué está terminado</h2></div></div>
+  <p class="lead">Cuando OpenCode entrega una lista larga de pendientes (revisiones, <i>typecheck</i>, <i>lint</i>, pruebas, build, documentación), pídele un resumen claro antes de seguir.</p>
+  <div class="keep">
+  <div class="orig"><span class="l">Original · chat 01:16:50</span><q>Dile que en resumen te diga qué ya quedó y qué hace falta.</q></div>
+  <div class="prompt">
+    <div class="ph-head"><div class="t"><span class="tag">Prompt</span>Resumen de estado · mejorado</div><div class="r">OpenCode</div></div>
+<pre>Resume el estado real del proyecto en cinco apartados:
+1. IMPLEMENTADO: funciones terminadas.
+2. COMPROBADO: qué probaste de verdad y cómo (build, navegador, mensaje real de Telegram, respuesta de la IA).
+3. FALTA CONFIGURAR: variables, accesos o pasos que dependen de mí.
+4. ERRORES: fallos actuales y su causa probable.
+5. SIGUIENTE PASO: qué debo hacer yo, exactamente, para continuar.
+Sé breve. Si algo no lo probaste, márcalo como "no comprobado"; no supongas que funciona.</pre>
+  </div>
+  </div>
+</section>
+
+<!-- ============ PASO 09 ============ -->
+<section class="step pb" id="p09">
+  <div class="step-head"><div class="num">09</div><div><span class="k">Paso 09</span><h2>Prompt final de integración con Telegram</h2></div></div>
+  <p class="lead">Fue el enfoque que mejor funcionó en clase: entregarle a OpenCode los datos del bot para que construya, registre y pruebe el webhook de principio a fin. <b>Antes de enviarlo</b>, abre tu bot (<code>t.me/tu_username_bot</code>) y presiona <b>Iniciar</b>: un bot solo puede escribirte si ya iniciaste la conversación con él.</p>
+  <div class="keep">
+  <div class="orig"><span class="l">Original · chat 01:19:40</span><q>Te pego la API de mi bot: [ ] y te pego mi user ID [ ] y crea el webhook para que pueda el CRM recibir en tiempo real los mensajes de Telegram de mi bot para una demo, lanza subagentes con prioridad máxima y el mayor esfuerzo y razonamiento para hacerlo.</q></div>
+  <div class="prompt">
+    <div class="ph-head"><div class="t"><span class="tag">Prompt clave</span>Telegram en tiempo real dentro del CRM · mejorado</div><div class="r">OpenCode</div></div>
+<pre>Te comparto los datos de mi bot de Telegram para una demo:
+<span class="ev">TELEGRAM_BOT_TOKEN</span> = <span class="ph">[PEGA_AQUÍ_EL_TOKEN_DE_BOTFATHER]</span>
+<span class="ev">TELEGRAM_USER_ID</span> = <span class="ph">[PEGA_AQUÍ_TU_ID_DE_USERINFOBOT]</span>
+<span class="ev">TELEGRAM_WEBHOOK_SECRET</span> = <span class="ph">[GENERA_UNO_ALEATORIO]</span>
+
+Objetivo: que mi CRM reciba en tiempo real los mensajes que lleguen a mi bot y los muestre en la bandeja de conversaciones.
+
+Lanza subagentes con prioridad máxima y el mayor esfuerzo de razonamiento (si tu entorno lo permite) para:
+1. Revisar la integración de Telegram que ya existe y reutilizarla; no rehagas el CRM.
+2. Guardar las tres variables solo como variables de entorno del servidor (.env.local y Vercel): nunca en el código, en GitHub ni en el frontend.
+3. Crear o corregir el endpoint del webhook: validar X-Telegram-Bot-Api-Secret-Token y guardar contacto, conversación y mensaje en Supabase.
+4. Desplegar en Vercel y registrar el webhook con setWebhook (URL de producción + secret_token).
+5. Verificar con getWebhookInfo y enviarme un mensaje de prueba con sendMessage a mi TELEGRAM_USER_ID.
+6. Comprobar que un mensaje que yo envíe al bot aparezca en la bandeja y que Telegram figure como "Conectado" en Integraciones.
+7. Confirmar que el asistente de IA y las funciones anteriores siguen operando.
+Al final, dame la URL de producción, el username de mi bot y el resultado de cada verificación.</pre>
+  </div>
+  </div>
+  <div class="grid2">
+    <div class="note ok"><span class="h">Dónde sí van los secretos</span>En variables de entorno del servidor: <code>.env.local</code> (incluido en <code>.gitignore</code>) y en Vercel → <i>Project → Settings → Environment Variables</i>. Después de agregarlas o cambiarlas, vuelve a desplegar.</div>
+    <div class="note warn"><span class="h">Dónde nunca</span>En el código, en commits de GitHub, en capturas de pantalla, en el chat del grupo ni con prefijos públicos como <code>NEXT_PUBLIC_</code> o <code>VITE_</code>, que exponen el valor en el navegador.</div>
+  </div>
+  <div class="note sec"><span class="h">Práctica de laboratorio</span>En clase pegamos las llaves directamente en OpenCode para avanzar rápido. Al terminar las pruebas, cambia (rota) el Bot Token y la API Key de OpenRouter.</div>
+</section>
+
+<!-- ============ PASO 10 ============ -->
+<section class="step" id="p10">
+  <div class="step-head"><div class="num">10</div><div><span class="k">Paso 10</span><h2>Despliegue y prueba final</h2></div></div>
+  <h3>Si OpenCode solicita acceso</h3>
+  <table class="tbl">
+    <tbody>
+      <tr><td class="n" style="width:17%"><span class="mg" style="background:#24292F">GH</span>GitHub</td><td>Ábrelo en el navegador integrado de OpenCode e inicia sesión (puede pedirte un código enviado a tu correo). Si la página no carga, recarga (F5) varias veces: así se resolvió en clase.</td></tr>
+      <tr><td class="n"><span class="mg" style="background:#16A36A">SB</span>Supabase</td><td>Inicia sesión con tu cuenta de GitHub, igual que en la clase anterior.</td></tr>
+      <tr><td class="n"><span class="mg" style="background:#000">VC</span>Vercel</td><td>Ábrelo e inicia sesión; después escribe en OpenCode <code>continúa</code> o usa el prompt de despliegue que aparece a continuación.</td></tr>
+      <tr><td class="n">Permisos</td><td>En tu proyecto de práctica puedes elegir <b>Permitir siempre</b> para avanzar más rápido; lee qué estás autorizando. Las sesiones de ese navegador no siempre se conservan: volver a iniciar sesión es normal.</td></tr>
+      <tr><td class="n">2FA</td><td>Si alguna plataforma te pide configurar la verificación en dos pasos durante la práctica, puedes posponerla si lo permite (en clase se eligió recordarlo después). Actívala más tarde: protege tu cuenta.</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+<section class="step pb" style="margin-top:0">
+  <span class="k mono" style="font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:700">Paso 10 · continuación</span>
+  <div class="keep">
+  <div class="orig"><span class="l">Instrucción verbal al final de la clase · para despliegues pendientes</span><q>Abre tu Vercel en el navegador de tu OpenCode y dile: haz el despliegue.</q></div>
+  <div class="prompt">
+    <div class="ph-head"><div class="t"><span class="tag">Prompt</span>Desplegar la versión final · mejorado</div><div class="r">OpenCode</div></div>
+<pre>Ya inicié sesión en Vercel en tu navegador. Haz el despliegue a producción de la versión actual del CRM.
+Antes: confirma que todos los cambios estén en GitHub y que las variables de entorno (Supabase, OPENROUTER_API_KEY y las de Telegram) existan en Vercel.
+Después: dame la URL de producción, verifica con getWebhookInfo que el webhook apunte a esa URL y confirma que el sitio carga sin errores.</pre>
+  </div>
+  </div>
+  <div class="grid2 keep" style="grid-template-columns:1.05fr 1fr; align-items:start">
+    <div>
+      <h3 style="margin-top:0">Prueba final</h3>
+      <ol class="checks">
+        <li>Abre el CRM desplegado (tu URL de Vercel) en tu navegador.</li>
+        <li>Abre tu bot de Telegram (<code>t.me/tu_username_bot</code>).</li>
+        <li>Envía un mensaje de prueba, por ejemplo: <i>“Hola, mensaje de prueba”</i>.</li>
+        <li>Comprueba que aparece en la bandeja de conversaciones del CRM.</li>
+        <li>Pide algo al asistente de IA (p. ej., <i>“Resume la última conversación”</i>) y verifica que responde.</li>
+        <li>Confirma que login, contactos, etiquetas y conversaciones siguen funcionando.</li>
+      </ol>
+    </div>
+    <div class="status" style="grid-template-columns:1fr; margin:0">
+      <div class="col done"><h4>Comprobado en clase</h4><ul>
+        <li>Bots creados con @BotFather y API Keys de OpenRouter generadas.</li>
+        <li>Asistente de IA visible en el CRM con modelos gratuitos de OpenRouter activos.</li>
+        <li>Webhook registrado por OpenCode; un mensaje enviado desde Telegram llegó a la bandeja del CRM.</li>
+        <li>Estado de Telegram “Conectado, sin errores” y respuesta automática del bot al recibir un mensaje.</li>
+      </ul></div>
+      <div class="col pend"><h4>Pendiente para la siguiente sesión</h4><ul>
+        <li>Probar a fondo las respuestas del asistente de IA (no dio tiempo).</li>
+        <li>Confirmar que todas las funciones anteriores siguen operando.</li>
+        <li>Terminar los despliegues que quedaron esperando acceso a Vercel.</li>
+        <li>Revisar el CRM, compararlo con Chatwoot y ajustar el tono de la IA.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <h3>Errores frecuentes</h3>
+  <table class="tbl">
+    <thead><tr><th style="width:30%">Síntoma</th><th style="width:30%">Causa probable</th><th>Solución</th></tr></thead>
+    <tbody>
+      <tr><td>“La API no tiene crédito” (402)</td><td>No se indicaron modelos gratuitos</td><td>Envía el prompt B del Paso 04.</td></tr>
+      <tr><td>Límite alcanzado (429)</td><td>Límite diario o por minuto de los modelos <code>:free</code></td><td>Espera o usa otro modelo gratuito; evita pruebas repetidas en bucle.</td></tr>
+      <tr><td>OpenRouter pide “Access level”</td><td>Estás en Management Keys</td><td>Ve a <a class="u" href="https://openrouter.ai/keys">openrouter.ai/keys</a>.</td></tr>
+      <tr><td>Username del bot inválido u ocupado</td><td>Espacios, guiones, puntos o no termina en <code>bot</code></td><td>Usa guiones bajos, agrega tu nombre y termina en <code>_bot</code>.</td></tr>
+      <tr><td>@userinfobot no responde</td><td>Chat atorado</td><td>Borra el chat y envía <code>/start</code> de nuevo.</td></tr>
+      <tr><td>“Ve a Integrations → Telegram”</td><td>Se refiere a tu CRM, no a Telegram</td><td>Abre la sección Integraciones de tu CRM.</td></tr>
+      <tr><td>GitHub no carga en OpenCode</td><td>Sesión o bloqueo temporal</td><td>Recarga (F5) varias veces e inicia sesión de nuevo.</td></tr>
+      <tr><td>Despliegue detenido esperando Vercel</td><td>No hay sesión iniciada en Vercel</td><td>Abre Vercel en OpenCode, inicia sesión y usa el prompt de despliegue.</td></tr>
+      <tr><td>Los mensajes no llegan al CRM</td><td>Webhook en otra URL o secreto distinto</td><td>Prompt del Paso 07 y revisa <code>getWebhookInfo</code>.</td></tr>
+      <tr><td>Olvidaste la contraseña del CRM</td><td>La autenticación vive en Supabase</td><td>Inicia sesión en Supabase dentro de OpenCode y pídele restablecerla (así lo resolvió el profesor).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ RESCATE ============ -->
+<section class="step pb" style="margin-top:0">
+  <h3 style="margin-top:0">Más allá de hoy · posibilidades futuras (no se realizaron en esta sesión)</h3>
+  <div class="future">
+    <div><b>n8n</b>Orquestar automatizaciones conectadas al CRM. Quedó abierto para el futuro; según cómo se use, puede requerir un plan de pago o infraestructura propia.</div>
+    <div><b>WhatsApp, Facebook, Instagram</b>Sumar más canales a la misma bandeja. Cada plataforma tiene sus propios requisitos de API y posibles costos.</div>
+    <div><b>API o MCP para otros agentes</b>Permitir que otros agentes de IA lean, envíen y respondan mensajes del CRM. También: ajustar el tono y la calidad del asistente.</div>
+  </div>
+  <p class="small">Este CRM es un prototipo funcional para la práctica. Antes de usarlo con clientes reales, valida seguridad, privacidad de datos y las condiciones de uso de Vercel, Supabase y OpenRouter. Enlace compartido en el chat al inicio de la clase, ajeno a la práctica: <a class="u" href="https://claude.com/product/claude-duet">claude.com/product/claude-duet</a>.</p>
+
+</section>
+<section class="step" id="rescate">
+  <div class="step-head"><div class="num" style="background:linear-gradient(135deg,#6D28D9,#2563EB)">+</div><div><span class="k">Complemento del profesor</span><h2>Prompt de rescate</h2></div></div>
+  <p class="lead">Para quien se quedó atrás o tiene errores en su CRM. OpenCode revisa el proyecto, identifica hasta dónde llegaste y continúa desde ahí, sin reconstruir todo. Funciona con cualquier versión o diseño de CRM.</p>
+  <div class="prompt rescue">
+    <div class="ph-head"><div class="t"><span class="tag">Rescate</span>Diagnosticar y continuar desde donde voy</div><div class="r">OpenCode</div></div>
+<pre>Voy atrasado en la práctica del CRM o mi CRM tiene errores. Actúa como desarrollador senior y continúa desde donde estoy, sin reconstruir el proyecto desde cero.
+
+FASE 1 · Diagnóstico (no modifiques nada todavía)
+Revisa el repositorio, la configuración y los despliegues, y clasifica cada punto como LISTO, INCOMPLETO, CON ERROR o NO EXISTE, con evidencia:
+a) CRM base: login, contactos, conversaciones y etiquetas
+b) Código en GitHub
+c) Base de datos y autenticación en Supabase
+d) Despliegue en Vercel
+e) IA con OpenRouter (solo modelos gratuitos) y asistente
+f) Bot de Telegram con webhook y mensajes en la bandeja
+
+FASE 2 · Plan
+Lista los errores con su causa probable, dime qué accesos o datos necesitas de mí (sesiones de GitHub, Supabase o Vercel; OPENROUTER_API_KEY; TELEGRAM_BOT_TOKEN; TELEGRAM_USER_ID) y propón un plan breve por prioridad. Espera mi "adelante".
+
+FASE 3 · Ejecución
+Corrige primero lo que impide que funcione; adapta todo a la estructura, el diseño y los nombres de mi CRM; guarda los secretos solo como variables de entorno del servidor; usa subagentes si están disponibles y verifica cada integración con una prueba real.
+
+FASE 4 · Cierre
+Haz commit, push y despliegue en Vercel. Entrégame: implementado / comprobado / falta / errores / siguiente paso.</pre>
+  </div>
+
+  <div class="closing">
+    <div class="in">
+      <p class="msg">¡Muchas felicidades, chicos! Vamos súper bien. Hace unas semanas comenzamos utilizando inteligencia artificial y hoy ya estamos construyendo nuestro propio software, integrando bases de datos, canales de comunicación y asistentes de IA. Lo más importante es que ya tienen las herramientas para comenzar a construir soluciones para sus propios negocios y proyectos. 🚀</p>
+      <div class="sig"><div class="av">KM</div><div><b>Kevin Daniel Martínez Orozco</b><span>Guía de Inteligencia Artificial y Automatización · Top Learning</span></div></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
