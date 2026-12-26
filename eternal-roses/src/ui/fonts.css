@@ -1,0 +1,6 @@
+/* Tipografías con licencia abierta (SIL OFL), incrustadas en el proyecto. */
+@font-face { font-family: 'Bodoni Moda'; font-weight: 400; font-style: normal; font-display: swap; src: url('@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Infant'; font-weight: 500; font-style: normal; font-display: swap; src: url('@fontsource/cormorant-infant/files/cormorant-infant-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Pinyon Script'; font-weight: 400; font-style: normal; font-display: swap; src: url('@fontsource/pinyon-script/files/pinyon-script-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Jost'; font-weight: 400; font-style: normal; font-display: swap; src: url('@fontsource/jost/files/jost-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Jost'; font-weight: 500; font-style: normal; font-display: swap; src: url('@fontsource/jost/files/jost-latin-500-normal.woff2') format('woff2'); }

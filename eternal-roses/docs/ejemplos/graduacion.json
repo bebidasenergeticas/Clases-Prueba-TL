@@ -1,0 +1,21 @@
+{
+  "type": "eternal-roses/config",
+  "version": 1,
+  "config": {
+    "renderMode": "sculpture",
+    "sculptureMetal": "gold",
+    "flowerCount": 15,
+    "wrapperColor": "#0F1B33",
+    "wrapperMaterial": "satin",
+    "wrapperTrimColor": "#D4AF37",
+    "ribbonColor": "#D4AF37",
+    "backgroundColor": "#04060B",
+    "backgroundGlow": "#101C36",
+    "showStars": true,
+    "openingMessage": "Lo lograste. Esto es para ti.",
+    "recipient": "Camila",
+    "dedication": "Cada desvelo valió la pena. Estamos muy orgullosos de ti.",
+    "sender": "Tu familia",
+    "textAnimation": "light"
+  }
+}

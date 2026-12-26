@@ -1,0 +1,17 @@
+{
+  "type": "eternal-roses/config",
+  "version": 1,
+  "config": {
+    "flowerCount": 36,
+    "openness": 0.7,
+    "recipient": "Valentina",
+    "dedication": "Diez años después, te elegiría otra vez.",
+    "signature": "Siempre tuyo",
+    "sender": "Sebastián",
+    "showCounter": true,
+    "counterDate": "2016-10-08",
+    "counterLabel": "Juntos desde hace",
+    "showMusic": true,
+    "musicSync": true
+  }
+}
