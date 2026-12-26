@@ -11,15 +11,13 @@ import { Rng } from '../utils/rng';
 import { BotanicalPart, type InstanceColors, type RenderStyle } from './BotanicalPart';
 import { layoutBouquet, type BouquetLayout, type Placement } from './BouquetGenerator';
 import { CameraRig, type FrameRegion } from './CameraRig';
-import { getSpecies } from './FlowerSpecies';
 import { buildFillerFloret, buildRoseLeaf, buildTulipLeaf } from './LeafGenerator';
 import { ParticleSystem } from './ParticleSystem';
 import { meshPatches, patchBound, type BotanicalGeometry } from './PatchMesher';
 import { PostPipeline } from './PostPipeline';
 import { detectTier, FrameGovernor, lowerTier, QUALITY, type QualitySettings, type QualityTier } from './QualityManager';
 import { buildRibbon } from './RibbonGenerator';
-import './RoseGenerator';
-import './TulipGenerator';
+import { getSpecies } from './species';
 import { buildStem } from './StemGenerator';
 import { StudioLights } from './StudioLights';
 import type { SurfacePatch } from './SurfacePatch';
@@ -85,6 +83,8 @@ export class FlowerEngine {
   /** Bucle continuo y cuadro suelto: pueden coexistir sin estorbarse. */
   private raf = 0;
   private once = 0;
+  /** Cuadros pendientes de dibujar mientras está en pausa. */
+  private stale = 2;
   private last = 0;
   private cssWidth = 1;
   private cssHeight = 1;
@@ -195,7 +195,7 @@ export class FlowerEngine {
     }
     this.config = next;
     if (this.dirty.has('quality') && !this.fixedTier) this.setTier(this.wantedTier());
-    if (!this.running) this.requestFrame();
+    this.requestFrame();
   }
 
   private wantedTier(): QualityTier {
@@ -552,6 +552,13 @@ export class FlowerEngine {
     this.playing = false;
   }
 
+  /** Detiene el bucle por completo (otra vista ocupa la pantalla). */
+  stop(): void {
+    this.playing = false;
+    this.running = false;
+    this.halt();
+  }
+
   restart(): void {
     this.seek(0);
     this.rig.resetUser();
@@ -575,6 +582,9 @@ export class FlowerEngine {
       const dt = this.last ? now - this.last : 16;
       this.last = now;
       if (this.capturing) return;
+      // En pausa sólo se dibuja si algo cambió: la batería lo agradece.
+      if (!this.playing && !this.stale && !this.rig.moving) return;
+      this.stale = Math.max(0, this.stale - 1);
       this.advance(Math.min(dt, 100) / 1000);
       this.render();
       if (!this.fixedTier && this.config.quality === 'auto') this.govern(dt);
@@ -589,6 +599,7 @@ export class FlowerEngine {
 
   /** Dibuja una vez aunque el bucle esté detenido. */
   private requestFrame(): void {
+    this.stale = 2;
     if (this.raf || this.once || this.disposed || this.capturing || typeof requestAnimationFrame === 'undefined') return;
     this.once = requestAnimationFrame(() => {
       this.once = 0;

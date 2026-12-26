@@ -1,3 +1,4 @@
+import { speciesLabels } from '../engine/species';
 import { METALS, RIBBON_FINISHES, WEAVES, WRAPPER_FINISHES } from '../materials/finishes';
 import { bouquetConfig, type BouquetConfig } from './bouquetConfig';
 
@@ -76,7 +77,7 @@ const gems = (c: BouquetConfig): boolean => c.renderMode === 'diamond' || c.rend
  * controles de la interfaz, el diff de los enlaces y la invalidación del motor.
  */
 export const schema: { [K in ConfigKey]: Field } = {
-  flowerType: flower('Tipo de flor', 'flowers', choice({ rose: 'Rosa', tulip: 'Tulipán' })),
+  flowerType: flower('Tipo de flor', 'flowers', choice(speciesLabels)),
   flowerCount: flower('Cantidad', 'layout', num(1, 100, 1)),
   petalsPerFlower: flower('Pétalos por flor', 'flowers', num(5, 60, 1), {
     hint: 'Rosas: de 30 a 60. Tulipanes: de 6 a 18.',
@@ -113,7 +114,7 @@ export const schema: { [K in ConfigKey]: Field } = {
   ribbonMaterial: bow('Material', 'uniforms', choice(labels(RIBBON_FINISHES)), { when: tied }),
   ribbonSize: bow('Tamaño', 'ribbon', num(0.6, 1.6, 0.01), { when: tied }),
 
-  renderMode: style('Estilo', 'uniforms', choice({
+  renderMode: style('Acabado', 'uniforms', choice({
     diamond: 'Diamantes',
     realistic: 'Realista',
     sculpture: 'Escultura',

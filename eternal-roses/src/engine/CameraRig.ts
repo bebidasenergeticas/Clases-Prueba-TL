@@ -41,6 +41,16 @@ export class CameraRig {
     this.userZoom = clamp(this.userZoom * f, 0.6, 3.2);
   }
 
+  /** true mientras hay arrastre o inercia. */
+  get moving(): boolean {
+    return this.dragging || Math.abs(this.velAz) + Math.abs(this.velEl) > 1e-4;
+  }
+
+  /** Vista elegida a mano, en las unidades de la configuración. */
+  get userView(): { angle: number; elevation: number; zoom: number } {
+    return { angle: this.userAz / DEG, elevation: this.userEl / DEG, zoom: this.userZoom };
+  }
+
   resetUser(): void {
     this.userAz = this.userEl = this.velAz = this.velEl = 0;
     this.userZoom = 1;

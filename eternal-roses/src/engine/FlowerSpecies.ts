@@ -33,7 +33,11 @@ export interface FlowerSpecies {
 
 const registry = new Map<string, FlowerSpecies>();
 
+/** Nombres visibles de cada especie; el esquema y la interfaz leen de aquí. */
+export const speciesLabels: Record<string, string> = {};
+
 export function registerSpecies(s: FlowerSpecies): void {
+  speciesLabels[s.id] = s.label;
   registry.set(s.id, s);
 }
 
