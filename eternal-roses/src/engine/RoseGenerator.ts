@@ -27,13 +27,14 @@ function rosePetalShape(t: number, open: number, j: Jitter): PetalShape {
     baseHeight: lerp(0.06, -0.02, t),
     baseAngle: lerp(40, 84, t ** 0.6) * DEG,
     midAngle: (lerp(-3.5, 57, o ** 1.35) + j.lean * (0.3 + o)) * DEG,
-    tipAngle: (lerp(lerp(-9, 4, t), 128, o ** 1.05) + j.curl * o) * DEG,
+    tipAngle: (lerp(lerp(-9, 4, t), 142, o ** 1.05) + j.curl * o) * DEG,
     baseEnd: lerp(0.1, 0.34, t),
-    curlStart: lerp(0.62, 0.42, o),
-    curlPower: lerp(1.9, 1.45, o),
-    sideCurl: lerp(0, 46, o ** 0.9) * DEG,
+    curlStart: lerp(0.68, 0.54, o),
+    curlPower: lerp(1.9, 1.2, o),
+    sideCurl: 36 * o ** 0.9 * smoothstep(0.5, 1, t) * DEG,
+    tuck: 0.3,
     flatness: 0.5 * o * smoothstep(0.35, 1, t),
-    spiral: lerp(0.034, 0.05, t) * lerp(1, 1.15, heart),
+    spiral: lerp(0.034, 0.062, t) * lerp(1, 1.15, heart),
     twist: j.twist * o,
     waveAmp: (2 + 15 * o) * DEG,
     waveFreq: lerp(1.4, 2.6, t),
@@ -52,11 +53,12 @@ interface Jitter {
 const roseOutline = (t: number, cusp: number): PetalOutline => ({
   width: (v) => {
     const claw = lerp(0.42, 1, smoothstep(0, 0.52, v));
-    return claw * (1 - 0.3 * smoothstep(0.72, 1, v) ** 1.5);
+    const top = Math.max(0, (v - 0.55) / 0.45);
+    return claw * Math.sqrt(1 - 0.6 * top ** 3.2);
   },
   length: (u) => {
     const a = Math.abs(u);
-    return 1 - 0.27 * a ** 2.6 + cusp * t * Math.exp(-((u / 0.13) ** 2));
+    return 1 - 0.3 * a ** 3 + cusp * t * Math.exp(-((u / 0.24) ** 2));
   },
 });
 
@@ -82,6 +84,7 @@ function buildSepals(rng: Rng, nu: number, nv: number): SurfacePatch[] {
         curlStart: 0.5,
         curlPower: 1.4,
         sideCurl: -16 * DEG,
+        tuck: 1,
         flatness: 0.4,
         spiral: 0,
         twist: curl * 0.4 * DEG,
@@ -144,7 +147,7 @@ export function buildRose({ petals, nu, nv, rng }: FlowerBuildParams): SurfacePa
       buildPetal({
         azimuth: spin + i * GOLDEN_ANGLE + rng.spread(0.16) * wild,
         shapes,
-        outline: roseOutline(t, rng.range(0.03, 0.085)),
+        outline: roseOutline(t, rng.range(0.01, 0.045)),
         nu,
         nv,
         seed: rng.int(1e6),

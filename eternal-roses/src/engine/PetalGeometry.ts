@@ -29,6 +29,8 @@ export interface PetalShape {
   sideCurl: number;
   /** 0 = sección circular alrededor del eje, 1 = sección plana. */
   flatness: number;
+  /** Cuánto se enrolla el costado que queda debajo del pétalo vecino (0..1). */
+  tuck: number;
   /** Un costado entra y el otro sale: el solape en espiral. */
   spiral: number;
   twist: number;
@@ -83,7 +85,7 @@ function integratePetal(s: PetalShape, o: PetalOptions): Float32Array {
     const toBody = smoothstep(0, s.baseEnd, v);
     const body = lerp(s.baseAngle, s.midAngle, toBody);
     const c = clamp((v - s.curlStart * (1 - 0.18 * a * a)) / (1 - s.curlStart), 0, 1.3) ** s.curlPower;
-    const side = s.sideCurl * a ** 2.4 * smoothstep(0.18, 0.95, v);
+    const side = s.sideCurl * (u < 0 ? s.tuck : 1) * a * a * smoothstep(0.35, 1, v);
     const wave =
       s.waveAmp *
       smoothstep(0.45, 1, Math.max(v, a * 0.9)) *

@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Banco de pruebas del motor</title>
+<style>html,body{margin:0;height:100%;background:#000}canvas{width:100vw;height:100vh;display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+  import { FlowerEngine } from '/src/engine/FlowerEngine.ts';
+  const q = new URLSearchParams(location.search);
+  const config = q.has('c') ? JSON.parse(q.get('c')) : {};
+  const engine = new FlowerEngine({ canvas: document.getElementById('c'), config, quality: q.get('q') ?? 'high' });
+  engine.resize(innerWidth, innerHeight);
+  engine.seek(Number(q.get('t') ?? 30));
+  window.engine = engine;
+  window.shot = async (w, h, opt = {}) => {
+    let url;
+    await engine.capture({ width: w, height: h, ...opt }, (cv) => { url = cv.toDataURL('image/png'); });
+    return url;
+  };
+  window.ready = true;
+</script>

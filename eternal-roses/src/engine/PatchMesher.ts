@@ -12,6 +12,15 @@ export interface MeshOptions {
   /** Fase de balanceo compartida (0..1), p. ej. la de la flor de un tallo. */
   phase?: (patchIndex: number) => number;
   seed?: number;
+  /** Escala de cuantización común para variantes que comparten material. */
+  quant?: number;
+}
+
+/** Mayor coordenada absoluta de un conjunto de superficies. */
+export function patchBound(patches: SurfacePatch[]): number {
+  let b = 0.001;
+  for (const p of patches) for (const key of p.keys) for (const x of key) b = Math.max(b, Math.abs(x));
+  return b;
 }
 
 export interface BotanicalGeometry {
@@ -195,8 +204,8 @@ function edgeAt(p: Prepared, u: number, v: number, width: number, len: number, r
 export function meshPatches(patches: SurfacePatch[], opt: MeshOptions): BotanicalGeometry {
   const items = patches.map(prepare);
 
-  let bound = 0.001;
-  for (const { patch } of items) for (const key of patch.keys) for (const x of key) bound = Math.max(bound, Math.abs(x));
+  const bound = patchBound(patches);
+  const quant = opt.quant ?? bound;
   if (opt.bakeAO) bakeOcclusion(items, bound);
 
   const rimWidth = Math.min(0.12, bound * 0.075);
@@ -207,7 +216,7 @@ export function meshPatches(patches: SurfacePatch[], opt: MeshOptions): Botanica
     tris += (patch.nu - 1) * (patch.nv - 1) * 2;
   }
 
-  const pack = new Packer(verts, bound);
+  const pack = new Packer(verts, quant);
   const index = new Uint32Array(tris * 3);
   const s = new Sample();
   let io = 0;
@@ -244,11 +253,11 @@ export function meshPatches(patches: SurfacePatch[], opt: MeshOptions): Botanica
   });
   const mesh = pack.build(index);
 
-  const gems = opt.gemSpacing > 0 ? sampleGems(items, bound, rimWidth, opt) : null;
+  const gems = opt.gemSpacing > 0 ? sampleGems(items, quant, rimWidth, opt) : null;
   return {
     mesh,
     gems,
-    quant: bound,
+    quant,
     gemCount: gems ? gems.getAttribute('position').count : 0,
     dispose() {
       mesh.dispose();
