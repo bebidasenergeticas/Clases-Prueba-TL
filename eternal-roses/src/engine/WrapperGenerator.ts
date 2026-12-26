@@ -43,7 +43,7 @@ function buildSheet(o: WrapperOptions, layer: number, rng: Rng): SurfacePatch {
   const turn = layer === 0 ? 0 : (layer % 2 ? 1 : -1) * (0.2 + 0.13 * layer) + rng.spread(0.05);
   const span = (layer === 0 ? 203 : 192 - 9 * layer) * DEG;
   const height = o.height * (1 + 0.075 * layer + rng.spread(0.012));
-  const front = (layer === 0 ? 0.8 : 0.8 + 0.03 * layer) + rng.spread(0.015);
+  const front = (layer === 0 ? 0.89 : 0.885 + 0.025 * layer) + rng.spread(0.015);
   const corner = 0.5 + rng.spread(0.03);
   const gap = layer * 0.032;
   const pleats = 19 + rng.int(6);
@@ -51,8 +51,8 @@ function buildSheet(o: WrapperOptions, layer: number, rng: Rng): SurfacePatch {
 
   const rim = (s: number): number => {
     // s: 0 = espalda, 1 = cruce frontal. Sube a las esquinas y cae en diagonal.
-    const up = lerp(0.95, 1.06, smoothstep(0, corner, s));
-    const down = lerp(1.06, front, smoothstep(0, 1, ((s - corner) / (1 - corner)) ** 0.92));
+    const up = lerp(1.0, 1.12, smoothstep(0, corner, s));
+    const down = lerp(1.12, front, smoothstep(0, 1, ((s - corner) / (1 - corner)) ** 0.92));
     return s < corner ? up : down;
   };
 

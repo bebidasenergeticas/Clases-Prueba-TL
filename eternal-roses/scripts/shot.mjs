@@ -16,7 +16,7 @@ async function shoot(i) {
   const page = await browser.newPage({ viewport: { width: 320, height: 420 } });
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(`[${m.type()}]`, m.text().slice(0, 1800)));
   page.on('pageerror', (e) => console.log('[pageerror]', e.message));
-  await page.goto(`${base}dev/engine.html?q=${o.q}&t=${o.t}&c=${encodeURIComponent(JSON.stringify(o.c))}`);
+  await page.goto(`${base}dev/engine.html?q=${o.q}&t=${o.t}&c=${encodeURIComponent(JSON.stringify(o.c))}${o.p ? `&p=${o.p}` : ''}`);
   await page.waitForFunction('window.ready', null, { timeout: 60000 });
   const t0 = Date.now();
   const res = await page.evaluate(async (p) => {

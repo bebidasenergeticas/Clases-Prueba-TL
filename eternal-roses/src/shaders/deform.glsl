@@ -85,6 +85,11 @@ Botanic deform() {
     p += n * uSway * 0.22 * sin(b.v * 9.0 - uTime * 1.3 + b.order * 6.0) * (0.3 + tail * b.v);
   #elif KIND == KIND_WRAPPER
     p += n * uSway * 0.16 * b.v * b.v * sin(uTime * 0.7 + b.u * 7.0 + b.order * 3.0);
+    if (p.y > 0.0) {
+      // El fondo del cono queda en sombra: sólo se ilumina cerca del borde.
+      float well = mix(0.16, 1.0, sstep(0.5, 0.98, b.v));
+      if (dot(n.xz, p.xz) > 0.0) b.aoB *= well; else b.aoF *= well;
+    }
   #elif KIND == KIND_DRIFT
     driftPetal(p, n, b);
   #endif

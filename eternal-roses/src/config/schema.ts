@@ -160,7 +160,7 @@ export const schema: { [K in ConfigKey]: Field } = {
   })),
   textColor: type('Color', 'text', color),
   textSize: type('Tamaño', 'text', num(0.6, 1.8, 0.01)),
-  textPosition: type('Posición', 'text', choice({ bottom: 'Abajo', top: 'Arriba', left: 'Izquierda', right: 'Derecha', center: 'Centro' })),
+  textPosition: type('Posición', 'text', choice({ auto: 'Automática', bottom: 'Abajo', top: 'Arriba', left: 'Izquierda', right: 'Derecha', center: 'Centro' })),
   textAnimation: type('Entrada', 'text', choice({ letters: 'Letra por letra', typewriter: 'Escritura', fade: 'Desvanecido', light: 'Barrido de luz' })),
 
   showParticles: fx('Polvo de luz', 'uniforms', toggle),

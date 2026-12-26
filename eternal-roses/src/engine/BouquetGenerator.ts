@@ -157,7 +157,7 @@ export function layoutBouquet(c: BouquetConfig, species: FlowerSpecies, variants
   const { florets, floretStems } = placeFiller(c, rng.fork(9), frame);
 
   // El cono del papel abraza a las flores de la orilla.
-  const reach = Math.max(...flowers.map((f) => Math.hypot(f.center[0], f.center[2]) + f.radius * 0.84));
+  const reach = Math.max(...flowers.map((f) => Math.hypot(f.center[0], f.center[2]) + f.radius * 0.93));
   const height = Math.max(0.9, skirtRow - 0.06 * radius) * c.wrapperSize;
   const wrapper = { height, angle: Math.atan((reach - neck) / Math.max(0.6, skirtRow * 1.04)), skirt };
 
@@ -259,6 +259,7 @@ function placeLeaves(
 
   // Ramitas de tres foliolos que asoman entre las rosas y sobre el papel.
   const sprigs = Math.round((7 + n * 0.95) * c.leafAmount * 1.9);
+  const taken = flowers.map((o) => ({ dir: v3.norm(v3.sub(o.center, [0, f.y, 0])), weight: 1 }));
   for (let i = 0; i < sprigs; i++) {
     const phi = i * GOLDEN_ANGLE * 1.31 + rng.spread(0.25);
     const phase = phaseOf(rng);
@@ -274,9 +275,21 @@ function placeLeaves(
       size *= 1.35;
     } else {
       const collar = i % 5 < 3;
-      // El collar de follaje cubre los tallos por debajo de la última hilera.
-      const theta = collar ? f.spread * rng.range(0.96, 1.2) : f.spread * Math.sqrt(rng.range(0.03, 0.8));
-      const dir = onCap(theta, phi);
+      // Se proponen varios sitios y gana el más despejado: así el follaje
+      // tapa los huecos entre rosas y los tallos bajo la última hilera.
+      let dir: V3 = [0, 1, 0];
+      let best = -1;
+      for (let k = 0; k < 10; k++) {
+        const theta = collar ? f.spread * rng.range(0.96, 1.2) : f.spread * Math.sqrt(rng.range(0.03, 0.8));
+        const d = onCap(theta, phi + (k ? rng.range(0, Math.PI * 2) : 0));
+        let room = 9;
+        for (const o of taken) room = Math.min(room, v3.len(v3.sub(o.dir, d)) * o.weight);
+        if (room > best) {
+          best = room;
+          dir = d;
+        }
+      }
+      taken.push({ dir, weight: 1.35 });
       base = v3.add([0, f.y, 0], v3.scale(dir, f.dome * (collar ? 0.84 : 0.93)));
       // En la orilla apuntan hacia arriba para no atravesar el papel.
       outward = v3.norm(v3.add(dir, [0, collar ? 0.75 : 0.2, 0]));

@@ -82,7 +82,9 @@ export class FlowerEngine {
   private readonly fixedTier: boolean;
   private flowerGeos: BotanicalGeometry[] = [];
   private spin = 0;
+  /** Bucle continuo y cuadro suelto: pueden coexistir sin estorbarse. */
   private raf = 0;
+  private once = 0;
   private last = 0;
   private cssWidth = 1;
   private cssHeight = 1;
@@ -150,6 +152,7 @@ export class FlowerEngine {
 
     for (const a of REBUILD_ORDER) this.dirty.add(a);
     opt.canvas.addEventListener('webglcontextlost', this.onLost);
+    opt.canvas.addEventListener('webglcontextrestored', this.onRestored);
     if (typeof document !== 'undefined') document.addEventListener('visibilitychange', this.onVisibility);
   }
 
@@ -158,6 +161,10 @@ export class FlowerEngine {
     e.preventDefault();
     this.halt();
     this.emit('contextlost');
+  };
+  private readonly onRestored = (): void => {
+    if (this.running) this.resume();
+    else this.requestFrame();
   };
 
   private maxPointSize(): number {
@@ -582,12 +589,11 @@ export class FlowerEngine {
 
   /** Dibuja una vez aunque el bucle esté detenido. */
   private requestFrame(): void {
-    if (this.raf || this.disposed || this.capturing || typeof requestAnimationFrame === 'undefined') return;
-    const id = requestAnimationFrame(() => {
-      if (this.raf === id) this.raf = 0;
-      this.render();
+    if (this.raf || this.once || this.disposed || this.capturing || typeof requestAnimationFrame === 'undefined') return;
+    this.once = requestAnimationFrame(() => {
+      this.once = 0;
+      if (!this.raf && !this.capturing) this.render();
     });
-    this.raf = id;
   }
 
   private govern(ms: number): void {

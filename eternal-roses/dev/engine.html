@@ -5,8 +5,9 @@
 <canvas id="c"></canvas>
 <script type="module">
   import { FlowerEngine } from '/src/engine/FlowerEngine.ts';
+  import { presetConfig } from '/src/presets/presets.ts';
   const q = new URLSearchParams(location.search);
-  const config = q.has('c') ? JSON.parse(q.get('c')) : {};
+  const config = { ...(q.has('p') ? presetConfig(q.get('p')) : {}), ...(q.has('c') ? JSON.parse(q.get('c')) : {}) };
   const engine = new FlowerEngine({ canvas: document.getElementById('c'), config, quality: q.get('q') ?? 'high' });
   engine.resize(innerWidth, innerHeight);
   engine.seek(Number(q.get('t') ?? 30));

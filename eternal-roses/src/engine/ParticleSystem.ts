@@ -189,11 +189,13 @@ function buildHearts(seed: number, top: number, radius: number): BufferGeometry 
       b.add(cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt), cz + rng.spread(0.05 * s), false, turn + 0.4 * Math.abs(t - 0.5) * 2);
     }
   };
-  heart(0, top * 0.52, -radius * 0.9, radius * 1.62, 1500, 0, 0);
-  for (let i = 0; i < 9; i++) {
+  // Tres corazones protagonistas y un puñado de pequeños alrededor del ramo.
+  const lead: [number, number, number][] = [[-0.98, 1.06, 0.4], [1.02, 0.86, 0.33], [-1.08, 0.12, 0.27]];
+  lead.forEach(([x, y, s], i) => heart(x * radius, y * top, -0.6, s, 260, (i - 1) * 0.16, 0.05 + i * 0.12));
+  for (let i = 0; i < 12; i++) {
     const side = i % 2 ? 1 : -1;
-    const x = side * radius * rng.range(1.15, 1.9);
-    heart(x, rng.range(-0.6, top * 1.12), rng.range(-1.4, 1.2), rng.range(0.1, 0.24), 90, rng.spread(0.35), 0.35 + rng.next() * 0.4);
+    const x = side * radius * rng.range(0.7, 1.7);
+    heart(x, rng.range(-1.1, top * 1.15), rng.range(-1.6, 1.0), rng.range(0.07, 0.17), 80, rng.spread(0.35), 0.35 + rng.next() * 0.4);
   }
   return b.build();
 }

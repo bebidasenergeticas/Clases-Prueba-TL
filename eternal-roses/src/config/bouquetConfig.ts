@@ -170,7 +170,7 @@ export const bouquetConfig: BouquetConfig = {
   textFont: 'bodoni',
   textColor: '#F4EDE0',
   textSize: 1,
-  textPosition: 'bottom',
+  textPosition: 'auto',
   textAnimation: 'letters',
 
   showParticles: true,
