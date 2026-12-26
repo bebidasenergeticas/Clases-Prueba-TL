@@ -1,0 +1,31 @@
+{
+  "name": "eternal-roses",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Motor procedural de ramos de flores en 3D: rosas y tulipanes hechos con matemáticas, luz y partículas.",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/run.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "mediabunny": "^1.66.8",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource/bodoni-moda": "^6.0.0",
+    "@fontsource/cormorant-infant": "^6.0.0",
+    "@fontsource/jost": "^6.0.0",
+    "@fontsource/pinyon-script": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
