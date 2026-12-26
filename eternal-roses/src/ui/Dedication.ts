@@ -179,8 +179,8 @@ export function layoutWords(c: BouquetConfig, w: number, h: number, now = new Da
     const used = (total + margin * 1.25 + brand) / h;
     if (pos === 'bottom') region.y0 = Math.min(0.5, used);
     if (pos === 'top') region.y1 = Math.max(0.5, 1 - used);
-    if (pos === 'left') region.x0 = 0.36;
-    if (pos === 'right') region.x1 = 0.64;
+    if (pos === 'left') region.x0 = (x0 + width) / w;
+    if (pos === 'right') region.x1 = x0 / w;
   }
   if (c.showBrand) {
     const size = unit * 0.021;

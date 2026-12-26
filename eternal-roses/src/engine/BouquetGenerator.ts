@@ -175,6 +175,12 @@ export function layoutBouquet(c: BouquetConfig, species: FlowerSpecies, variants
   };
 }
 
+/** Gira un vector por un cuaternión. */
+function rotate([x, y, z, w]: Quat, v: V3): V3 {
+  const t = v3.scale(v3.cross([x, y, z], v), 2);
+  return v3.add(v3.add(v, v3.scale(t, w)), v3.cross([x, y, z], t));
+}
+
 /** Eje +Y girado por el cuaternión. */
 export function axisOf([x, y, z, w]: Quat): V3 {
   return [2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x)];
@@ -297,7 +303,9 @@ function placeLeaves(
     const face = v3.norm(v3.add([0, 0.6, 0], v3.scale(outward, -0.2)));
     const side = v3.norm(v3.cross(outward, face));
     const push = (d: V3, at: V3, s: number): void => {
-      out.push({ pos: at, quat: orient(d, face), scale: size * s, variant: rng.int(variants), phase, order });
+      const variant = rng.int(variants);
+      const fit = n === 1 ? { quat: orient(d, face), scale: size * s } : settleLeaf(at, d, face, size * s, flowers);
+      if (fit) out.push({ pos: at, ...fit, variant, phase, order });
     };
     push(outward, v3.add(base, v3.scale(outward, size * 0.34)), 1);
     for (const sgn of [-1, 1]) {
@@ -306,6 +314,52 @@ function placeLeaves(
     }
   }
   return out;
+}
+
+/** Puntos de la lámina de una hoja de largo 1: nervio central y orillas. */
+const BLADE: V3[] = [[0, 0.35, -0.03], [0, 0.65, -0.12], [0, 0.98, -0.26], [-0.32, 0.42, -0.02], [0.32, 0.42, -0.02], [-0.24, 0.72, -0.13], [0.24, 0.72, -0.13]];
+
+/** Cuánto se mete una hoja dentro de las flores (0 = nada). */
+export function leafClash(pos: V3, quat: Quat, scale: number, flowers: FlowerPlacement[]): number {
+  let clash = 0;
+  for (const b of BLADE) {
+    const p = v3.add(pos, rotate(quat, v3.scale(b, scale)));
+    for (const o of flowers) clash += Math.max(0, 1 - v3.len(v3.sub(p, o.center)) / (o.radius * 0.84));
+  }
+  return clash;
+}
+
+/**
+ * Levanta, gira o acorta una hoja hasta que libra los pétalos vecinos.
+ * Devuelve null si no hay forma de acomodarla: mejor un hueco que un cruce.
+ */
+function settleLeaf(pos: V3, dir: V3, face: V3, scale: number, flowers: FlowerPlacement[]): Pick<Placement, 'quat' | 'scale'> | null {
+  // Hacia afuera de la flor más cercana es hacia donde hay lugar.
+  let away: V3 = dir;
+  let near = Infinity;
+  for (const o of flowers) {
+    const d = v3.sub(pos, o.center);
+    if (v3.len(d) < near) {
+      near = v3.len(d);
+      away = v3.norm(d);
+    }
+  }
+  let best: Pick<Placement, 'quat' | 'scale'> | null = null;
+  let least = 0.42;
+  for (const shrink of [1, 0.82, 0.66]) {
+    for (const lift of [0, 0.35, 0.8, 1.6]) {
+      for (const up of lift ? [0, 0.7] : [0]) {
+        const d = v3.norm(v3.add(v3.add(dir, v3.scale(away, lift)), [0, up, 0]));
+        const quat = orient(d, face);
+        const clash = leafClash(pos, quat, scale * shrink, flowers) + lift * 0.02 + (1 - shrink) * 0.12;
+        if (clash < least) {
+          least = clash;
+          best = { quat, scale: scale * shrink };
+        }
+      }
+    }
+  }
+  return best;
 }
 
 function placeFiller(c: BouquetConfig, rng: Rng, f: Frame): Pick<BouquetLayout, 'florets' | 'floretStems'> {

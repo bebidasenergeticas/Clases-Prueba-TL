@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bouquetConfig } from '../../src/config/bouquetConfig';
 import { validateConfig } from '../../src/config/schema';
-import { layoutBouquet, worstOverlap } from '../../src/engine/BouquetGenerator';
+import { layoutBouquet, leafClash, worstOverlap } from '../../src/engine/BouquetGenerator';
 import { getSpecies, listSpecies, registerSpecies } from '../../src/engine/species';
 import { meshPatches } from '../../src/engine/PatchMesher';
 import { buildRibbon } from '../../src/engine/RibbonGenerator';
@@ -126,6 +126,17 @@ describe('ramo', () => {
 
   it('las flores se tocan como en un ramo real, pero ninguna se mete en otra', () => {
     for (const n of [5, 12, 24, 50, 100]) for (const seed of [1, 7, 2027]) expect(worstOverlap(layout(n, { seed }).flowers), `${n}/${seed}`).toBeLessThan(0.46);
+  });
+
+  it('las hojas se acomodan entre las rosas sin atravesarlas', () => {
+    for (const n of [5, 12, 24, 50, 100]) {
+      const l = layout(n, { leafAmount: 0.8 });
+      const clash = l.leaves.map((x) => leafClash(x.pos, x.quat, x.scale, l.flowers));
+      expect(Math.max(...clash), `${n} flores`).toBeLessThan(0.45);
+      expect(clash.reduce((a, b) => a + b, 0) / clash.length, `${n} flores, media`).toBeLessThan(0.16);
+      // Y sigue habiendo follaje.
+      expect(l.leaves.length).toBeGreaterThan(n);
+    }
   });
 
   it('los tallos convergen en el amarre y llegan a su flor', () => {

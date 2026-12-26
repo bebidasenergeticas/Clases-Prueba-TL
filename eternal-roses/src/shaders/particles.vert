@@ -39,6 +39,11 @@ void main() {
 
   vec4 mv = viewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
+  // Mientras el ramo se arma, las gemas en vuelo no deben morder los halos:
+  // el polvo se compara como si estuviera un poco más cerca.
+  float ahead = 1.8 * sstep(0.0, 0.08, uConverge) * (1.0 - sstep(0.8, 1.0, uConverge));
+  vec4 shifted = projectionMatrix * vec4(mv.xy, min(mv.z + ahead, -0.3), 1.0);
+  gl_Position.z = shifted.z / shifted.w * gl_Position.w;
   float z = max(0.2, -mv.z);
   float near = sstep(3.4, 1.4, z);
   float big = sstep(0.92, 1.0, aSeed.y);
@@ -50,7 +55,7 @@ void main() {
   float tw = 0.5 + 0.5 * sin(uTime * (0.6 + 1.8 * aSeed.z) + aSeed.x * 60.0);
   float fade = sstep(0.0, 0.1, fract(h.z + uTime * 0.0045 * (0.4 + aSeed.y)));
   vBright = (0.25 + 0.75 * tw * tw) * fade * (1.0 - gone) * mix(1.0, 0.16, near) * (1.0 + uPulse * 1.2);
-  vBright *= mix(1.0, 2.0, sstep(0.05, 0.6, c));
+  vBright *= mix(1.0, 1.15, sstep(0.05, 0.6, c));
   vSoft = near;
   vTone = aSeed.z;
   if (aSeed.w > 1.5 || float(gl_VertexID) >= uAmount || vBright < 0.004) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);

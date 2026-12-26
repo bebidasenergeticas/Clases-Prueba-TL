@@ -1,0 +1,20 @@
+{
+  "type": "eternal-roses/config",
+  "version": 1,
+  "config": {
+    "renderMode": "realistic",
+    "flowerCount": 1,
+    "petalsPerFlower": 54,
+    "openness": 0.75,
+    "primaryColor": "#F4A7B9",
+    "secondaryColor": "#B0405F",
+    "petalEdgeColor": "#FFE3EA",
+    "showWrapper": false,
+    "showRibbon": false,
+    "particleColor": "#F2C6B4",
+    "particleCount": 900,
+    "openingMessage": "Una sola, porque sólo hay una como tú.",
+    "dedication": "Gracias, mamá.",
+    "textFont": "pinyon"
+  }
+}

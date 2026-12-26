@@ -1,5 +1,5 @@
 // npm run build → dist/ (web) y eternal-roses.html (un solo archivo, sin internet)
-import { copyFileSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { build } from 'vite';
 import { buildGift, giftTemplate, root, singleFile } from './single-file.mjs';
@@ -18,7 +18,6 @@ writeFileSync(`${root}dist/.nojekyll`, '');
 
 const studio = await singleFile('index.html', 'src/main.ts', { plugins: [giftTemplate()], define: { __GIFT_PAGE__: 'false' } });
 writeFileSync(`${root}eternal-roses.html`, studio);
-copyFileSync(`${root}eternal-roses.html`, `${root}dist/eternal-roses.html`);
 
 console.log(`dist/index.html          estudio para publicar (${statSync(`${root}dist/index.html`).size} bytes + recursos)`);
 console.log(`dist/gift.html           regalo: ${kb(gift)}`);
