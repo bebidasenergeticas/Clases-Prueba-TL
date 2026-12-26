@@ -22,6 +22,7 @@ configuración ─► generadores ─► SurfacePatch ─► PatchMesher ─┬�
 | `src/audio` | Caja de música sintetizada, reproducción y energía para sincronizar. |
 | `src/presets` | Los once estilos y los que guarda cada persona. |
 | `src/export` | Imagen, video, regalo HTML y enlaces. |
+| `src/utils/storage.ts` | Guarda el borrador y los estilos propios en IndexedDB y `localStorage`; al abrir gana la copia más reciente. |
 | `src/ui` | `Experience.ts` reúne motor, dedicatoria y gestos, y lo usan por igual el estudio (`Studio.ts`) y el regalo (`GiftMode.ts`). Lo que se edita es lo que se entrega. |
 
 ## Usar el motor sin la interfaz

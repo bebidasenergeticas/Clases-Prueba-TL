@@ -5,7 +5,6 @@ import { buildGiftHtml, loadGiftTemplate } from '../export/GiftExporter';
 import { renderImage } from '../export/ImageExporter';
 import { canShareNatively, copyText, defaultBase, emailUrl, isLocal, PRIVACY_NOTE, shareNative, shareUrl, whatsappUrl } from '../export/share';
 import type { VideoFormat } from '../export/VideoExporter';
-import { safeStorage } from '../presets/PresetStore';
 import { chips, textButton, toggle } from './controls';
 import { h, icon } from './dom';
 import type { Studio } from './Studio';
@@ -209,7 +208,15 @@ export class ExportDialog {
           },
         });
         download(out.blob, fileName(`${this.title} ${aspect.replace(':', 'x')} ${res}`, out.extension));
-        return `Listo: ${seconds()} segundos, ${mb(out.blob.size)}.${out.method === 'live' ? ' Se grabó en tiempo real; si se ve entrecortado, baja la resolución.' : ''}`;
+        const wantsSound = c.showMusic && music;
+        const notes = [
+          `Listo: ${seconds()} segundos, ${mb(out.blob.size)}.`,
+          out.method === 'live' && 'Se grabó en tiempo real; si se ve entrecortado, baja la resolución.',
+          wantsSound && !out.audio && 'Este navegador no pudo codificar el sonido: el video quedó en silencio.',
+          // El MP4 con Opus es válido, pero no todos los teléfonos lo reproducen con sonido.
+          out.extension === 'mp4' && out.audio === 'opus' && 'Este navegador no crea sonido AAC: en algunos teléfonos el video podría escucharse sin música. Con Chrome o Edge en Windows o Mac suele resolverse.',
+        ];
+        return notes.filter(Boolean).join(' ');
       } finally {
         this.abort = null;
         work.hidden = true;
@@ -280,7 +287,7 @@ export class ExportDialog {
   // ───────────────────────── enlace ─────────────────────────
 
   private linkPage(): HTMLElement {
-    const storage = safeStorage();
+    const { storage } = this.studio;
     const status = h('p', { class: 'status', role: 'status' });
     const out = h('textarea', { readOnly: true, rows: 3, class: 'link', 'aria-label': 'Enlace del regalo', onfocus: () => out.select() });
     const base = h('input', { type: 'url', id: 'ex-base', placeholder: 'https://tu-pagina.com/gift.html', value: storage?.getItem(BASE_KEY) ?? '' });

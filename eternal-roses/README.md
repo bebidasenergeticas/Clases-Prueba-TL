@@ -7,7 +7,7 @@ Ramos de flores en 3D que nacen, florecen y terminan en una dedicatoria. Cada p�
 ## Empieza en un minuto
 
 1. Descarga [`eternal-roses.html`](eternal-roses.html).
-2. Ábrelo con doble clic en Chrome, Edge, Safari o Firefox.
+2. Ábrelo con doble clic en Chrome o Edge. Safari y Firefox recientes tienen lo necesario, pero todavía no se han probado.
 3. Elige un estilo en la repisa, escribe la dedicatoria y presiona **Ver como regalo**.
 
 Es un solo archivo de 1.5 MB con todo adentro. Guárdalo donde quieras: seguirá funcionando sin conexión.
@@ -28,7 +28,7 @@ Presiona **Exportar** y elige según a quién se lo mandas:
 
 ## La secuencia
 
-Dura entre 15 y 20 segundos: el vacío, el nacimiento, el florecimiento, el ramo, la revelación y la dedicatoria. Después el ramo queda girando.
+Dura 18 segundos, y puedes ajustarla: el vacío, el nacimiento, el florecimiento, el ramo, la revelación y la dedicatoria. Después el ramo queda girando.
 
 ![Seis momentos de la secuencia](docs/capturas/secuencia.jpg)
 

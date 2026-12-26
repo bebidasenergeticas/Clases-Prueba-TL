@@ -2,7 +2,7 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { GL_ARGS, out, playwright, root, Suite } from './kit.mjs';
 
-const GROUPS = ['studio', 'presets', 'exports', 'gift', 'words', 'devices', 'video'];
+const GROUPS = ['studio', 'presets', 'exports', 'gift', 'words', 'devices', 'video', 'published'];
 const wanted = process.argv.slice(2).filter((a) => GROUPS.includes(a));
 const names = wanted.length ? wanted : GROUPS;
 if (!existsSync(`${root}eternal-roses.html`) || !existsSync(`${root}dist/gift.html`)) {

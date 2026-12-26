@@ -1,5 +1,6 @@
 import type { BouquetConfig } from '../config/bouquetConfig';
 import { diffConfig, validateConfig } from '../config/schema';
+import type { KeyValue } from '../utils/storage';
 import { PERSONAL_KEYS, type Preset } from './presets';
 
 const KEY = 'eternal-roses:presets';
@@ -21,7 +22,7 @@ export class PresetStore {
   /** false cuando el navegador no permite guardar. */
   persistent = true;
 
-  constructor(private readonly storage: Pick<Storage, 'getItem' | 'setItem'> | null = safeStorage()) {
+  constructor(private readonly storage: KeyValue | null) {
     this.persistent = !!storage;
     try {
       const raw = storage?.getItem(KEY);
@@ -92,15 +93,3 @@ function parsePresets(data: unknown): Preset[] {
 }
 
 const hash = (s: string): number => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
-
-/** localStorage puede lanzar un error con sólo mencionarlo. */
-export function safeStorage(): Storage | null {
-  try {
-    const s = globalThis.localStorage;
-    s.setItem('eternal-roses:test', '1');
-    s.removeItem('eternal-roses:test');
-    return s;
-  } catch {
-    return null;
-  }
-}

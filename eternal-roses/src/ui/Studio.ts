@@ -2,7 +2,8 @@ import { SCENES, type SceneId } from '../animation/Timeline';
 import { bouquetConfig, type BouquetConfig } from '../config/bouquetConfig';
 import { configKeys, schema, validateConfig, type ConfigKey, type Group } from '../config/schema';
 import { applyPreset, PRESETS, type Preset } from '../presets/presets';
-import { PresetStore, safeStorage } from '../presets/PresetStore';
+import { PresetStore } from '../presets/PresetStore';
+import type { KeyValue } from '../utils/storage';
 import { buildGroup, colorInput, textButton, type ControlHost } from './controls';
 import { h, icon } from './dom';
 import { Experience } from './Experience';
@@ -17,11 +18,10 @@ const HEAVY = new Set(['flowers', 'layout', 'wrapper', 'ribbon', 'quality']);
 /** El estudio: edición con vista previa en vivo sobre el mismo motor del regalo. */
 export class Studio implements ControlHost {
   config: BouquetConfig;
-  readonly store = new PresetStore();
+  readonly store: PresetStore;
   readonly stage: Experience;
   readonly el: HTMLElement;
 
-  private readonly storage = safeStorage();
   private readonly groups: Record<Group, { el: HTMLElement; sync(): void }>;
   private readonly tabs = {} as Record<Group, HTMLButtonElement>;
   private tab: Group = 'flores';
@@ -55,8 +55,9 @@ export class Studio implements ControlHost {
   private readonly pickerName = h('strong');
   private readonly dots = h('div', { class: 'dots' });
 
-  constructor(host: HTMLElement, initial?: BouquetConfig) {
-    this.config = initial ?? this.loadDraft();
+  constructor(host: HTMLElement, readonly storage: KeyValue | null) {
+    this.store = new PresetStore(storage);
+    this.config = this.loadDraft();
     const stageBox = h('section', { class: 'stage', 'aria-label': 'Vista previa' });
 
     this.undoBtn = this.iconButton('undo', 'Deshacer', () => this.undo());

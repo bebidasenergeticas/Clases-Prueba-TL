@@ -31,7 +31,7 @@ export default async function video(s) {
         const bytes = new Uint8Array(await r.blob.arrayBuffer());
         let bin = '';
         for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode(...bytes.subarray(i, i + 32768));
-        return { support, method: r.method, codec: r.codec, w: v.videoWidth, h: v.videoHeight, d: v.duration, audio, size: r.blob.size, calls, back: app.stage.engine.time === before, b64: btoa(bin) };
+        return { support, method: r.method, codec: r.codec, sound: r.audio, w: v.videoWidth, h: v.videoHeight, d: v.duration, audio, size: r.blob.size, calls, back: app.stage.engine.time === before, b64: btoa(bin) };
       }, o);
 
     await s.test('WebM cuadro por cuadro, con música', async () => {
@@ -45,11 +45,12 @@ export default async function video(s) {
     });
 
     await s.test('MP4 (H.264)', async () => {
-      const r = await clip({ format: 'mp4', width: 360, height: 640, fps: 12, seconds: 1 });
+      const r = await clip({ format: 'mp4', width: 360, height: 640, fps: 12, seconds: 1, music: true });
       if (!r.support) return 'NO PROBADO: este Chromium no incluye codificador H.264; la interfaz ofrece WebM';
       equal([r.w, r.h], [360, 640]);
       writeFileSync(`${out}clip.mp4`, Buffer.from(r.b64, 'base64'));
-      return `${r.codec}, método ${r.method}, ${Math.round(r.size / 1024)} KB`;
+      assert(r.sound === 'aac' || r.sound === 'opus', `sonido: ${r.sound}`);
+      return `${r.codec} con ${r.sound}, método ${r.method}, ${Math.round(r.size / 1024)} KB`;
     });
 
     await s.test('cancelar detiene la exportación', async () => {

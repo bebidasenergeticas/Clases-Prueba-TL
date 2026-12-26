@@ -24,6 +24,8 @@ export interface VideoResult {
   blob: Blob;
   extension: string;
   codec: string;
+  /** Códec del sonido, o null si el video quedó sin pista. */
+  audio: string | null;
   /** 'exact' = cuadro por cuadro; 'live' = grabado en tiempo real. */
   method: 'exact' | 'live';
 }
@@ -124,9 +126,11 @@ async function encodeFrames(engine: FlowerEngine, o: VideoOptions): Promise<Vide
   const video = new CanvasSource(comp.canvas, { codec, quality, keyFrameInterval: 2 });
   output.addVideoTrack(video, { frameRate: o.fps });
   let audio: AudioBufferSource | null = null;
+  let audioCodec: string | null = null;
   if (o.music) {
     const ac = await getFirstEncodableAudioCodec(AUDIO_CODECS[o.format], { numberOfChannels: 2, sampleRate: o.music.track.buffer.sampleRate, quality: QUALITY_HIGH });
     if (ac) {
+      audioCodec = ac;
       audio = new AudioBufferSource({ codec: ac, quality: QUALITY_HIGH });
       output.addAudioTrack(audio);
     }
@@ -158,7 +162,7 @@ async function encodeFrames(engine: FlowerEngine, o: VideoOptions): Promise<Vide
     await output.cancel().catch(() => undefined);
     throw e;
   }
-  return { blob: new Blob([target.buffer!], { type: format.mimeType }), extension: o.format, codec, method: 'exact' };
+  return { blob: new Blob([target.buffer!], { type: format.mimeType }), extension: o.format, codec, audio: audioCodec, method: 'exact' };
 }
 
 /** Respaldo para navegadores sin WebCodecs: graba en tiempo real. */
@@ -200,5 +204,5 @@ async function recordLive(engine: FlowerEngine, o: VideoOptions): Promise<VideoR
   }
   await stopped;
   stream.getTracks().forEach((t) => t.stop());
-  return { blob: new Blob(parts, { type: type.split(';')[0] }), extension: o.format, codec: type, method: 'live' };
+  return { blob: new Blob(parts, { type: type.split(';')[0] }), extension: o.format, codec: type, audio: o.music ? type : null, method: 'live' };
 }

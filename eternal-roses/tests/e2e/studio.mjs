@@ -148,13 +148,21 @@ export default async function studio(s) {
     equal((await config(page)).renderMode, 'diamond');
   });
 
-  await s.test('el borrador sobrevive a recargar la página', async () => {
-    // Recarga casi de inmediato: ni el último cambio debe perderse.
-    await page.evaluate(() => window.eternalRoses.change({ recipient: 'Renata', flowerCount: 4 }));
-    await page.waitForTimeout(120);
-    await page.reload();
-    await page.waitForFunction(() => window.eternalRoses?.stage);
-    equal((await config(page)).recipient, 'Renata');
+  await s.test('el borrador y los estilos propios sobreviven a recargar la página', async () => {
+    // Casi de inmediato y también después de una pausa: Chromium pierde a veces
+    // el localStorage de un archivo local, y sólo se nota al esperar.
+    for (const [i, wait] of [0, 120, 1500, 1500, 1500].entries()) {
+      await page.evaluate((n) => {
+        const a = window.eternalRoses;
+        a.change({ recipient: `Renata ${n}`, flowerCount: 4 });
+        a.store.save(`Estilo ${n}`, a.config);
+      }, i);
+      await page.waitForTimeout(wait);
+      await page.reload();
+      await page.waitForFunction(() => window.eternalRoses?.stage);
+      equal((await config(page)).recipient, `Renata ${i}`, `tras ${wait} ms;`);
+      equal(await page.evaluate(() => window.eternalRoses.store.list().length), i + 1, 'estilos guardados;');
+    }
   });
 
   await s.test('oculta la pestaña y deja de dibujar', async () => {
