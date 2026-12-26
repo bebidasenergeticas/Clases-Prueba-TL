@@ -59,6 +59,15 @@ describe('presets propios', () => {
     expect(applyPreset(bouquetConfig, again[0]!.config).flowerCount).toBe(11);
   });
 
+  it('nunca guardan nombres, mensajes ni fechas', () => {
+    const s = memory();
+    const store = new PresetStore(s);
+    store.save('Uno', validateConfig({ ...look, recipient: 'Lucía', dedication: 'Mi carta.', sender: 'Tomás', date: '2027-02-14' }).config);
+    expect(JSON.stringify(store.export()) + s.getItem('eternal-roses:presets')).not.toMatch(/Lucía|carta|Tomás|2027/);
+    store.import({ presets: [{ label: 'Dos', config: { recipient: 'Lucía', flowerCount: 4 } }] });
+    expect(store.list()[0]!.config).toEqual({ flowerCount: 4 });
+  });
+
   it('se exportan e importan, y guardar con el mismo nombre reemplaza', () => {
     const a = new PresetStore(memory());
     a.save('Uno', look);

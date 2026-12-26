@@ -35,7 +35,7 @@ function start(): void {
   }
   document.title = giftTitle(config);
   const music = data?.music && typeof data.music.dataUri === 'string' && data.music.dataUri.startsWith('data:audio/') ? data.music : null;
-  new GiftMode(document.body, config, { music });
+  Object.assign(window, { eternalRoses: new GiftMode(document.body, config, { music }) });
   addEventListener('hashchange', () => location.reload());
 }
 

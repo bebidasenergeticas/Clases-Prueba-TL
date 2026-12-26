@@ -36,6 +36,7 @@ export class Studio implements ControlHost {
   private pending: BouquetConfig | null = null;
   private commitTimer = 0;
   private heavyTimer = 0;
+  private waiting = false;
   private toastTimer = 0;
   private readonly undoBtn: HTMLButtonElement;
   private readonly redoBtn: HTMLButtonElement;
@@ -125,6 +126,7 @@ export class Studio implements ControlHost {
     this.sync();
     this.stage.settle();
     void this.stage.engine?.start();
+    this.el.classList.toggle('no-3d', !this.stage.engine);
     if (!this.stage.engine) this.toast('Este equipo no permite ver el ramo en 3D. Puedes editar y crear el regalo; se verá completo en otro dispositivo.', 9000);
   }
 
@@ -136,6 +138,8 @@ export class Studio implements ControlHost {
     this.config = validateConfig(patch, this.config).config;
     this.activePreset = '';
     this.apply(Object.keys(patch) as ConfigKey[]);
+    // Se guarda en el acto: cerrar la pestaña no pierde el último cambio.
+    this.save();
     clearTimeout(this.commitTimer);
     this.commitTimer = window.setTimeout(() => this.commit(), 450);
   }
@@ -151,20 +155,29 @@ export class Studio implements ControlHost {
     this.sync();
     this.save();
     this.stage.el.classList.add('is-changing');
-    clearTimeout(this.heavyTimer);
-    this.heavyTimer = window.setTimeout(() => {
-      this.stage.setConfig(this.config);
-      requestAnimationFrame(() => requestAnimationFrame(() => this.stage.el.classList.remove('is-changing')));
-    }, 190);
+    this.present(190);
   }
 
   private apply(keys: ConfigKey[]): void {
     this.sync();
-    clearTimeout(this.heavyTimer);
     // Rehacer geometría cuesta: se espera a que el control se asiente un instante.
     const heavy = keys.some((k) => HEAVY.has(schema[k].affects));
-    if (heavy) this.heavyTimer = window.setTimeout(() => this.stage.setConfig(this.config), 90);
-    else this.stage.setConfig(this.config);
+    this.present(heavy || this.waiting ? 90 : 0);
+  }
+
+  /** Lleva la configuración al escenario, ahora o tras una pausa breve, y lo vuelve a mostrar. */
+  private present(delay: number): void {
+    clearTimeout(this.heavyTimer);
+    const show = (): void => {
+      this.waiting = false;
+      this.stage.setConfig(this.config);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!this.waiting) this.stage.el.classList.remove('is-changing');
+      }));
+    };
+    this.waiting = delay > 0;
+    if (delay) this.heavyTimer = window.setTimeout(show, delay);
+    else show();
   }
 
   private commit(): void {
@@ -175,7 +188,6 @@ export class Studio implements ControlHost {
     this.future = [];
     this.pending = null;
     this.syncHistory();
-    this.save();
   }
 
   undo(): void {

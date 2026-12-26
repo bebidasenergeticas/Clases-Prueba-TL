@@ -1,6 +1,6 @@
 import type { BouquetConfig } from '../config/bouquetConfig';
 import { diffConfig, validateConfig } from '../config/schema';
-import type { Preset } from './presets';
+import { PERSONAL_KEYS, type Preset } from './presets';
 
 const KEY = 'eternal-roses:presets';
 const MAX = 60;
@@ -37,7 +37,7 @@ export class PresetStore {
 
   save(label: string, config: BouquetConfig): Preset {
     const clean = label.trim().slice(0, 40) || 'Mi ramo';
-    const preset: Preset = { id: `own-${Date.now().toString(36)}-${this.items.length}`, label: clean, note: 'Guardado por ti', config: diffConfig(config) };
+    const preset: Preset = { id: `own-${Date.now().toString(36)}-${this.items.length}`, label: clean, note: 'Guardado por ti', config: styleOnly(config) };
     this.items = [preset, ...this.items.filter((p) => p.label !== clean)].slice(0, MAX);
     this.persist();
     return preset;
@@ -70,6 +70,13 @@ export class PresetStore {
   }
 }
 
+/** Un estilo se comparte: nunca lleva nombres, mensajes ni fechas. */
+function styleOnly(c: BouquetConfig): Partial<BouquetConfig> {
+  const d = diffConfig(c);
+  for (const k of PERSONAL_KEYS) delete d[k];
+  return d;
+}
+
 function parsePresets(data: unknown): Preset[] {
   const list = (data as PresetFile | null)?.presets;
   if (!Array.isArray(list)) return [];
@@ -80,7 +87,7 @@ function parsePresets(data: unknown): Preset[] {
       id: `own-${i}-${Math.abs(hash(p.label)).toString(36)}`,
       label: p.label.trim().slice(0, 40) || 'Mi ramo',
       note: 'Guardado por ti',
-      config: diffConfig(validateConfig(p.config).config),
+      config: styleOnly(validateConfig(p.config).config),
     }));
 }
 

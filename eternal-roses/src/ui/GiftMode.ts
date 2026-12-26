@@ -16,7 +16,7 @@ export interface GiftOptions {
  */
 export class GiftMode {
   readonly el: HTMLElement;
-  private readonly stage: Experience;
+  readonly stage: Experience;
   private readonly cover: HTMLButtonElement;
   private readonly bar: HTMLElement;
   private readonly sound: HTMLButtonElement;

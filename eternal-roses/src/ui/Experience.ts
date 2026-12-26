@@ -141,7 +141,10 @@ export class Experience {
     if (!this.words.width) return;
     this.layout = layoutWords(this.config, this.words.width, this.words.height);
     const y1 = Math.min(this.layout.region.y1, 1 - (this.opt.insetTop ?? 0) / Math.max(1, this.el.clientHeight));
-    this.engine?.setRegion({ ...this.layout.region, y1 });
+    const { x0, x1, y0 } = this.layout.region;
+    this.engine?.setRegion({ x0, x1, y0, y1 });
+    const art = this.el.querySelector<HTMLElement>('.flat-art');
+    if (art) art.style.inset = `${(1 - y1) * 100}% ${(1 - x1) * 100}% ${y0 * 100}% ${x0 * 100}%`;
     this.painted = '';
     if (!this.engine) this.paint(Infinity);
     else this.engine.setConfig({});

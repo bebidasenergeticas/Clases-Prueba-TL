@@ -84,7 +84,7 @@ export class CameraRig {
     const mid = (top + bottom) / 2;
     const half = ((top - bottom) / 2) * Math.cos(el) + radius * 0.42 * Math.abs(Math.sin(el));
     const tan = Math.tan((this.camera.fov * DEG) / 2);
-    const fit = Math.max((half * 1.09) / (tan * h), (radius * 1.1) / (tan * aspect * w));
+    const fit = Math.max((half * 1.09) / (tan * h), (radius * 1.2) / (tan * aspect * w));
     const dist = ((fit + radius * 0.55) * move.distance * (1 + breath * 0.012 * Math.sin(time * 0.13))) / (view.zoom * this.userZoom);
     const y = mid + move.lift * (top - bottom) * 0.5;
 
