@@ -43,7 +43,7 @@ function buildSheet(o: WrapperOptions, layer: number, rng: Rng): SurfacePatch {
   const turn = layer === 0 ? 0 : (layer % 2 ? 1 : -1) * (0.2 + 0.13 * layer) + rng.spread(0.05);
   const span = (layer === 0 ? 203 : 192 - 9 * layer) * DEG;
   const height = o.height * (1 + 0.075 * layer + rng.spread(0.012));
-  const front = (layer === 0 ? 0.46 : 0.52 + 0.035 * layer) + rng.spread(0.015);
+  const front = (layer === 0 ? 0.8 : 0.8 + 0.03 * layer) + rng.spread(0.015);
   const corner = 0.5 + rng.spread(0.03);
   const gap = layer * 0.032;
   const pleats = 19 + rng.int(6);

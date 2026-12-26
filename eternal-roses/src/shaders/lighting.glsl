@@ -102,6 +102,8 @@ vec3 shadeSpecular(Look k, vec3 N, vec3 V, float ao, float sh) {
                       + min(ggx(N, Hb, a), 9.0) * saturate(dot(N, uRimDirB)) * 0.55) * ao;
   vec3 R = reflect(-V, N);
   float occ = mix(mix(ao * ao, ao, 0.35), ao * 0.75 + 0.25, k.metal);
-  c += studioEnv(R, k.rough) * F * occ * mix(0.55, 1.15, k.metal) * mix(0.55, 1.0, sh);
+  // El metal necesita algo que reflejar: una sala tenue alrededor del estudio.
+  vec3 room = uKeyColor * 0.34 * sstep(-0.6, 1.0, dot(R, uKeyDir)) + uRimColor * 0.12 * sstep(-0.3, 1.0, dot(R, uRimDirA));
+  c += (studioEnv(R, k.rough) + room * k.metal) * F * occ * mix(0.55, 1.15, k.metal) * mix(0.55, 1.0, sh);
   return c;
 }

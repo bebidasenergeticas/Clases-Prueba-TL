@@ -11,7 +11,7 @@ await server.listen();
 const base = server.resolvedUrls.local[0];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const args = process.argv.slice(2);
-for (let i = 0; i < args.length; i += 2) {
+async function shoot(i) {
   const o = { w: 900, h: 1200, q: 'high', t: 30, c: {}, ...JSON.parse(args[i + 1] ?? '{}') };
   const page = await browser.newPage({ viewport: { width: 320, height: 420 } });
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(`[${m.type()}]`, m.text().slice(0, 1800)));
@@ -35,5 +35,8 @@ for (let i = 0; i < args.length; i += 2) {
   console.log(args[i], `${Date.now() - t0} ms`, JSON.stringify(res.stats));
   await page.close();
 }
+// Tres páginas a la vez: el tiempo se va en compilar sombreadores por CPU.
+const queue = Array.from({ length: args.length / 2 }, (_, i) => i * 2);
+await Promise.all([0, 1, 2].map(async () => { while (queue.length) await shoot(queue.shift()); }));
 await browser.close();
 await server.close();

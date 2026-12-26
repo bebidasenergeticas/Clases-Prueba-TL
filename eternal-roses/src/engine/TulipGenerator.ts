@@ -20,7 +20,7 @@ function tulipShape(t: number, open: number, rng: { lean: number; curl: number; 
     baseHeight: 0,
     baseAngle: 88 * DEG,
     midAngle: (lerp(-9, 15, open) + lerp(-2.5, 1, outer) + rng.lean * open) * DEG,
-    tipAngle: (lerp(-50, 24, open ** 0.9) + rng.curl * open) * DEG,
+    tipAngle: (lerp(-54, 8, open ** 0.9) + rng.curl * open) * DEG,
     baseEnd: 0.42,
     curlStart: 0.44,
     curlPower: 1.25,
@@ -63,15 +63,15 @@ export function buildTulip({ petals, nu, nv, rng }: FlowerBuildParams): SurfaceP
   const whorls = Math.ceil(count / 3);
   const spin = rng.range(0, Math.PI * 2);
   const patches: SurfacePatch[] = [];
-  const cusp = rng.range(0.03, 0.07);
+  const cusp = rng.range(0.008, 0.032);
   const outline: PetalOutline = {
-    width: (v) => Math.max(0.12, Math.sin(Math.PI * (0.16 + 0.63 * v)) ** 0.7 * (1 - v ** 5.5) ** 0.42),
+    width: (v) => Math.max(0.12, Math.sin(Math.PI * (0.16 + 0.63 * v)) ** 0.7 * (1 - v ** 6.5) ** 0.4),
     length: (u) => 1 - 0.13 * Math.abs(u) ** 2.2 + cusp * Math.exp(-((u / 0.2) ** 2)),
   };
   for (let i = 0; i < count; i++) {
     const whorl = Math.floor(i / 3);
     const t = whorls > 1 ? whorl / (whorls - 1) : 1;
-    const j = { lean: rng.spread(7), curl: rng.spread(16), len: 1 + rng.spread(0.035), wide: 1 + rng.spread(0.05) };
+    const j = { lean: rng.spread(7), curl: rng.spread(12), len: 1 + rng.spread(0.035), wide: 1 + rng.spread(0.05) };
     const shapes = OPENNESS.map((o) => tulipShape(t, o, j)) as [PetalShape, PetalShape, PetalShape];
     patches.push(
       buildPetal({

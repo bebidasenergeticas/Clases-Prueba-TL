@@ -29,7 +29,7 @@ vec3 petalRose(float u, float v, float order, float rnd, float edge, vec3 cA, ve
   c *= 0.95 + 0.1 * veins;
   // El canto capta la luz: más pálido y algo irregular.
   float rim = edge * edge * (0.55 + 0.45 * vnoise(vec2(u * 6.0 + rnd * 20.0, v * 5.0)));
-  c = mix(c, cC, rim * 0.52 + 0.05 * sstep(0.55, 1.0, v));
+  c = mix(c, cC, rim * 0.36 + 0.03 * sstep(0.55, 1.0, v));
   c = mix(c, vec3(0.42, 0.44, 0.16) * (0.25 + luma(cA)), sstep(0.13, 0.0, v) * 0.7);
   return c;
 }

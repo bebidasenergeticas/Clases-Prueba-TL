@@ -92,7 +92,7 @@ export function layoutBouquet(c: BouquetConfig, species: FlowerSpecies, variants
   const spread = n > 1 ? 1.32 * (1 - Math.exp(-(n + 1) / 8)) : 0;
   const domeR = n > 1 ? Math.sqrt(area / (2 * Math.PI * (1 - Math.cos(spread)))) : radius;
   // Altura de la hilera más baja sobre el amarre.
-  const skirtRow = (1.42 + 0.0045 * n + 0.32 * unit) * c.stemHeight * (n === 1 ? 1.35 : 1);
+  const skirtRow = (1.72 + 0.006 * n + 0.32 * unit) * c.stemHeight * (n === 1 ? 1.35 : 1);
   const domeY = skirtRow - domeR * Math.cos(spread);
 
   const sizes: number[] = [];
@@ -158,7 +158,7 @@ export function layoutBouquet(c: BouquetConfig, species: FlowerSpecies, variants
 
   // El cono del papel abraza a las flores de la orilla.
   const reach = Math.max(...flowers.map((f) => Math.hypot(f.center[0], f.center[2]) + f.radius * 0.84));
-  const height = Math.max(0.9, skirtRow + 0.12 * radius) * c.wrapperSize;
+  const height = Math.max(0.9, skirtRow - 0.06 * radius) * c.wrapperSize;
   const wrapper = { height, angle: Math.atan((reach - neck) / Math.max(0.6, skirtRow * 1.04)), skirt };
 
   const top = Math.max(...flowers.map((f) => f.center[1] + f.radius * 0.95));
@@ -242,7 +242,7 @@ function placeLeaves(
     const count = Math.round((3 + n * 0.95) * c.leafAmount * 1.6);
     for (let i = 0; i < count; i++) {
       const phi = i * GOLDEN_ANGLE + rng.spread(0.2);
-      const lean = Math.atan(waist / f.rim) * rng.range(0.3, 0.92);
+      const lean = Math.atan(waist / f.rim) * rng.range(0.25, 0.7);
       const dir = onCap(lean, phi);
       const base = v3.scale(dir, f.rim * rng.range(0.12, 0.26));
       out.push({
@@ -258,7 +258,7 @@ function placeLeaves(
   }
 
   // Ramitas de tres foliolos que asoman entre las rosas y sobre el papel.
-  const sprigs = Math.round((5 + n * 0.8) * c.leafAmount * 1.7);
+  const sprigs = Math.round((7 + n * 0.95) * c.leafAmount * 1.9);
   for (let i = 0; i < sprigs; i++) {
     const phi = i * GOLDEN_ANGLE * 1.31 + rng.spread(0.25);
     const phase = phaseOf(rng);
@@ -274,9 +274,10 @@ function placeLeaves(
       size *= 1.35;
     } else {
       const collar = i % 5 < 3;
-      const theta = collar ? f.spread * rng.range(0.9, 1.04) : f.spread * Math.sqrt(rng.range(0.03, 0.8));
+      // El collar de follaje cubre los tallos por debajo de la última hilera.
+      const theta = collar ? f.spread * rng.range(0.96, 1.2) : f.spread * Math.sqrt(rng.range(0.03, 0.8));
       const dir = onCap(theta, phi);
-      base = v3.add([0, f.y, 0], v3.scale(dir, f.dome * (collar ? 0.9 : 0.93)));
+      base = v3.add([0, f.y, 0], v3.scale(dir, f.dome * (collar ? 0.84 : 0.93)));
       // En la orilla apuntan hacia arriba para no atravesar el papel.
       outward = v3.norm(v3.add(dir, [0, collar ? 0.75 : 0.2, 0]));
     }
